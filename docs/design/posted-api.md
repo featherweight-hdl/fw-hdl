@@ -561,10 +561,13 @@ Each point has a proposed answer for the owner to confirm (2026-11-29).
 6. **Task code and the domain rules.** Task code has no clock domain of
    its own. Proposed: apply Q7/P9 by the calling component's clock
    domain, so the check stays static.
-7. **Lowering `run()`.** R4's subset and how the IR represents a proc
-   (Zuspec procs, with XLS as one engine); `FW-E-EMIT-RUN` and
-   ProcMapper's emit check change with it. Not a decision yet: needs its
-   own design note before slice B's queue lowering.
+7. **Lowering `run()`.** Decided (owner, §0): `run()` is a proc and
+   lowers. The lowering exists in Zuspec (`zuspec.synth.spl`, with the
+   `zuspec.synth.proc` scheduler); it lowered fw_picorv32's process-level
+   core through the legacy front end. What is missing is the canonical
+   path: fe-sv mapping `run()` bodies to the IR that lowering takes, then
+   retiring `FW-E-EMIT-RUN` and the spec's "simulation only" wording. Open
+   only in R4's exact subset.
 8. **Where glue is generated.** Proposed: the kit stage runs per package
    that declares a marked API (std at its build, user packages at
    theirs), not only for std. Slice A hand-writes its glue.

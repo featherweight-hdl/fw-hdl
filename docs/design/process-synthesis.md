@@ -134,6 +134,7 @@ what the S-steps need.
 | D3 Region engine: collapse, cut, choose controller | not started | §5.4–§5.5 |
 | D4 Related streams, ordering automata, marked-graph analysis | not started | §6, §9.3 |
 | D5 Inferring regions from `comb()` code and extracted RTL | not started | §5.3 |
+| P0–P8 Lower one `run()` as written (canonical path) | planned 2026-11-29 | first slice ahead of S0: [run-lowering-plan.md](run-lowering-plan.md); P3 is S2 for one process |
 | S0 Decide where the process network lives | not started | §14, §17 Q1–Q2 |
 | S1 Connection node in the IR | not started | §4 |
 | S2 Project scheduled processes to sync source (R2→R1) | not started | §10 |
