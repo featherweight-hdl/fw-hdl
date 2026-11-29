@@ -207,6 +207,9 @@ code right above it.
   (+`test_step_aug_assign`); zuspec-synth 1287 passed, 55 failed, 97
   errors (baseline); wb_xtor 11 passed; apb + sbus check.py pass. Open:
   the SV `for` loop is still a placeholder in StmtMapper.
+- 2026-11-28: step 10 redefined as a sync→function crossing (owner).
+  Design `docs/design/sync-fn-crossing.md`; owner decided §6; steps 1-3 done,
+  4 partly (uncommitted), status in that doc's §0.
 
 ## §1 The model the docs must teach (as the code has it)
 
@@ -283,7 +286,10 @@ it), 6 (`fw_proto_dir_e` public or internal).
 
 9. **No task-code writes** (spec + rt-sv + fe-sv + conformance): impact first,
    then the change.
-10. **Monitor sync→task crossing**: design doc, then implementation.
+10. **Monitor sync→function crossing**: design doc, then implementation.
+    Owner 2026-11-28: monitors talk to functions, not tasks, and sync code
+    must not call them either (`fw_from_sync` already covers sync→task).
+    Draft: `docs/design/sync-fn-crossing.md`.
 11. **Docs**: new spec example (§3.4); `behaviour.rst` 104-128 and
     `protocols.rst` `ux_init` rewritten on it; terminology pass (§3.3);
     leftovers from Phase 1 (conformance `meta.json`, `netlist.schema.json`
