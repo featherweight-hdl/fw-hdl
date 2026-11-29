@@ -253,3 +253,6 @@ rundir/
 /xls-phase0.md
 /xls-phase2.md
 /docs/tool-issues.md
+
+# Vendor tool output (proprietary; regenerate with run.tcl)
+docs/design/research/sv-class-synth/out/
