@@ -144,7 +144,7 @@ what the S-steps need.
 | S6 Fusion of processes | not started | §9.2 |
 | S7 Mixed-rung fast model | not started; may become its own plan | §11 |
 | S8 Logic migration across connections | not started | §9.2 |
-| S9 XLS as a local engine behind the same interface | not started | §13 |
+| S9 XLS as a local engine behind the same interface | done (2026-11-30): one catalogue (zuspec-synth `proc.sched.catalog`/`resolve`, local and block engines); fe-sv EmitSV `run_engine` (local) and `block_engines` (e.g. `fw_des=xls`, built module spliced in); zuspec-synth `docs/engines.rst`. Port budgets as XLS I/O constraints and R0-with-arcs return not done | §13 |
 
 ## 1. Principles
 
@@ -840,9 +840,13 @@ Gaps this design must close:
    works on proc IR (D3).
 4. Two IRs: the network is in zuspec-ir-core, the processes in
    `zuspec.synth.proc.ir`, and nothing links a `Region.call` to the
-   `ApiConnection` it travels over (§17 Q1).
+   `ApiConnection` it travels over (§17 Q1). Accepted as debt for now
+   (run-lowering-plan.md D3, 2026-11-29): a lowered `run()` is converted
+   at the boundary, core IR to proc IR (`proc/from_core.py`) and the
+   netlist back to core-IR step/comb blocks (`passes/run_lower.py`); core
+   IR stays the front end's output and be-sv's input.
 5. No connection node with a realization (S1).
-6. Two engine interfaces (`proc.sched` and `ir.core.engine`) (S9, §17 Q2).
+6. ~~Two engine interfaces~~ One catalogue over `proc.sched` and `ir.core.engine` (S9 done; the two Python interfaces remain, chosen by one name).
 7. No cross-process timing: the delay engine sees one `Design` at a time;
    paths through calls are cut at the call region.
 
