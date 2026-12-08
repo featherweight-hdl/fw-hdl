@@ -81,6 +81,17 @@ Schema `dataset-record` (`fw-hdl-analyze schemas`). The fields:
 
 Keys are not unique within a top: the same key on several matches is the same shape.
 
+**Protocol kits.** Records are made with the shipped kits
+(`analysis/src/fw/hdl/analysis/kits/`: `rv`, `axi4`, `axi4l`, `axi4s`), which change them in
+three ways (measured in [docs/kit-results.md](../../docs/kit-results.md)):
+- Kit ports are channels, never `pin_interface`. Kit channels count under the structural
+  `unknown` label in `boundaries`; the kit typing shows in boundary reports and contracts.
+- Register stages and FIFOs fold per channel: one AXI AW slice is one `handshake_register`
+  match, keyed by the channel's valid (`...s_axi_awvalid`), not one per payload port.
+- A clock-crossed handshake is a `cdc_channel` match, not a `fixed_delay` negative.
+
+The wb_dma and wb_conmax records are byte-identical with and without the kits.
+
 ## Model variants
 
 `--variant` selects a model variant (`analysis/src/fw/hdl/analysis/model/variants.py`), an
