@@ -3,29 +3,37 @@
 verdicts:
   - {match: "handshake_register:*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
      tops: [axi_register, axil_register, axi_crossbar, axil_crossbar],
-     note: "register slices; every pairing checked by hand (one match per payload port)"}
+     note: "register slices; every pairing checked by hand (one match per channel since K6a)"}
   - {match: "skid_buffer:*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
      tops: [axi_register, axil_register, axi_crossbar, axil_crossbar],
      note: "skid-buffer slices (W, R by default); pairings checked by hand"}
   # (`pin_interface:.*axi*` fp dropped: since the rv kit (K2) pin_interface skips kit ports,
   #  so the 49 AXI-port matches it labelled no longer occur.)
-  - {match: "fixed_delay:axil_cdc.*_flag_reg", verdict: fp, by: verilog-axi.md, date: 2026-12-08,
-     note: "CDC'd valid/ready channel is latency-insensitive; should not be ruled out"}
-  - {match: "fifo:axi_dma.*.out_fifo_*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
-     note: "real output FIFOs, but one FIFO reported per stream field"}
-  - {key: "mmio_regfile:axi_dma.axi_dma_rd_inst.out_fifo_tdata", verdict: fp,
-     by: verilog-axi.md, date: 2026-12-08, note: "a FIFO memory, not a register file"}
+  # (`fixed_delay:axil_cdc.*_flag_reg` fp retired by the kits (K6b): the AXI-Lite CDC channel
+  #  is now labelled cdc_channel, not ruled out as fixed-delay. Its verdict moves to that match.)
+  - {match: "cdc_channel:axil_cdc.*_flag_reg", verdict: tp, by: rtl-read, date: 2026-12-08,
+     note: "kit-labelled CDC channel: toggle-flag handshake crossing of an AXI-Lite channel"}
+  - {key: "cdc_channel:axi_vfifo.cfg_enable_reg", verdict: noise, by: rtl-read,
+     date: 2026-12-08, note: "real 2-flop crossing (ch_cfg_enable_sync_*) of a quasi-static
+       config bit, not a valid/ready channel; nothing to act on"}
+  - {match: "fixed_delay:axi_vfifo*rst_sync_1_reg", verdict: noise, by: rtl-read,
+     date: 2026-12-08, note: "reset synchronizer chain (rst_sync_1..3): a real fixed delay on
+       the reset, not on a data channel"}
+  - {match: "fifo:axi_*dma*out_fifo_*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
+     note: "real output FIFOs; one per channel since the kits (K6a), was one per field"}
+  # (`mmio_regfile:axi_dma.axi_dma_rd_inst.out_fifo_tdata` fp and `...axi_dma_rd_inst.addr_reg`
+  #  fp retired by the kits (K6c): mmio_regfile no longer takes an AXI response field as address.)
+  - {match: "mmio_regfile:axi_*dma*active_count_av_reg", verdict: fp, by: rtl-read,
+     date: 2026-12-08, note: "a 1-bit 'status FIFO has room' flag from active_count_reg
+       (axi_dma_wr, axi_cdma), not a register file"}
+  - {match: "mmio_regfile:axi_ram.read_addr_reg", verdict: fp, by: rtl-read, date: 2026-12-08,
+     note: "composed-guards only: the read burst address counter (+ 1 << size); not a
+       register file"}
 
   # D1 (fw-verilog-axi): RTL read at verilog-axi 516bd5d. A recurrence is tp when the register's
   # own next value is arithmetic on itself (`x_next = x_reg +/- ...`, `x_reg <= x_reg + 1`).
   # The others are fp: hold/control registers of one big `always @*` block, credited the
   # block's arithmetic (block-granular attribution, verilog-axi.md finding 2).
-  - {key: "mmio_regfile:axi_dma.axi_dma_wr_inst.active_count_av_reg", verdict: fp,
-     by: rtl-read, date: 2026-12-08,
-     note: "a 1-bit 'status FIFO has room' flag from active_count_reg, not a register file"}
-  - {key: "mmio_regfile:axi_dma.axi_dma_rd_inst.addr_reg", verdict: fp, by: rtl-read,
-     date: 2026-12-08, note: "composed-guards only: the burst address counter, loaded from
-       the descriptor address; not a register file"}
   - {match: "recurrence:axi_dma.*_inst.addr_reg", verdict: tp, by: rtl-read, date: 2026-12-08,
      note: "burst address counter: addr_next = addr_reg + tr_word_count"}
   - {match: "recurrence:axi_dma.*_inst.op_word_count_reg", verdict: tp, by: rtl-read,
