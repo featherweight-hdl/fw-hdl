@@ -160,7 +160,7 @@ def match_ports(ports: Iterable[Any], kit: dict[str, Any]) -> tuple[list[KitChan
 
 @dataclass
 class KitBus:
-    """A bus of a multi-channel kit (axi4) recognized at a module's ports."""
+    """A bus of a multi-channel kit (axi4, axi4l, axi4s) recognized at a module's ports."""
 
     kit: str
     prefix: str                     # the bus prefix, e.g. 's00_axi_'
@@ -176,7 +176,8 @@ class KitBus:
 def _groups(kit: dict[str, Any]) -> list[list[str]]:
     """Channel sets a bus may have alone: the write group (aw w b) and the read group (ar r).
 
-    Grouped by the facts that tie channels together; a kit with no such facts is one group.
+    Grouped by the facts that tie channels together; a kit with no such facts is one group
+    per channel (axi4s: t).
     """
     names = [c["name"] for c in kit["channels"]]
     parent = {n: n for n in names}
@@ -187,8 +188,9 @@ def _groups(kit: dict[str, Any]) -> list[list[str]]:
         return n
     for f in kit["facts"]:
         chs = [c for c in f["channels"] if c in parent]
-        # a fact over both groups (exokay_excl) does not merge them: it binds each response
-        if {"aw", "ar"} <= set(chs):
+        # a fact over both groups (axi4 exokay_excl, axi4l no_exokay) does not merge
+        # them: it binds each response
+        if {"aw", "ar"} <= set(chs) or {"b", "r"} <= set(chs):
             continue
         for c in chs[1:]:
             parent[root(c)] = root(chs[0])
@@ -206,7 +208,10 @@ def match_bus(ports: Iterable[Any], kit: dict[str, Any],
     prefix '<bus><ch>' is kit channel `ch` of bus '<bus>'. A bus is recognized when
     it has every channel of at least one group (write: aw w b; read: ar r), each with
     the directions the kit gives (rev opposite to fwd) and every required field;
-    optional fields may be absent (listed in `absent`). Returns the buses, the base
+    optional fields may be absent (listed in `absent`). A kit channel with no required
+    field (axi4s t) takes a channel only when every payload pin is one of its fields;
+    others may carry extra pins (axi_vfifo's 'm_axi_rst' sits on 'm_axi_r'). The bus
+    prefix must end in '_' (so 'outvalid' is not axi4s bus 'ou'). Returns the buses, the base
     channels left over (unchanged), and the base kit's partial matches.
     """
     base = base if base is not None else load_kit(kit["inherits"][0])
@@ -223,7 +228,8 @@ def match_bus(ports: Iterable[Any], kit: dict[str, Any],
     cand: dict[str, dict[str, KitChannel]] = {}
     for c in chans:
         for ch in kch:
-            if c.prefix.lower().endswith(ch) and len(c.prefix) > len(ch):
+            if c.prefix.lower().endswith(ch) and len(c.prefix) > len(ch) \
+                    and c.prefix[len(c.prefix) - len(ch) - 1] == "_":
                 cand.setdefault(c.prefix[: len(c.prefix) - len(ch)], {})[ch] = c
     buses: list[KitBus] = []
     used: set[int] = set()
@@ -241,6 +247,8 @@ def match_bus(ports: Iterable[Any], kit: dict[str, Any],
             have = {p.lower() for p in c.payload}
             flds = kch[n]["fields"] or []
             if any(pin(pfx, n, f["name"]) not in have for f in flds if "opt" not in f):
+                continue
+            if all("opt" in f for f in flds) and have - {pin(pfx, n, f["name"]) for f in flds}:
                 continue
             absent += [f"{n}.{f['name']}" for f in flds if "opt" in f and pin(pfx, n, f["name"]) not in have]
             ok[n] = c

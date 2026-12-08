@@ -1,0 +1,93 @@
+{
+ "kit": "axi4s",
+ "version": 1,
+ "source": {
+  "package": "fw-proto-axi",
+  "rev": "39cf06e",
+  "files": [
+   "src/core/fw_proto_axi4s_defs_pkg.sv",
+   "src/core/fw_proto_axi4s_core_pkg.sv",
+   "src/checker/axi4s_checker.sv"
+  ]
+ },
+ "inherits": [
+  "rv"
+ ],
+ "roles": [
+  "transmitter",
+  "receiver"
+ ],
+ "pin_fmt": [
+  "{ch}{field}"
+ ],
+ "channels": [
+  {
+   "name": "t",
+   "dir": "fwd",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "data",
+     "opt": "DATA_W"
+    },
+    {
+     "name": "strb",
+     "opt": "HAS_STRB"
+    },
+    {
+     "name": "keep",
+     "opt": "HAS_KEEP"
+    },
+    {
+     "name": "last",
+     "opt": "HAS_LAST"
+    },
+    {
+     "name": "id",
+     "opt": "ID_W"
+    },
+    {
+     "name": "dest",
+     "opt": "DEST_W"
+    },
+    {
+     "name": "user",
+     "opt": "USER_W"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "keep_strb",
+   "channels": [
+    "t"
+   ],
+   "stmt": "2.4.3: TSTRB HIGH only where TKEEP is HIGH (a byte with TKEEP LOW is a null byte, never a data or position byte).",
+   "spec": "IHI0051A 2.4.3",
+   "binds": "transmitter",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4s_checker.sv#keep_strb"
+    }
+   ]
+  },
+  {
+   "id": "ready_optional",
+   "channels": [
+    "t"
+   ],
+   "stmt": "3.1.5: TREADY may be absent; the receiver is then always ready.",
+   "spec": "IHI0051A 3.1.5",
+   "kind": "permission",
+   "binds": "receiver",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4s_checker.sv#ready_optional"
+    }
+   ]
+  }
+ ]
+}

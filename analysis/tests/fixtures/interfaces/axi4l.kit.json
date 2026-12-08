@@ -1,0 +1,138 @@
+{
+ "kit": "axi4l",
+ "version": 1,
+ "source": {
+  "package": "fw-proto-axi",
+  "rev": "39cf06e",
+  "files": [
+   "src/core/fw_proto_axi4l_defs_pkg.sv",
+   "src/core/fw_proto_axi4l_core_pkg.sv",
+   "src/checker/axi4l_checker.sv"
+  ]
+ },
+ "inherits": [
+  "rv"
+ ],
+ "roles": [
+  "mgr",
+  "sub"
+ ],
+ "pin_fmt": [
+  "{ch}{field}"
+ ],
+ "channels": [
+  {
+   "name": "aw",
+   "dir": "fwd",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "addr"
+    },
+    {
+     "name": "prot"
+    }
+   ]
+  },
+  {
+   "name": "w",
+   "dir": "fwd",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "data"
+    },
+    {
+     "name": "strb"
+    }
+   ]
+  },
+  {
+   "name": "b",
+   "dir": "rev",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "resp"
+    }
+   ]
+  },
+  {
+   "name": "ar",
+   "dir": "fwd",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "addr"
+    },
+    {
+     "name": "prot"
+    }
+   ]
+  },
+  {
+   "name": "r",
+   "dir": "rev",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "data"
+    },
+    {
+     "name": "resp"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "b_after_write",
+   "channels": [
+    "aw",
+    "w",
+    "b"
+   ],
+   "stmt": "B only for a write whose AW and W have both been accepted.",
+   "spec": "A3.3.1",
+   "binds": "sub",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4l_checker.sv#b_after_write"
+    }
+   ]
+  },
+  {
+   "id": "r_after_read",
+   "channels": [
+    "ar",
+    "r"
+   ],
+   "stmt": "R only for an accepted read that has no R yet.",
+   "spec": "A3.3.1",
+   "binds": "sub",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4l_checker.sv#r_after_read"
+    }
+   ]
+  },
+  {
+   "id": "no_exokay",
+   "channels": [
+    "b",
+    "r"
+   ],
+   "stmt": "No exclusive access in AXI4-Lite, so never an EXOKAY response.",
+   "spec": "B1.1.1",
+   "binds": "sub",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4l_checker.sv#no_exokay"
+    }
+   ]
+  }
+ ]
+}

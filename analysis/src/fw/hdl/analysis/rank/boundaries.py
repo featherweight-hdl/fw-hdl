@@ -230,11 +230,12 @@ def _kit_facts(kit, ch: str) -> list[dict]:
             for f in kit["facts"] if ch in f["channels"]]
 
 
-def kit_boundaries(design, kits=("axi4", "rv")) -> list[Boundary]:
+def kit_boundaries(design, kits=("axi4", "axi4l", "axi4s", "rv")) -> list[Boundary]:
     """One boundary per kit channel recognized at each top's ports (flat tops too).
 
     Producer and consumer are both the top: the other side is outside the design. A
-    multi-channel kit (axi4, `inherits` rv) is matched first: each bus gives one
+    multi-channel kit (axi4, axi4l, axi4s: `inherits` rv) is matched first, the
+    fuller kit before the leaner (an AXI4 bus also has every AXI4-Lite field): each bus gives one
     boundary per channel, id `.:<bus>.<ch>`, `kit.bus` naming the bus, and carries the
     base kit's facts plus the kit's facts on that channel (cross-channel facts list
     their `channels`: the group on the bus). The ports of a bus are not matched again.
@@ -284,7 +285,7 @@ def kit_boundaries(design, kits=("axi4", "rv")) -> list[Boundary]:
     return sorted(out, key=lambda b: b.id)
 
 
-def kit_port_names(design, kits=("axi4", "rv")) -> set[str]:
+def kit_port_names(design, kits=("axi4", "axi4l", "axi4s", "rv")) -> set[str]:
     """Top port names that belong to a recognized kit channel."""
     return {p for b in kit_boundaries(design, kits) for p, _ in b.ports}
 
