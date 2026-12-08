@@ -223,44 +223,68 @@ def label_boundaries(bounds: list[Boundary], *, stats=None,
     return bounds
 
 
-def kit_boundaries(design, kits=("rv",)) -> list[Boundary]:
+def _kit_facts(kit, ch: str) -> list[dict]:
+    """Facts of `kit` on channel `ch`, in the contract form `by: protocol:<kit>#<id>`."""
+    return [{"id": f["id"], "stmt": f["stmt"], "by": f"protocol:{kit['kit']}#{f['id']}",
+             **({"channels": f["channels"]} if len(f["channels"]) > 1 else {})}
+            for f in kit["facts"] if ch in f["channels"]]
+
+
+def kit_boundaries(design, kits=("axi4", "rv")) -> list[Boundary]:
     """One boundary per kit channel recognized at each top's ports (flat tops too).
 
-    Producer and consumer are both the top: the other side is outside the design. The
-    kit's facts ride on `kit` with `by: protocol:<kit>` (report only; contracts keep
-    designer facts until the kit-fact form is signed off). Label: structural, as any
+    Producer and consumer are both the top: the other side is outside the design. A
+    multi-channel kit (axi4, `inherits` rv) is matched first: each bus gives one
+    boundary per channel, id `.:<bus>.<ch>`, `kit.bus` naming the bus, and carries the
+    base kit's facts plus the kit's facts on that channel (cross-channel facts list
+    their `channels`: the group on the bus). The ports of a bus are not matched again.
+    Facts have `by: protocol:<kit>#<id>` (report only). Label: structural, as any
     boundary; with no handshake analysis at the ports it stays `unknown`.
     """
-    from ..kits import load_kit, match_ports
+    from ..kits import load_kit, match_bus, match_ports
 
     out = []
-    for kname in kits:
-        kit = load_kit(kname)
-        for top in design.top:
-            tinst = design.instances[top]
-            widths = {p.name: p.width for p in tinst.ports}
-            dirs = {p.name: p.dir for p in tinst.ports}
-            chans, _ = match_ports([(p.name, {"in": "input", "out": "output"}.get(p.dir, p.dir))
-                                    for p in tinst.ports], kit)
+    for top in design.top:
+        tinst = design.instances[top]
+        widths = {p.name: p.width for p in tinst.ports}
+        dirs = {p.name: p.dir for p in tinst.ports}
+        ports = [(p.name, {"in": "input", "out": "output"}.get(p.dir, p.dir)) for p in tinst.ports]
+        taken: set[str] = set()
+
+        def add(bid, c, kinfo):
+            fpins = [x for x in [c.valid, *c.payload] if dirs[x] == dirs[c.valid]]
+            out.append(Boundary(
+                id=f"{_rel(design, top)}:{bid}", producer=top, consumer=top,
+                ports=[[x, x] for x in c.pins()], width=sum(widths[x] for x in fpins),
+                handshake={"side": "port", "instance": _rel(design, top),
+                           "valid": c.valid, "ready": c.ready, "ready_ports": [c.ready] if c.ready else [],
+                           "data": sorted(c.payload), "data_held_under_stall": None,
+                           "valid_depends_on_ready_comb": None,
+                           "ready_depends_on_valid_comb": None},
+                kind="channel", kit={**kinfo, "role": c.role, "dir": dirs[c.valid], "variant": c.variant}))
+
+        for kname in kits:
+            kit = load_kit(kname)
+            left = [p for p in ports if p[0] not in taken]
+            if kit.get("inherits"):
+                base = load_kit(kit["inherits"][0])
+                buses, _, _ = match_bus(left, kit, base)
+                for bus in buses:
+                    for ch, c in bus.channels.items():
+                        add(f"{bus.name}.{ch}", c,
+                            {"kit": kit["kit"], "bus": bus.name, "channel": ch,
+                             "facts": _kit_facts(base, "") + _kit_facts(kit, ch)})
+                        taken |= set(c.pins())
+                continue
+            chans, _ = match_ports(left, kit)
             for c in chans:
-                fpins = [x for x in [c.valid, *c.payload] if dirs[x] == dirs[c.valid]]
-                out.append(Boundary(
-                    id=f"{_rel(design, top)}:{c.name}", producer=top, consumer=top,
-                    ports=[[x, x] for x in c.pins()], width=sum(widths[x] for x in fpins),
-                    handshake={"side": "port", "instance": _rel(design, top),
-                               "valid": c.valid, "ready": c.ready, "ready_ports": [c.ready] if c.ready else [],
-                               "data": sorted(c.payload), "data_held_under_stall": None,
-                               "valid_depends_on_ready_comb": None,
-                               "ready_depends_on_valid_comb": None},
-                    kind="channel",
-                    kit={"kit": kit["kit"], "channel": c.name, "role": c.role, "dir": dirs[c.valid],
-                     "variant": c.variant,
-                         "facts": [{"id": f["id"], "stmt": f["stmt"], "by": f"protocol:{kit['kit']}"}
-                                   for f in kit["facts"]]}))
+                add(c.name, c, {"kit": kit["kit"], "channel": c.name,
+                                "facts": _kit_facts(kit, "")})
+                taken |= set(c.pins())
     return sorted(out, key=lambda b: b.id)
 
 
-def kit_port_names(design, kits=("rv",)) -> set[str]:
+def kit_port_names(design, kits=("axi4", "rv")) -> set[str]:
     """Top port names that belong to a recognized kit channel."""
     return {p for b in kit_boundaries(design, kits) for p, _ in b.ports}
 

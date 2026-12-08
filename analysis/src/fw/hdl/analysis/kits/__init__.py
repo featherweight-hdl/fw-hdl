@@ -156,3 +156,103 @@ def match_ports(ports: Iterable[Any], kit: dict[str, Any]) -> tuple[list[KitChan
                 (owner.payload if isinstance(owner, KitChannel) else owner.pins).append(name)
                 break
     return channels, partial
+
+
+@dataclass
+class KitBus:
+    """A bus of a multi-channel kit (axi4) recognized at a module's ports."""
+
+    kit: str
+    prefix: str                     # the bus prefix, e.g. 's00_axi_'
+    role: str                       # the module's kit role on the bus (kit roles[0]: drives fwd valid)
+    channels: dict[str, KitChannel] = field(default_factory=dict)   # kit channel name -> channel
+    absent: list[str] = field(default_factory=list)                 # optional fields absent, 'aw.qos'
+
+    @property
+    def name(self) -> str:
+        return self.prefix.rstrip("_")
+
+
+def _groups(kit: dict[str, Any]) -> list[list[str]]:
+    """Channel sets a bus may have alone: the write group (aw w b) and the read group (ar r).
+
+    Grouped by the facts that tie channels together; a kit with no such facts is one group.
+    """
+    names = [c["name"] for c in kit["channels"]]
+    parent = {n: n for n in names}
+
+    def root(n):
+        while parent[n] != n:
+            n = parent[n]
+        return n
+    for f in kit["facts"]:
+        chs = [c for c in f["channels"] if c in parent]
+        # a fact over both groups (exokay_excl) does not merge them: it binds each response
+        if {"aw", "ar"} <= set(chs):
+            continue
+        for c in chs[1:]:
+            parent[root(c)] = root(chs[0])
+    out: dict[str, list[str]] = {}
+    for n in names:
+        out.setdefault(root(n), []).append(n)
+    return list(out.values())
+
+
+def match_bus(ports: Iterable[Any], kit: dict[str, Any],
+              base: dict[str, Any] | None = None) -> tuple[list[KitBus], list[KitChannel], list[PartialMatch]]:
+    """Group ports into buses of multi-channel kit `kit` (e.g. axi4).
+
+    Channels are found by the base kit (`kit["inherits"][0]`, rv): a channel with
+    prefix '<bus><ch>' is kit channel `ch` of bus '<bus>'. A bus is recognized when
+    it has every channel of at least one group (write: aw w b; read: ar r), each with
+    the directions the kit gives (rev opposite to fwd) and every required field;
+    optional fields may be absent (listed in `absent`). Returns the buses, the base
+    channels left over (unchanged), and the base kit's partial matches.
+    """
+    base = base if base is not None else load_kit(kit["inherits"][0])
+    chans, partial = match_ports(ports, base)
+    plist = [_port(p) for p in ports]
+    dirs = {n: d for n, d in plist}
+    kch = {c["name"]: c for c in kit["channels"]}
+    fmt = kit["pin_fmt"][0]
+
+    def pin(pfx: str, ch: str, fld: str) -> str:
+        return (pfx + fmt.replace("{ch}", ch).replace("{field}", fld)).lower()
+
+    # candidate buses: prefix -> {kit channel: base channel}
+    cand: dict[str, dict[str, KitChannel]] = {}
+    for c in chans:
+        for ch in kch:
+            if c.prefix.lower().endswith(ch) and len(c.prefix) > len(ch):
+                cand.setdefault(c.prefix[: len(c.prefix) - len(ch)], {})[ch] = c
+    buses: list[KitBus] = []
+    used: set[int] = set()
+    for pfx, found in sorted(cand.items()):
+        fwd_dir = {c.valid: dirs[c.valid] for n, c in found.items() if kch[n]["dir"] == "fwd"}
+        if len(set(fwd_dir.values())) != 1:
+            continue
+        mdir = next(iter(fwd_dir.values()))          # 'output': the module is the manager
+        absent: list[str] = []
+        ok: dict[str, KitChannel] = {}
+        for n, c in found.items():
+            want = mdir if kch[n]["dir"] == "fwd" else ("input" if mdir == "output" else "output")
+            if dirs[c.valid] != want:
+                continue
+            have = {p.lower() for p in c.payload}
+            flds = kch[n]["fields"] or []
+            if any(pin(pfx, n, f["name"]) not in have for f in flds if "opt" not in f):
+                continue
+            absent += [f"{n}.{f['name']}" for f in flds if "opt" in f and pin(pfx, n, f["name"]) not in have]
+            ok[n] = c
+        groups = [g for g in _groups(kit) if all(n in ok for n in g)]
+        if not groups:
+            continue
+        keep = [n for g in groups for n in g]
+        role = kit["roles"][0] if mdir == "output" else kit["roles"][1 % len(kit["roles"])]
+        bus = KitBus(kit["kit"], pfx, role, {n: ok[n] for n in kch if n in keep},
+                     sorted(a for a in absent if a.split(".")[0] in keep))
+        for n, c in bus.channels.items():
+            c.kit, c.role = kit["kit"], role
+            used.add(id(c))
+        buses.append(bus)
+    return buses, [c for c in chans if id(c) not in used], partial

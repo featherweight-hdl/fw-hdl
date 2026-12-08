@@ -1,0 +1,390 @@
+{
+ "kit": "axi4",
+ "version": 1,
+ "source": {
+  "package": "fw-proto-axi",
+  "rev": "0e681af",
+  "files": [
+   "src/core/fw_proto_axi4_defs_pkg.sv",
+   "src/core/fw_proto_axi4_core_pkg.sv",
+   "src/checker/axi4_checker.sv",
+   "src/rules/fw_proto_axi4_rules_pkg.sv"
+  ]
+ },
+ "inherits": [
+  "rv"
+ ],
+ "roles": [
+  "mgr",
+  "sub"
+ ],
+ "pin_fmt": [
+  "{ch}{field}"
+ ],
+ "channels": [
+  {
+   "name": "aw",
+   "dir": "fwd",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "id",
+     "opt": "ID_W"
+    },
+    {
+     "name": "addr"
+    },
+    {
+     "name": "len"
+    },
+    {
+     "name": "size"
+    },
+    {
+     "name": "burst"
+    },
+    {
+     "name": "lock"
+    },
+    {
+     "name": "cache"
+    },
+    {
+     "name": "prot"
+    },
+    {
+     "name": "qos",
+     "opt": "HAS_QOS"
+    },
+    {
+     "name": "region",
+     "opt": "HAS_REGION"
+    },
+    {
+     "name": "user",
+     "opt": "AWUSER_W"
+    }
+   ]
+  },
+  {
+   "name": "w",
+   "dir": "fwd",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "data"
+    },
+    {
+     "name": "strb"
+    },
+    {
+     "name": "last"
+    },
+    {
+     "name": "user",
+     "opt": "WUSER_W"
+    }
+   ]
+  },
+  {
+   "name": "b",
+   "dir": "rev",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "id",
+     "opt": "ID_W"
+    },
+    {
+     "name": "resp"
+    },
+    {
+     "name": "user",
+     "opt": "BUSER_W"
+    }
+   ]
+  },
+  {
+   "name": "ar",
+   "dir": "fwd",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "id",
+     "opt": "ID_W"
+    },
+    {
+     "name": "addr"
+    },
+    {
+     "name": "len"
+    },
+    {
+     "name": "size"
+    },
+    {
+     "name": "burst"
+    },
+    {
+     "name": "lock"
+    },
+    {
+     "name": "cache"
+    },
+    {
+     "name": "prot"
+    },
+    {
+     "name": "qos",
+     "opt": "HAS_QOS"
+    },
+    {
+     "name": "region",
+     "opt": "HAS_REGION"
+    },
+    {
+     "name": "user",
+     "opt": "ARUSER_W"
+    }
+   ]
+  },
+  {
+   "name": "r",
+   "dir": "rev",
+   "handshake": "rv",
+   "fields": [
+    {
+     "name": "id",
+     "opt": "ID_W"
+    },
+    {
+     "name": "data"
+    },
+    {
+     "name": "resp"
+    },
+    {
+     "name": "last"
+    },
+    {
+     "name": "user",
+     "opt": "RUSER_W"
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "burst_legal",
+   "channels": [
+    "aw",
+    "ar"
+   ],
+   "stmt": "A burst has a legal type, size and length, WRAP is aligned, and no burst crosses 4KB.",
+   "spec": "A3.4.1",
+   "binds": "mgr",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#burst_legal"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_burst_legal"
+    }
+   ]
+  },
+  {
+   "id": "excl_legal",
+   "channels": [
+    "aw",
+    "ar"
+   ],
+   "stmt": "An exclusive access is at most 16 beats and 128 bytes, a power of two, aligned.",
+   "spec": "A7.2.4",
+   "binds": "mgr",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#excl_legal"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_burst_legal"
+    }
+   ]
+  },
+  {
+   "id": "w_burst_len",
+   "channels": [
+    "aw",
+    "w"
+   ],
+   "stmt": "WLAST on, and only on, beat AWLEN+1 of each write-data burst, in AW order.",
+   "spec": "A3.4.1",
+   "binds": "mgr",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#w_burst_len"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_w_burst"
+    }
+   ]
+  },
+  {
+   "id": "w_may_lead_aw",
+   "channels": [
+    "aw",
+    "w"
+   ],
+   "stmt": "Write data may come before its AW, and must then fit that AW's length.",
+   "spec": "A3.3.1",
+   "kind": "permission",
+   "binds": "mgr",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#w_may_lead_aw"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_w_burst"
+    }
+   ]
+  },
+  {
+   "id": "w_lanes",
+   "channels": [
+    "aw",
+    "w"
+   ],
+   "stmt": "WSTRB HIGH only on the byte lanes of the beat.",
+   "spec": "A3.4.3",
+   "binds": "mgr",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#w_lanes"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_w_lanes"
+    }
+   ]
+  },
+  {
+   "id": "b_after_write",
+   "channels": [
+    "aw",
+    "w",
+    "b"
+   ],
+   "stmt": "B only for a write whose AW and last W beat have both been accepted, with that write's ID.",
+   "spec": "A3.3.1",
+   "binds": "sub",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#b_after_write"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_b_order"
+    }
+   ]
+  },
+  {
+   "id": "b_match",
+   "channels": [
+    "aw",
+    "b"
+   ],
+   "stmt": "B only for a write whose AW and last W beat have both been accepted, with that write's ID.",
+   "spec": "A5",
+   "binds": "sub",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#b_match"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_resp_match"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_b_order"
+    }
+   ]
+  },
+  {
+   "id": "exokay_excl",
+   "channels": [
+    "aw",
+    "b",
+    "ar",
+    "r"
+   ],
+   "stmt": "EXOKAY only for an exclusive access.",
+   "spec": "A7.2",
+   "binds": "sub",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#exokay_excl"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_exclusive"
+    }
+   ]
+  },
+  {
+   "id": "r_match",
+   "channels": [
+    "ar",
+    "r"
+   ],
+   "stmt": "R only for an outstanding read with that ID, same-ID reads in AR order.",
+   "spec": "A5.3",
+   "binds": "sub",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#r_match"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_resp_match"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_r_burst"
+    }
+   ]
+  },
+  {
+   "id": "r_burst_len",
+   "channels": [
+    "ar",
+    "r"
+   ],
+   "stmt": "RLAST on, and only on, beat ARLEN+1 of a read burst.",
+   "spec": "A3.4.1",
+   "binds": "sub",
+   "carriers": [
+    {
+     "kind": "checker",
+     "ref": "src/checker/axi4_checker.sv#r_burst_len"
+    },
+    {
+     "kind": "rule",
+     "ref": "axi4_rule_r_burst"
+    }
+   ]
+  }
+ ]
+}
