@@ -12,6 +12,7 @@
     "version": {"const": 1},
     "ip": {"type": "string"},
     "top": {"type": "string"},
+    "name": {"type": "string", "description": "The ip.yaml `tops` entry's `name`, when set (one top at several parameter settings); the record file is `<name>@<variant>.json`."},
     "variant": {"type": "string"},
     "source": {
       "type": "object",

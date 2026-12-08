@@ -1,0 +1,80 @@
+{
+ "boundaries": {
+  "unknown": 14
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "positive": {
+    "handshake_register": 25,
+    "recurrence": 5
+   }
+  }
+ },
+ "design": {
+  "blocks": 59,
+  "handshakes": 5,
+  "instances": 3,
+  "memories": 0,
+  "modules": 3,
+  "registers": 44
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.m_axi_rvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 0, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.m_axi_rvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 1, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.m_axi_rvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 2, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 3, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 4, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 5, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 6, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 7, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 8, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 9, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 10, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "handshake_register", "rank": 11, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.m_axi_bvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 12, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.m_axi_bvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 13, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 14, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 15, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 16, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 17, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 18, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 19, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 20, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 21, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 22, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_wvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 23, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axi_register.axi_register_wr_inst.s_axi_wvalid", "module": "axi_register_wr", "pattern": "handshake_register", "rank": 24, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_rd_inst.genblk1.s_axi_arready_reg", "module": "axi_register_rd", "pattern": "recurrence", "rank": 25, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_rd_inst.genblk2.m_axi_rready_reg", "module": "axi_register_rd", "pattern": "recurrence", "rank": 26, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_wr_inst.genblk1.s_axi_awready_reg", "module": "axi_register_wr", "pattern": "recurrence", "rank": 27, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_wr_inst.genblk2.s_axi_wready_reg", "module": "axi_register_wr", "pattern": "recurrence", "rank": 28, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_wr_inst.genblk3.m_axi_bready_reg", "module": "axi_register_wr", "pattern": "recurrence", "rank": 29, "score": 0.096, "slack_ps": null}
+ ],
+ "name": "axi_register_t1",
+ "params": {
+  "AR_REG_TYPE": "1",
+  "AW_REG_TYPE": "1",
+  "B_REG_TYPE": "1",
+  "R_REG_TYPE": "1",
+  "W_REG_TYPE": "1"
+ },
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_register",
+ "variant": "composed-guards",
+ "version": 1
+}

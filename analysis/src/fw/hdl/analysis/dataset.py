@@ -4,7 +4,7 @@ Layout under a dataset directory:
 
     ips/<ip>/ip.yaml                     descriptor: source, RTL, tops (hand-written)
     ips/<ip>/triage.yaml                 verdicts on match keys (hand-written, optional)
-    ips/<ip>/records/<top>@<variant>.json  one record per top and model variant (generated)
+    ips/<ip>/records/<name>@<variant>.json  one record per top entry and model variant (generated)
     summary.md                           across all IPs (generated)
 
 `run` surveys each top of one IP (the `survey` command's code path) and writes its records;
@@ -47,7 +47,18 @@ def load_ip(path: str | Path) -> dict:
     for t in ip["tops"]:
         if "top" not in t:
             raise DatasetError(f"{path}: every entry in `tops` needs `top`")
+    names = [entry_name(t) for t in ip["tops"]]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        raise DatasetError(f"{path}: entries in `tops` share a name: {', '.join(dup)} "
+                           "(give each a distinct `name`)")
     return ip
+
+
+def entry_name(t: dict) -> str:
+    """A `tops` entry's (or a record's) name: `name` if set, else the top module. One top
+    surveyed at several parameter settings needs a distinct `name` per entry."""
+    return t.get("name") or t["top"]
 
 
 def source_root(ip: dict, src: str | Path | None = None) -> Path:
@@ -125,6 +136,7 @@ def build_record(ip: dict, top: dict, variant: str, report: dict, design) -> dic
     return {
         "format": FORMAT, "version": VERSION,
         "ip": ip["ip"], "top": top["top"], "variant": variant,
+        **({"name": top["name"]} if top.get("name") else {}),
         "source": {k: ip["source"][k] for k in ("repo", "commit", "license")
                    if ip["source"].get(k) is not None},
         "params": {k: str(v) for k, v in sorted((top.get("params") or {}).items())},
@@ -160,7 +172,8 @@ def dumps(rec: dict) -> str:
 
 def run(ip_path: str | Path, *, dataset: str | Path | None = None, tops=None,
         variant: str = "baseline", src=None, reports=None) -> list[Path]:
-    """Survey the IP's tops (all, or those named in `tops`) and write their records."""
+    """Survey the IP's tops (all, or those named in `tops`, by entry name or top module)
+    and write their records."""
     from fw.hdl.analysis.cli import _build_survey, _load_design, build_parser
     from fw.hdl.analysis.model.variants import VARIANTS
     from fw.hdl.analysis.schemas import validate
@@ -174,12 +187,12 @@ def run(ip_path: str | Path, *, dataset: str | Path | None = None, tops=None,
     files, incdirs = rtl_files(ip, root)
     rbase = Path(reports) if reports is not None else ip_path.parent
     want = set(tops or [])
-    unknown = want - {t["top"] for t in ip["tops"]}
+    unknown = want - {t["top"] for t in ip["tops"]} - {entry_name(t) for t in ip["tops"]}
     if unknown:
         raise DatasetError(f"{ip['ip']}: no such top in ip.yaml: {', '.join(sorted(unknown))}")
     out = []
     for t in ip["tops"]:
-        if want and t["top"] not in want:
+        if want and t["top"] not in want and entry_name(t) not in want:
             continue
         argv = ["survey", *files, "--top", t["top"], "--variant", variant, "-o", "-"]
         for i in incdirs:
@@ -194,14 +207,14 @@ def run(ip_path: str | Path, *, dataset: str | Path | None = None, tops=None,
             if r is not None:
                 p = rbase / r
                 if not p.is_file():
-                    raise DatasetError(f"{ip['ip']}/{t['top']}: {role} report {p} not found "
+                    raise DatasetError(f"{ip['ip']}/{entry_name(t)}: {role} report {p} not found "
                                        "(pass --reports)")
                 argv += [opt, str(p)]
         args = build_parser().parse_args(argv)
         design = _load_design(args)
         rec = build_record(ip, t, variant, _build_survey(args, design), design)
         validate("dataset-record", rec)
-        p = ds / "ips" / ip["ip"] / "records" / f"{t['top']}@{variant}.json"
+        p = ds / "ips" / ip["ip"] / "records" / f"{entry_name(t)}@{variant}.json"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(dumps(rec))
         out.append(p)
@@ -213,7 +226,7 @@ def run(ip_path: str | Path, *, dataset: str | Path | None = None, tops=None,
 def load_records(dataset: str | Path) -> list[dict]:
     recs = [json.loads(p.read_text())
             for p in sorted(Path(dataset).glob("ips/*/records/*.json"))]
-    return sorted(recs, key=lambda r: (r["ip"], r["top"], r["variant"]))
+    return sorted(recs, key=lambda r: (r["ip"], entry_name(r), r["variant"]))
 
 
 def load_triage(dataset: str | Path) -> dict[str, list[dict]]:
@@ -231,10 +244,10 @@ def load_triage(dataset: str | Path) -> dict[str, list[dict]]:
     return out
 
 
-def verdict(entries: list[dict], key: str, top: str) -> dict | None:
-    """The entry that labels `key` in `top`: an exact `key` first, else the first glob.
-    An entry with `tops` applies to those tops only."""
-    ok = [e for e in entries if not e.get("tops") or top in e["tops"]]
+def verdict(entries: list[dict], key: str, top: str, name: str | None = None) -> dict | None:
+    """The entry that labels `key` in `top` (entry `name`): an exact `key` first, else the
+    first glob. An entry with `tops` applies to those tops (module or entry name) only."""
+    ok = [e for e in entries if not e.get("tops") or top in e["tops"] or name in e["tops"]]
     for e in ok:
         if e.get("key") == key:
             return e
@@ -266,9 +279,10 @@ def summarize(dataset: str | Path) -> str:
     for r in base:
         c = r["counts"]["matches"]
         n = {g: sum(c.get(g, {}).values()) for g in ("positive", "poor_fit", "negative")}
-        lab = sum(1 for m in r["matches"] if verdict(triage.get(r["ip"], []), m["key"], r["top"]))
+        lab = sum(1 for m in r["matches"]
+                  if verdict(triage.get(r["ip"], []), m["key"], r["top"], entry_name(r)))
         wns = r["timing"]["wns_ps"] if r["timing"] else "-"
-        L.append(f"| {r['ip']} | `{r['top']}` | {r['design']['instances']} "
+        L.append(f"| {r['ip']} | `{entry_name(r)}` | {r['design']['instances']} "
                  f"| {r['design']['registers']} | {wns} | {n['positive']} | {n['poor_fit']} "
                  f"| {n['negative']} | {lab} of {len(r['matches'])} |")
     L.append("")
@@ -288,9 +302,9 @@ def summarize(dataset: str | Path) -> str:
                                {"n": 0, "tops": set(), "top10": 0, **{v: 0 for v in VERDICTS},
                                 "none": 0})
             a["n"] += 1
-            a["tops"].add((r["ip"], r["top"]))
+            a["tops"].add((r["ip"], entry_name(r)))
             a["top10"] += m["key"] in top10
-            e = verdict(triage.get(r["ip"], []), m["key"], r["top"])
+            e = verdict(triage.get(r["ip"], []), m["key"], r["top"], entry_name(r))
             a[e["verdict"] if e else "none"] += 1
     for (g, p), a in sorted(agg.items()):
         lab = sum(a[v] for v in VERDICTS)
@@ -303,10 +317,11 @@ def summarize(dataset: str | Path) -> str:
           "top-10 keys that enter or leave, and match counts that change.", ""]
     byk: dict = {}
     for r in recs:
-        byk.setdefault((r["ip"], r["top"]), {})[r["variant"]] = r
+        byk.setdefault((r["ip"], entry_name(r)), {})[r["variant"]] = r
     any_v = False
     for (ip, top), vs in sorted(byk.items()):
         b = vs.get("baseline")
+        mod = b["top"] if b else top
         for vn, v in sorted(vs.items()):
             if vn == "baseline" or b is None:
                 continue
@@ -324,11 +339,11 @@ def summarize(dataset: str | Path) -> str:
             if not enter and not leave:
                 L.append("- top 10 unchanged")
             for k in enter:
-                e = verdict(triage.get(ip, []), k, top)
+                e = verdict(triage.get(ip, []), k, mod, top)
                 L.append(f"- enters top 10 at {vt.index(k)}: `{k}`"
                          + (f" ({e['verdict']})" if e else ""))
             for k in leave:
-                e = verdict(triage.get(ip, []), k, top)
+                e = verdict(triage.get(ip, []), k, mod, top)
                 L.append(f"- leaves top 10 (was {bt.index(k)}): `{k}`"
                          + (f" ({e['verdict']})" if e else ""))
             diffs = []
@@ -344,10 +359,11 @@ def summarize(dataset: str | Path) -> str:
 
     stale = []
     for ip, ents in sorted(triage.items()):
-        keys = [(m["key"], r["top"]) for r in recs if r["ip"] == ip for m in r["matches"]]
+        keys = [(m["key"], (r["top"], entry_name(r))) for r in recs if r["ip"] == ip
+                for m in r["matches"]]
         for e in ents:
             tops = e.get("tops")
-            hit = any((not tops or t in tops) and
+            hit = any((not tops or t[0] in tops or t[1] in tops) and
                       (k == e["key"] if "key" in e else fnmatch.fnmatchcase(k, e["match"]))
                       for k, t in keys)
             if not hit:

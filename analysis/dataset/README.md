@@ -55,6 +55,8 @@ rtl:
 tops:
   - top: axi_dma
     params: {}                       # -G overrides
+    name: axi_dma                    # optional, default the top: record file name and the
+                                     # summary's row; needed when one top appears twice
     reports:                         # optional; relative to this file, or to --reports
       sta: reports/axi_dma/ref_sta.txt.gz
       regs: reports/axi_dma/ref_regs.txt.gz

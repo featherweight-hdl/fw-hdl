@@ -98,6 +98,42 @@ def test_triage_errors(tmp_path):
         D.load_triage(tmp_path / "ds")
 
 
+def test_named_entries(tmp_path):
+    """One top in several entries (e.g. at several parameter settings): each entry's `name`
+    names its record, its summary row and its variant comparison; verdicts may use either."""
+    ip = _ip(tmp_path, tops=[{"top": "tp_top"}, {"top": "tp_top", "name": "tp_top_b"}])
+    [a, b] = D.run(ip, src=SV)
+    assert (a.name, b.name) == ("tp_top@baseline.json", "tp_top_b@baseline.json")
+    ra, rb = json.loads(a.read_text()), json.loads(b.read_text())
+    validate("dataset-record", rb)
+    assert "name" not in ra and (rb["top"], rb["name"]) == ("tp_top", "tp_top_b")
+    [v] = D.run(ip, src=SV, tops=["tp_top_b"], variant="composed-guards")
+    assert v.name == "tp_top_b@composed-guards.json"
+    _triage(ip, [{"match": "skid_buffer:*", "verdict": "tp", "by": "t", "tops": ["tp_top_b"]},
+                 {"match": "handshake_register:*", "verdict": "tp", "by": "t",
+                  "tops": ["tp_top"]}])
+    md = D.summarize(ip.parent.parent.parent)
+    assert "| bufs | `tp_top` |" in md and "| bufs | `tp_top_b` |" in md
+    assert "### bufs `tp_top_b`: composed-guards" in md
+    assert "| positive | `skid_buffer` | 2 | 2 | " in md       # two entries, one module
+    assert "## Stale verdicts" in md and md.rstrip().endswith("None.")
+    ip2 = _ip(tmp_path / "b", tops=[{"top": "tp_top"}, {"top": "tp_top"}])
+    with pytest.raises(D.DatasetError, match="share a name: tp_top"):
+        D.run(ip2, src=SV)
+
+
+@pytest.mark.parametrize("top", ["axi_register", "axil_register"])
+def test_repo_register_slices(top):
+    """verilog-axi register slices at *_REG_TYPE 0 (bypass), 1 (register), 2 (skid buffer):
+    the checked-in records find no buffer, only handshake registers, only skid buffers."""
+    recs = {D.entry_name(r): r for r in D.load_records(REPO_DATASET)
+            if r["ip"] == "verilog-axi" and r["top"] == top and r["variant"] == "baseline"}
+    pats = {t: {m["pattern"] for m in recs[f"{top}_t{t}"]["matches"]} for t in (0, 1, 2)}
+    assert pats[0] == set() and recs[f"{top}_t0"]["design"]["handshakes"] == 0
+    assert pats[1] - {"recurrence"} == {"handshake_register"}
+    assert pats[2] == {"skid_buffer"}
+
+
 def test_run_errors(tmp_path, capsys):
     ip = _ip(tmp_path)
     with pytest.raises(D.DatasetError, match="no such top"):
@@ -129,7 +165,7 @@ def test_repo_dataset():
     for p in recs:
         rec = json.loads(p.read_text())
         validate("dataset-record", rec)
-        assert p.name == f"{rec['top']}@{rec['variant']}.json"
+        assert p.name == f"{D.entry_name(rec)}@{rec['variant']}.json"
         assert p.parent.parent.name == rec["ip"]
         assert p.read_text() == D.dumps(rec)
     for p in sorted(REPO_DATASET.glob("ips/*/ip.yaml")):

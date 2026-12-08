@@ -50,3 +50,29 @@ tops:                             # default parameters throughout
   - top: axil_reg_if_wr
   - top: arbiter
   - top: priority_encoder
+  # D2b (fw-verilog-axi): register slices and the DMA at other parameter settings.
+  # *_REG_TYPE: 0 bypass, 1 simple register, 2 skid buffer.
+  - top: axi_register
+    name: axi_register_t0
+    params: {AW_REG_TYPE: 0, W_REG_TYPE: 0, B_REG_TYPE: 0, AR_REG_TYPE: 0, R_REG_TYPE: 0}
+  - top: axi_register
+    name: axi_register_t1
+    params: {AW_REG_TYPE: 1, W_REG_TYPE: 1, B_REG_TYPE: 1, AR_REG_TYPE: 1, R_REG_TYPE: 1}
+  - top: axi_register
+    name: axi_register_t2
+    params: {AW_REG_TYPE: 2, W_REG_TYPE: 2, B_REG_TYPE: 2, AR_REG_TYPE: 2, R_REG_TYPE: 2}
+  - top: axil_register
+    name: axil_register_t0
+    params: {AW_REG_TYPE: 0, W_REG_TYPE: 0, B_REG_TYPE: 0, AR_REG_TYPE: 0, R_REG_TYPE: 0}
+  - top: axil_register
+    name: axil_register_t1
+    params: {AW_REG_TYPE: 1, W_REG_TYPE: 1, B_REG_TYPE: 1, AR_REG_TYPE: 1, R_REG_TYPE: 1}
+  - top: axil_register
+    name: axil_register_t2
+    params: {AW_REG_TYPE: 2, W_REG_TYPE: 2, B_REG_TYPE: 2, AR_REG_TYPE: 2, R_REG_TYPE: 2}
+  - top: axi_dma
+    name: axi_dma_nolast
+    params: {AXIS_LAST_ENABLE: 0}
+  - top: axi_dma
+    name: axi_dma_unaligned
+    params: {ENABLE_UNALIGNED: 1}
