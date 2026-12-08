@@ -7,11 +7,60 @@ verdicts:
   - {match: "skid_buffer:*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
      tops: [axi_register, axil_register, axi_crossbar, axil_crossbar],
      note: "skid-buffer slices (W, R by default); pairings checked by hand"}
-  - {match: "pin_interface:.*axi*", verdict: fp, by: verilog-axi.md, date: 2026-12-08,
-     note: "AXI channels are valid/ready, latency-insensitive: not a pin-timed interface"}
+  # (`pin_interface:.*axi*` fp dropped: since the rv kit (K2) pin_interface skips kit ports,
+  #  so the 49 AXI-port matches it labelled no longer occur.)
   - {match: "fixed_delay:axil_cdc.*_flag_reg", verdict: fp, by: verilog-axi.md, date: 2026-12-08,
      note: "CDC'd valid/ready channel is latency-insensitive; should not be ruled out"}
   - {match: "fifo:axi_dma.*.out_fifo_*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
      note: "real output FIFOs, but one FIFO reported per stream field"}
   - {key: "mmio_regfile:axi_dma.axi_dma_rd_inst.out_fifo_tdata", verdict: fp,
      by: verilog-axi.md, date: 2026-12-08, note: "a FIFO memory, not a register file"}
+
+  # D1 (fw-verilog-axi): RTL read at verilog-axi 516bd5d. A recurrence is tp when the register's
+  # own next value is arithmetic on itself (`x_next = x_reg +/- ...`, `x_reg <= x_reg + 1`).
+  # The others are fp: hold/control registers of one big `always @*` block, credited the
+  # block's arithmetic (block-granular attribution, verilog-axi.md finding 2).
+  - {key: "mmio_regfile:axi_dma.axi_dma_wr_inst.active_count_av_reg", verdict: fp,
+     by: rtl-read, date: 2026-12-08,
+     note: "a 1-bit 'status FIFO has room' flag from active_count_reg, not a register file"}
+  - {key: "mmio_regfile:axi_dma.axi_dma_rd_inst.addr_reg", verdict: fp, by: rtl-read,
+     date: 2026-12-08, note: "composed-guards only: the burst address counter, loaded from
+       the descriptor address; not a register file"}
+  - {match: "recurrence:axi_dma.*_inst.addr_reg", verdict: tp, by: rtl-read, date: 2026-12-08,
+     note: "burst address counter: addr_next = addr_reg + tr_word_count"}
+  - {match: "recurrence:axi_dma.*_inst.op_word_count_reg", verdict: tp, by: rtl-read,
+     date: 2026-12-08, note: "remaining-words down-counter"}
+  - {match: "recurrence:axi_dma.*_inst.input_cycle_count_reg", verdict: tp, by: rtl-read,
+     date: 2026-12-08, note: "input cycle down-counter"}
+  - {match: "recurrence:axi_dma.*_inst.output_cycle_count_reg", verdict: tp, by: rtl-read,
+     date: 2026-12-08, note: "output cycle down-counter"}
+  - {match: "recurrence:axi_dma.*_fifo_[rw][dr]_ptr_reg", verdict: tp, by: rtl-read,
+     date: 2026-12-08, note: "out_fifo / status_fifo read and write pointers (+1)"}
+  - {key: "recurrence:axi_dma.axi_dma_wr_inst.active_count_reg", verdict: tp, by: rtl-read,
+     date: 2026-12-08, note: "outstanding-transfer up/down counter"}
+  - {key: "recurrence:axi_dma.axi_dma_wr_inst.length_reg", verdict: tp, by: rtl-read,
+     date: 2026-12-08, note: "written-length accumulator for the status"}
+  - {match: "recurrence:axi_dma.*", verdict: fp, by: rtl-read, date: 2026-12-08,
+     note: "hold/FSM/flag register with no arithmetic of its own (incl. tr_word_count, loaded
+       from addr_reg, and status_fifo_* memories); +/- credited from the shared comb block"}
+  - {match: "wide_mux:axi_dma.*.m_axis_read_data_tdata_reg", verdict: tp, by: rtl-read,
+     date: 2026-12-08, note: "byte-realignment data select (unaligned transfers)"}
+  - {match: "wide_mux:axi_dma.*.m_axi_wdata_reg", verdict: tp, by: rtl-read, date: 2026-12-08,
+     note: "byte-realignment data select (unaligned transfers)"}
+  - {match: "wide_mux:axi_dma.*", verdict: noise, by: rtl-read, date: 2026-12-08,
+     note: "FSM next-state select of address / cycle count: real, nothing to act on"}
+  - {match: "width_conv:axi_dma.*", verdict: tp, by: rtl-read, date: 2026-12-08,
+     note: "lane alignment shifter (offset barrel shift), the DMA's data path"}
+  - {match: "recurrence:axi_fifo.*_ptr_reg", verdict: tp, by: rtl-read, date: 2026-12-08,
+     note: "FIFO read/write pointers (+1)"}
+  - {match: "recurrence:axi_fifo.*", verdict: fp, by: rtl-read, date: 2026-12-08,
+     note: "valid flags with no arithmetic; credited the pointer block's +"}
+  - {match: "recurrence:axil_reg_if.*.timeout_count_reg", verdict: tp, by: rtl-read,
+     date: 2026-12-08, note: "access timeout down-counter"}
+  - {match: "recurrence:axil_reg_if.*", verdict: fp, by: rtl-read, date: 2026-12-08,
+     note: "captured address/data and valid/enable flags; credited the timeout counter's -"}
+  - {match: "wide_mux:axil_reg_if.*", verdict: fp, by: rtl-read, date: 2026-12-08,
+     note: "a 2-way capture/hold mux (x_next = x_reg or the bus input), not >= 4 inputs"}
+  - {match: "recurrence:*", verdict: noise, by: rtl-read, date: 2026-12-08,
+     tops: [axi_register, axil_register],
+     note: "ready register of a skid slice: a real 1-bit handshake loop, nothing to act on"}
