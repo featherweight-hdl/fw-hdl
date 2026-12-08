@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://featherweight-hdl.github.io/schemas/analysis/dataset-record.schema.json",
+  "title": "fw-hdl-analyze dataset record (analysis/dataset/ips/<ip>/records/<top>@<variant>.json)",
+  "description": "One survey of one top of one IP under one model variant, aggregated for cross-IP study. Deterministic: no paths or dates. Written by `fw-hdl-analyze dataset run`.",
+  "type": "object",
+  "required": ["format", "version", "ip", "top", "variant", "source", "params", "tool_version",
+               "inputs", "design", "timing", "boundaries", "counts", "matches", "findings"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "fw-hdl-analysis/dataset-record"},
+    "version": {"const": 1},
+    "ip": {"type": "string"},
+    "top": {"type": "string"},
+    "variant": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["repo", "commit"],
+      "properties": {"repo": {"type": "string"}, "commit": {"type": "string"},
+                     "license": {"type": "string"}}
+    },
+    "params": {"type": "object", "additionalProperties": {"type": "string"}},
+    "tool_version": {"type": ["string", "null"]},
+    "inputs": {
+      "type": "object",
+      "required": ["rtl_files", "rtl_sha256", "reports"],
+      "properties": {
+        "rtl_files": {"type": "integer"},
+        "rtl_sha256": {"type": "string", "description": "sha256 over sorted 'name sha256' lines of the RTL inputs"},
+        "reports": {"type": "object", "description": "role (sta, regs, area, vcd) -> sha256",
+                    "additionalProperties": {"type": "string"}}
+      }
+    },
+    "design": {
+      "type": "object",
+      "required": ["instances", "modules", "blocks", "registers", "handshakes", "memories"],
+      "additionalProperties": {"type": "integer"}
+    },
+    "timing": {
+      "type": ["object", "null"],
+      "description": "null without an STA report",
+      "properties": {"wns_ps": {"type": ["number", "null"]}, "tns_ps": {"type": ["number", "null"]},
+                     "paths": {"type": ["integer", "null"]}, "area_um2": {"type": ["number", "null"]},
+                     "ff_count": {"type": ["integer", "null"]}}
+    },
+    "boundaries": {"type": "object", "description": "label -> count",
+                   "additionalProperties": {"type": "integer"}},
+    "counts": {
+      "type": "object",
+      "required": ["matches", "findings"],
+      "properties": {
+        "matches": {"type": "object", "description": "group -> pattern -> count",
+                    "additionalProperties": {"type": "object",
+                                             "additionalProperties": {"type": "integer"}}},
+        "findings": {"type": "object", "additionalProperties": {"type": "integer"}}
+      }
+    },
+    "matches": {
+      "type": "array",
+      "description": "every scored match, in rank order",
+      "items": {
+        "type": "object",
+        "required": ["key", "rank", "group", "pattern", "score", "module", "count", "slack_ps"],
+        "additionalProperties": false,
+        "properties": {
+          "key": {"type": "string"}, "rank": {"type": "integer"},
+          "group": {"enum": ["positive", "poor_fit", "negative"]},
+          "pattern": {"type": "string"}, "score": {"type": "number"},
+          "module": {"type": "string", "description": "module of the match's first instance"},
+          "count": {"type": "integer", "description": "folded copies (params.count), else 1"},
+          "slack_ps": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "findings other than slack_histogram",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "worst_slack_ps", "matches"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"}, "kind": {"type": "string"},
+          "worst_slack_ps": {"type": ["number", "null"]},
+          "matches": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

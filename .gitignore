@@ -256,3 +256,6 @@ rundir/
 
 # Vendor tool output (proprietary; regenerate with run.tcl)
 docs/design/research/sv-class-synth/out/
+
+# Build/sim/test logs (docs/design/rtl-analysis-plan.md section 0)
+/logs/

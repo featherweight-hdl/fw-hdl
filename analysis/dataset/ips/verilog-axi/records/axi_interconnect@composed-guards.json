@@ -1,0 +1,84 @@
+{
+ "boundaries": {
+  "unknown": 1
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "poor_fit": {
+    "mmio_regfile": 1
+   },
+   "positive": {
+    "recurrence": 29,
+    "replicated_logic": 1,
+    "wide_mux": 1,
+    "width_conv": 4
+   }
+  }
+ },
+ "design": {
+  "blocks": 180,
+  "handshakes": 0,
+  "instances": 4,
+  "memories": 2,
+  "modules": 3,
+  "registers": 52
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.arb_inst.mask_reg", "module": "arbiter", "pattern": "recurrence", "rank": 0, "score": 0.128, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_len_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 1, "score": 0.128, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.m_select_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 2, "score": 0.128, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_addr_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 3, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_addr_valid_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 4, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "wide_mux:axi_interconnect.axi_addr_next", "module": "axi_interconnect", "pattern": "wide_mux", "rank": 5, "score": 0.112, "slack_ps": null},
+  {"count": 2, "group": "positive", "key": "replicated_logic:axi_interconnect.arb_inst.priority_encoder_inst", "module": "priority_encoder", "pattern": "replicated_logic", "rank": 6, "score": 0.1, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_interconnect.arb_inst.priority_encoder_inst", "module": "priority_encoder", "pattern": "width_conv", "rank": 7, "score": 0.1, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_interconnect.arb_inst.priority_encoder_masked", "module": "priority_encoder", "pattern": "width_conv", "rank": 8, "score": 0.1, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.arb_inst.grant_reg", "module": "arbiter", "pattern": "recurrence", "rank": 9, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.arb_inst.grant_valid_reg", "module": "arbiter", "pattern": "recurrence", "rank": 10, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_auser_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 11, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_bresp_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 12, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_burst_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 13, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_buser_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 14, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_cache_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 15, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_id_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 16, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_lock_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 17, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_prot_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 18, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_qos_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 19, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_region_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 20, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.axi_size_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 21, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.m_axi_arvalid_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 22, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.m_axi_awvalid_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 23, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.m_axi_bready_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 24, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.m_axi_rready_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 25, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.m_axi_wvalid_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 26, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.s_axi_bvalid_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 27, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.s_axi_rlast_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 28, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.s_axi_rready_int_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 29, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.s_axi_rvalid_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 30, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.s_axi_wready_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 31, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_interconnect.state_reg", "module": "axi_interconnect", "pattern": "recurrence", "rank": 32, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_interconnect.arb_inst", "module": "arbiter", "pattern": "width_conv", "rank": 33, "score": 0.08, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_interconnect", "module": "axi_interconnect", "pattern": "width_conv", "rank": 34, "score": 0.08, "slack_ps": null},
+  {"count": 18, "group": "poor_fit", "key": "mmio_regfile:axi_interconnect.m_axi_wdata_reg", "module": "axi_interconnect", "pattern": "mmio_regfile", "rank": 35, "score": 0.0112, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_interconnect",
+ "variant": "composed-guards",
+ "version": 1
+}

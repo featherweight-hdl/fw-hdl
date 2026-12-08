@@ -1,0 +1,17 @@
+# Verdicts on verilog-axi survey matches, from docs/analysis/verilog-axi.md (hand checks of
+# 2026-12-08). Most matches are unlabelled; label more as tops are studied (fw-verilog-axi).
+verdicts:
+  - {match: "handshake_register:*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
+     tops: [axi_register, axil_register, axi_crossbar, axil_crossbar],
+     note: "register slices; every pairing checked by hand (one match per payload port)"}
+  - {match: "skid_buffer:*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
+     tops: [axi_register, axil_register, axi_crossbar, axil_crossbar],
+     note: "skid-buffer slices (W, R by default); pairings checked by hand"}
+  - {match: "pin_interface:.*axi*", verdict: fp, by: verilog-axi.md, date: 2026-12-08,
+     note: "AXI channels are valid/ready, latency-insensitive: not a pin-timed interface"}
+  - {match: "fixed_delay:axil_cdc.*_flag_reg", verdict: fp, by: verilog-axi.md, date: 2026-12-08,
+     note: "CDC'd valid/ready channel is latency-insensitive; should not be ruled out"}
+  - {match: "fifo:axi_dma.*.out_fifo_*", verdict: tp, by: verilog-axi.md, date: 2026-12-08,
+     note: "real output FIFOs, but one FIFO reported per stream field"}
+  - {key: "mmio_regfile:axi_dma.axi_dma_rd_inst.out_fifo_tdata", verdict: fp,
+     by: verilog-axi.md, date: 2026-12-08, note: "a FIFO memory, not a register file"}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://featherweight-hdl.github.io/schemas/analysis/report.schema.json",
+  "title": "fw-hdl-analyze survey report (report.json)",
+  "description": "Ranked findings, scored pattern matches, labelled boundaries and shape priors for one design. Deterministic: run-dependent values only in provenance. Status: proposed (owner review).",
+  "type": "object",
+  "required": ["format", "version", "provenance", "summary", "findings", "matches",
+               "boundaries", "shape_priors", "paths"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "fw-hdl-analysis/report"},
+    "version": {"const": 1},
+    "provenance": {
+      "type": "object",
+      "required": ["tool", "tool_version"],
+      "properties": {
+        "tool": {"type": "string"},
+        "tool_version": {"type": "string"},
+        "top": {"type": "string"},
+        "params": {"type": "object"},
+        "variant": {"type": "string", "description": "model variant (model.variants); absent for baseline"},
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["role", "name", "sha256"],
+            "properties": {
+              "role": {"type": "string"},
+              "name": {"type": "string"},
+              "sha256": {"type": "string"}
+            }
+          }
+        },
+        "date": {"type": ["string", "null"]}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["top", "findings", "matches", "boundaries", "paths"],
+      "properties": {
+        "top": {"type": "array", "items": {"type": "string"}},
+        "findings": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "matches": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "boundaries": {"type": "integer"},
+        "paths": {"type": "integer"}
+      }
+    },
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "matches": {"type": "array", "items": {"$ref": "#/$defs/match"}},
+    "boundaries": {"type": "array", "items": {"$ref": "#/$defs/boundary"}},
+    "shape_priors": {"type": "array", "items": {"$ref": "#/$defs/shape_prior"}},
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "startpoint", "endpoint", "slack_ps"],
+        "properties": {"id": {"type": "string"}, "slack_ps": {"type": "number"}}
+      }
+    }
+  },
+  "$defs": {
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "finding": {
+      "type": "object",
+      "required": ["id", "kind", "instances", "signals", "path_ids", "matches", "knob"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z_]+:[0-9]+$"},
+        "kind": {"enum": ["recurrence_on_critical_path", "critical_path_at_boundary",
+                          "critical_path_in_glue", "unattributed_hot_path", "slack_histogram",
+                          "buffer_area_unused", "wasted_margin"]},
+        "instances": {"$ref": "#/$defs/strings"},
+        "signals": {"$ref": "#/$defs/strings"},
+        "path_ids": {"$ref": "#/$defs/strings"},
+        "matches": {"$ref": "#/$defs/strings"},
+        "worst_slack_ps": {"type": ["number", "null"]},
+        "knob": {"type": "string"},
+        "boundary": {"type": "string"},
+        "label": {"enum": ["proven", "observed", "handshake-shaped", "unknown"]},
+        "startpoint": {"type": "string"},
+        "reason": {"type": "string"}
+      }
+    },
+    "match": {
+      "type": "object",
+      "required": ["key", "rank", "match", "group", "fit", "payoff", "evidence", "score",
+                   "detail"],
+      "properties": {
+        "key": {"type": "string"},
+        "rank": {"type": "integer", "minimum": 0},
+        "group": {"enum": ["positive", "poor_fit", "negative"]},
+        "fit": {"type": "number", "minimum": 0, "maximum": 1},
+        "payoff": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "detail": {"type": "object"},
+        "match": {
+          "type": "object",
+          "required": ["pattern", "instances", "blocks", "signals", "params", "confidence",
+                       "evidence"],
+          "properties": {
+            "pattern": {"type": "string"},
+            "instances": {"$ref": "#/$defs/strings"},
+            "blocks": {"$ref": "#/$defs/strings"},
+            "signals": {"$ref": "#/$defs/strings"},
+            "params": {"type": "object"},
+            "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+            "evidence": {"type": "array", "items": {"type": "object"}}
+          }
+        }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "required": ["id", "producer", "consumer", "ports", "width", "black_box", "label",
+                   "evidence"],
+      "properties": {
+        "id": {"type": "string"},
+        "producer": {"type": "string"},
+        "consumer": {"type": "string"},
+        "ports": {"type": "array", "items": {"type": "array", "items": {"type": "string"},
+                                             "minItems": 2, "maxItems": 2}},
+        "width": {"type": "integer"},
+        "handshake": {"type": ["object", "null"]},
+        "black_box": {"type": "boolean"},
+        "label": {"enum": ["proven", "observed", "handshake-shaped", "unknown"]},
+        "kind": {"type": ["string", "null"]},
+        "evidence": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "shape_prior": {
+      "type": "object",
+      "required": ["kind", "value", "match", "pattern", "instances", "findings"],
+      "properties": {
+        "kind": {"enum": ["fifo_depth", "arbitration", "boundary_stages"]},
+        "match": {"type": "string"},
+        "pattern": {"type": "string"},
+        "instances": {"$ref": "#/$defs/strings"},
+        "findings": {"$ref": "#/$defs/strings"}
+      }
+    }
+  }
+}

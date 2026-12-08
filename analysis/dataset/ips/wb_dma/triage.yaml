@@ -1,0 +1,23 @@
+# Verdicts on wb_dma survey matches (format: analysis/dataset/README.md). Sources: the hand
+# ground truth analysis/tests/wb_dma/expected.yaml and docs/analysis/wb_dma-case-study.md.
+verdicts:
+  - {key: "held_read:wb_dma_top.u2.adr0", verdict: tp, by: expected.yaml, date: 2026-12-08,
+     note: "held_config: the engine reads the channel config live while busy"}
+  - {match: "recurrence:wb_dma_top.u2.*_cnt", verdict: tp, by: expected.yaml, date: 2026-12-08,
+     note: "engine: address, size and chunk counters"}
+  - {match: "arbiter:wb_dma_top.u1.*", verdict: tp, by: expected.yaml, date: 2026-12-08,
+     note: "arbiter: priority encoder + per-level round robin"}
+  - {key: "held_read:wb_dma_top.u1.ch0_adr0", verdict: tp, by: case-study, date: 2026-12-08,
+     note: "real crossing; a second view of held_config through ch_sel's mux"}
+  - {match: "held_read:wb_dma_top.u?.mast_din", verdict: tp, by: case-study, date: 2026-12-08,
+     note: "bus-slave read of the register file (u3, u4)"}
+  - {key: "shared_state:wb_dma_top.u0.u0.ch_adr0_r", verdict: tp, by: case-study, date: 2026-12-08,
+     note: "channel registers written by the bus slave and the engine write-back"}
+  - {key: "wide_mux:wb_dma_top.u1.adr0", verdict: tp, by: case-study, date: 2026-12-08,
+     note: "ch_sel's 8-output, 256-bit channel select"}
+  - {match: "mmio_regfile:wb_dma_top.u0*", verdict: tp, by: expected.yaml, date: 2026-12-08,
+     note: "poor fit: register files (wb_dma_rf, wb_dma_ch_rf)"}
+  - {match: "pin_interface:.wb?_ack_?", verdict: tp, by: expected.yaml, date: 2026-12-08,
+     note: "poor fit: Wishbone slave/master pins"}
+  - {key: "cycle_counted:.dma_ack_o", verdict: tp, by: expected.yaml, date: 2026-12-08,
+     note: "negative: one-cycle dma_ack_o per chunk"}

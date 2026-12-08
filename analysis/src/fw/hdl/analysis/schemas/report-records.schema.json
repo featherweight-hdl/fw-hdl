@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://featherweight-hdl.github.io/schemas/analysis/report-records.schema.json",
+  "title": "Normalized synthesis/timing report records",
+  "description": "Parsed yosys/OpenSTA (or DC/PrimeTime) output: timing paths, per-hierarchy area/power, and a summary, each with provenance. Status: proposed (owner review).",
+  "type": "object",
+  "required": ["provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "summary": {"$ref": "#/$defs/summary"},
+    "paths": {"type": "array", "items": {"$ref": "#/$defs/path"}},
+    "hier": {"type": "array", "items": {"$ref": "#/$defs/hier"}}
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": ["tool", "corner", "clock_period_ps", "flatten"],
+      "additionalProperties": false,
+      "properties": {
+        "tool": {"type": "string"},
+        "tool_version": {"type": ["string", "null"]},
+        "corner": {"type": "string"},
+        "liberty": {"type": ["string", "null"]},
+        "constraints": {
+          "type": ["object", "null"],
+          "required": ["sdc"],
+          "additionalProperties": false,
+          "properties": {"sdc": {"type": "string"}, "sha256": {"type": "string"}}
+        },
+        "clock_period_ps": {"type": "number"},
+        "flatten": {"type": "boolean"},
+        "date": {"type": ["string", "null"]}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wns_ps": {"type": ["number", "null"]},
+        "tns_ps": {"type": ["number", "null"]},
+        "area_um2": {"type": ["number", "null"]},
+        "ff_count": {"type": ["integer", "null"]}
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": ["inst", "cell_type"],
+      "additionalProperties": false,
+      "properties": {
+        "inst": {"type": "string"},
+        "cell_type": {"type": "string"},
+        "delay_ps": {"type": ["number", "null"]},
+        "fanout": {"type": ["integer", "null"]}
+      }
+    },
+    "path": {
+      "type": "object",
+      "required": ["id", "startpoint", "endpoint", "slack_ps"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "startpoint": {"type": "string"},
+        "endpoint": {"type": "string"},
+        "start_clock": {"type": ["string", "null"]},
+        "end_clock": {"type": ["string", "null"]},
+        "slack_ps": {"type": "number"},
+        "required_ps": {"type": ["number", "null"]},
+        "arrival_ps": {"type": ["number", "null"]},
+        "logic_depth": {"type": ["integer", "null"]},
+        "cells": {"type": "array", "items": {"$ref": "#/$defs/cell"}},
+        "hier_pins": {"type": "array", "items": {"type": "string"}},
+        "attributed": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["module_inst"],
+              "additionalProperties": false,
+              "properties": {
+                "module_inst": {"type": "string"},
+                "always_block_ids": {"type": "array", "items": {"type": "string"}},
+                "structure_ids": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          ]
+        },
+        "unattributed_reason": {"type": "string"},
+        "source": {"$ref": "#/$defs/provenance"}
+      }
+    },
+    "hier": {
+      "type": "object",
+      "required": ["inst_path", "module"],
+      "additionalProperties": false,
+      "properties": {
+        "inst_path": {"type": "string"},
+        "module": {"type": "string"},
+        "area_logic_um2": {"type": ["number", "null"]},
+        "area_ff_um2": {"type": ["number", "null"]},
+        "area_mem_um2": {"type": ["number", "null"]},
+        "cell_count": {"type": ["integer", "null"]},
+        "ff_count": {"type": ["integer", "null"]},
+        "power_mw": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["switching", "internal", "leakage"],
+              "additionalProperties": false,
+              "properties": {
+                "switching": {"type": "number"},
+                "internal": {"type": "number"},
+                "leakage": {"type": "number"}
+              }
+            }
+          ]
+        },
+        "source": {"$ref": "#/$defs/provenance"}
+      }
+    }
+  }
+}

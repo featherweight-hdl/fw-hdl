@@ -1,0 +1,21 @@
+# OpenCores wb_dma: the analysis acceptance design (docs/analysis/wb_dma-case-study.md).
+ip: wb_dma
+source:
+  repo: https://github.com/freecores/wb_dma.git
+  commit: 56126339e2cef66c8769c3f8516ba7222063e851
+  license: OpenCores notice (use without restriction; keep the copyright statement)
+  package: wb_dma                 # ivpm.yaml; checked out at $IVPM_PACKAGES/wb_dma
+rtl:
+  dir: rtl/verilog
+  files: ["wb_dma_*.v"]
+  exclude: ["wb_dma_defines.v"]
+  keyword_shim: "1364-2001"       # a port named `int`
+tops:
+  - top: wb_dma_top
+    # the reference bench's parameters (analysis/tests/unit/test_frontend_load.py)
+    params: {rf_addr: "4'hb", pri_sel: "2'd1", ch_count: 4, ch0_conf: "4'hf",
+             ch1_conf: "4'hf", ch2_conf: "4'hf", ch3_conf: "4'hf"}
+    reports:                      # the acceptance fixtures (their PROVENANCE.md)
+      sta: ../../../tests/fixtures/reports/wb_dma/ref_sta.txt
+      regs: ../../../tests/fixtures/reports/wb_dma/ref_regs.txt
+      area: ../../../tests/fixtures/reports/wb_dma/ref_area.txt

@@ -1,0 +1,1829 @@
+
+7. Printing statistics.
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u26 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u25 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u24 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u23 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u22 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u21 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u20 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u19 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u18 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u17 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u16 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u15 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u14 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u13 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u12 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u11 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u10 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u9 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u8 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u7 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u6 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u5 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u4 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u3 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        8        - wires
+       31        - wire bits
+        5        - public wires
+       28        - public wire bits
+        3        - ports
+       12        - port bits
+        7   37.536 cells
+        2   12.512   sky130_fd_sc_hd__and2_0
+        1    3.754   sky130_fd_sc_hd__nand2_1
+        1    3.754   sky130_fd_sc_hd__nor2_1
+        1    5.005   sky130_fd_sc_hd__nor3_1
+        1    7.507   sky130_fd_sc_hd__nor3b_1
+        1    5.005   sky130_fd_sc_hd__o21ai_0
+
+   Chip area for module '\wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u3': 37.536000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u2 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        8        - wires
+       31        - wire bits
+        5        - public wires
+       28        - public wire bits
+        3        - ports
+       12        - port bits
+        7   37.536 cells
+        2   12.512   sky130_fd_sc_hd__and2_0
+        1    3.754   sky130_fd_sc_hd__nand2_1
+        1    3.754   sky130_fd_sc_hd__nor2_1
+        1    5.005   sky130_fd_sc_hd__nor3_1
+        1    7.507   sky130_fd_sc_hd__nor3b_1
+        1    5.005   sky130_fd_sc_hd__o21ai_0
+
+   Chip area for module '\wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u2': 37.536000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        8        - wires
+       31        - wire bits
+        5        - public wires
+       28        - public wire bits
+        3        - ports
+       12        - port bits
+        7   37.536 cells
+        2   12.512   sky130_fd_sc_hd__and2_0
+        1    3.754   sky130_fd_sc_hd__nand2_1
+        1    3.754   sky130_fd_sc_hd__nor2_1
+        1    5.005   sky130_fd_sc_hd__nor3_1
+        1    7.507   sky130_fd_sc_hd__nor3b_1
+        1    5.005   sky130_fd_sc_hd__o21ai_0
+
+   Chip area for module '\wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u1': 37.536000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        8        - wires
+       31        - wire bits
+        5        - public wires
+       28        - public wire bits
+        3        - ports
+       12        - port bits
+        7   37.536 cells
+        2   12.512   sky130_fd_sc_hd__and2_0
+        1    3.754   sky130_fd_sc_hd__nand2_1
+        1    3.754   sky130_fd_sc_hd__nor2_1
+        1    5.005   sky130_fd_sc_hd__nor3_1
+        1    7.507   sky130_fd_sc_hd__nor3b_1
+        1    5.005   sky130_fd_sc_hd__o21ai_0
+
+   Chip area for module '\wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u0': 37.536000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== wb_dma_wb_slv$wb_dma_top.u4.u1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       29        - wires
+      322        - wire bits
+       21        - public wires
+      314        - public wire bits
+       20        - ports
+      313        - port bits
+      111 1.77E+03 cells
+        2   12.512   sky130_fd_sc_hd__and3_1
+        2    7.507   sky130_fd_sc_hd__clkinv_1
+       67 1.34E+03   sky130_fd_sc_hd__dfxtp_1
+       33  371.606   sky130_fd_sc_hd__mux2_1
+        1    3.754   sky130_fd_sc_hd__nand2_1
+        1    7.507   sky130_fd_sc_hd__nand3b_1
+        1    8.758   sky130_fd_sc_hd__nand4b_1
+        2    7.507   sky130_fd_sc_hd__nor2_1
+        1    5.005   sky130_fd_sc_hd__nor3_1
+        1    6.256   sky130_fd_sc_hd__nor4_1
+
+   Chip area for module '\wb_dma_wb_slv$wb_dma_top.u4.u1': 1771.699200
+     of which used for sequential elements: 1341.286400 (75.71%)
+
+=== wb_dma_wb_mast$wb_dma_top.u4.u0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       28        - wires
+      324        - wire bits
+       27        - public wires
+      323        - public wire bits
+       23        - ports
+      316        - port bits
+      107 1.81E+03 cells
+        3   60.058   sky130_fd_sc_hd__dfxtp_1
+       32  960.922   sky130_fd_sc_hd__edfxtp_1
+        1    6.256   sky130_fd_sc_hd__lpflow_isobufsrc_1
+       67  754.474   sky130_fd_sc_hd__mux2_1
+        4   25.024   sky130_fd_sc_hd__nand2b_1
+
+   Chip area for module '\wb_dma_wb_mast$wb_dma_top.u4.u0': 1806.732800
+     of which used for sequential elements: 1020.979200 (56.51%)
+
+=== wb_dma_wb_slv$wb_dma_top.u3.u1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       29        - wires
+      322        - wire bits
+       21        - public wires
+      314        - public wire bits
+       20        - ports
+      313        - port bits
+      111 1.77E+03 cells
+        2   12.512   sky130_fd_sc_hd__and3_1
+        2    7.507   sky130_fd_sc_hd__clkinv_1
+       67 1.34E+03   sky130_fd_sc_hd__dfxtp_1
+       33  371.606   sky130_fd_sc_hd__mux2_1
+        1    3.754   sky130_fd_sc_hd__nand2_1
+        1    7.507   sky130_fd_sc_hd__nand3b_1
+        1    8.758   sky130_fd_sc_hd__nand4b_1
+        2    7.507   sky130_fd_sc_hd__nor2_1
+        1    5.005   sky130_fd_sc_hd__nor3_1
+        1    6.256   sky130_fd_sc_hd__nor4_1
+
+   Chip area for module '\wb_dma_wb_slv$wb_dma_top.u3.u1': 1771.699200
+     of which used for sequential elements: 1341.286400 (75.71%)
+
+=== wb_dma_wb_mast$wb_dma_top.u3.u0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       28        - wires
+      324        - wire bits
+       27        - public wires
+      323        - public wire bits
+       23        - ports
+      316        - port bits
+      107 1.81E+03 cells
+        3   60.058   sky130_fd_sc_hd__dfxtp_1
+       32  960.922   sky130_fd_sc_hd__edfxtp_1
+        1    6.256   sky130_fd_sc_hd__lpflow_isobufsrc_1
+       67  754.474   sky130_fd_sc_hd__mux2_1
+        4   25.024   sky130_fd_sc_hd__nand2b_1
+
+   Chip area for module '\wb_dma_wb_mast$wb_dma_top.u3.u0': 1806.732800
+     of which used for sequential elements: 1020.979200 (56.51%)
+
+=== wb_dma_inc30r$wb_dma_top.u2.u1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       37        - wires
+      159        - wire bits
+        4        - public wires
+       78        - public wire bits
+        3        - ports
+       61        - port bits
+       78  744.464 cells
+        4   20.019   sky130_fd_sc_hd__a21oi_1
+        3   18.768   sky130_fd_sc_hd__a31oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        5   43.792   sky130_fd_sc_hd__and4_1
+        3   11.261   sky130_fd_sc_hd__clkinv_1
+       17  340.326   sky130_fd_sc_hd__dfxtp_1
+        5    31.28   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        4   15.014   sky130_fd_sc_hd__nand2_1
+        3   15.014   sky130_fd_sc_hd__nand3_1
+        3   18.768   sky130_fd_sc_hd__nand4_1
+        6   22.522   sky130_fd_sc_hd__nor2_1
+        1    5.005   sky130_fd_sc_hd__nor3_1
+       11   96.342   sky130_fd_sc_hd__xnor2_1
+       10   87.584   sky130_fd_sc_hd__xor2_1
+
+   Chip area for module '\wb_dma_inc30r$wb_dma_top.u2.u1': 744.464000
+     of which used for sequential elements: 340.326400 (45.71%)
+
+=== wb_dma_inc30r$wb_dma_top.u2.u0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       37        - wires
+      159        - wire bits
+        4        - public wires
+       78        - public wire bits
+        3        - ports
+       61        - port bits
+       78  744.464 cells
+        4   20.019   sky130_fd_sc_hd__a21oi_1
+        3   18.768   sky130_fd_sc_hd__a31oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        5   43.792   sky130_fd_sc_hd__and4_1
+        3   11.261   sky130_fd_sc_hd__clkinv_1
+       17  340.326   sky130_fd_sc_hd__dfxtp_1
+        5    31.28   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        4   15.014   sky130_fd_sc_hd__nand2_1
+        3   15.014   sky130_fd_sc_hd__nand3_1
+        3   18.768   sky130_fd_sc_hd__nand4_1
+        6   22.522   sky130_fd_sc_hd__nor2_1
+        1    5.005   sky130_fd_sc_hd__nor3_1
+       11   96.342   sky130_fd_sc_hd__xnor2_1
+       10   87.584   sky130_fd_sc_hd__xor2_1
+
+   Chip area for module '\wb_dma_inc30r$wb_dma_top.u2.u0': 744.464000
+     of which used for sequential elements: 340.326400 (45.71%)
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u30 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u29 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u28 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u27 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+        3        - wires
+       12        - wire bits
+        3        - public wires
+       12        - public wire bits
+        3        - ports
+       12        - port bits
+
+=== wb_dma_ch_arb$wb_dma_top.u1.u4 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      636        - wires
+      674        - wire bits
+        6        - public wires
+       44        - public wire bits
+        5        - ports
+       39        - port bits
+      635 3.77E+03 cells
+        7   61.309   sky130_fd_sc_hd__a2111oi_0
+        4   35.034   sky130_fd_sc_hd__a211o_1
+       13   97.594   sky130_fd_sc_hd__a211oi_1
+        1    10.01   sky130_fd_sc_hd__a21bo_1
+        9   67.565   sky130_fd_sc_hd__a21boi_0
+        1    7.507   sky130_fd_sc_hd__a21o_1
+       43  215.206   sky130_fd_sc_hd__a21oi_1
+        2   17.517   sky130_fd_sc_hd__a221oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        2   17.517   sky130_fd_sc_hd__a22o_1
+        5   37.536   sky130_fd_sc_hd__a22oi_1
+        1    8.758   sky130_fd_sc_hd__a2bb2oi_1
+        2   20.019   sky130_fd_sc_hd__a311o_1
+        4   35.034   sky130_fd_sc_hd__a311oi_1
+        1    8.758   sky130_fd_sc_hd__a31o_1
+       11   68.816   sky130_fd_sc_hd__a31oi_1
+        4   40.038   sky130_fd_sc_hd__a32o_1
+        7   61.309   sky130_fd_sc_hd__a32oi_1
+        2   17.517   sky130_fd_sc_hd__a41oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+        3   26.275   sky130_fd_sc_hd__and3b_1
+        2   17.517   sky130_fd_sc_hd__and4_1
+       13   48.797   sky130_fd_sc_hd__clkinv_1
+        5   125.12   sky130_fd_sc_hd__dfrtp_1
+       16  100.096   sky130_fd_sc_hd__lpflow_inputiso1p_1
+       17  106.352   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        2   22.522   sky130_fd_sc_hd__mux2_1
+       52  195.187   sky130_fd_sc_hd__nand2_1
+        8   50.048   sky130_fd_sc_hd__nand2b_1
+       48   240.23   sky130_fd_sc_hd__nand3_1
+        4   30.029   sky130_fd_sc_hd__nand3b_1
+        9   56.304   sky130_fd_sc_hd__nand4_1
+        3   26.275   sky130_fd_sc_hd__nand4b_1
+       86   322.81   sky130_fd_sc_hd__nor2_1
+        3   18.768   sky130_fd_sc_hd__nor2b_1
+       48   240.23   sky130_fd_sc_hd__nor3_1
+        4   30.029   sky130_fd_sc_hd__nor3b_1
+       29  181.424   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+        1   11.261   sky130_fd_sc_hd__o2111a_1
+        8   70.067   sky130_fd_sc_hd__o2111ai_1
+       11   82.579   sky130_fd_sc_hd__o211ai_1
+        3   22.522   sky130_fd_sc_hd__o21a_1
+       58  290.278   sky130_fd_sc_hd__o21ai_0
+        8   60.058   sky130_fd_sc_hd__o21bai_1
+        6    52.55   sky130_fd_sc_hd__o221ai_1
+       10    62.56   sky130_fd_sc_hd__o22ai_1
+        1    8.758   sky130_fd_sc_hd__o2bb2ai_1
+        1    10.01   sky130_fd_sc_hd__o311a_1
+        4   35.034   sky130_fd_sc_hd__o311ai_0
+        6   45.043   sky130_fd_sc_hd__o31ai_1
+        1    10.01   sky130_fd_sc_hd__o32a_1
+        6    52.55   sky130_fd_sc_hd__o32ai_1
+        5   43.792   sky130_fd_sc_hd__o41ai_1
+       11   68.816   sky130_fd_sc_hd__or3_1
+        4   35.034   sky130_fd_sc_hd__or3b_1
+       10   75.072   sky130_fd_sc_hd__or4_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+
+   Chip area for module '\wb_dma_ch_arb$wb_dma_top.u1.u4': 3773.619200
+     of which used for sequential elements: 125.120000 (3.32%)
+
+=== wb_dma_ch_arb$wb_dma_top.u1.u3 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      636        - wires
+      674        - wire bits
+        6        - public wires
+       44        - public wire bits
+        5        - ports
+       39        - port bits
+      635 3.77E+03 cells
+        7   61.309   sky130_fd_sc_hd__a2111oi_0
+        4   35.034   sky130_fd_sc_hd__a211o_1
+       13   97.594   sky130_fd_sc_hd__a211oi_1
+        1    10.01   sky130_fd_sc_hd__a21bo_1
+        9   67.565   sky130_fd_sc_hd__a21boi_0
+        1    7.507   sky130_fd_sc_hd__a21o_1
+       43  215.206   sky130_fd_sc_hd__a21oi_1
+        2   17.517   sky130_fd_sc_hd__a221oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        2   17.517   sky130_fd_sc_hd__a22o_1
+        5   37.536   sky130_fd_sc_hd__a22oi_1
+        1    8.758   sky130_fd_sc_hd__a2bb2oi_1
+        2   20.019   sky130_fd_sc_hd__a311o_1
+        4   35.034   sky130_fd_sc_hd__a311oi_1
+        1    8.758   sky130_fd_sc_hd__a31o_1
+       11   68.816   sky130_fd_sc_hd__a31oi_1
+        4   40.038   sky130_fd_sc_hd__a32o_1
+        7   61.309   sky130_fd_sc_hd__a32oi_1
+        2   17.517   sky130_fd_sc_hd__a41oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+        3   26.275   sky130_fd_sc_hd__and3b_1
+        2   17.517   sky130_fd_sc_hd__and4_1
+       13   48.797   sky130_fd_sc_hd__clkinv_1
+        5   125.12   sky130_fd_sc_hd__dfrtp_1
+       16  100.096   sky130_fd_sc_hd__lpflow_inputiso1p_1
+       17  106.352   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        2   22.522   sky130_fd_sc_hd__mux2_1
+       52  195.187   sky130_fd_sc_hd__nand2_1
+        8   50.048   sky130_fd_sc_hd__nand2b_1
+       48   240.23   sky130_fd_sc_hd__nand3_1
+        4   30.029   sky130_fd_sc_hd__nand3b_1
+        9   56.304   sky130_fd_sc_hd__nand4_1
+        3   26.275   sky130_fd_sc_hd__nand4b_1
+       86   322.81   sky130_fd_sc_hd__nor2_1
+        3   18.768   sky130_fd_sc_hd__nor2b_1
+       48   240.23   sky130_fd_sc_hd__nor3_1
+        4   30.029   sky130_fd_sc_hd__nor3b_1
+       29  181.424   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+        1   11.261   sky130_fd_sc_hd__o2111a_1
+        8   70.067   sky130_fd_sc_hd__o2111ai_1
+       11   82.579   sky130_fd_sc_hd__o211ai_1
+        3   22.522   sky130_fd_sc_hd__o21a_1
+       58  290.278   sky130_fd_sc_hd__o21ai_0
+        8   60.058   sky130_fd_sc_hd__o21bai_1
+        6    52.55   sky130_fd_sc_hd__o221ai_1
+       10    62.56   sky130_fd_sc_hd__o22ai_1
+        1    8.758   sky130_fd_sc_hd__o2bb2ai_1
+        1    10.01   sky130_fd_sc_hd__o311a_1
+        4   35.034   sky130_fd_sc_hd__o311ai_0
+        6   45.043   sky130_fd_sc_hd__o31ai_1
+        1    10.01   sky130_fd_sc_hd__o32a_1
+        6    52.55   sky130_fd_sc_hd__o32ai_1
+        5   43.792   sky130_fd_sc_hd__o41ai_1
+       11   68.816   sky130_fd_sc_hd__or3_1
+        4   35.034   sky130_fd_sc_hd__or3b_1
+       10   75.072   sky130_fd_sc_hd__or4_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+
+   Chip area for module '\wb_dma_ch_arb$wb_dma_top.u1.u3': 3773.619200
+     of which used for sequential elements: 125.120000 (3.32%)
+
+=== wb_dma_ch_arb$wb_dma_top.u1.u2 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      636        - wires
+      674        - wire bits
+        6        - public wires
+       44        - public wire bits
+        5        - ports
+       39        - port bits
+      635 3.77E+03 cells
+        7   61.309   sky130_fd_sc_hd__a2111oi_0
+        4   35.034   sky130_fd_sc_hd__a211o_1
+       13   97.594   sky130_fd_sc_hd__a211oi_1
+        1    10.01   sky130_fd_sc_hd__a21bo_1
+        9   67.565   sky130_fd_sc_hd__a21boi_0
+        1    7.507   sky130_fd_sc_hd__a21o_1
+       43  215.206   sky130_fd_sc_hd__a21oi_1
+        2   17.517   sky130_fd_sc_hd__a221oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        2   17.517   sky130_fd_sc_hd__a22o_1
+        5   37.536   sky130_fd_sc_hd__a22oi_1
+        1    8.758   sky130_fd_sc_hd__a2bb2oi_1
+        2   20.019   sky130_fd_sc_hd__a311o_1
+        4   35.034   sky130_fd_sc_hd__a311oi_1
+        1    8.758   sky130_fd_sc_hd__a31o_1
+       11   68.816   sky130_fd_sc_hd__a31oi_1
+        4   40.038   sky130_fd_sc_hd__a32o_1
+        7   61.309   sky130_fd_sc_hd__a32oi_1
+        2   17.517   sky130_fd_sc_hd__a41oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+        3   26.275   sky130_fd_sc_hd__and3b_1
+        2   17.517   sky130_fd_sc_hd__and4_1
+       13   48.797   sky130_fd_sc_hd__clkinv_1
+        5   125.12   sky130_fd_sc_hd__dfrtp_1
+       16  100.096   sky130_fd_sc_hd__lpflow_inputiso1p_1
+       17  106.352   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        2   22.522   sky130_fd_sc_hd__mux2_1
+       52  195.187   sky130_fd_sc_hd__nand2_1
+        8   50.048   sky130_fd_sc_hd__nand2b_1
+       48   240.23   sky130_fd_sc_hd__nand3_1
+        4   30.029   sky130_fd_sc_hd__nand3b_1
+        9   56.304   sky130_fd_sc_hd__nand4_1
+        3   26.275   sky130_fd_sc_hd__nand4b_1
+       86   322.81   sky130_fd_sc_hd__nor2_1
+        3   18.768   sky130_fd_sc_hd__nor2b_1
+       48   240.23   sky130_fd_sc_hd__nor3_1
+        4   30.029   sky130_fd_sc_hd__nor3b_1
+       29  181.424   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+        1   11.261   sky130_fd_sc_hd__o2111a_1
+        8   70.067   sky130_fd_sc_hd__o2111ai_1
+       11   82.579   sky130_fd_sc_hd__o211ai_1
+        3   22.522   sky130_fd_sc_hd__o21a_1
+       58  290.278   sky130_fd_sc_hd__o21ai_0
+        8   60.058   sky130_fd_sc_hd__o21bai_1
+        6    52.55   sky130_fd_sc_hd__o221ai_1
+       10    62.56   sky130_fd_sc_hd__o22ai_1
+        1    8.758   sky130_fd_sc_hd__o2bb2ai_1
+        1    10.01   sky130_fd_sc_hd__o311a_1
+        4   35.034   sky130_fd_sc_hd__o311ai_0
+        6   45.043   sky130_fd_sc_hd__o31ai_1
+        1    10.01   sky130_fd_sc_hd__o32a_1
+        6    52.55   sky130_fd_sc_hd__o32ai_1
+        5   43.792   sky130_fd_sc_hd__o41ai_1
+       11   68.816   sky130_fd_sc_hd__or3_1
+        4   35.034   sky130_fd_sc_hd__or3b_1
+       10   75.072   sky130_fd_sc_hd__or4_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+
+   Chip area for module '\wb_dma_ch_arb$wb_dma_top.u1.u2': 3773.619200
+     of which used for sequential elements: 125.120000 (3.32%)
+
+=== wb_dma_ch_arb$wb_dma_top.u1.u1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      636        - wires
+      674        - wire bits
+        6        - public wires
+       44        - public wire bits
+        5        - ports
+       39        - port bits
+      635 3.77E+03 cells
+        7   61.309   sky130_fd_sc_hd__a2111oi_0
+        4   35.034   sky130_fd_sc_hd__a211o_1
+       13   97.594   sky130_fd_sc_hd__a211oi_1
+        1    10.01   sky130_fd_sc_hd__a21bo_1
+        9   67.565   sky130_fd_sc_hd__a21boi_0
+        1    7.507   sky130_fd_sc_hd__a21o_1
+       43  215.206   sky130_fd_sc_hd__a21oi_1
+        2   17.517   sky130_fd_sc_hd__a221oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        2   17.517   sky130_fd_sc_hd__a22o_1
+        5   37.536   sky130_fd_sc_hd__a22oi_1
+        1    8.758   sky130_fd_sc_hd__a2bb2oi_1
+        2   20.019   sky130_fd_sc_hd__a311o_1
+        4   35.034   sky130_fd_sc_hd__a311oi_1
+        1    8.758   sky130_fd_sc_hd__a31o_1
+       11   68.816   sky130_fd_sc_hd__a31oi_1
+        4   40.038   sky130_fd_sc_hd__a32o_1
+        7   61.309   sky130_fd_sc_hd__a32oi_1
+        2   17.517   sky130_fd_sc_hd__a41oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+        3   26.275   sky130_fd_sc_hd__and3b_1
+        2   17.517   sky130_fd_sc_hd__and4_1
+       13   48.797   sky130_fd_sc_hd__clkinv_1
+        5   125.12   sky130_fd_sc_hd__dfrtp_1
+       16  100.096   sky130_fd_sc_hd__lpflow_inputiso1p_1
+       17  106.352   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        2   22.522   sky130_fd_sc_hd__mux2_1
+       52  195.187   sky130_fd_sc_hd__nand2_1
+        8   50.048   sky130_fd_sc_hd__nand2b_1
+       48   240.23   sky130_fd_sc_hd__nand3_1
+        4   30.029   sky130_fd_sc_hd__nand3b_1
+        9   56.304   sky130_fd_sc_hd__nand4_1
+        3   26.275   sky130_fd_sc_hd__nand4b_1
+       86   322.81   sky130_fd_sc_hd__nor2_1
+        3   18.768   sky130_fd_sc_hd__nor2b_1
+       48   240.23   sky130_fd_sc_hd__nor3_1
+        4   30.029   sky130_fd_sc_hd__nor3b_1
+       29  181.424   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+        1   11.261   sky130_fd_sc_hd__o2111a_1
+        8   70.067   sky130_fd_sc_hd__o2111ai_1
+       11   82.579   sky130_fd_sc_hd__o211ai_1
+        3   22.522   sky130_fd_sc_hd__o21a_1
+       58  290.278   sky130_fd_sc_hd__o21ai_0
+        8   60.058   sky130_fd_sc_hd__o21bai_1
+        6    52.55   sky130_fd_sc_hd__o221ai_1
+       10    62.56   sky130_fd_sc_hd__o22ai_1
+        1    8.758   sky130_fd_sc_hd__o2bb2ai_1
+        1    10.01   sky130_fd_sc_hd__o311a_1
+        4   35.034   sky130_fd_sc_hd__o311ai_0
+        6   45.043   sky130_fd_sc_hd__o31ai_1
+        1    10.01   sky130_fd_sc_hd__o32a_1
+        6    52.55   sky130_fd_sc_hd__o32ai_1
+        5   43.792   sky130_fd_sc_hd__o41ai_1
+       11   68.816   sky130_fd_sc_hd__or3_1
+        4   35.034   sky130_fd_sc_hd__or3b_1
+       10   75.072   sky130_fd_sc_hd__or4_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+
+   Chip area for module '\wb_dma_ch_arb$wb_dma_top.u1.u1': 3773.619200
+     of which used for sequential elements: 125.120000 (3.32%)
+
+=== wb_dma_ch_pri_enc$wb_dma_top.u1.u0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      102        - wires
+      422        - wire bits
+       67        - public wires
+      387        - public wire bits
+       34        - ports
+      128        - port bits
+       37  246.486 cells
+        2   40.038   sky130_fd_sc_hd__dfxtp_1
+        1    3.754   sky130_fd_sc_hd__nand2_1
+        6   37.536   sky130_fd_sc_hd__nand4_1
+        3   11.261   sky130_fd_sc_hd__nor2_1
+        3   15.014   sky130_fd_sc_hd__nor3_1
+       21  131.376   sky130_fd_sc_hd__nor4_1
+        1    7.507   sky130_fd_sc_hd__o31ai_1
+       31        - submodules
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u0
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u1
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u10
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u11
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u12
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u13
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u14
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u15
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u16
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u17
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u18
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u19
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u2
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u20
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u21
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u22
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u23
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u24
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u25
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u26
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u27
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u28
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u29
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u3
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u30
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u4
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u5
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u6
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u7
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u8
+        1        -   wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u9
+
+   Chip area for module '\wb_dma_ch_pri_enc$wb_dma_top.u1.u0': 246.486400
+     of which used for sequential elements: 40.038400 (16.24%)
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u30 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u29 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u28 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u27 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u26 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u25 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u24 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u23 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u22 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u21 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u20 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u19 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u18 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u17 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u16 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u15 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u14 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u13 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u12 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u11 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u10 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u9 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u8 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u7 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u6 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u5 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u4 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       63        - wires
+      647        - wire bits
+       63        - public wires
+      647        - public wire bits
+       35        - ports
+      460        - port bits
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u3 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      538        - wires
+     1273        - wire bits
+       63        - public wires
+      798        - public wire bits
+       35        - ports
+      460        - port bits
+      810 1.37E+04 cells
+        1    8.758   sky130_fd_sc_hd__a211o_1
+        3   22.522   sky130_fd_sc_hd__a21o_1
+        1    5.005   sky130_fd_sc_hd__a21oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        2   17.517   sky130_fd_sc_hd__a22o_1
+        1    6.256   sky130_fd_sc_hd__a31oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+       35  131.376   sky130_fd_sc_hd__clkinv_1
+       50   1251.2   sky130_fd_sc_hd__dfrtp_1
+       56 1.47E+03   sky130_fd_sc_hd__dfstp_1
+        3   60.058   sky130_fd_sc_hd__dfxtp_1
+      223  6.7E+03   sky130_fd_sc_hd__edfxtp_1
+        1    6.256   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        3   18.768   sky130_fd_sc_hd__lpflow_isobufsrc_1
+      268 3.02E+03   sky130_fd_sc_hd__mux2_1
+       30  300.288   sky130_fd_sc_hd__mux2i_1
+        5   18.768   sky130_fd_sc_hd__nand2_1
+        1    6.256   sky130_fd_sc_hd__nand2b_1
+       37  185.178   sky130_fd_sc_hd__nand3_1
+        1    6.256   sky130_fd_sc_hd__nand4_1
+        3   11.261   sky130_fd_sc_hd__nor2_1
+        3   15.014   sky130_fd_sc_hd__nor3_1
+        1    7.507   sky130_fd_sc_hd__nor3b_1
+        2   12.512   sky130_fd_sc_hd__nor4_1
+        2   17.517   sky130_fd_sc_hd__nor4b_1
+       61  305.293   sky130_fd_sc_hd__o21ai_0
+        3   22.522   sky130_fd_sc_hd__o21bai_1
+        1    8.758   sky130_fd_sc_hd__o31a_1
+        1    7.507   sky130_fd_sc_hd__o31ai_1
+        1    6.256   sky130_fd_sc_hd__or3_1
+        3   26.275   sky130_fd_sc_hd__or3b_1
+
+   Chip area for module '\wb_dma_ch_rf$wb_dma_top.u0.u3': 13724.412800
+     of which used for sequential elements: 9479.091200 (69.07%)
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u2 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      541        - wires
+     1276        - wire bits
+       63        - public wires
+      798        - public wire bits
+       35        - ports
+      460        - port bits
+      813 1.37E+04 cells
+        1    8.758   sky130_fd_sc_hd__a211o_1
+        2   15.014   sky130_fd_sc_hd__a21o_1
+        2    10.01   sky130_fd_sc_hd__a21oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        2   17.517   sky130_fd_sc_hd__a22o_1
+        1    6.256   sky130_fd_sc_hd__a31oi_1
+        5    31.28   sky130_fd_sc_hd__and2_0
+        1    6.256   sky130_fd_sc_hd__and3_1
+        1    8.758   sky130_fd_sc_hd__and4_1
+       35  131.376   sky130_fd_sc_hd__clkinv_1
+       50   1251.2   sky130_fd_sc_hd__dfrtp_1
+       56 1.47E+03   sky130_fd_sc_hd__dfstp_1
+        3   60.058   sky130_fd_sc_hd__dfxtp_1
+      223  6.7E+03   sky130_fd_sc_hd__edfxtp_1
+        2   12.512   sky130_fd_sc_hd__lpflow_isobufsrc_1
+      268 3.02E+03   sky130_fd_sc_hd__mux2_1
+       30  300.288   sky130_fd_sc_hd__mux2i_1
+        9   33.782   sky130_fd_sc_hd__nand2_1
+        1    6.256   sky130_fd_sc_hd__nand2b_1
+       37  185.178   sky130_fd_sc_hd__nand3_1
+        1    7.507   sky130_fd_sc_hd__nand3b_1
+        2   12.512   sky130_fd_sc_hd__nand4_1
+        1    8.758   sky130_fd_sc_hd__nand4b_1
+        3   11.261   sky130_fd_sc_hd__nor2_1
+        5   25.024   sky130_fd_sc_hd__nor3_1
+        1    7.507   sky130_fd_sc_hd__nor3b_1
+        1    6.256   sky130_fd_sc_hd__nor4_1
+        2   17.517   sky130_fd_sc_hd__nor4b_1
+       62  310.298   sky130_fd_sc_hd__o21ai_0
+        2   15.014   sky130_fd_sc_hd__o21bai_1
+        1    8.758   sky130_fd_sc_hd__o31a_1
+        1    7.507   sky130_fd_sc_hd__o31ai_1
+        1    6.256   sky130_fd_sc_hd__or3_1
+
+   Chip area for module '\wb_dma_ch_rf$wb_dma_top.u0.u2': 13724.412800
+     of which used for sequential elements: 9479.091200 (69.07%)
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      539        - wires
+     1274        - wire bits
+       63        - public wires
+      798        - public wire bits
+       35        - ports
+      460        - port bits
+      811 1.37E+04 cells
+        3   22.522   sky130_fd_sc_hd__a21o_1
+        1    5.005   sky130_fd_sc_hd__a21oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        2   17.517   sky130_fd_sc_hd__a22o_1
+        1    6.256   sky130_fd_sc_hd__a31oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+       35  131.376   sky130_fd_sc_hd__clkinv_1
+       50   1251.2   sky130_fd_sc_hd__dfrtp_1
+       56 1.47E+03   sky130_fd_sc_hd__dfstp_1
+        3   60.058   sky130_fd_sc_hd__dfxtp_1
+      223  6.7E+03   sky130_fd_sc_hd__edfxtp_1
+        1    6.256   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        3   18.768   sky130_fd_sc_hd__lpflow_isobufsrc_1
+      268 3.02E+03   sky130_fd_sc_hd__mux2_1
+       30  300.288   sky130_fd_sc_hd__mux2i_1
+        5   18.768   sky130_fd_sc_hd__nand2_1
+        1    6.256   sky130_fd_sc_hd__nand2b_1
+       37  185.178   sky130_fd_sc_hd__nand3_1
+        1    7.507   sky130_fd_sc_hd__nand3b_1
+        1    6.256   sky130_fd_sc_hd__nand4_1
+        3   11.261   sky130_fd_sc_hd__nor2_1
+        4   20.019   sky130_fd_sc_hd__nor3_1
+        2   12.512   sky130_fd_sc_hd__nor4_1
+        2   17.517   sky130_fd_sc_hd__nor4b_1
+       62  310.298   sky130_fd_sc_hd__o21ai_0
+        2   15.014   sky130_fd_sc_hd__o21bai_1
+        1    8.758   sky130_fd_sc_hd__o31a_1
+        1    7.507   sky130_fd_sc_hd__o31ai_1
+        1    6.256   sky130_fd_sc_hd__or3_1
+        3   26.275   sky130_fd_sc_hd__or3b_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+
+   Chip area for module '\wb_dma_ch_rf$wb_dma_top.u0.u1': 13728.166400
+     of which used for sequential elements: 9479.091200 (69.05%)
+
+=== wb_dma_ch_rf$wb_dma_top.u0.u0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      540        - wires
+     1275        - wire bits
+       63        - public wires
+      798        - public wire bits
+       35        - ports
+      460        - port bits
+      812 1.37E+04 cells
+        2   15.014   sky130_fd_sc_hd__a21o_1
+        2    10.01   sky130_fd_sc_hd__a21oi_1
+        1    10.01   sky130_fd_sc_hd__a222oi_1
+        2   17.517   sky130_fd_sc_hd__a22o_1
+        1    6.256   sky130_fd_sc_hd__a31oi_1
+        3   18.768   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+       35  131.376   sky130_fd_sc_hd__clkinv_1
+       50   1251.2   sky130_fd_sc_hd__dfrtp_1
+       56 1.47E+03   sky130_fd_sc_hd__dfstp_1
+        3   60.058   sky130_fd_sc_hd__dfxtp_1
+      223  6.7E+03   sky130_fd_sc_hd__edfxtp_1
+        1    6.256   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        2   12.512   sky130_fd_sc_hd__lpflow_isobufsrc_1
+      266    3E+03   sky130_fd_sc_hd__mux2_1
+       31  310.298   sky130_fd_sc_hd__mux2i_1
+        7   26.275   sky130_fd_sc_hd__nand2_1
+        1    6.256   sky130_fd_sc_hd__nand2b_1
+       38  190.182   sky130_fd_sc_hd__nand3_1
+        1    6.256   sky130_fd_sc_hd__nand4_1
+        4   15.014   sky130_fd_sc_hd__nor2_1
+        4   20.019   sky130_fd_sc_hd__nor3_1
+        2   12.512   sky130_fd_sc_hd__nor4_1
+        1    8.758   sky130_fd_sc_hd__nor4b_1
+       62  310.298   sky130_fd_sc_hd__o21ai_0
+        3   22.522   sky130_fd_sc_hd__o21bai_1
+        1    8.758   sky130_fd_sc_hd__o31a_1
+        1    7.507   sky130_fd_sc_hd__o31ai_1
+        1    6.256   sky130_fd_sc_hd__or3_1
+        3   26.275   sky130_fd_sc_hd__or3b_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+
+   Chip area for module '\wb_dma_ch_rf$wb_dma_top.u0.u0': 13714.403200
+     of which used for sequential elements: 9479.091200 (69.12%)
+
+=== wb_dma_wb_if$wb_dma_top.u4 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       41        - wires
+      627        - wire bits
+       41        - public wires
+      627        - public wire bits
+       41        - ports
+      627        - port bits
+        2        - submodules
+        1        -   wb_dma_wb_mast$wb_dma_top.u4.u0
+        1        -   wb_dma_wb_slv$wb_dma_top.u4.u1
+
+   Chip area for module '\wb_dma_wb_if$wb_dma_top.u4': 0.000000
+     of which used for sequential elements: 0.000000 (-nan%)
+
+=== wb_dma_wb_if$wb_dma_top.u3 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       41        - wires
+      627        - wire bits
+       41        - public wires
+      627        - public wire bits
+       41        - ports
+      627        - port bits
+        2        - submodules
+        1        -   wb_dma_wb_mast$wb_dma_top.u3.u0
+        1        -   wb_dma_wb_slv$wb_dma_top.u3.u1
+
+   Chip area for module '\wb_dma_wb_if$wb_dma_top.u3': 0.000000
+     of which used for sequential elements: 0.000000 (-nan%)
+
+=== wb_dma_de$wb_dma_top.u2 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      713        - wires
+     1516        - wire bits
+       75        - public wires
+      816        - public wire bits
+       47        - ports
+      585        - port bits
+     1016 8.44E+03 cells
+        1    8.758   sky130_fd_sc_hd__a2111oi_0
+       36  270.259   sky130_fd_sc_hd__a21o_1
+       35  175.168   sky130_fd_sc_hd__a21oi_1
+        1    7.507   sky130_fd_sc_hd__a22oi_1
+        5    31.28   sky130_fd_sc_hd__a31oi_1
+        1    10.01   sky130_fd_sc_hd__a41o_1
+       25    156.4   sky130_fd_sc_hd__and2_0
+        1    8.758   sky130_fd_sc_hd__and4_1
+       12   45.043   sky130_fd_sc_hd__clkinv_1
+       10   250.24   sky130_fd_sc_hd__dfrtp_1
+        1   26.275   sky130_fd_sc_hd__dfstp_1
+       72 1.44E+03   sky130_fd_sc_hd__dfxtp_1
+       81 2.43E+03   sky130_fd_sc_hd__edfxtp_1
+        4   25.024   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        4   25.024   sky130_fd_sc_hd__lpflow_isobufsrc_1
+       75   844.56   sky130_fd_sc_hd__mux2_1
+        1    10.01   sky130_fd_sc_hd__mux2i_1
+      434 1.63E+03   sky130_fd_sc_hd__nand2_1
+        8   50.048   sky130_fd_sc_hd__nand2b_1
+        3   15.014   sky130_fd_sc_hd__nand3_1
+        2   15.014   sky130_fd_sc_hd__nand3b_1
+        1    6.256   sky130_fd_sc_hd__nand4_1
+      129  484.214   sky130_fd_sc_hd__nor2_1
+        3   18.768   sky130_fd_sc_hd__nor2b_1
+        7   35.034   sky130_fd_sc_hd__nor3_1
+        2   15.014   sky130_fd_sc_hd__nor3b_1
+        5    31.28   sky130_fd_sc_hd__nor4_1
+        2   15.014   sky130_fd_sc_hd__o21a_1
+       26  130.125   sky130_fd_sc_hd__o21ai_0
+        1    8.758   sky130_fd_sc_hd__o221ai_1
+        2   12.512   sky130_fd_sc_hd__o22ai_1
+        2   15.014   sky130_fd_sc_hd__o31ai_1
+        3   26.275   sky130_fd_sc_hd__o32ai_1
+        6   37.536   sky130_fd_sc_hd__or3_1
+        3   22.522   sky130_fd_sc_hd__or4_1
+        7   61.309   sky130_fd_sc_hd__xnor2_1
+        5   43.792   sky130_fd_sc_hd__xor2_1
+        2        - submodules
+        1        -   wb_dma_inc30r$wb_dma_top.u2.u0
+        1        -   wb_dma_inc30r$wb_dma_top.u2.u1
+
+   Chip area for module '\wb_dma_de$wb_dma_top.u2': 8440.595200
+     of which used for sequential elements: 4150.230400 (49.17%)
+
+=== wb_dma_ch_sel$wb_dma_top.u1 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     4772        - wires
+    13469        - wire bits
+      323        - public wires
+     8709        - public wire bits
+      268        - ports
+     8328        - port bits
+     5121 4.35E+04 cells
+        1    8.758   sky130_fd_sc_hd__a2111oi_0
+      362 3.17E+03   sky130_fd_sc_hd__a211o_1
+       65  487.968   sky130_fd_sc_hd__a21boi_0
+        1    7.507   sky130_fd_sc_hd__a21o_1
+        5   25.024   sky130_fd_sc_hd__a21oi_1
+      636 5.57E+03   sky130_fd_sc_hd__a221oi_1
+     1084 1.09E+04   sky130_fd_sc_hd__a222oi_1
+      636 5.57E+03   sky130_fd_sc_hd__a22o_1
+      796 5.98E+03   sky130_fd_sc_hd__a22oi_1
+        1    8.758   sky130_fd_sc_hd__a31o_1
+        1    8.758   sky130_fd_sc_hd__a41oi_1
+       34  212.704   sky130_fd_sc_hd__and2_0
+      188 1.18E+03   sky130_fd_sc_hd__and3_1
+        3   30.029   sky130_fd_sc_hd__and4b_1
+       18   67.565   sky130_fd_sc_hd__clkinv_1
+        5   125.12   sky130_fd_sc_hd__dfrtp_1
+       72 1.44E+03   sky130_fd_sc_hd__dfxtp_1
+        3   18.768   sky130_fd_sc_hd__lpflow_inputiso1p_1
+      258 3.55E+03   sky130_fd_sc_hd__lpflow_inputisolatch_1
+       35   218.96   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        1   11.261   sky130_fd_sc_hd__mux2_1
+      296 1.11E+03   sky130_fd_sc_hd__nand2_1
+        1    6.256   sky130_fd_sc_hd__nand2b_1
+       14   70.067   sky130_fd_sc_hd__nand3_1
+      507 3.17E+03   sky130_fd_sc_hd__nand4_1
+        2   17.517   sky130_fd_sc_hd__nand4b_1
+        2   22.522   sky130_fd_sc_hd__nand4bb_1
+        9   33.782   sky130_fd_sc_hd__nor2_1
+       10   50.048   sky130_fd_sc_hd__nor3_1
+        6   45.043   sky130_fd_sc_hd__nor3b_1
+       36  225.216   sky130_fd_sc_hd__nor4_1
+        2   17.517   sky130_fd_sc_hd__nor4b_1
+        6   60.058   sky130_fd_sc_hd__nor4bb_1
+        4   30.029   sky130_fd_sc_hd__o211ai_1
+        2   15.014   sky130_fd_sc_hd__o21a_1
+        8   40.038   sky130_fd_sc_hd__o21ai_0
+        1    6.256   sky130_fd_sc_hd__o22ai_1
+        1    8.758   sky130_fd_sc_hd__o32ai_1
+        1   11.261   sky130_fd_sc_hd__o41a_1
+        1    8.758   sky130_fd_sc_hd__o41ai_1
+        5    31.28   sky130_fd_sc_hd__or3_1
+        1    7.507   sky130_fd_sc_hd__or4_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+        5        - submodules
+        1        -   wb_dma_ch_arb$wb_dma_top.u1.u1
+        1        -   wb_dma_ch_arb$wb_dma_top.u1.u2
+        1        -   wb_dma_ch_arb$wb_dma_top.u1.u3
+        1        -   wb_dma_ch_arb$wb_dma_top.u1.u4
+        1        -   wb_dma_ch_pri_enc$wb_dma_top.u1.u0
+
+   Chip area for module '\wb_dma_ch_sel$wb_dma_top.u1': 43536.755200
+     of which used for sequential elements: 1566.502400 (3.60%)
+
+=== wb_dma_rf$wb_dma_top.u0 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1754        - wires
+    10952        - wire bits
+      319        - public wires
+     9517        - public wire bits
+      277        - ports
+     8202        - port bits
+     1533 1.16E+04 cells
+       10   87.584   sky130_fd_sc_hd__a2111oi_0
+        6   30.029   sky130_fd_sc_hd__a21oi_1
+       26   260.25   sky130_fd_sc_hd__a221o_1
+       12  105.101   sky130_fd_sc_hd__a221oi_1
+       37  370.355   sky130_fd_sc_hd__a222oi_1
+       38  332.819   sky130_fd_sc_hd__a22o_1
+       50   375.36   sky130_fd_sc_hd__a22oi_1
+        1    6.256   sky130_fd_sc_hd__a31oi_1
+        6   60.058   sky130_fd_sc_hd__a32o_1
+       11   96.342   sky130_fd_sc_hd__a32oi_1
+       30   187.68   sky130_fd_sc_hd__and2_0
+       73  456.688   sky130_fd_sc_hd__and3_1
+       11   96.342   sky130_fd_sc_hd__and4_1
+        5   50.048   sky130_fd_sc_hd__and4b_1
+       63 1.58E+03   sky130_fd_sc_hd__dfrtp_1
+        2   40.038   sky130_fd_sc_hd__dfxtp_1
+       32  960.922   sky130_fd_sc_hd__edfxtp_1
+        1    6.256   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        4   25.024   sky130_fd_sc_hd__lpflow_isobufsrc_1
+       63   709.43   sky130_fd_sc_hd__mux2_1
+       50   187.68   sky130_fd_sc_hd__nand2_1
+      624 3.12E+03   sky130_fd_sc_hd__nand3_1
+      255  1595.28   sky130_fd_sc_hd__nand4_1
+        1    8.758   sky130_fd_sc_hd__nand4b_1
+        3   11.261   sky130_fd_sc_hd__nor2_1
+        3   15.014   sky130_fd_sc_hd__nor3_1
+       71  444.176   sky130_fd_sc_hd__nor4_1
+        7   61.309   sky130_fd_sc_hd__nor4b_1
+        4   40.038   sky130_fd_sc_hd__nor4bb_1
+        1   11.261   sky130_fd_sc_hd__o2111a_1
+       26  227.718   sky130_fd_sc_hd__o2111ai_1
+        3   22.522   sky130_fd_sc_hd__o211ai_1
+        1    8.758   sky130_fd_sc_hd__o221ai_1
+        1    6.256   sky130_fd_sc_hd__or3_1
+        1    8.758   sky130_fd_sc_hd__or3b_1
+        1    7.507   sky130_fd_sc_hd__or4_1
+       31        - submodules
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u0
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u1
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u10
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u11
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u12
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u13
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u14
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u15
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u16
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u17
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u18
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u19
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u2
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u20
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u21
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u22
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u23
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u24
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u25
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u26
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u27
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u28
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u29
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u3
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u30
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u4
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u5
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u6
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u7
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u8
+        1        -   wb_dma_ch_rf$wb_dma_top.u0.u9
+
+   Chip area for module '\wb_dma_rf$wb_dma_top.u0': 11612.387200
+     of which used for sequential elements: 2577.472000 (22.20%)
+
+=== wb_dma_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      370        - wires
+     9748        - wire bits
+      369        - public wires
+     9747        - public wire bits
+       48        - ports
+      444        - port bits
+        1    3.754 cells
+        1    3.754   sky130_fd_sc_hd__clkinv_1
+        5        - submodules
+        1        -   wb_dma_ch_sel$wb_dma_top.u1
+        1        -   wb_dma_de$wb_dma_top.u2
+        1        -   wb_dma_rf$wb_dma_top.u0
+        1        -   wb_dma_wb_if$wb_dma_top.u3
+        1        -   wb_dma_wb_if$wb_dma_top.u4
+
+   Chip area for module '\wb_dma_top': 3.753600
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+    14114 1.43E+05 wb_dma_top
+     5121 4.35E+04 wb_dma_ch_sel$wb_dma_top.u1
+      635 3.77E+03   wb_dma_ch_arb$wb_dma_top.u1.u1
+      635 3.77E+03   wb_dma_ch_arb$wb_dma_top.u1.u2
+      635 3.77E+03   wb_dma_ch_arb$wb_dma_top.u1.u3
+      635 3.77E+03   wb_dma_ch_arb$wb_dma_top.u1.u4
+       37  246.486   wb_dma_ch_pri_enc$wb_dma_top.u1.u0
+        7   37.536     wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u0
+        7   37.536     wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u1
+        7   37.536     wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u2
+        7   37.536     wb_dma_pri_enc_sub$wb_dma_top.u1.u0.u3
+     1016 8.44E+03 wb_dma_de$wb_dma_top.u2
+       78  744.464   wb_dma_inc30r$wb_dma_top.u2.u0
+       78  744.464   wb_dma_inc30r$wb_dma_top.u2.u1
+     1533 1.16E+04 wb_dma_rf$wb_dma_top.u0
+      812 1.37E+04   wb_dma_ch_rf$wb_dma_top.u0.u0
+      811 1.37E+04   wb_dma_ch_rf$wb_dma_top.u0.u1
+      813 1.37E+04   wb_dma_ch_rf$wb_dma_top.u0.u2
+      810 1.37E+04   wb_dma_ch_rf$wb_dma_top.u0.u3
+      107 1.81E+03   wb_dma_wb_mast$wb_dma_top.u3.u0
+      111 1.77E+03   wb_dma_wb_slv$wb_dma_top.u3.u1
+      107 1.81E+03   wb_dma_wb_mast$wb_dma_top.u4.u0
+      111 1.77E+03   wb_dma_wb_slv$wb_dma_top.u4.u1
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+    14497        - wires
+    64682        - wire bits
+     3417        - public wires
+    53133        - public wire bits
+     2046        - ports
+    35109        - port bits
+        -        - memories
+        -        - memory bits
+        -        - processes
+    14114 1.43E+05 cells
+       40  350.336   sky130_fd_sc_hd__a2111oi_0
+      380 3.33E+03   sky130_fd_sc_hd__a211o_1
+       52  390.374   sky130_fd_sc_hd__a211oi_1
+        4   40.038   sky130_fd_sc_hd__a21bo_1
+      101  758.227   sky130_fd_sc_hd__a21boi_0
+       51  382.867   sky130_fd_sc_hd__a21o_1
+      232 1.16E+03   sky130_fd_sc_hd__a21oi_1
+       26   260.25   sky130_fd_sc_hd__a221o_1
+      656  5745.51   sky130_fd_sc_hd__a221oi_1
+     1129 1.13E+04   sky130_fd_sc_hd__a222oi_1
+      690 6.04E+03   sky130_fd_sc_hd__a22o_1
+      867 6.51E+03   sky130_fd_sc_hd__a22oi_1
+        4   35.034   sky130_fd_sc_hd__a2bb2oi_1
+        8   80.077   sky130_fd_sc_hd__a311o_1
+       16  140.134   sky130_fd_sc_hd__a311oi_1
+        5   43.792   sky130_fd_sc_hd__a31o_1
+       60   375.36   sky130_fd_sc_hd__a31oi_1
+       22  220.211   sky130_fd_sc_hd__a32o_1
+       39  341.578   sky130_fd_sc_hd__a32oi_1
+        1    10.01   sky130_fd_sc_hd__a41o_1
+        9   78.826   sky130_fd_sc_hd__a41oi_1
+      129  807.024   sky130_fd_sc_hd__and2_0
+      294 1.84E+03   sky130_fd_sc_hd__and3_1
+       12  105.101   sky130_fd_sc_hd__and3b_1
+       31   271.51   sky130_fd_sc_hd__and4_1
+        8   80.077   sky130_fd_sc_hd__and4b_1
+      233  874.589   sky130_fd_sc_hd__clkinv_1
+      298 7.46E+03   sky130_fd_sc_hd__dfrtp_1
+      225  5911.92   sky130_fd_sc_hd__dfstp_1
+      334 6.69E+03   sky130_fd_sc_hd__dfxtp_1
+     1069 3.21E+04   sky130_fd_sc_hd__edfxtp_1
+       75    469.2   sky130_fd_sc_hd__lpflow_inputiso1p_1
+      258 3.55E+03   sky130_fd_sc_hd__lpflow_inputisolatch_1
+      133  832.048   sky130_fd_sc_hd__lpflow_isobufsrc_1
+     1417  1.6E+04   sky130_fd_sc_hd__mux2_1
+      122 1.22E+03   sky130_fd_sc_hd__mux2i_1
+     1029 3.86E+03   sky130_fd_sc_hd__nand2_1
+       53  331.568   sky130_fd_sc_hd__nand2b_1
+      988 4.94E+03   sky130_fd_sc_hd__nand3_1
+       22  165.158   sky130_fd_sc_hd__nand3b_1
+      816  5.1E+03   sky130_fd_sc_hd__nand4_1
+       18  157.651   sky130_fd_sc_hd__nand4b_1
+        2   22.522   sky130_fd_sc_hd__nand4bb_1
+      521 1.96E+03   sky130_fd_sc_hd__nor2_1
+       15    93.84   sky130_fd_sc_hd__nor2b_1
+      239  1.2E+03   sky130_fd_sc_hd__nor3_1
+       30  225.216   sky130_fd_sc_hd__nor3b_1
+      258 1.61E+03   sky130_fd_sc_hd__nor4_1
+       20  175.168   sky130_fd_sc_hd__nor4b_1
+       10  100.096   sky130_fd_sc_hd__nor4bb_1
+        5   56.304   sky130_fd_sc_hd__o2111a_1
+       58  507.987   sky130_fd_sc_hd__o2111ai_1
+       51  382.867   sky130_fd_sc_hd__o211ai_1
+       16  120.115   sky130_fd_sc_hd__o21a_1
+      517 2.59E+03   sky130_fd_sc_hd__o21ai_0
+       42  315.302   sky130_fd_sc_hd__o21bai_1
+       26  227.718   sky130_fd_sc_hd__o221ai_1
+       43  269.008   sky130_fd_sc_hd__o22ai_1
+        4   35.034   sky130_fd_sc_hd__o2bb2ai_1
+        4   40.038   sky130_fd_sc_hd__o311a_1
+       16  140.134   sky130_fd_sc_hd__o311ai_0
+        4   35.034   sky130_fd_sc_hd__o31a_1
+       31  232.723   sky130_fd_sc_hd__o31ai_1
+        4   40.038   sky130_fd_sc_hd__o32a_1
+       28  245.235   sky130_fd_sc_hd__o32ai_1
+        1   11.261   sky130_fd_sc_hd__o41a_1
+       21  183.926   sky130_fd_sc_hd__o41ai_1
+       60   375.36   sky130_fd_sc_hd__or3_1
+       26  227.718   sky130_fd_sc_hd__or3b_1
+       45  337.824   sky130_fd_sc_hd__or4_1
+        7   70.067   sky130_fd_sc_hd__or4b_1
+       29  253.994   sky130_fd_sc_hd__xnor2_1
+       25   218.96   sky130_fd_sc_hd__xor2_1
+        5 1.43E+05 submodules
+        1  5.9E+04   wb_dma_ch_sel$wb_dma_top.u1
+        1 9.93E+03   wb_dma_de$wb_dma_top.u2
+        1 6.65E+04   wb_dma_rf$wb_dma_top.u0
+        1 3.58E+03   wb_dma_wb_if$wb_dma_top.u3
+        1 3.58E+03   wb_dma_wb_if$wb_dma_top.u4
+
+   Chip area for top module '\wb_dma_top': 142621.785600
+     of which used for sequential elements: 52156.272000 (36.57%)
+

@@ -1,0 +1,14 @@
+# OpenCores wb_conmax: the untuned second design (docs/analysis/second-design.md).
+ip: wb_conmax
+source:
+  repo: https://github.com/freecores/wb_conmax.git
+  commit: c2597a192e7c8220f7bcc34e5883c5551b9f086e
+  license: OpenCores notice (use without restriction; keep the copyright statement)
+  package: wb_conmax
+rtl:
+  dir: rtl/verilog
+  files: ["wb_conmax_*.v"]
+  exclude: ["wb_conmax_defines.v"]
+  keyword_shim: "1364-2001"
+tops:
+  - top: wb_conmax_top            # default parameters (every pri_sel is 2)

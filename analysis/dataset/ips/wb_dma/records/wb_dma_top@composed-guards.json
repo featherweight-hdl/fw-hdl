@@ -1,0 +1,110 @@
+{
+ "boundaries": {
+  "unknown": 22
+ },
+ "counts": {
+  "findings": {
+   "critical_path_at_boundary": 2,
+   "slack_histogram": 7
+  },
+  "matches": {
+   "negative": {
+    "cycle_counted": 1
+   },
+   "poor_fit": {
+    "mmio_regfile": 5,
+    "pin_interface": 4
+   },
+   "positive": {
+    "arbiter": 2,
+    "held_read": 5,
+    "recurrence": 8,
+    "replicated_logic": 2,
+    "shared_state": 2,
+    "wide_mux": 3
+   }
+  }
+ },
+ "design": {
+  "blocks": 2372,
+  "handshakes": 5,
+  "instances": 83,
+  "memories": 0,
+  "modules": 12,
+  "registers": 638
+ },
+ "findings": [
+  {"id": "critical_path_at_boundary:0", "kind": "critical_path_at_boundary", "matches": [], "worst_slack_ps": -10809.0},
+  {"id": "critical_path_at_boundary:1", "kind": "critical_path_at_boundary", "matches": [], "worst_slack_ps": -9360.0}
+ ],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {
+   "area": "32836f00b8e75d8109454e037b81f81300d559d4166e52197e28675b3eb5e2c7",
+   "regs": "121cf99551004d164a2c2f58ec83d9e56900e243e0fab03f36cb78cb841a3a42",
+   "sta": "c77be5569f631d6e7d778e5f0dd385c63a79476f75b3a4539b7aea059cec4f50"
+  },
+  "rtl_files": 12,
+  "rtl_sha256": "0727f57c9e0edb4e0754bec92a69f8d2ddb8733ab17d0c5cb89f8567c2ed8ec2"
+ },
+ "ip": "wb_dma",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "held_read:wb_dma_top.u3.mast_din", "module": "wb_dma_rf", "pattern": "held_read", "rank": 0, "score": 0.32, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "held_read:wb_dma_top.u0.de_adr0", "module": "wb_dma_ch_sel", "pattern": "held_read", "rank": 1, "score": 0.3184, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "held_read:wb_dma_top.u1.ch0_adr0", "module": "wb_dma_rf", "pattern": "held_read", "rank": 2, "score": 0.31824, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "held_read:wb_dma_top.u2.adr0", "module": "wb_dma_rf", "pattern": "held_read", "rank": 3, "score": 0.297072, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "recurrence:wb_dma_top.u2.adr0_cnt", "module": "wb_dma_de", "pattern": "recurrence", "rank": 4, "score": 0.293004, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "recurrence:wb_dma_top.u2.adr1_cnt", "module": "wb_dma_de", "pattern": "recurrence", "rank": 5, "score": 0.293004, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "recurrence:wb_dma_top.u2.tsz_cnt", "module": "wb_dma_de", "pattern": "recurrence", "rank": 6, "score": 0.293004, "slack_ps": -10809.0},
+  {"count": 4, "group": "positive", "key": "shared_state:wb_dma_top.u0.u0.ch_adr0_r", "module": "wb_dma_ch_rf", "pattern": "shared_state", "rank": 7, "score": 0.2445, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "held_read:wb_dma_top.u4.mast_din", "module": "wb_dma_rf", "pattern": "held_read", "rank": 8, "score": 0.24, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "shared_state:wb_dma_top.u2.state", "module": "wb_dma_de", "pattern": "shared_state", "rank": 9, "score": 0.195336, "slack_ps": -10809.0},
+  {"count": 1, "group": "positive", "key": "wide_mux:wb_dma_top.u1.adr0", "module": "wb_dma_ch_sel", "pattern": "wide_mux", "rank": 10, "score": 0.101808, "slack_ps": null},
+  {"count": 8, "group": "positive", "key": "arbiter:wb_dma_top.u1.u1.state", "module": "wb_dma_ch_arb", "pattern": "arbiter", "rank": 11, "score": 0.09954, "slack_ps": null},
+  {"count": 31, "group": "positive", "key": "replicated_logic:wb_dma_top.u0.u0", "module": "wb_dma_ch_rf", "pattern": "replicated_logic", "rank": 12, "score": 0.0831, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:wb_dma_top.u2.chunk_cnt", "module": "wb_dma_de", "pattern": "recurrence", "rank": 13, "score": 0.077004, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "wide_mux:wb_dma_top.u0.wb_rf_dout", "module": "wb_dma_rf", "pattern": "wide_mux", "rank": 14, "score": 0.070392, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "wide_mux:wb_dma_top.u2.mast0_adr", "module": "wb_dma_de", "pattern": "wide_mux", "rank": 15, "score": 0.068448, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:wb_dma_top.u0.u1.ch_dis", "module": "wb_dma_ch_rf", "pattern": "recurrence", "rank": 16, "score": 0.06579, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:wb_dma_top.u0.u0.ch_dis", "module": "wb_dma_ch_rf", "pattern": "recurrence", "rank": 17, "score": 0.06576, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:wb_dma_top.u0.u2.ch_dis", "module": "wb_dma_ch_rf", "pattern": "recurrence", "rank": 18, "score": 0.06576, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:wb_dma_top.u0.u3.ch_dis", "module": "wb_dma_ch_rf", "pattern": "recurrence", "rank": 19, "score": 0.06576, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "arbiter:wb_dma_top.u1.u0.pri_out2", "module": "wb_dma_ch_pri_enc", "pattern": "arbiter", "rank": 20, "score": 0.06018, "slack_ps": null},
+  {"count": 31, "group": "positive", "key": "replicated_logic:wb_dma_top.u1.u0.u0", "module": "wb_dma_pri_enc_sub", "pattern": "replicated_logic", "rank": 21, "score": 0.06006, "slack_ps": null},
+  {"count": 17, "group": "poor_fit", "key": "mmio_regfile:wb_dma_top.u0.u3.ch_adr0_r", "module": "wb_dma_ch_rf", "pattern": "mmio_regfile", "rank": 22, "score": 0.025662, "slack_ps": -10809.0},
+  {"count": 17, "group": "poor_fit", "key": "mmio_regfile:wb_dma_top.u0.u1.ch_adr0_r", "module": "wb_dma_ch_rf", "pattern": "mmio_regfile", "rank": 23, "score": 0.019481, "slack_ps": -6998.0},
+  {"count": 3, "group": "poor_fit", "key": "mmio_regfile:wb_dma_top.u0.csr_r", "module": "wb_dma_rf", "pattern": "mmio_regfile", "rank": 24, "score": 0.009386, "slack_ps": null},
+  {"count": 17, "group": "poor_fit", "key": "mmio_regfile:wb_dma_top.u0.u0.ch_adr0_r", "module": "wb_dma_ch_rf", "pattern": "mmio_regfile", "rank": 25, "score": 0.007672, "slack_ps": 8101.0},
+  {"count": 17, "group": "poor_fit", "key": "mmio_regfile:wb_dma_top.u0.u2.ch_adr0_r", "module": "wb_dma_ch_rf", "pattern": "mmio_regfile", "rank": 26, "score": 0.007672, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "pin_interface:.wb0_ack_i", "module": "wb_dma_wb_mast", "pattern": "pin_interface", "rank": 27, "score": 0.007088, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "pin_interface:.wb0_ack_o", "module": "wb_dma_wb_slv", "pattern": "pin_interface", "rank": 28, "score": 0.007088, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "pin_interface:.wb1_ack_i", "module": "wb_dma_wb_mast", "pattern": "pin_interface", "rank": 29, "score": 0.007088, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "pin_interface:.wb1_ack_o", "module": "wb_dma_wb_slv", "pattern": "pin_interface", "rank": 30, "score": 0.007088, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "cycle_counted:.dma_ack_o", "module": "wb_dma_ch_sel", "pattern": "cycle_counted", "rank": 31, "score": 0.0, "slack_ps": null}
+ ],
+ "params": {
+  "ch0_conf": "4'hf",
+  "ch1_conf": "4'hf",
+  "ch2_conf": "4'hf",
+  "ch3_conf": "4'hf",
+  "ch_count": "4",
+  "pri_sel": "2'd1",
+  "rf_addr": "4'hb"
+ },
+ "source": {
+  "commit": "56126339e2cef66c8769c3f8516ba7222063e851",
+  "license": "OpenCores notice (use without restriction; keep the copyright statement)",
+  "repo": "https://github.com/freecores/wb_dma.git"
+ },
+ "timing": {
+  "area_um2": 142621.7856,
+  "ff_count": 1926,
+  "paths": 140,
+  "tns_ps": -3411446.0,
+  "wns_ps": -10809.0
+ },
+ "tool_version": "0.0.1",
+ "top": "wb_dma_top",
+ "variant": "composed-guards",
+ "version": 1
+}

@@ -1,0 +1,62 @@
+{
+ "boundaries": {
+  "unknown": 4
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "poor_fit": {
+    "pin_interface": 2
+   },
+   "positive": {
+    "handshake_register": 9,
+    "recurrence": 5
+   }
+  }
+ },
+ "design": {
+  "blocks": 34,
+  "handshakes": 5,
+  "instances": 3,
+  "memories": 0,
+  "modules": 3,
+  "registers": 19
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_rd_inst.m_axil_rvalid", "module": "axil_register_rd", "pattern": "handshake_register", "rank": 0, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_rd_inst.m_axil_rvalid", "module": "axil_register_rd", "pattern": "handshake_register", "rank": 1, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_rd_inst.s_axil_arvalid", "module": "axil_register_rd", "pattern": "handshake_register", "rank": 2, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_rd_inst.s_axil_arvalid", "module": "axil_register_rd", "pattern": "handshake_register", "rank": 3, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_wr_inst.m_axil_bvalid", "module": "axil_register_wr", "pattern": "handshake_register", "rank": 4, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_wr_inst.s_axil_awvalid", "module": "axil_register_wr", "pattern": "handshake_register", "rank": 5, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_wr_inst.s_axil_awvalid", "module": "axil_register_wr", "pattern": "handshake_register", "rank": 6, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_wr_inst.s_axil_wvalid", "module": "axil_register_wr", "pattern": "handshake_register", "rank": 7, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "handshake_register:axil_register.axil_register_wr_inst.s_axil_wvalid", "module": "axil_register_wr", "pattern": "handshake_register", "rank": 8, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_rd_inst.genblk1.s_axil_arready_reg", "module": "axil_register_rd", "pattern": "recurrence", "rank": 9, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_rd_inst.genblk2.m_axil_rready_reg", "module": "axil_register_rd", "pattern": "recurrence", "rank": 10, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_wr_inst.genblk1.s_axil_awready_reg", "module": "axil_register_wr", "pattern": "recurrence", "rank": 11, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_wr_inst.genblk2.s_axil_wready_reg", "module": "axil_register_wr", "pattern": "recurrence", "rank": 12, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_wr_inst.genblk3.m_axil_bready_reg", "module": "axil_register_wr", "pattern": "recurrence", "rank": 13, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 14, "score": 0.0112, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 15, "score": 0.0112, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axil_register",
+ "variant": "baseline",
+ "version": 1
+}

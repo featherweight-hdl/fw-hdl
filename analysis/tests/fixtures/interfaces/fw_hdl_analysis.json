@@ -1,0 +1,10 @@
+{
+  "source_filelist": "rtl/wb_dma.f",
+  "out_filelist": "out/ov4/wb_dma.f",
+  "shape": "ov4",
+  "substitutions": [
+    {"module": "wb_dma_de", "replaced": "rtl/verilog/wb_dma_de.v", "generated": "out/ov4/wb_dma_de.sv"}
+  ],
+  "sim_extra": "out/ov4/sim_extra.f",
+  "report_only": ["contracts/wb_dma_de.contract.yaml"]
+}

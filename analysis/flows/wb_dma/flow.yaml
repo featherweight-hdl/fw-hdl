@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://dv-flow.github.io/flow.dv.schema.json
+#
+# wb_dma reference reports for fw-hdl-analysis (docs/design/rtl-analysis-plan.md section 6).
+# A plain yosys + OpenSTA flow (not ORFS) so cell names stay predictable; the
+# work is in ref_reports.sh, so it also runs without dfm:
+#   ref_reports.sh all <outdir>
+# Run (repo root, IVPM_PACKAGES set):  dfm run -C analysis/flows/wb_dma ref-reports
+#   ref-filelist  wb_dma.f: the analysis tool's input (keyword-shimmed by the loader)
+#   ref-sta       flat sky130hd tt netlist wb_dma_top.v (abc -D 10000), then
+#                 ref_sta.txt/.json (100 worst paths per group), ref_regs.txt
+#   ref-area      ref_area.txt (hierarchy kept, stat -liberty)
+# Fixtures: trim_sta.py, then copy into analysis/tests/fixtures/reports/wb_dma/
+# (see PROVENANCE.md there).
+package:
+  name: fw-hdl-analysis-wb-dma
+
+  tasks:
+  - root: ref-filelist
+    desc: Filelist of the wb_dma RTL (parameters are given to the tool separately)
+    shell: bash
+    run: |
+      R=$IVPM_PACKAGES/wb_dma/rtl/verilog
+      { echo "+incdir+$R"
+        ls $R/wb_dma_*.v | grep -v wb_dma_defines.v
+      } > ${{ rundir }}/wb_dma.f
+
+  - root: ref-sta
+    desc: Flat synthesis (abc -D 10000) then OpenSTA at 10 ns on clk_i (S5 tier A values)
+    shell: bash
+    run: |
+      $TASK_SRCDIR/ref_reports.sh synth ${{ rundir }}
+      $TASK_SRCDIR/ref_reports.sh sta ${{ rundir }}
+
+  - root: ref-area
+    desc: Cell area per module, hierarchy kept
+    shell: bash
+    run: $TASK_SRCDIR/ref_reports.sh area ${{ rundir }}
+
+  - root: ref-reports
+    desc: All reference reports
+    uses: std.Message
+    needs: [ref-filelist, ref-sta, ref-area]
+    with:
+      msg: "wb_dma reference reports done"

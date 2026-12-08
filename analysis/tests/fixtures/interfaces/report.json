@@ -1,0 +1,36 @@
+{
+  "boundaries": [
+    {"black_box": false, "consumer": "u0", "evidence": [], "handshake": null,
+     "id": "u2->u0", "kind": null, "label": "unknown", "ports": [["ch_sel", "ch_sel_i"]],
+     "producer": "u2", "width": 3}
+  ],
+  "findings": [
+    {"id": "critical_path_at_boundary:0", "kind": "critical_path_at_boundary",
+     "boundary": "u2->u0", "label": "unknown", "instances": ["u2", "u0"], "signals": [],
+     "path_ids": ["core_clock:0"], "matches": [], "worst_slack_ps": -10809,
+     "knob": "confirm the boundary tolerates latency, then add a stage"}
+  ],
+  "format": "fw-hdl-analysis/report",
+  "matches": [
+    {"detail": {"label": "unknown", "path_ids": ["core_clock:0"]}, "evidence": 0.4,
+     "fit": 0.9, "group": "positive", "key": "held_read:top.u2.adr0",
+     "match": {"blocks": ["u2:464"], "confidence": 0.9, "evidence": [],
+               "instances": ["top.u2"], "params": {}, "pattern": "held_read",
+               "signals": ["top.u2.adr0"]},
+     "payoff": 1, "rank": 0, "score": 0.36}
+  ],
+  "paths": [
+    {"id": "core_clock:0", "startpoint": "_10881_/Q", "endpoint": "_11804_/DE",
+     "slack_ps": -10809}
+  ],
+  "provenance": {"tool": "fw-hdl-analyze", "tool_version": "0.0.1", "top": "top",
+                 "inputs": [{"role": "sta", "name": "ref_sta.txt", "sha256": "00"}]},
+  "shape_priors": [
+    {"findings": [], "instances": ["top.u1.u1"], "kind": "arbitration",
+     "match": "arbiter:top.u1.u1.state", "pattern": "arbiter", "value": "round_robin"}
+  ],
+  "summary": {"area_um2": null, "boundaries": 1, "ff_count": null, "findings":
+              {"critical_path_at_boundary": 1}, "matches": {"positive": 1}, "paths": 1,
+              "tns_ps": null, "top": ["top"], "wns_ps": -10809},
+  "version": 1
+}

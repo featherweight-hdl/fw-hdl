@@ -1,0 +1,25 @@
+{
+  "design": "wb_dma_syn_ref",
+  "clock_target_ps": 10000,
+  "cell_area_um2": 90689.0,
+  "cell_count": 8673,
+  "ff_count": 1987,
+  "wns_ps": -6272.7,
+  "tns_ps": -2341760.7,
+  "min_period_ps": 5320.0,
+  "achieved_period_ps": 16272.7,
+  "liberty": [
+    "sky130_fd_sc_hd__tt_025C_1v80.lib"
+  ],
+  "platform": "sky130hd",
+  "tools": {
+    "openroad": "26Q4-3251-gc70861bc97",
+    "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/local/bin/c++ 14.2.1)",
+    "orfs_scripts": "/packets/featherweight-ip/fw-wb-dma/packages/dv-flow-liborfs/packages/dv-flow-liborfs/src/dv_flow/liborfs/share/scripts"
+  },
+  "settings": {
+    "stage": "synth",
+    "parasitics": "none (ideal clocks)",
+    "abc_clock_period_ps": "10000"
+  }
+}

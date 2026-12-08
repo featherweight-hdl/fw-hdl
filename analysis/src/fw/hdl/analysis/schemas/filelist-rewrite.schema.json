@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://featherweight-hdl.github.io/schemas/analysis/filelist-rewrite.schema.json",
+  "title": "Filelist rewrite record (<out_dir>/fw_hdl_analysis.json)",
+  "description": "Sidecar written beside a rewritten filelist: which modules were substituted, and the report-only entries that never go into the filelist. Status: proposed (owner review).",
+  "type": "object",
+  "required": ["source_filelist", "out_filelist", "substitutions"],
+  "additionalProperties": false,
+  "properties": {
+    "source_filelist": {"type": "string"},
+    "out_filelist": {"type": "string"},
+    "shape": {"type": "string"},
+    "substitutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["module", "replaced", "generated"],
+        "additionalProperties": false,
+        "properties": {
+          "module": {"type": "string"},
+          "replaced": {"type": "string", "description": "original filelist line (path) that defined the module"},
+          "generated": {"type": "string", "description": "path of the generated file that replaces it"}
+        }
+      }
+    },
+    "sim_extra": {"type": ["string", "null"], "description": "path to sim_extra.f (bind-file assertions); never referenced by the synthesis filelist"},
+    "report_only": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "paths the analysis wants recorded (reports, contracts) that are not compiled"
+    }
+  }
+}

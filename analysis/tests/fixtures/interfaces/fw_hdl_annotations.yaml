@@ -1,0 +1,9 @@
+# Side-file form of the module annotation (docs/design/analysis-interfaces.md section 1).
+wb_dma_de:
+  role: candidate
+  src: src/fw/wb_dma_fw_pkg.sv::eng_c
+  shape: ov4
+  contract: contracts/wb_dma_de.contract.yaml
+  region: engine
+wb_dma_rf:
+  role: reference

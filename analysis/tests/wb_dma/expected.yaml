@@ -1,0 +1,176 @@
+# wb_dma acceptance ground truth (plan docs/design/rtl-analysis-plan.md section 8).
+#
+# Hand-written in M3 (item 3a) BEFORE the pattern library ran on wb_dma, from S5's docs and the
+# reference RTL only. Do not edit it to match tool output; a change needs a cited source.
+#
+# Sources (S5 = /packets/featherweight-ip/fw-wb-dma-s5 at c8b9067, read-only):
+#   HW   = S5 docs/onboarding/hw-architecture.md
+#   HELD = S5 packages/fw-hdl/docs/design/held-crossing.md
+#   GAPS = S5 packages/fw-hdl/docs/construct-gaps.md
+#   RTL  = packages/wb_dma/rtl/verilog/<file>:<line>
+#
+# Names: instance paths are relative to the top (wb_dma_top), as `u2.u0`; a port is
+# `<instance path>.<port>`; a top port is `.<port>`. Measured params: ch_count=4,
+# chN_conf=4'hf, pri_sel=2'd1 (4 levels), rf_addr=4'hb (tests/unit/test_frontend_load.py).
+# test_expected.py checks that every instance, module and port named here exists in the model.
+
+design: wb_dma_top
+params: {rf_addr: "4'hb", pri_sel: "2'd1", ch_count: 4, ch0_conf: "4'hf", ch1_conf: "4'hf",
+         ch2_conf: "4'hf", ch3_conf: "4'hf"}
+
+# Reference instance tree (RTL wb_dma_top.v:393 u0, :706 u1, :981 u2, :1032 u3, :1077 u4).
+instances:
+  u0: wb_dma_rf
+  u0.u0: wb_dma_ch_rf
+  u0.u1: wb_dma_ch_rf
+  u0.u2: wb_dma_ch_rf
+  u0.u3: wb_dma_ch_rf
+  u1: wb_dma_ch_sel
+  u1.u1: wb_dma_ch_arb          # wb_dma_ch_sel.v:1313 (u1..u8, one per priority level)
+  u2: wb_dma_de
+  u2.u0: wb_dma_inc30r          # wb_dma_de.v:269, adr0_cnt + 1
+  u2.u1: wb_dma_inc30r          # wb_dma_de.v:311, adr1_cnt + 1
+  u3: wb_dma_wb_if
+  u3.u0: wb_dma_wb_mast         # wb_dma_wb_if.v:168
+  u3.u1: wb_dma_wb_slv          # wb_dma_wb_if.v:195
+  u4: wb_dma_wb_if
+
+# Reference module -> fw-hdl block (HW "Area and timing attribution", lines 197-216:
+# "rf/ch_rf -> regs+chans, ch_sel -> arb, de -> engine, wb_if -> wbm/wbs").
+block_map:
+  wb_dma_rf: [regs, chans, irq]        # irq: inta_o/intb_o are built in wb_dma_rf (HW line 52 `irq`)
+  wb_dma_ch_rf: [regs, chans]
+  wb_dma_ch_sel: [arb, hs]             # hs: dma_ack_o (ack_o) and req_r live in ch_sel (wb_dma_ch_sel.v:459)
+  wb_dma_ch_pri_enc: [arb]
+  wb_dma_pri_enc_sub: [arb]
+  wb_dma_ch_arb: [arb]
+  wb_dma_de: [engine]
+  wb_dma_inc30r: [engine]
+  wb_dma_wb_if: [wbm, wbs]
+  wb_dma_wb_mast: [wbm]
+  wb_dma_wb_slv: [wbs]
+
+# Findings that must rank in the top 5 (plan section 8), and in the top 10.
+top_findings:
+  - id: held_config
+    rank_within: 5
+    pattern: held_read
+    region: {owner: [u0, u1], reader: u2}
+    bundle: [u2.csr, u2.pointer, u2.pointer_s, u2.txsz, u2.adr0, u2.adr1, u2.am0, u2.am1]
+    note: >-
+      ch_sel muxes the selected channel's registers (owned by wb_dma_ch_rf u0.uN, written by the
+      WB slave) and wb_dma_de reads them live while busy; nothing gates the slave's writes on
+      dma_busy. fw-hdl copied the 171-bit config 3x (345 of 809 engine flops).
+    source: [HELD lines 6-14 "Problem", GAPS row "Shared state read by reference with a hold obligation"]
+  - id: engine
+    rank_within: 5
+    pattern: recurrence
+    region: {instance: u2}
+    registers: [u2.adr0_cnt, u2.adr1_cnt, u2.tsz_cnt, u2.chunk_cnt]
+    on_critical_path: true      # some top STA path has an endpoint or start in u2
+    note: address counters through wb_dma_inc30r (30-bit increment), size and chunk down-counters
+    source: [HW line 53 `engine` row, HW lines 56-125 "Engine inside", RTL wb_dma_de.v:203-211]
+  - id: arbiter
+    rank_within: 10
+    pattern: arbiter
+    region: {instance: u1}
+    registers: [u1.ch_sel_r]
+    note: priority encoder (wb_dma_ch_pri_enc) + per-level round robin (wb_dma_ch_arb)
+    source: [HW line 50 `arb` row, GAPS row "Std arbiter element"]
+
+# Regions the tool must classify as poor fit.
+poor_fit:
+  - {region: wb_dma_rf, instances: [u0], classifier: mmio_regfile,
+     source: "HW line 48 `regs` row; HW line 191 workaround row"}
+  - {region: wb_dma_ch_rf, instances: [u0.u0, u0.u1, u0.u2, u0.u3], classifier: mmio_regfile,
+     source: "HW line 48-49 `regs`/`chans` rows"}
+
+# Boundaries the fw design treated as elastic (HW "Function and timing: the edges", lines
+# 127-148). Any `observed` / `handshake-shaped` channel label the tool emits must be in this set.
+channels:
+  - id: config
+    edge: regs -> arb/engine (channel enable, config snapshot)
+    source: HW line 134
+    ports: [u1.csr, u1.txsz, u1.adr0, u1.adr1, u1.am0, u1.am1, u1.pointer, u2.csr, u2.txsz,
+            u2.adr0, u2.adr1, u2.am0, u2.am1, u2.pointer, u2.pointer_s]
+  - id: grant
+    edge: arb -> ctl grant (and chunk-done advance back)
+    source: HW line 135
+    ports: [u1.de_start, u1.ndr, u1.ch_sel, u2.de_start, u2.nd, u2.next_ch, u2.de_ack]
+  - id: engine_bus
+    edge: rd/wr -> wbm* (access())
+    source: HW line 138
+    ports: [u2.mast0_go, u2.mast0_we, u2.mast0_adr, u2.mast0_din, u2.mast0_dout, u2.mast0_drdy,
+            u2.mast0_err, u2.mast0_wait, u2.mast1_go, u2.mast1_we, u2.mast1_adr, u2.mast1_din,
+            u2.mast1_dout, u2.mast1_drdy, u2.mast1_err, u2.mast1_wait,
+            u3.mast_go, u3.mast_drdy, u4.mast_go, u4.mast_drdy]
+  - id: slave_regs
+    edge: wbs* -> regs (register access)
+    source: HW line 142
+    ports: [u0.wb_rf_adr, u0.wb_rf_din, u0.wb_rf_dout, u0.wb_rf_re, u0.wb_rf_we,
+            u3.slv_adr, u3.slv_dout, u3.slv_re, u3.slv_we]
+  - id: pass_through
+    edge: wbs* -> other IF master (pass-through)
+    source: HW line 143
+    ports: [u3.slv_pt_out, u3.slv_pt_in, u3.mast_pt_in, u3.mast_pt_out,
+            u4.slv_pt_out, u4.slv_pt_in, u4.mast_pt_in, u4.mast_pt_out]
+  - {id: ctl_rd_jobs, edge: ctl -> rd jobs, source: HW line 136, no_ref_counterpart: "the reference has no rd/wr split (one FSM in wb_dma_de)"}
+  - {id: rd_wr_buf, edge: rd -> wr data (buf), source: HW line 137, no_ref_counterpart: "no buffer in the reference (ENG_MODE=single)"}
+  - {id: status_irq, edge: chans -> regs status, regs -> irq, source: HW line 140, no_ref_counterpart: "all inside wb_dma_rf (no module boundary)"}
+  - {id: hs_ack, edge: hs chunk_done -> dma_ack_o, source: HW line 141, no_ref_counterpart: "inside wb_dma_ch_sel (ack_o register, wb_dma_ch_sel.v:459)"}
+
+# Negative markers the tool may emit; each one it emits must be in this set.
+negatives:
+  - id: wb0_slave_pins
+    kind: pin_interface
+    ports: [.wb0_addr_i, .wb0s_data_i, .wb0s_data_o, .wb0_sel_i, .wb0_we_i, .wb0_cyc_i,
+            .wb0_stb_i, .wb0_ack_o, .wb0_err_o, .wb0_rty_o]
+    source: plan section 8 "pin-level WB slave and master interfaces at the top"
+  - id: wb0_master_pins
+    kind: pin_interface
+    ports: [.wb0_addr_o, .wb0m_data_i, .wb0m_data_o, .wb0_sel_o, .wb0_we_o, .wb0_cyc_o,
+            .wb0_stb_o, .wb0_ack_i, .wb0_err_i, .wb0_rty_i]
+    source: plan section 8
+  - id: wb1_slave_pins
+    kind: pin_interface
+    ports: [.wb1_addr_i, .wb1s_data_i, .wb1s_data_o, .wb1_sel_i, .wb1_we_i, .wb1_cyc_i,
+            .wb1_stb_i, .wb1_ack_o, .wb1_err_o, .wb1_rty_o]
+    source: plan section 8
+  - id: wb1_master_pins
+    kind: pin_interface
+    ports: [.wb1_addr_o, .wb1m_data_i, .wb1m_data_o, .wb1_sel_o, .wb1_we_o, .wb1_cyc_o,
+            .wb1_stb_o, .wb1_ack_i, .wb1_err_i, .wb1_rty_i]
+    source: plan section 8
+  - id: dma_handshake_pins
+    kind: cycle_counted
+    ports: [.dma_req_i, .dma_ack_o, .dma_nd_i, .dma_rest_i]
+    source: "HW line 51 `hs` row (one-cycle dma_ack_o per chunk, O2); HW line 141"
+  - id: completion_events
+    kind: fixed_delay        # or cycle_counted: either negative kind is accepted on this region
+    accept_kinds: [fixed_delay, cycle_counted, no_reorder]
+    ports: [u2.de_csr_we, u2.de_txsz_we, u2.de_adr0_we, u2.de_adr1_we, u2.de_csr, u2.de_txsz,
+            u2.de_adr0, u2.de_adr1, u2.ptr_set, u2.de_fetch_descr, u2.dma_done, u2.dma_done_all,
+            u2.dma_err, u2.dma_busy]
+    source: "HW line 139 (wr -> ctl drained, ctl -> chans events: no reordering, O1/O2)"
+  # Register-file write enables that M1e found as handshake candidates (u0 pause_req/wb_rf_we,
+  # u0.u0..u3 int/wb_rf_we) are part of slave_regs / mmio_regfile, not channels of their own.
+
+# Shape priors (HW "Shapes" table, line 173, row `ref`).
+shape_priors:
+  CH_COUNT: 4
+  PRI_SEL: 4 levels
+  CH_CONF: "4'hf"
+  ENG_MODE: single
+  BUF_DEPTH: none
+  ARB_REG: 1
+  SLV_ACK_REG: 1
+  PT_REG: 0
+  RESET_DATA: 0
+  arbitration: priority + round robin
+  source: HW line 173; HW lines 156-167 (knob meanings)
+
+# Mappings the plan asked for that could not be made one to one.
+unmapped:
+  - "hs (per-channel dma_req/ack block): no module in the reference; ack_o/req_r are in wb_dma_ch_sel"
+  - "irq: no module in the reference; inta_o/intb_o are registers in wb_dma_rf"
+  - "chans vs regs: one module (wb_dma_ch_rf) holds both visible and shadow registers"

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://featherweight-hdl.github.io/schemas/analysis/annotation.schema.json",
+  "title": "fw-hdl module annotation side-file (fw_hdl_annotations.yaml)",
+  "description": "Map of module name to its annotation. The same fields appear as SV attributes fw_hdl_<field> on the module declaration. Status: proposed (owner review).",
+  "type": "object",
+  "additionalProperties": {"$ref": "#/$defs/annotation"},
+  "$defs": {
+    "annotation": {
+      "type": "object",
+      "required": ["role"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {"enum": ["reference", "lowered", "candidate"]},
+        "src": {"type": "string", "description": "fw-hdl source, '<file>::<component>'"},
+        "shape": {"type": "string", "description": "shape id, e.g. 'ov4'"},
+        "contract": {"type": "string", "description": "path to <module>.contract.yaml"},
+        "region": {"type": "string", "description": "analysis region name"}
+      }
+    }
+  }
+}

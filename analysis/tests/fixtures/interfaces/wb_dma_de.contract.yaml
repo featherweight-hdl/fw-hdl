@@ -1,0 +1,19 @@
+module: wb_dma_de
+boundaries:
+  - id: ch_sel_cfg->de
+    signals: [ch_adr0, ch_adr1, ch_am0, ch_am1, ch_txsz, ch_csr]
+    label: handshake-shaped
+    kind: held
+    facts:
+      - stmt: stable_while(de_busy)
+        by: designer
+        date: "2026-12-08"
+        assertion: "de_busy |-> $stable(ch_csr)"
+    negative: null
+    evidence:
+      - {kind: structural, ref: "report.json#/findings/3"}
+  - id: de->wb_if
+    signals: [mast_go, mast_we, mast_adr]
+    label: unknown
+    kind: negative
+    negative: {reason: cycle-counted, evidence: "fixed 1-cycle mast_go pulse", by: tool}

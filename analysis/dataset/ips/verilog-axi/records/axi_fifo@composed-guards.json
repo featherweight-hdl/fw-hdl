@@ -1,0 +1,56 @@
+{
+ "boundaries": {
+  "handshake-shaped": 1,
+  "unknown": 3
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "poor_fit": {
+    "pin_interface": 2
+   },
+   "positive": {
+    "recurrence": 8
+   }
+  }
+ },
+ "design": {
+  "blocks": 68,
+  "handshakes": 4,
+  "instances": 3,
+  "memories": 2,
+  "modules": 3,
+  "registers": 18
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.rd_ptr_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 0, "score": 0.216, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.wr_ptr_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 1, "score": 0.216, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.rd_ptr_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 2, "score": 0.144, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.wr_ptr_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 3, "score": 0.144, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.m_axi_wvalid_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 4, "score": 0.144, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.mem_read_data_valid_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 5, "score": 0.144, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.mem_read_data_valid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 6, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.s_axi_rvalid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 7, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_awaddr", "module": "axi_fifo_wr", "pattern": "pin_interface", "rank": 8, "score": 0.0168, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_fifo_rd", "pattern": "pin_interface", "rank": 9, "score": 0.0112, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_fifo",
+ "variant": "composed-guards",
+ "version": 1
+}

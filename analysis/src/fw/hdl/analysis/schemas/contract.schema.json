@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://featherweight-hdl.github.io/schemas/analysis/contract.schema.json",
+  "title": "fw-hdl boundary contract (<module>.contract.yaml)",
+  "description": "Boundary labels and facts for one module. The tool writes label and evidence; only the confirm skill writes facts or a designer-authored negative. Status: proposed (owner review).",
+  "type": "object",
+  "required": ["module", "boundaries"],
+  "additionalProperties": false,
+  "properties": {
+    "module": {"type": "string"},
+    "src": {"type": "string", "description": "fw-hdl source, when one exists; checked for agreement"},
+    "boundaries": {"type": "array", "items": {"$ref": "#/$defs/boundary"}}
+  },
+  "$defs": {
+    "boundary": {
+      "type": "object",
+      "required": ["id", "signals", "label", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[^\\s]+->[^\\s]+$", "description": "'<producer port group>-><consumer>'"},
+        "signals": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "label": {"enum": ["proven", "observed", "handshake-shaped", "unknown"]},
+        "kind": {"enum": ["channel", "held", "negative"]},
+        "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}},
+        "negative": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["reason"],
+              "additionalProperties": false,
+              "properties": {
+                "reason": {"enum": ["fixed-delay", "cycle-counted", "multi-writer"]},
+                "evidence": {"type": "string"},
+                "by": {"enum": ["tool", "designer"]}
+              }
+            }
+          ]
+        },
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": ["stmt", "by", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "stmt": {"type": "string"},
+        "by": {"const": "designer"},
+        "date": {"type": "string", "format": "date"},
+        "assertion": {"type": "string", "description": "SVA text the lowering side puts in a bind file"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["kind", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["structural", "trace", "report", "formal"]},
+        "ref": {"type": "string", "description": "JSON pointer or path, e.g. 'report.json#/findings/3'"}
+      }
+    }
+  }
+}

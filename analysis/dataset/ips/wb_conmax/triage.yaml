@@ -1,0 +1,17 @@
+# Verdicts on wb_conmax survey matches, from the hand triage in
+# docs/analysis/second-design.md (no ground truth file).
+verdicts:
+  - {match: "arbiter:*", verdict: tp, by: second-design.md, date: 2026-12-08,
+     note: "real round-robin arbiter (wb_conmax_arb); half the instances are dead logic"}
+  - {match: "wide_mux:wb_conmax_top.s*.wb_addr_o", verdict: tp, by: second-design.md,
+     date: 2026-12-08, note: "slave address mux over 8 masters by mast_sel"}
+  - {match: "replicated_logic:*", verdict: noise, by: second-design.md, date: 2026-12-08,
+     note: "8 x wb_conmax_pri_dec: technically true, no value"}
+  - {match: "cross_boundary_waste:*", verdict: fp, by: second-design.md, date: 2026-12-08,
+     note: "mJ.sN_cyc_o -> sN.mJ_cyc_r is not wasted"}
+  - {match: "glue:*", verdict: tp, by: second-design.md, date: 2026-12-08,
+     note: "poor fit: priority decoder glue"}
+  - {match: "mmio_regfile:*", verdict: tp, by: second-design.md, date: 2026-12-08,
+     note: "poor fit: 16 conf registers"}
+  - {match: "pin_interface:*", verdict: tp, by: second-design.md, date: 2026-12-08,
+     note: "poor fit: Wishbone ack from cyc/stb"}

@@ -1,0 +1,30 @@
+# Alex Forencich's verilog-axi (docs/analysis/verilog-axi.md). Not fetched by ivpm here:
+# pass --src <checkout>. Further work on it is in the fw-verilog-axi packet.
+ip: verilog-axi
+source:
+  repo: https://github.com/alexforencich/verilog-axi
+  commit: 516bd5dadc3365b7f9e225d2af8fe0b8d804fe53
+  license: MIT
+rtl:
+  dir: rtl
+  files: ["*.v"]
+tops:                             # default parameters throughout
+  - top: axi_dma
+    reports:                      # analysis/flows/verilog_axi/ref_reports.sh (reports/PROVENANCE.md)
+      sta: reports/axi_dma/ref_sta.txt.gz
+      regs: reports/axi_dma/ref_regs.txt.gz
+      area: reports/axi_dma/ref_area.txt.gz
+  - top: axi_cdma
+  - top: axi_crossbar
+  - top: axi_interconnect
+  - top: axi_adapter
+  - top: axi_fifo
+  - top: axi_register
+  - top: axi_ram
+  - top: axi_dp_ram
+  - top: axi_vfifo_raw
+  - top: axil_register
+  - top: axil_reg_if
+  - top: axil_cdc
+  - top: axil_crossbar
+  - top: axil_interconnect

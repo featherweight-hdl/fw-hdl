@@ -1,0 +1,26 @@
+{
+  "provenance": {
+    "tool": "OpenSTA", "tool_version": "3.2.0", "corner": "tt_025C_1v80",
+    "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "constraints": {"sdc": "constraint.sdc", "sha256": "0000"},
+    "clock_period_ps": 10000, "flatten": true, "date": "2026-12-08"
+  },
+  "summary": {"wns_ps": -120.5, "tns_ps": -800.0, "area_um2": 51234.0, "ff_count": 812},
+  "paths": [
+    {
+      "id": "p0", "startpoint": "u3/adr0_cnt_reg[3]/CLK", "endpoint": "u2/de_csr_reg[0]/D",
+      "start_clock": "clk", "end_clock": "clk", "slack_ps": -120.5,
+      "required_ps": 9800, "arrival_ps": 9920.5, "logic_depth": 14,
+      "cells": [{"inst": "_1234_", "cell_type": "sky130_fd_sc_hd__nand2_1", "delay_ps": 85.2, "fanout": 3}],
+      "hier_pins": ["u3/adr0_cnt"],
+      "attributed": {"module_inst": "wb_dma_top.u3", "always_block_ids": ["wb_dma_de.v:210"], "structure_ids": []}
+    }
+  ],
+  "hier": [
+    {
+      "inst_path": "wb_dma_top.u3", "module": "wb_dma_de",
+      "area_logic_um2": 4100.2, "area_ff_um2": 2900.0, "area_mem_um2": 0.0,
+      "cell_count": 640, "ff_count": 120, "power_mw": null
+    }
+  ]
+}

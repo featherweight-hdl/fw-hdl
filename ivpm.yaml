@@ -75,3 +75,25 @@ package:
       url: https://github.com/zuspec/zuspec-be-bc.git
     - name: pyslang
       src: pypi
+    # Reference IP for the RTL-analysis acceptance test (docs/design/rtl-analysis-plan.md).
+    - name: wb_dma
+      url: https://github.com/freecores/wb_dma.git
+      commit: 56126339e2cef66c8769c3f8516ba7222063e851
+      cache: true
+    # Second design for the analysis (plan section 5 "M8").
+    - name: wb_conmax
+      url: https://github.com/freecores/wb_conmax.git
+      commit: c2597a192e7c8220f7bcc34e5883c5551b9f086e
+      cache: true
+    # sky130 synthesis reports for the analysis (OpenSTA comes with dv-flow-liborfs's
+    # openroad-bin).
+    - name: dv-flow-liborfs
+      url: https://github.com/dv-flow/dv-flow-liborfs.git
+      dep-set: default-dev
+    - name: openroad-pdk-sky130
+      url: https://github.com/EDAPack/openroad-bin
+      src: gh-rls
+      file: openroad-pdk-sky130.tar.gz
+      dep-set: default-dev
+      cache: true
+      prerelease: true
