@@ -5,7 +5,12 @@ Interfaces (docs/design/analysis-interfaces.md sections 1 and 2):
   candidate, region, contract}`. The analysis never edits sources; this file is the patch.
 - `contracts/<module>.contract.yaml`: one per consumer module of a boundary a finding names
   (`critical_path_at_boundary`). The tool writes only `label`, `kind`, `negative` and
-  `evidence`; `facts` are left for the confirm skill.
+  `evidence`; designer `facts` are left for the confirm skill.
+- a port channel a kit recognized (report boundary with `kit`) goes in the top module's
+  contract, id `<bus>.<ch>-><top>` (input) or `<top>-><bus>.<ch>` (output), with the kit's
+  facts already in (`{stmt, by: protocol:<kit>#<id>, kit_rev, assertion}`, see
+  `kit_fact_entry`): the match is the confirmation, the kit rev dates it. The top gets
+  no candidate annotation.
 
 Both are built from the canonical report dict (`json.loads(dumps(report))`) and the design, so
 the output follows the report's order and is byte-identical across runs.
@@ -22,6 +27,7 @@ A draft boundary with no handshake gets `kind: held` and `label` from the report
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -51,8 +57,48 @@ def _signals(b: dict) -> list[str]:
     return sorted({c for _, c in b["ports"]})
 
 
+@lru_cache(maxsize=None)
+def _kit(name: str) -> dict:
+    from fw.hdl.analysis.kits import load_kit
+
+    return load_kit(name)
+
+
+def kit_fact_entry(kit: str | dict, fact_id: str) -> dict:
+    """Contract form of fact `fact_id` of `kit` (a shipped kit's name, or a descriptor).
+
+    `kit_rev` is the kit's source rev, or `v<version>` for a hand-written kit (rv);
+    `assertion` is the fact's checker carrier, when it has one.
+    """
+    k = _kit(kit) if isinstance(kit, str) else kit
+    f = next((f for f in k["facts"] if f["id"] == fact_id), None)
+    if f is None:
+        raise KeyError(f"kit {k['kit']} has no fact {fact_id!r} "
+                       f"(have: {', '.join(x['id'] for x in k['facts'])})")
+    rev = k["source"]["rev"] if k.get("source") else f"v{k['version']}"
+    e = {"stmt": f["stmt"], "by": f"protocol:{k['kit']}#{fact_id}", "kit_rev": rev}
+    chk = [c["ref"] for c in f.get("carriers", []) if c["kind"] == "checker"]
+    if chk:
+        e["assertion"] = chk[0]
+    return e
+
+
+def _kit_contract_boundary(b: dict, n: int, top: str) -> dict:
+    ch = b["id"].split(":", 1)[1] or b["handshake"]["valid"]
+    bid = f"{ch}->{top}" if b["kit"]["dir"] == "in" else f"{top}->{ch}"
+    facts = []
+    for f in b["kit"]["facts"]:
+        kname, fid = f["by"].removeprefix("protocol:").split("#", 1)
+        facts.append(kit_fact_entry(kname, fid))
+    return {"id": bid, "signals": _signals(b), "label": b["label"], "kind": "channel",
+            "facts": facts, "negative": None,
+            "evidence": [{"kind": "structural", "ref": f"report.json#/boundaries/{n}"}]
+            + list(b["evidence"])}
+
+
 def build_contracts(report: dict, design) -> dict[str, dict]:
-    """Consumer module -> contract dict, for every boundary a finding names."""
+    """Module -> contract dict: every boundary a finding names (consumer module), and every
+    kit port channel (top module)."""
     bidx = {b["id"]: n for n, b in enumerate(report["boundaries"])}
     mods = {}
     for fn, f in enumerate(report["findings"]):
@@ -75,6 +121,12 @@ def build_contracts(report: dict, design) -> dict[str, dict]:
                 + list(b["evidence"]),
             }
         e["evidence"].append({"kind": "report", "ref": f"report.json#/findings/{fn}"})
+    for n, b in enumerate(report["boundaries"]):
+        if not b.get("kit"):
+            continue
+        top = design.instances[b["producer"]].module
+        c = mods.setdefault(top, {"module": top, "boundaries": {}})
+        c["boundaries"][b["id"]] = _kit_contract_boundary(b, n, top)
     return {m: {"module": m, "boundaries": list(c["boundaries"].values())}
             for m, c in mods.items()}
 
@@ -105,8 +157,10 @@ def build_annotations(report: dict, design, contracts: dict | None = None) -> di
         insts = m["match"]["instances"]
         if insts and len({_module_of(design, p) for p in insts}) == 1:
             add(insts[0], m["key"])
+    tops = {design.instances[t].module for t in design.top}
     for m in contracts:                       # a contract without a finding module (unlikely)
-        out.setdefault(m, {"role": "candidate", "contract": f"{CONTRACTS}/{m}.contract.yaml"})
+        if m not in tops:                     # kit port channels: the top is no candidate
+            out.setdefault(m, {"role": "candidate", "contract": f"{CONTRACTS}/{m}.contract.yaml"})
     return out
 
 

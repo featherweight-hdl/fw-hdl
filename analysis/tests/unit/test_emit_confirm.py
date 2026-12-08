@@ -121,3 +121,42 @@ def test_wb_dma_rf_draft(tmp_path):
     f = _b(p, "wb_dma_de->wb_dma_rf")["facts"][0]
     assert f["assertion"].startswith("dma_busy |-> $stable({de_adr0, ")
     assert "dma_busy," not in f["assertion"]
+
+
+def test_kit_fact(small):
+    from fw.hdl.analysis.emit.confirm import kit_fact
+
+    assert kit_fact(small, "q->m", "rv", "rv_hold")
+    (f,) = _b(small, "q->m")["facts"]
+    assert f["by"] == "protocol:rv#rv_hold" and f["kit_rev"] == "v1" and "date" not in f
+    assert f["assertion"].endswith("#rv_hold")
+    before = small.read_bytes()
+    assert not kit_fact(small, "q->m", "rv", "rv_hold")
+    assert small.read_bytes() == before
+    assert kit_fact(small, "q->m", "axi4", "b_after_write", kit_rev="abc1234")
+    assert _b(small, "q->m")["facts"][1]["kit_rev"] == "abc1234"
+    with pytest.raises(ConfirmError, match="no fact 'nope'"):
+        kit_fact(small, "q->m", "axi4", "nope")
+    with pytest.raises(ConfirmError, match="already has kit facts"):
+        confirm_negative(small, "q->m", "fixed-delay", "designer")
+
+
+def test_kit_fact_after_negative(small):
+    from fw.hdl.analysis.emit.confirm import kit_fact
+
+    confirm_negative(small, "p->m", "fixed-delay", "designer")
+    with pytest.raises(ConfirmError, match="designer negative"):
+        kit_fact(small, "p->m", "rv", "rv_hold")
+
+
+def test_kit_fact_schema():
+    base = {"module": "m", "boundaries": [{"id": "a->m", "signals": ["v"], "label": "unknown",
+                                           "kind": "channel"}]}
+    ok = {"stmt": "s", "by": "protocol:axi4#b_match", "kit_rev": "0e681af"}
+    base["boundaries"][0]["facts"] = [ok]
+    validate("contract", base)
+    for bad in ({**ok, "by": "protocol:AXI"}, {**ok, "date": "2026-12-08"},
+                {"stmt": "s", "by": "protocol:rv"}, {**ok, "by": "designer"}):
+        base["boundaries"][0]["facts"] = [bad]
+        with pytest.raises(Exception):
+            validate("contract", base)

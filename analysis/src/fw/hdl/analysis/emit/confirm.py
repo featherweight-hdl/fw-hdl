@@ -3,7 +3,11 @@
 Interfaces (docs/design/analysis-interfaces.md section 2): a yes appends a fact
 `{stmt, by: designer, date, assertion}` to `boundaries[].facts`; a no sets
 `negative: {reason, evidence, by: designer}`. Only these two writers touch `facts` or a
-designer-authored `negative`; the survey never does.
+designer-authored `negative`; the survey never does, except for kit facts.
+
+A kit fact `{stmt, by: protocol:<kit>#<id>, kit_rev, assertion}` (the ports match a protocol
+kit; the survey writes them on kit port channels, `kit_fact` adds one by hand) needs no
+signal names: the kit names the pins, and `assertion` is the kit's checker carrier.
 
 The assertion is built from the boundary's `kind`:
 - channel: `<valid> && !<ready> |=> $stable({data}) && <valid>`, data = the boundary's
@@ -22,7 +26,7 @@ from pathlib import Path
 
 import yaml
 
-from fw.hdl.analysis.emit.candidates import _dump
+from fw.hdl.analysis.emit.candidates import _dump, kit_fact_entry
 
 
 class ConfirmError(ValueError):
@@ -105,6 +109,31 @@ def confirm_fact(contract: str | Path, boundary_id: str, stmt: str, by: str, dat
     return True
 
 
+def kit_fact(contract: str | Path, boundary_id: str, kit: str | dict, fact_id: str,
+             kit_rev: str | None = None) -> bool:
+    """Append fact `fact_id` of `kit` (name or descriptor; the id is checked against it).
+
+    `kit_rev` overrides the kit's own rev. Return False when the fact is already there.
+    """
+    try:
+        fact = kit_fact_entry(kit, fact_id)
+    except KeyError as e:
+        raise ConfirmError(e.args[0]) from None
+    if kit_rev is not None:
+        fact["kit_rev"] = kit_rev
+    path = Path(contract)
+    header, c = _read(path)
+    b = _boundary(c, boundary_id)
+    if b.get("negative") and b["negative"].get("by") == "designer":
+        raise ConfirmError(f"boundary {boundary_id} already has a designer negative")
+    facts = b.setdefault("facts", [])
+    if any(f["by"] == fact["by"] for f in facts):
+        return False
+    facts.append(fact)
+    _write(path, header, c)
+    return True
+
+
 def confirm_negative(contract: str | Path, boundary_id: str, reason: str, by: str, *,
                      evidence: str | None = None) -> bool:
     """Set a designer negative; return False when the identical one is already there."""
@@ -113,7 +142,8 @@ def confirm_negative(contract: str | Path, boundary_id: str, reason: str, by: st
     header, c = _read(path)
     b = _boundary(c, boundary_id)
     if b.get("facts"):
-        raise ConfirmError(f"boundary {boundary_id} already has designer facts")
+        kind = "kit" if any(f["by"].startswith("protocol:") for f in b["facts"]) else "designer"
+        raise ConfirmError(f"boundary {boundary_id} already has {kind} facts")
     neg = {"reason": reason, "by": by}
     if evidence:
         neg = {"reason": reason, "evidence": evidence, "by": by}

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://featherweight-hdl.github.io/schemas/analysis/contract.schema.json",
   "title": "fw-hdl boundary contract (<module>.contract.yaml)",
-  "description": "Boundary labels and facts for one module. The tool writes label and evidence; only the confirm skill writes facts or a designer-authored negative. Status: proposed (owner review).",
+  "description": "Boundary labels and facts for one module. The tool writes label, evidence and kit facts (ports that match a protocol kit); only the confirm skill writes designer facts or a designer-authored negative. Status: proposed (owner review).",
   "type": "object",
   "required": ["module", "boundaries"],
   "additionalProperties": false,
@@ -41,22 +41,39 @@
       }
     },
     "fact": {
-      "type": "object",
-      "required": ["stmt", "by", "date"],
-      "additionalProperties": false,
-      "properties": {
-        "stmt": {"type": "string"},
-        "by": {"const": "designer"},
-        "date": {"type": "string", "format": "date"},
-        "assertion": {"type": "string", "description": "SVA text the lowering side puts in a bind file"}
-      }
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Designer fact, written by the confirm skill",
+          "required": ["stmt", "by", "date"],
+          "additionalProperties": false,
+          "properties": {
+            "stmt": {"type": "string"},
+            "by": {"const": "designer"},
+            "date": {"type": "string", "format": "date"},
+            "assertion": {"type": "string", "description": "SVA text the lowering side puts in a bind file"}
+          }
+        },
+        {
+          "type": "object",
+          "description": "Kit fact: a protocol fact the boundary has because its ports match a kit",
+          "required": ["stmt", "by", "kit_rev"],
+          "additionalProperties": false,
+          "properties": {
+            "stmt": {"type": "string"},
+            "by": {"type": "string", "pattern": "^protocol:[a-z][a-z0-9_]*(#[a-z][a-z0-9_]*)?$"},
+            "kit_rev": {"type": "string", "description": "kit source rev (or 'v<version>' for a hand-written kit)"},
+            "assertion": {"type": "string", "description": "checker carrier of the fact, '<file>#<id>' (not inline SVA)"}
+          }
+        }
+      ]
     },
     "evidence": {
       "type": "object",
       "required": ["kind", "ref"],
       "additionalProperties": false,
       "properties": {
-        "kind": {"enum": ["structural", "trace", "report", "formal"]},
+        "kind": {"enum": ["structural", "trace", "report", "formal", "kit"]},
         "ref": {"type": "string", "description": "JSON pointer or path, e.g. 'report.json#/findings/3'"}
       }
     }

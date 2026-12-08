@@ -161,3 +161,57 @@ def test_axi_crossbar_every_port_recognized():
     kit_pins = {p for b in kit_boundaries(d) for p, _ in b.ports}
     axi = {p.name for p in d.instances[d.top[0]].ports if p.name.startswith(("s_axi_", "m_axi_"))}
     assert axi and axi <= kit_pins
+
+
+def test_axi_register_slice_stages_one_channel_each():
+    """Every register-slice stage the patterns find maps to exactly one AXI4 channel."""
+    import json
+
+    from fw.hdl.analysis.emit.report import build_report, dumps
+
+    d = _vaxi("axi_register", "axi_register_wr.v", "axi_register_rd.v")
+    rep = json.loads(dumps(build_report(d)))
+    stages = {m["key"].rsplit(".", 1)[1] for m in rep["matches"]
+              if m["key"].split(":")[0] in ("handshake_register", "skid_buffer")}
+    kb = [b for b in rep["boundaries"] if b.get("kit")]
+    chans = {}
+    for v in stages:
+        hit = [b["kit"]["channel"] for b in kb if b["handshake"]["valid"] == v]
+        assert len(hit) == 1, (v, hit)
+        chans[v] = hit[0]
+    assert sorted(chans.values()) == sorted(AXI4_CH)
+
+
+def test_axi_register_contract_kit_facts(tmp_path):
+    """Kit port channels go in the top's draft contract with their kit facts."""
+    import json
+
+    import yaml
+
+    from fw.hdl.analysis.emit.candidates import build_annotations, build_contracts, write_candidates
+    from fw.hdl.analysis.emit.report import build_report, dumps
+
+    d = _vaxi("axi_register", "axi_register_wr.v", "axi_register_rd.v")
+    rep = json.loads(dumps(build_report(d)))
+    cs = build_contracts(rep, d)
+    c = cs["axi_register"]
+    validate("contract", c)
+    ids = {b["id"]: b for b in c["boundaries"]}
+    assert {"s_axi.aw->axi_register", "axi_register->s_axi.b",
+            "axi_register->m_axi.aw", "m_axi.b->axi_register"} <= set(ids)
+    assert len(ids) == 10
+    aw = ids["s_axi.aw->axi_register"]
+    assert aw["kind"] == "channel" and aw["negative"] is None and "s_axi_awaddr" in aw["signals"]
+    facts = {f["by"]: f for f in aw["facts"]}
+    rev = load_kit("axi4")["source"]["rev"]
+    assert facts["protocol:axi4#b_after_write"] == {
+        "stmt": load_kit("axi4")["facts"][[f["id"] for f in load_kit("axi4")["facts"]].index(
+            "b_after_write")]["stmt"],
+        "by": "protocol:axi4#b_after_write", "kit_rev": rev,
+        "assertion": "src/checker/axi4_checker.sv#b_after_write"}
+    assert facts["protocol:rv#rv_hold"]["kit_rev"] == "v1"
+    assert {e["kind"] for e in aw["evidence"]} >= {"structural", "kit"}
+    assert "axi_register" not in build_annotations(rep, d, cs)
+    paths = write_candidates(rep, d, tmp_path)
+    p = tmp_path / "contracts" / "axi_register.contract.yaml"
+    assert p in paths and yaml.safe_load(p.read_text()) == c
