@@ -5,12 +5,12 @@
  "counts": {
   "findings": {
    "critical_path_at_boundary": 3,
-   "slack_histogram": 2,
+   "slack_histogram": 1,
    "unattributed_hot_path": 4
   },
   "matches": {
    "positive": {
-    "skid_buffer": 9
+    "skid_buffer": 5
    }
   }
  },
@@ -43,15 +43,11 @@
  },
  "ip": "verilog-axi",
  "matches": [
-  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_wr_inst.s_axil_wvalid", "module": "axil_register_wr", "pattern": "skid_buffer", "rank": 0, "score": 0.18592, "slack_ps": 5978.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_rd_inst.s_axil_arvalid", "module": "axil_register_rd", "pattern": "skid_buffer", "rank": 1, "score": 0.184492, "slack_ps": 6000.0},
+  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_wr_inst.s_axil_wvalid", "module": "axil_register_wr", "pattern": "skid_buffer", "rank": 0, "score": 0.18816, "slack_ps": 5978.0},
+  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_rd_inst.s_axil_arvalid", "module": "axil_register_rd", "pattern": "skid_buffer", "rank": 1, "score": 0.186172, "slack_ps": 6000.0},
   {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_wr_inst.s_axil_awvalid", "module": "axil_register_wr", "pattern": "skid_buffer", "rank": 2, "score": 0.182812, "slack_ps": 6000.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_wr_inst.s_axil_wvalid", "module": "axil_register_wr", "pattern": "skid_buffer", "rank": 3, "score": 0.17024, "slack_ps": 5978.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_rd_inst.s_axil_arvalid", "module": "axil_register_rd", "pattern": "skid_buffer", "rank": 4, "score": 0.168252, "slack_ps": 6000.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_rd_inst.m_axil_rvalid", "module": "axil_register_rd", "pattern": "skid_buffer", "rank": 5, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_rd_inst.m_axil_rvalid", "module": "axil_register_rd", "pattern": "skid_buffer", "rank": 6, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_wr_inst.m_axil_bvalid", "module": "axil_register_wr", "pattern": "skid_buffer", "rank": 7, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_wr_inst.s_axil_awvalid", "module": "axil_register_wr", "pattern": "skid_buffer", "rank": 8, "score": 0.056, "slack_ps": 7701.0}
+  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_rd_inst.m_axil_rvalid", "module": "axil_register_rd", "pattern": "skid_buffer", "rank": 3, "score": 0.056, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "skid_buffer:axil_register.axil_register_wr_inst.m_axil_bvalid", "module": "axil_register_wr", "pattern": "skid_buffer", "rank": 4, "score": 0.056, "slack_ps": null}
  ],
  "name": "axil_register_t2",
  "params": {

@@ -242,17 +242,19 @@ def kit_boundaries(design, kits=("axi4", "axi4l", "axi4s", "rv")) -> list[Bounda
     Facts have `by: protocol:<kit>#<id>` (report only). Label: structural, as any
     boundary; with no handshake analysis at the ports it stays `unknown`.
     """
-    from ..kits import load_kit, match_bus, match_ports
+    from ..kits import load_kit, match_kits
 
     out = []
     for top in design.top:
         tinst = design.instances[top]
         widths = {p.name: p.width for p in tinst.ports}
         dirs = {p.name: p.dir for p in tinst.ports}
-        ports = [(p.name, {"in": "input", "out": "output"}.get(p.dir, p.dir)) for p in tinst.ports]
-        taken: set[str] = set()
-
-        def add(bid, c, kinfo):
+        for c, kit, kinfo in match_kits(tinst.ports, kits):
+            if "bus" in kinfo:
+                bid = f"{kinfo['bus']}.{kinfo['channel']}"
+                facts = _kit_facts(load_kit(kit["inherits"][0]), "") + _kit_facts(kit, kinfo["channel"])
+            else:
+                bid, facts = c.name, _kit_facts(kit, "")
             fpins = [x for x in [c.valid, *c.payload] if dirs[x] == dirs[c.valid]]
             out.append(Boundary(
                 id=f"{_rel(design, top)}:{bid}", producer=top, consumer=top,
@@ -262,26 +264,8 @@ def kit_boundaries(design, kits=("axi4", "axi4l", "axi4s", "rv")) -> list[Bounda
                            "data": sorted(c.payload), "data_held_under_stall": None,
                            "valid_depends_on_ready_comb": None,
                            "ready_depends_on_valid_comb": None},
-                kind="channel", kit={**kinfo, "role": c.role, "dir": dirs[c.valid], "variant": c.variant}))
-
-        for kname in kits:
-            kit = load_kit(kname)
-            left = [p for p in ports if p[0] not in taken]
-            if kit.get("inherits"):
-                base = load_kit(kit["inherits"][0])
-                buses, _, _ = match_bus(left, kit, base)
-                for bus in buses:
-                    for ch, c in bus.channels.items():
-                        add(f"{bus.name}.{ch}", c,
-                            {"kit": kit["kit"], "bus": bus.name, "channel": ch,
-                             "facts": _kit_facts(base, "") + _kit_facts(kit, ch)})
-                        taken |= set(c.pins())
-                continue
-            chans, _ = match_ports(left, kit)
-            for c in chans:
-                add(c.name, c, {"kit": kit["kit"], "channel": c.name,
-                                "facts": _kit_facts(kit, "")})
-                taken |= set(c.pins())
+                kind="channel", kit={**kinfo, "facts": facts, "role": c.role, "dir": dirs[c.valid],
+                                     "variant": c.variant}))
     return sorted(out, key=lambda b: b.id)
 
 

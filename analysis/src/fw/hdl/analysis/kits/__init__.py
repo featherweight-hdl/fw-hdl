@@ -264,3 +264,35 @@ def match_bus(ports: Iterable[Any], kit: dict[str, Any],
             used.add(id(c))
         buses.append(bus)
     return buses, [c for c in chans if id(c) not in used], partial
+
+
+DEFAULT_KITS = ("axi4", "axi4l", "axi4s", "rv")
+
+
+def match_kits(ports: Iterable[Any], kits: Iterable[str] = DEFAULT_KITS
+               ) -> list[tuple[KitChannel, dict[str, Any], dict[str, Any]]]:
+    """Every kit channel at a module's ports: `(channel, kit, info)` per channel.
+
+    Kits are tried in order (the fuller multi-channel kit first; its pins are not
+    matched again). `info` is `{kit, bus, channel}` for a bus channel, `{kit, channel}`
+    for a single channel; for a bus channel the facts' kit is the bus kit and its base.
+    """
+    io = {"in": "input", "out": "output"}
+    plist = [(n, io.get(d, d)) for n, d in map(_port, ports)]
+    taken: set[str] = set()
+    out: list[tuple[KitChannel, dict[str, Any], dict[str, Any]]] = []
+    for kname in kits:
+        kit = load_kit(kname)
+        left = [p for p in plist if p[0] not in taken]
+        if kit.get("inherits"):
+            buses, _, _ = match_bus(left, kit, load_kit(kit["inherits"][0]))
+            for bus in buses:
+                for ch, c in bus.channels.items():
+                    out.append((c, kit, {"kit": kit["kit"], "bus": bus.name, "channel": ch}))
+                    taken |= set(c.pins())
+            continue
+        chans, _ = match_ports(left, kit)
+        for c in chans:
+            out.append((c, kit, {"kit": kit["kit"], "channel": c.name}))
+            taken |= set(c.pins())
+    return out

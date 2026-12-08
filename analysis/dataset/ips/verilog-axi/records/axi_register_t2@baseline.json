@@ -5,12 +5,12 @@
  "counts": {
   "findings": {
    "critical_path_at_boundary": 3,
-   "slack_histogram": 9,
+   "slack_histogram": 1,
    "unattributed_hot_path": 5
   },
   "matches": {
    "positive": {
-    "skid_buffer": 25
+    "skid_buffer": 5
    }
   }
  },
@@ -44,31 +44,11 @@
  },
  "ip": "verilog-axi",
  "matches": [
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 0, "score": 0.18592, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 1, "score": 0.17248, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 2, "score": 0.17248, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 3, "score": 0.172452, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 4, "score": 0.17024, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 5, "score": 0.17024, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 6, "score": 0.17024, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 7, "score": 0.170212, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 8, "score": 0.170212, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 9, "score": 0.170212, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 10, "score": 0.16968, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 11, "score": 0.16968, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 12, "score": 0.169652, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 13, "score": 0.169652, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 14, "score": 0.16912, "slack_ps": 4525.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 15, "score": 0.169092, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 16, "score": 0.168532, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 17, "score": 0.168532, "slack_ps": 4526.0},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.m_axi_rvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 18, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.m_axi_rvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 19, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.m_axi_rvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 20, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.m_axi_bvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 21, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.m_axi_bvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 22, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_wvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 23, "score": 0.056, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_wvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 24, "score": 0.056, "slack_ps": null}
+  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.s_axi_arvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 0, "score": 0.20608, "slack_ps": 4525.0},
+  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_awvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 1, "score": 0.184772, "slack_ps": 4526.0},
+  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_rd_inst.m_axi_rvalid", "module": "axi_register_rd", "pattern": "skid_buffer", "rank": 2, "score": 0.056, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.m_axi_bvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 3, "score": 0.056, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_wvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 4, "score": 0.056, "slack_ps": null}
  ],
  "name": "axi_register_t2",
  "params": {

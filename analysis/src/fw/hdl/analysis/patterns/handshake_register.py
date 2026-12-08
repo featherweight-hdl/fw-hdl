@@ -253,18 +253,69 @@ def stage_params(st: Stage) -> dict:
         "width": st.width, "ready": "registered" if st.ready_regs else "comb"}
 
 
+def _kit_channels(design, path: str) -> dict[str, tuple[str, frozenset]]:
+    """Kit channels at instance `path`'s ports: valid pin -> (channel label, payload pins)."""
+    from ..kits import match_kits
+
+    out = {}
+    for c, _kit, info in match_kits(design.instances[path].ports):
+        lbl = f"{info['kit']}:{info['bus']}.{info['channel']}" if "bus" in info \
+            else f"{info['kit']}:{info['channel']}"
+        out[c.valid] = (lbl, frozenset(c.payload))
+    return out
+
+
+def fold(design, sts: list[Stage]) -> list[list[Stage]]:
+    """Stages grouped one per kit channel (plan K6 item 1): stages of one instance that
+    share their handshake (v_in r_in v_out r_out) fold when the input valid and the output
+    valid are each a kit channel's valid at the instance's ports and every stage's d_in
+    and d_out is payload of that channel (an AXI AW slice: 9 stages, one per field, give
+    one group). Other stages stay alone. Groups keep the stages' order.
+    """
+    kc: dict[str, dict] = {}
+    groups: dict[tuple, list[Stage]] = {}
+    for i, st in enumerate(sts):
+        if st.path not in kc:
+            kc[st.path] = _kit_channels(design, st.path)
+        ch = kc[st.path]
+        ci, co = ch.get(_short(st.v_in)), ch.get(_short(st.v_out))
+        if ci and co and _short(st.d_in) in ci[1] and _short(st.d_out) in co[1]:
+            key = (st.path, st.v_in, st.r_in, st.v_out, st.r_out)
+        else:
+            key = (i,)
+        groups.setdefault(key, []).append(st)
+    return list(groups.values())
+
+
+def fold_params(design, grp: list[Stage]) -> dict:
+    """`stage_params` of a group's first stage; a folded group adds its kit channels,
+    the field count and the summed width."""
+    p = stage_params(grp[0])
+    if len(grp) > 1:
+        ch = _kit_channels(design, grp[0].path)
+        p |= {"width": sum(s.width for s in grp), "fields": len(grp),
+              "kit_in": ch[_short(grp[0].v_in)][0], "kit_out": ch[_short(grp[0].v_out)][0]}
+    return p
+
+
+def _uniq(xs) -> list:
+    return list(dict.fromkeys(xs))
+
+
 def match(design) -> list[Match]:
     out = []
-    for st in stages(design):
-        if st.ready_regs and st.skid:
-            continue                     # skid_buffer
+    for grp in fold(design, [st for st in stages(design) if not (st.ready_regs and st.skid)]):
+        st = grp[0]                      # (skid stages: skid_buffer)
         hint = name_hint(st.v_out, _HINT) or name_hint(st.r_in, _HINT)
+        d_outs = ", ".join(_short(s.d_out) for s in grp)
+        dregs = ", ".join(_short(s.dreg) for s in grp)
         out.append(Match(
             pattern=NAME, instances=[st.path],
-            signals=[st.v_in, st.r_in, st.d_in, st.v_out, st.r_out, st.d_out, st.vreg, st.dreg],
-            params=stage_params(st), confidence=0.7 if hint else 0.6,
+            signals=_uniq([st.v_in, st.r_in, *(s.d_in for s in grp), st.v_out, st.r_out,
+                           *(s.d_out for s in grp), st.vreg, *(s.dreg for s in grp)]),
+            params=fold_params(design, grp), confidence=0.7 if hint else 0.6,
             evidence=[{"kind": "structural",
                        "ref": f"{_short(st.v_out)} from register {_short(st.vreg)} (reads "
-                              f"{_short(st.v_in)}), {_short(st.d_out)} from {_short(st.dreg)}, "
+                              f"{_short(st.v_in)}), {d_outs} from {dregs}, "
                               f"stall on {_short(st.r_out)}"}]))
     return out

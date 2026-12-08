@@ -221,6 +221,23 @@ def test_axi_register_slice_stages_one_channel_each():
     assert sorted(chans.values()) == sorted(AXI4_CH)
 
 
+def test_axi_register_stages_fold_per_channel():
+    """One register-slice match per AXI4 channel, not one per payload field (K6 item 1)."""
+    import json
+
+    from fw.hdl.analysis.emit.report import build_report, dumps
+
+    d = _vaxi("axi_register", "axi_register_wr.v", "axi_register_rd.v")
+    rep = json.loads(dumps(build_report(d)))
+    ms = [m["match"] for m in rep["matches"] if m["match"]["pattern"] in ("handshake_register", "skid_buffer")]
+    assert len(ms) == 5
+    by = {m["params"]["kit_in"]: m["params"] for m in ms}
+    assert sorted(by) == ["axi4:m_axi.b", "axi4:m_axi.r", "axi4:s_axi.ar", "axi4:s_axi.aw",
+                          "axi4:s_axi.w"]
+    aw = by["axi4:s_axi.aw"]
+    assert aw["kit_out"] == "axi4:m_axi.aw" and aw["fields"] == 9
+
+
 def test_axi_register_contract_kit_facts(tmp_path):
     """Kit port channels go in the top's draft contract with their kit facts."""
     import json

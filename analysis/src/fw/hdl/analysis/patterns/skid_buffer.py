@@ -11,7 +11,7 @@ skid/valid/ready names.
 from __future__ import annotations
 
 from . import Match, name_hint
-from .handshake_register import _short, stage_params, stages
+from .handshake_register import _short, _uniq, fold, fold_params, stages
 
 NAME = "skid_buffer"
 
@@ -45,18 +45,19 @@ def _guarded(design, path: str, reg: str) -> bool:
 
 def match(design) -> list[Match]:
     out = []
-    for st in stages(design):
-        if not (st.ready_regs and st.skid):
-            continue
-        if not _guarded(design, st.path, st.skid[len(st.path) + 1:]):
-            continue
+    sts = [st for st in stages(design) if st.ready_regs and st.skid
+           and _guarded(design, st.path, st.skid[len(st.path) + 1:])]
+    for grp in fold(design, sts):
+        st = grp[0]
         hint = name_hint(st.skid, ("skid", "buf", "hold")) or name_hint(st.r_in, ("ready", "rdy"))
+        path = "; ".join(f"{_short(s.d_in)} -> {_short(s.skid)} -> {_short(s.dreg)} -> {_short(s.d_out)}"
+                         for s in grp)
         out.append(Match(
             pattern=NAME, instances=[st.path],
-            signals=[st.v_in, st.r_in, st.d_in, st.v_out, st.r_out, st.d_out, st.dreg, st.skid],
-            params=stage_params(st) | {"skid": st.skid}, confidence=0.7 if hint else 0.6,
+            signals=_uniq([st.v_in, st.r_in, *(s.d_in for s in grp), st.v_out, st.r_out,
+                           *(s.d_out for s in grp), *(s.dreg for s in grp), *(s.skid for s in grp)]),
+            params=fold_params(design, grp) | {"skid": st.skid}, confidence=0.7 if hint else 0.6,
             evidence=[{"kind": "structural",
                        "ref": f"{_short(st.r_in)} registered ({', '.join(map(_short, st.ready_regs))}); "
-                              f"{_short(st.d_in)} -> {_short(st.skid)} -> {_short(st.dreg)} "
-                              f"-> {_short(st.d_out)}"}]))
+                              f"{path}"}]))
     return out
