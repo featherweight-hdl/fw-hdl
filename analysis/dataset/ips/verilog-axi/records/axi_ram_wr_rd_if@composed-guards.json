@@ -1,0 +1,79 @@
+{
+ "boundaries": {
+  "unknown": 10
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "positive": {
+    "recurrence": 34,
+    "width_conv": 2
+   }
+  }
+ },
+ "design": {
+  "blocks": 58,
+  "handshakes": 10,
+  "instances": 3,
+  "memories": 0,
+  "modules": 3,
+  "registers": 39
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_addr_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 0, "score": 0.144, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_count_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 1, "score": 0.144, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_addr_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 2, "score": 0.144, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_count_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 3, "score": 0.144, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_size_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 4, "score": 0.128, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_size_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 5, "score": 0.128, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_addr_valid_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 6, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_addr_valid_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 7, "score": 0.112, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_aruser_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 8, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_burst_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 9, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_cache_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 10, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_id_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 11, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_last_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 12, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_lock_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 13, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_prot_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 14, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_qos_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 15, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.read_region_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 16, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.s_axi_arready_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 17, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_rd_if_inst.state_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 18, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.s_axi_awready_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 19, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.s_axi_bid_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 20, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.s_axi_bvalid_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 21, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.state_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 22, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_awuser_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 23, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_burst_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 24, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_cache_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 25, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_id_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 26, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_last_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 27, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_lock_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 28, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_prot_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 29, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_qos_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 30, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.axi_ram_wr_if_inst.write_region_reg", "module": "axi_ram_wr_if", "pattern": "recurrence", "rank": 31, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.last_read_reg", "module": "axi_ram_wr_rd_if", "pattern": "recurrence", "rank": 32, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_wr_rd_if.transaction_reg", "module": "axi_ram_wr_rd_if", "pattern": "recurrence", "rank": 33, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_ram_wr_rd_if.axi_ram_rd_if_inst", "module": "axi_ram_rd_if", "pattern": "width_conv", "rank": 34, "score": 0.08, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_ram_wr_rd_if.axi_ram_wr_if_inst", "module": "axi_ram_wr_if", "pattern": "width_conv", "rank": 35, "score": 0.08, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_ram_wr_rd_if",
+ "variant": "composed-guards",
+ "version": 1
+}

@@ -1,0 +1,56 @@
+{
+ "boundaries": {
+  "unknown": 5
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "negative": {
+    "multi_writer": 1
+   },
+   "poor_fit": {
+    "mmio_regfile": 1
+   },
+   "positive": {
+    "recurrence": 6
+   }
+  }
+ },
+ "design": {
+  "blocks": 15,
+  "handshakes": 0,
+  "instances": 1,
+  "memories": 1,
+  "modules": 1,
+  "registers": 8
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.i", "module": "axil_ram", "pattern": "recurrence", "rank": 0, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_arready_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 1, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_awready_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 2, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_bvalid_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 3, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_rvalid_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 4, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_wready_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 5, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "poor_fit", "key": "mmio_regfile:axil_ram.mem", "module": "axil_ram", "pattern": "mmio_regfile", "rank": 6, "score": 0.016, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axil_ram.mem", "module": "axil_ram", "pattern": "multi_writer", "rank": 7, "score": 0.0, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axil_ram",
+ "variant": "baseline",
+ "version": 1
+}

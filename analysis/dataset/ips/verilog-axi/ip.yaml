@@ -29,3 +29,24 @@ tops:                             # default parameters throughout
   - top: axil_cdc
   - top: axil_crossbar
   - top: axil_interconnect
+  # D2 (fw-verilog-axi): leaf tops and the remaining wrappers
+  - top: axi_dma_rd
+  - top: axi_dma_wr
+  - top: axi_cdma_desc_mux
+  - top: axi_dma_desc_mux
+  - top: axi_ram_rd_if
+  - top: axi_ram_wr_if
+  - top: axi_ram_wr_rd_if
+  - top: axi_fifo_rd
+  - top: axi_fifo_wr
+  - top: axi_vfifo
+  - top: axi_vfifo_enc
+  - top: axi_vfifo_dec
+  - top: axi_axil_adapter
+  - top: axil_ram
+  - top: axil_dp_ram
+  - top: axil_adapter
+  - top: axil_reg_if_rd
+  - top: axil_reg_if_wr
+  - top: arbiter
+  - top: priority_encoder

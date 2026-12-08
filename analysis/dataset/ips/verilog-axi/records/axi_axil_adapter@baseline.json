@@ -1,0 +1,37 @@
+{
+ "boundaries": {
+  "unknown": 14
+ },
+ "counts": {
+  "findings": {},
+  "matches": {}
+ },
+ "design": {
+  "blocks": 28,
+  "handshakes": 0,
+  "instances": 3,
+  "memories": 0,
+  "modules": 3,
+  "registers": 43
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_axil_adapter",
+ "variant": "baseline",
+ "version": 1
+}

@@ -1,0 +1,60 @@
+{
+ "boundaries": {
+  "unknown": 4
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "negative": {
+    "cycle_counted": 1
+   },
+   "poor_fit": {
+    "mmio_regfile": 1
+   },
+   "positive": {
+    "recurrence": 5,
+    "wide_mux": 1,
+    "width_conv": 2
+   }
+  }
+ },
+ "design": {
+  "blocks": 42,
+  "handshakes": 1,
+  "instances": 4,
+  "memories": 2,
+  "modules": 3,
+  "registers": 26
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_desc_mux.arb_inst.grant_reg", "module": "arbiter", "pattern": "recurrence", "rank": 0, "score": 0.128, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_desc_mux.arb_inst.mask_reg", "module": "arbiter", "pattern": "recurrence", "rank": 1, "score": 0.128, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_dma_desc_mux.arb_inst.priority_encoder_inst", "module": "priority_encoder", "pattern": "width_conv", "rank": 2, "score": 0.1, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_dma_desc_mux.arb_inst.priority_encoder_masked", "module": "priority_encoder", "pattern": "width_conv", "rank": 3, "score": 0.1, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_desc_mux.arb_inst.grant_encoded_reg", "module": "arbiter", "pattern": "recurrence", "rank": 4, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_desc_mux.arb_inst.grant_valid_reg", "module": "arbiter", "pattern": "recurrence", "rank": 5, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_desc_mux.m_axis_desc_ready_int_reg", "module": "axi_dma_desc_mux", "pattern": "recurrence", "rank": 6, "score": 0.096, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "wide_mux:axi_dma_desc_mux.m_axis_desc_addr_reg", "module": "axi_dma_desc_mux", "pattern": "wide_mux", "rank": 7, "score": 0.096, "slack_ps": null},
+  {"count": 12, "group": "poor_fit", "key": "mmio_regfile:axi_dma_desc_mux.m_axis_desc_addr_reg", "module": "axi_dma_desc_mux", "pattern": "mmio_regfile", "rank": 8, "score": 0.0112, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "cycle_counted:.s_axis_desc_ready", "module": "arbiter", "pattern": "cycle_counted", "rank": 9, "score": 0.0, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_dma_desc_mux",
+ "variant": "composed-guards",
+ "version": 1
+}

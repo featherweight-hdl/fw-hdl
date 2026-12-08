@@ -1,0 +1,41 @@
+{
+ "boundaries": {},
+ "counts": {
+  "findings": {},
+  "matches": {
+   "positive": {
+    "width_conv": 1
+   }
+  }
+ },
+ "design": {
+  "blocks": 10,
+  "handshakes": 0,
+  "instances": 1,
+  "memories": 2,
+  "modules": 1,
+  "registers": 0
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "width_conv:priority_encoder", "module": "priority_encoder", "pattern": "width_conv", "rank": 0, "score": 0.1, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "priority_encoder",
+ "variant": "baseline",
+ "version": 1
+}

@@ -1,0 +1,46 @@
+{
+ "boundaries": {
+  "unknown": 4
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "positive": {
+    "recurrence": 4
+   }
+  }
+ },
+ "design": {
+  "blocks": 32,
+  "handshakes": 2,
+  "instances": 1,
+  "memories": 1,
+  "modules": 1,
+  "registers": 9
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo_rd.rd_ptr_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 0, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo_rd.wr_ptr_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 1, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo_rd.mem_read_data_valid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 2, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo_rd.s_axi_rvalid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 3, "score": 0.12, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_fifo_rd",
+ "variant": "composed-guards",
+ "version": 1
+}

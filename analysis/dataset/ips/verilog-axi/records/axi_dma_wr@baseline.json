@@ -1,0 +1,100 @@
+{
+ "boundaries": {
+  "unknown": 5
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "poor_fit": {
+    "mmio_regfile": 1
+   },
+   "positive": {
+    "fifo": 3,
+    "recurrence": 44,
+    "wide_mux": 3,
+    "width_conv": 1
+   }
+  }
+ },
+ "design": {
+  "blocks": 31,
+  "handshakes": 0,
+  "instances": 1,
+  "memories": 9,
+  "modules": 1,
+  "registers": 58
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.active_count_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 0, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.addr_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 1, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.input_cycle_count_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 2, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axi_awaddr_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 3, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.op_word_count_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 4, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.out_fifo_rd_ptr_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 5, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.out_fifo_wr_ptr_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 6, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.output_cycle_count_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 7, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.status_fifo_rd_ptr_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 8, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.status_fifo_wr_ptr_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 9, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.tr_word_count_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 10, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "fifo:axi_dma_wr.out_fifo_wdata", "module": "axi_dma_wr", "pattern": "fifo", "rank": 11, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "fifo:axi_dma_wr.out_fifo_wlast", "module": "axi_dma_wr", "pattern": "fifo", "rank": 12, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "fifo:axi_dma_wr.out_fifo_wstrb", "module": "axi_dma_wr", "pattern": "fifo", "rank": 13, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.axis_dest_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 14, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.axis_id_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 15, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.axis_user_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 16, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.bresp_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 17, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.first_cycle_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 18, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.input_active_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 19, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.input_last_cycle_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 20, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.last_cycle_offset_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 21, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.last_transfer_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 22, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.length_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 23, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axi_awlen_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 24, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axi_awvalid_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 25, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axi_bready_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 26, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axis_write_desc_status_dest_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 27, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axis_write_desc_status_error_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 28, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axis_write_desc_status_id_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 29, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axis_write_desc_status_len_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 30, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axis_write_desc_status_tag_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 31, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.m_axis_write_desc_status_user_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 32, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.offset_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 33, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.output_last_cycle_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 34, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.s_axis_write_data_tready_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 35, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.s_axis_write_desc_ready_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 36, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.state_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 37, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.status_fifo_dest", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 38, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.status_fifo_id", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 39, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.status_fifo_last", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 40, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.status_fifo_len", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 41, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.status_fifo_tag", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 42, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.status_fifo_user", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 43, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.strb_offset_mask_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 44, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.tag_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 45, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_dma_wr.zero_offset_reg", "module": "axi_dma_wr", "pattern": "recurrence", "rank": 46, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "wide_mux:axi_dma_wr.addr_next", "module": "axi_dma_wr", "pattern": "wide_mux", "rank": 47, "score": 0.14, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "wide_mux:axi_dma_wr.addr_reg", "module": "axi_dma_wr", "pattern": "wide_mux", "rank": 48, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "wide_mux:axi_dma_wr.m_axi_wdata_reg", "module": "axi_dma_wr", "pattern": "wide_mux", "rank": 49, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_dma_wr", "module": "axi_dma_wr", "pattern": "width_conv", "rank": 50, "score": 0.1, "slack_ps": null},
+  {"count": 17, "group": "poor_fit", "key": "mmio_regfile:axi_dma_wr.active_count_av_reg", "module": "axi_dma_wr", "pattern": "mmio_regfile", "rank": 51, "score": 0.014, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_dma_wr",
+ "variant": "baseline",
+ "version": 1
+}

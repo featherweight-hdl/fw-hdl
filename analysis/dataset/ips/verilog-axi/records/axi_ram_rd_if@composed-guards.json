@@ -1,0 +1,59 @@
+{
+ "boundaries": {
+  "unknown": 3
+ },
+ "counts": {
+  "findings": {},
+  "matches": {
+   "positive": {
+    "recurrence": 15,
+    "width_conv": 1
+   }
+  }
+ },
+ "design": {
+  "blocks": 21,
+  "handshakes": 2,
+  "instances": 1,
+  "memories": 0,
+  "modules": 1,
+  "registers": 20
+ },
+ "findings": [],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {},
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_addr_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 0, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_count_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 1, "score": 0.18, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_size_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 2, "score": 0.16, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_addr_valid_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 3, "score": 0.14, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_aruser_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 4, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_burst_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 5, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_cache_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 6, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_id_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 7, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_last_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 8, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_lock_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 9, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_prot_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 10, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_qos_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 11, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.read_region_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 12, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.s_axi_arready_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 13, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram_rd_if.state_reg", "module": "axi_ram_rd_if", "pattern": "recurrence", "rank": 14, "score": 0.12, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_ram_rd_if", "module": "axi_ram_rd_if", "pattern": "width_conv", "rank": 15, "score": 0.1, "slack_ps": null}
+ ],
+ "params": {},
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": null,
+ "tool_version": "0.0.1",
+ "top": "axi_ram_rd_if",
+ "variant": "composed-guards",
+ "version": 1
+}
