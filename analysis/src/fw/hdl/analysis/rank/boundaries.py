@@ -40,6 +40,7 @@ class Boundary:
     label: str = "unknown"
     kind: str | None = None          # channel when a handshake is found; else set later
     evidence: list[dict] = field(default_factory=list)   # [{kind, ref}]
+    kit: dict | None = None          # {kit, channel, role, facts: [{id, stmt, by}]}: a port channel
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -197,6 +198,8 @@ def label_boundaries(bounds: list[Boundary], *, stats=None,
         if h is not None:
             b.evidence.append({"kind": "structural",
                                "ref": f"handshake:{h['instance']}:{h['valid']}/{h['ready']}"})
+        if b.kit is not None:
+            b.evidence.append({"kind": "kit", "ref": f"protocol:{b.kit['kit']}"})
         if b.black_box:
             b.label = "unknown"
             continue
@@ -220,6 +223,48 @@ def label_boundaries(bounds: list[Boundary], *, stats=None,
     return bounds
 
 
+def kit_boundaries(design, kits=("rv",)) -> list[Boundary]:
+    """One boundary per kit channel recognized at each top's ports (flat tops too).
+
+    Producer and consumer are both the top: the other side is outside the design. The
+    kit's facts ride on `kit` with `by: protocol:<kit>` (report only; contracts keep
+    designer facts until the kit-fact form is signed off). Label: structural, as any
+    boundary; with no handshake analysis at the ports it stays `unknown`.
+    """
+    from ..kits import load_kit, match_ports
+
+    out = []
+    for kname in kits:
+        kit = load_kit(kname)
+        for top in design.top:
+            tinst = design.instances[top]
+            widths = {p.name: p.width for p in tinst.ports}
+            dirs = {p.name: p.dir for p in tinst.ports}
+            chans, _ = match_ports([(p.name, {"in": "input", "out": "output"}.get(p.dir, p.dir))
+                                    for p in tinst.ports], kit)
+            for c in chans:
+                fpins = [x for x in [c.valid, *c.payload] if dirs[x] == dirs[c.valid]]
+                out.append(Boundary(
+                    id=f"{_rel(design, top)}:{c.name}", producer=top, consumer=top,
+                    ports=[[x, x] for x in c.pins()], width=sum(widths[x] for x in fpins),
+                    handshake={"side": "port", "instance": _rel(design, top),
+                               "valid": c.valid, "ready": c.ready, "ready_ports": [c.ready],
+                               "data": sorted(c.payload), "data_held_under_stall": None,
+                               "valid_depends_on_ready_comb": None,
+                               "ready_depends_on_valid_comb": None},
+                    kind="channel",
+                    kit={"kit": kit["kit"], "channel": c.name, "role": c.role, "dir": dirs[c.valid],
+                         "facts": [{"id": f["id"], "stmt": f["stmt"], "by": f"protocol:{kit['kit']}"}
+                                   for f in kit["facts"]]}))
+    return sorted(out, key=lambda b: b.id)
+
+
+def kit_port_names(design, kits=("rv",)) -> set[str]:
+    """Top port names that belong to a recognized kit channel."""
+    return {p for b in kit_boundaries(design, kits) for p, _ in b.ports}
+
+
 def boundaries(design, *, stats=None, facts=None) -> list[Boundary]:
-    """Enumerate and label in one call."""
-    return label_boundaries(enumerate_boundaries(design), stats=stats, facts=facts)
+    """Enumerate and label in one call (port channels from kits included)."""
+    return label_boundaries(enumerate_boundaries(design) + kit_boundaries(design),
+                            stats=stats, facts=facts)

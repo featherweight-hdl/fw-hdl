@@ -1,6 +1,6 @@
 {
  "boundaries": {
-  "unknown": 6
+  "unknown": 14
  },
  "counts": {
   "findings": {},
@@ -8,9 +8,6 @@
    "negative": {
     "fixed_delay": 3,
     "multi_writer": 1
-   },
-   "poor_fit": {
-    "pin_interface": 2
    },
    "positive": {
     "recurrence": 28,
@@ -71,12 +68,10 @@
   {"count": 1, "group": "positive", "key": "wide_mux:axi_vfifo_raw.fifo_base_addr_next", "module": "axi_vfifo_raw", "pattern": "wide_mux", "rank": 31, "score": 0.096, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "shared_state:axi_vfifo_raw.axi_vfifo_raw_rd_inst.k", "module": "axi_vfifo_raw_rd", "pattern": "shared_state", "rank": 32, "score": 0.08, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "width_conv:axi_vfifo_raw.axi_vfifo_raw_rd_inst", "module": "axi_vfifo_raw_rd", "pattern": "width_conv", "rank": 33, "score": 0.08, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.input_data", "module": "axi_vfifo_raw_wr", "pattern": "pin_interface", "rank": 34, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_vfifo_raw_rd", "pattern": "pin_interface", "rank": 35, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "fixed_delay:axi_vfifo_raw.axi_vfifo_raw_rd_inst.rst_sync_1_reg", "module": "axi_vfifo_raw_rd", "pattern": "fixed_delay", "rank": 36, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "fixed_delay:axi_vfifo_raw.axi_vfifo_raw_wr_inst.rst_sync_1_reg", "module": "axi_vfifo_raw_wr", "pattern": "fixed_delay", "rank": 37, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "fixed_delay:axi_vfifo_raw.rst_sync_1_reg", "module": "axi_vfifo_raw", "pattern": "fixed_delay", "rank": 38, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_vfifo_raw.axi_vfifo_raw_wr_inst.k", "module": "axi_vfifo_raw_wr", "pattern": "multi_writer", "rank": 39, "score": 0.0, "slack_ps": null}
+  {"count": 1, "group": "negative", "key": "fixed_delay:axi_vfifo_raw.axi_vfifo_raw_rd_inst.rst_sync_1_reg", "module": "axi_vfifo_raw_rd", "pattern": "fixed_delay", "rank": 34, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "fixed_delay:axi_vfifo_raw.axi_vfifo_raw_wr_inst.rst_sync_1_reg", "module": "axi_vfifo_raw_wr", "pattern": "fixed_delay", "rank": 35, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "fixed_delay:axi_vfifo_raw.rst_sync_1_reg", "module": "axi_vfifo_raw", "pattern": "fixed_delay", "rank": 36, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_vfifo_raw.axi_vfifo_raw_wr_inst.k", "module": "axi_vfifo_raw_wr", "pattern": "multi_writer", "rank": 37, "score": 0.0, "slack_ps": null}
  ],
  "params": {},
  "source": {

@@ -134,7 +134,9 @@ def _payoff(m: Match, attributions, slack, area, control=frozenset()) -> tuple[f
 
 def _label(m: Match, bounds) -> str:
     insts = set(m.instances)
-    labels = {b.label for b in bounds if b.producer in insts or b.consumer in insts}
+    # kit port channels sit at the design's edge, not between the match's instances
+    labels = {b.label for b in bounds if b.kit is None
+              and (b.producer in insts or b.consumer in insts)}
     return next((lb for lb in _LABEL_ORDER if lb in labels), "internal")
 
 

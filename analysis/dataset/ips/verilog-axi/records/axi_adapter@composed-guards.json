@@ -1,14 +1,10 @@
 {
  "boundaries": {
-  "unknown": 4
+  "unknown": 14
  },
  "counts": {
   "findings": {},
-  "matches": {
-   "poor_fit": {
-    "pin_interface": 2
-   }
-  }
+  "matches": {}
  },
  "design": {
   "blocks": 56,
@@ -26,10 +22,7 @@
   "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
  },
  "ip": "verilog-axi",
- "matches": [
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_adapter_rd", "pattern": "pin_interface", "rank": 0, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_awaddr", "module": "axi_adapter_wr", "pattern": "pin_interface", "rank": 1, "score": 0.0112, "slack_ps": null}
- ],
+ "matches": [],
  "params": {},
  "source": {
   "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",

@@ -1,14 +1,11 @@
 {
  "boundaries": {
   "handshake-shaped": 1,
-  "unknown": 3
+  "unknown": 13
  },
  "counts": {
   "findings": {},
   "matches": {
-   "poor_fit": {
-    "pin_interface": 2
-   },
    "positive": {
     "recurrence": 8
    }
@@ -38,9 +35,7 @@
   {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.m_axi_wvalid_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 4, "score": 0.144, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.mem_read_data_valid_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 5, "score": 0.144, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.mem_read_data_valid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 6, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.s_axi_rvalid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 7, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_awaddr", "module": "axi_fifo_wr", "pattern": "pin_interface", "rank": 8, "score": 0.0168, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_fifo_rd", "pattern": "pin_interface", "rank": 9, "score": 0.0112, "slack_ps": null}
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.s_axi_rvalid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 7, "score": 0.096, "slack_ps": null}
  ],
  "params": {},
  "source": {

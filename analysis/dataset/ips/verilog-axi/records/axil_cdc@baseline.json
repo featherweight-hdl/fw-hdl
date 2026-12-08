@@ -1,15 +1,12 @@
 {
  "boundaries": {
-  "unknown": 4
+  "unknown": 14
  },
  "counts": {
   "findings": {},
   "matches": {
    "negative": {
     "fixed_delay": 4
-   },
-   "poor_fit": {
-    "pin_interface": 2
    }
   }
  },
@@ -30,12 +27,10 @@
  },
  "ip": "verilog-axi",
  "matches": [
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_araddr", "module": "axil_cdc_rd", "pattern": "pin_interface", "rank": 0, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_awaddr", "module": "axil_cdc_wr", "pattern": "pin_interface", "rank": 1, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "fixed_delay:axil_cdc.axil_cdc_rd_inst.m_flag_reg", "module": "axil_cdc_rd", "pattern": "fixed_delay", "rank": 2, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "fixed_delay:axil_cdc.axil_cdc_rd_inst.s_flag_reg", "module": "axil_cdc_rd", "pattern": "fixed_delay", "rank": 3, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "fixed_delay:axil_cdc.axil_cdc_wr_inst.m_flag_reg", "module": "axil_cdc_wr", "pattern": "fixed_delay", "rank": 4, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "fixed_delay:axil_cdc.axil_cdc_wr_inst.s_flag_reg", "module": "axil_cdc_wr", "pattern": "fixed_delay", "rank": 5, "score": 0.0, "slack_ps": null}
+  {"count": 1, "group": "negative", "key": "fixed_delay:axil_cdc.axil_cdc_rd_inst.m_flag_reg", "module": "axil_cdc_rd", "pattern": "fixed_delay", "rank": 0, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "fixed_delay:axil_cdc.axil_cdc_rd_inst.s_flag_reg", "module": "axil_cdc_rd", "pattern": "fixed_delay", "rank": 1, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "fixed_delay:axil_cdc.axil_cdc_wr_inst.m_flag_reg", "module": "axil_cdc_wr", "pattern": "fixed_delay", "rank": 2, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "fixed_delay:axil_cdc.axil_cdc_wr_inst.s_flag_reg", "module": "axil_cdc_wr", "pattern": "fixed_delay", "rank": 3, "score": 0.0, "slack_ps": null}
  ],
  "params": {},
  "source": {

@@ -1,15 +1,12 @@
 {
  "boundaries": {
-  "unknown": 4
+  "unknown": 14
  },
  "counts": {
   "findings": {},
   "matches": {
    "negative": {
     "multi_writer": 1
-   },
-   "poor_fit": {
-    "pin_interface": 4
    },
    "positive": {
     "recurrence": 69,
@@ -109,11 +106,7 @@
   {"count": 1, "group": "positive", "key": "recurrence:axi_dp_ram.b_if.last_read_reg", "module": "axi_ram_wr_rd_if", "pattern": "recurrence", "rank": 71, "score": 0.096, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axi_dp_ram.b_if.transaction_reg", "module": "axi_ram_wr_rd_if", "pattern": "recurrence", "rank": 72, "score": 0.096, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "shared_state:axi_dp_ram.i", "module": "axi_dp_ram", "pattern": "shared_state", "rank": 73, "score": 0.08, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_a_araddr", "module": "axi_ram_rd_if", "pattern": "pin_interface", "rank": 74, "score": 0.014, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_a_awaddr", "module": "axi_ram_wr_if", "pattern": "pin_interface", "rank": 75, "score": 0.014, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_b_araddr", "module": "axi_ram_rd_if", "pattern": "pin_interface", "rank": 76, "score": 0.014, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_b_awaddr", "module": "axi_ram_wr_if", "pattern": "pin_interface", "rank": 77, "score": 0.014, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_dp_ram.mem", "module": "axi_dp_ram", "pattern": "multi_writer", "rank": 78, "score": 0.0, "slack_ps": null}
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_dp_ram.mem", "module": "axi_dp_ram", "pattern": "multi_writer", "rank": 74, "score": 0.0, "slack_ps": null}
  ],
  "params": {},
  "source": {

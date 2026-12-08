@@ -1,14 +1,11 @@
 {
  "boundaries": {
   "handshake-shaped": 4,
-  "unknown": 220
+  "unknown": 230
  },
  "counts": {
   "findings": {},
   "matches": {
-   "poor_fit": {
-    "pin_interface": 16
-   },
    "positive": {
     "fifo": 16,
     "handshake_register": 20,
@@ -332,23 +329,7 @@
   {"count": 1, "group": "positive", "key": "width_conv:axil_crossbar.axil_crossbar_wr_inst.s_ifaces[0].addr_inst", "module": "axil_crossbar_addr", "pattern": "width_conv", "rank": 292, "score": 0.08, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "width_conv:axil_crossbar.axil_crossbar_wr_inst.s_ifaces[1].addr_inst", "module": "axil_crossbar_addr", "pattern": "width_conv", "rank": 293, "score": 0.08, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "width_conv:axil_crossbar.axil_crossbar_wr_inst.s_ifaces[2].addr_inst", "module": "axil_crossbar_addr", "pattern": "width_conv", "rank": 294, "score": 0.08, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "width_conv:axil_crossbar.axil_crossbar_wr_inst.s_ifaces[3].addr_inst", "module": "axil_crossbar_addr", "pattern": "width_conv", "rank": 295, "score": 0.08, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 296, "score": 0.0168, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 297, "score": 0.0168, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 298, "score": 0.0168, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 299, "score": 0.0168, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 300, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 301, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 302, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 303, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 304, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 305, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 306, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 307, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 308, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 309, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 310, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 311, "score": 0.0112, "slack_ps": null}
+  {"count": 1, "group": "positive", "key": "width_conv:axil_crossbar.axil_crossbar_wr_inst.s_ifaces[3].addr_inst", "module": "axil_crossbar_addr", "pattern": "width_conv", "rank": 295, "score": 0.08, "slack_ps": null}
  ],
  "params": {},
  "source": {

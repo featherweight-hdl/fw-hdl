@@ -1,13 +1,10 @@
 {
  "boundaries": {
-  "unknown": 4
+  "unknown": 14
  },
  "counts": {
   "findings": {},
   "matches": {
-   "poor_fit": {
-    "pin_interface": 2
-   },
    "positive": {
     "handshake_register": 9,
     "recurrence": 5
@@ -44,9 +41,7 @@
   {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_rd_inst.genblk2.m_axil_rready_reg", "module": "axil_register_rd", "pattern": "recurrence", "rank": 10, "score": 0.096, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_wr_inst.genblk1.s_axil_awready_reg", "module": "axil_register_wr", "pattern": "recurrence", "rank": 11, "score": 0.096, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_wr_inst.genblk2.s_axil_wready_reg", "module": "axil_register_wr", "pattern": "recurrence", "rank": 12, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_wr_inst.genblk3.m_axil_bready_reg", "module": "axil_register_wr", "pattern": "recurrence", "rank": 13, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_araddr", "module": "axil_register_rd", "pattern": "pin_interface", "rank": 14, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axil_awaddr", "module": "axil_register_wr", "pattern": "pin_interface", "rank": 15, "score": 0.0112, "slack_ps": null}
+  {"count": 1, "group": "positive", "key": "recurrence:axil_register.axil_register_wr_inst.genblk3.m_axil_bready_reg", "module": "axil_register_wr", "pattern": "recurrence", "rank": 13, "score": 0.096, "slack_ps": null}
  ],
  "params": {},
  "source": {

@@ -1,13 +1,10 @@
 {
  "boundaries": {
-  "unknown": 4
+  "unknown": 14
  },
  "counts": {
   "findings": {},
   "matches": {
-   "poor_fit": {
-    "pin_interface": 2
-   },
    "positive": {
     "handshake_register": 20,
     "recurrence": 3,
@@ -59,9 +56,7 @@
   {"count": 1, "group": "positive", "key": "skid_buffer:axi_register.axi_register_wr_inst.s_axi_wvalid", "module": "axi_register_wr", "pattern": "skid_buffer", "rank": 24, "score": 0.112, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_rd_inst.genblk1.s_axi_arready_reg", "module": "axi_register_rd", "pattern": "recurrence", "rank": 25, "score": 0.096, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_wr_inst.genblk1.s_axi_awready_reg", "module": "axi_register_wr", "pattern": "recurrence", "rank": 26, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_wr_inst.genblk3.m_axi_bready_reg", "module": "axi_register_wr", "pattern": "recurrence", "rank": 27, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 28, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 29, "score": 0.0112, "slack_ps": null}
+  {"count": 1, "group": "positive", "key": "recurrence:axi_register.axi_register_wr_inst.genblk3.m_axi_bready_reg", "module": "axi_register_wr", "pattern": "recurrence", "rank": 27, "score": 0.096, "slack_ps": null}
  ],
  "params": {},
  "source": {

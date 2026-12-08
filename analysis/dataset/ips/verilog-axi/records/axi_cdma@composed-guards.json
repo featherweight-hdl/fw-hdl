@@ -1,5 +1,7 @@
 {
- "boundaries": {},
+ "boundaries": {
+  "unknown": 6
+ },
  "counts": {
   "findings": {},
   "matches": {

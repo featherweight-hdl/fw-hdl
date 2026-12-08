@@ -1,7 +1,7 @@
 {
  "boundaries": {
   "handshake-shaped": 4,
-  "unknown": 336
+  "unknown": 346
  },
  "counts": {
   "findings": {},
@@ -10,8 +10,7 @@
     "multi_writer": 8
    },
    "poor_fit": {
-    "mmio_regfile": 8,
-    "pin_interface": 16
+    "mmio_regfile": 8
    },
    "positive": {
     "handshake_register": 80,
@@ -452,38 +451,22 @@
   {"count": 1, "group": "positive", "key": "width_conv:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[2].addr_inst", "module": "axi_crossbar_addr", "pattern": "width_conv", "rank": 409, "score": 0.08, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "width_conv:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[3].addr_inst", "module": "axi_crossbar_addr", "pattern": "width_conv", "rank": 410, "score": 0.08, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "width_conv:axi_crossbar.axi_crossbar_wr_inst", "module": "axi_crossbar_wr", "pattern": "width_conv", "rank": 411, "score": 0.08, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 412, "score": 0.0168, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 413, "score": 0.0168, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 414, "score": 0.0168, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 415, "score": 0.0168, "slack_ps": null},
-  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[0].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 416, "score": 0.0144, "slack_ps": null},
-  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[1].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 417, "score": 0.0144, "slack_ps": null},
-  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[2].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 418, "score": 0.0144, "slack_ps": null},
-  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[3].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 419, "score": 0.0144, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 420, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 421, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 422, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_araddr", "module": "axi_register_rd", "pattern": "pin_interface", "rank": 423, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 424, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 425, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 426, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.m_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 427, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 428, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 429, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 430, "score": 0.0112, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "pin_interface:.s_axi_awaddr", "module": "axi_register_wr", "pattern": "pin_interface", "rank": 431, "score": 0.0112, "slack_ps": null},
-  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[0].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 432, "score": 0.0096, "slack_ps": null},
-  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[1].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 433, "score": 0.0096, "slack_ps": null},
-  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[2].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 434, "score": 0.0096, "slack_ps": null},
-  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[3].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 435, "score": 0.0096, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[0].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 436, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[1].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 437, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[2].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 438, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[3].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 439, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[0].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 440, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[1].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 441, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[2].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 442, "score": 0.0, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[3].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 443, "score": 0.0, "slack_ps": null}
+  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[0].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 412, "score": 0.0144, "slack_ps": null},
+  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[1].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 413, "score": 0.0144, "slack_ps": null},
+  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[2].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 414, "score": 0.0144, "slack_ps": null},
+  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[3].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 415, "score": 0.0144, "slack_ps": null},
+  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[0].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 416, "score": 0.0096, "slack_ps": null},
+  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[1].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 417, "score": 0.0096, "slack_ps": null},
+  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[2].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 418, "score": 0.0096, "slack_ps": null},
+  {"count": 5, "group": "poor_fit", "key": "mmio_regfile:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[3].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "mmio_regfile", "rank": 419, "score": 0.0096, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[0].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 420, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[1].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 421, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[2].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 422, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_rd_inst.s_ifaces[3].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 423, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[0].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 424, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[1].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 425, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[2].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 426, "score": 0.0, "slack_ps": null},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_crossbar.axi_crossbar_wr_inst.s_ifaces[3].addr_inst.thread_count_reg", "module": "axi_crossbar_addr", "pattern": "multi_writer", "rank": 427, "score": 0.0, "slack_ps": null}
  ],
  "params": {},
  "source": {

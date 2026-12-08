@@ -33,6 +33,7 @@ namespaces = true
 
 [tool.setuptools.package-data]
 "fw.hdl.analysis.schemas" = ["*.schema.json"]
+"fw.hdl.analysis.kits" = ["*.kit.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

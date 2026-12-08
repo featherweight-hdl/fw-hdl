@@ -1,0 +1,23 @@
+{
+  "kit": "rv",
+  "version": 1,
+  "roles": ["source", "sink"],
+  "pin_fmt": ["{ch}{field}", "{ch}_{field}"],
+  "channels": [
+    {"name": "", "dir": "fwd", "handshake": "rv", "fields": null}
+  ],
+  "facts": [
+    {"id": "rv_hold", "channels": [""], "binds": "source", "spec": "A3.2.1",
+     "stmt": "Once VALID is high it stays high, with the payload unchanged, until the handshake",
+     "carriers": [{"kind": "checker", "ref": "fw_rv_checker.sv#rv_hold"}]},
+    {"id": "rv_no_wait", "channels": [""], "binds": "source", "spec": "A3.2.1",
+     "stmt": "The source does not wait for READY before raising VALID",
+     "carriers": [{"kind": "structural", "ref": "no combinational path READY -> VALID"}]},
+    {"id": "rv_reset_low", "channels": [""], "binds": "source", "spec": "A3.1.2",
+     "stmt": "VALID is low in reset and in the first cycle after it",
+     "carriers": [{"kind": "checker", "ref": "fw_rv_checker.sv#rv_reset_low"}]},
+    {"id": "rv_no_x", "channels": [""], "binds": "source",
+     "stmt": "No X on VALID or READY out of reset, nor on the payload while VALID is high (the sink also keeps READY free of X)",
+     "carriers": [{"kind": "checker", "ref": "fw_rv_checker.sv#rv_no_x"}]}
+  ]
+}
