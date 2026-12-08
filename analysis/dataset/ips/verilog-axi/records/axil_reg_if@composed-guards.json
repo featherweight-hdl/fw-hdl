@@ -3,7 +3,11 @@
   "unknown": 9
  },
  "counts": {
-  "findings": {},
+  "findings": {
+   "critical_path_at_boundary": 3,
+   "recurrence_on_critical_path": 14,
+   "slack_histogram": 14
+  },
   "matches": {
    "positive": {
     "recurrence": 14,
@@ -19,31 +23,53 @@
   "modules": 3,
   "registers": 14
  },
- "findings": [],
+ "findings": [
+  {"id": "recurrence_on_critical_path:0", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_rd_inst.reg_rd_en_reg"], "worst_slack_ps": 6792.0},
+  {"id": "recurrence_on_critical_path:1", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_araddr_reg"], "worst_slack_ps": 6792.0},
+  {"id": "recurrence_on_critical_path:2", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_arvalid_reg"], "worst_slack_ps": 6792.0},
+  {"id": "recurrence_on_critical_path:3", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_rdata_reg"], "worst_slack_ps": 6792.0},
+  {"id": "recurrence_on_critical_path:4", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_rvalid_reg"], "worst_slack_ps": 6792.0},
+  {"id": "recurrence_on_critical_path:5", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_rd_inst.timeout_count_reg"], "worst_slack_ps": 6792.0},
+  {"id": "recurrence_on_critical_path:6", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_wr_inst.reg_wr_en_reg"], "worst_slack_ps": 6838.0},
+  {"id": "recurrence_on_critical_path:7", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_awaddr_reg"], "worst_slack_ps": 6838.0},
+  {"id": "recurrence_on_critical_path:8", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_awvalid_reg"], "worst_slack_ps": 6838.0},
+  {"id": "recurrence_on_critical_path:9", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_bvalid_reg"], "worst_slack_ps": 6838.0},
+  {"id": "recurrence_on_critical_path:10", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wdata_reg"], "worst_slack_ps": 6838.0},
+  {"id": "recurrence_on_critical_path:11", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wstrb_reg"], "worst_slack_ps": 6838.0},
+  {"id": "recurrence_on_critical_path:12", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wvalid_reg"], "worst_slack_ps": 6838.0},
+  {"id": "recurrence_on_critical_path:13", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_reg_if.axil_reg_if_wr_inst.timeout_count_reg"], "worst_slack_ps": 6838.0},
+  {"id": "critical_path_at_boundary:0", "kind": "critical_path_at_boundary", "matches": [], "worst_slack_ps": 6792.0},
+  {"id": "critical_path_at_boundary:1", "kind": "critical_path_at_boundary", "matches": [], "worst_slack_ps": 6838.0},
+  {"id": "critical_path_at_boundary:2", "kind": "critical_path_at_boundary", "matches": [], "worst_slack_ps": 6909.0}
+ ],
  "format": "fw-hdl-analysis/dataset-record",
  "inputs": {
-  "reports": {},
+  "reports": {
+   "area": "10cb9453f43b21f936e2d62290415bfeeb8470279839f317a83dc17181ee1b83",
+   "regs": "ce5bac2051ac46c8a6a882aa39bd5a4535c9f80457b1bbf44534ea0614745e63",
+   "sta": "ae1ea89891d10fca4179d5feee432c601f7b8eefdcb7bfaf244fc135c8c9f5c9"
+  },
   "rtl_files": 55,
   "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
  },
  "ip": "verilog-axi",
  "matches": [
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.timeout_count_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 0, "score": 0.144, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.timeout_count_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 1, "score": 0.144, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_araddr_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 2, "score": 0.112, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_awaddr_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 3, "score": 0.112, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.reg_rd_en_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 4, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_arvalid_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 5, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_rdata_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 6, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_rvalid_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 7, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.reg_wr_en_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 8, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_awvalid_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 9, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_bvalid_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 10, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wdata_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 11, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wstrb_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 12, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wvalid_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 13, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "wide_mux:axil_reg_if.axil_reg_if_rd_inst.s_axil_araddr_next", "module": "axil_reg_if_rd", "pattern": "wide_mux", "rank": 14, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "wide_mux:axil_reg_if.axil_reg_if_wr_inst.s_axil_awaddr_next", "module": "axil_reg_if_wr", "pattern": "wide_mux", "rank": 15, "score": 0.096, "slack_ps": null}
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.timeout_count_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 0, "score": 0.26496, "slack_ps": 6792.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.timeout_count_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 1, "score": 0.2322, "slack_ps": 6838.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_araddr_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 2, "score": 0.20608, "slack_ps": 6792.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_awaddr_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 3, "score": 0.1806, "slack_ps": 6838.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.reg_rd_en_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 4, "score": 0.17664, "slack_ps": 6792.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_arvalid_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 5, "score": 0.17664, "slack_ps": 6792.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_rdata_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 6, "score": 0.17664, "slack_ps": 6792.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_rd_inst.s_axil_rvalid_reg", "module": "axil_reg_if_rd", "pattern": "recurrence", "rank": 7, "score": 0.17664, "slack_ps": 6792.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.reg_wr_en_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 8, "score": 0.1548, "slack_ps": 6838.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_awvalid_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 9, "score": 0.1548, "slack_ps": 6838.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_bvalid_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 10, "score": 0.1548, "slack_ps": 6838.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wdata_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 11, "score": 0.1548, "slack_ps": 6838.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wstrb_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 12, "score": 0.1548, "slack_ps": 6838.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_reg_if.axil_reg_if_wr_inst.s_axil_wvalid_reg", "module": "axil_reg_if_wr", "pattern": "recurrence", "rank": 13, "score": 0.1548, "slack_ps": 6838.0},
+  {"count": 1, "group": "positive", "key": "wide_mux:axil_reg_if.axil_reg_if_rd_inst.s_axil_araddr_next", "module": "axil_reg_if_rd", "pattern": "wide_mux", "rank": 14, "score": 0.048, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "wide_mux:axil_reg_if.axil_reg_if_wr_inst.s_axil_awaddr_next", "module": "axil_reg_if_wr", "pattern": "wide_mux", "rank": 15, "score": 0.048, "slack_ps": null}
  ],
  "params": {},
  "source": {
@@ -51,7 +77,13 @@
   "license": "MIT",
   "repo": "https://github.com/alexforencich/verilog-axi"
  },
- "timing": null,
+ "timing": {
+  "area_um2": 4764.5696,
+  "ff_count": 143,
+  "paths": 200,
+  "tns_ps": 0.0,
+  "wns_ps": 0.0
+ },
  "tool_version": "0.0.1",
  "top": "axil_reg_if",
  "variant": "composed-guards",

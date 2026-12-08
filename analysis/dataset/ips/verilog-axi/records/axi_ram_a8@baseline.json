@@ -1,0 +1,95 @@
+{
+ "boundaries": {
+  "unknown": 5
+ },
+ "counts": {
+  "findings": {
+   "critical_path_in_glue": 1,
+   "recurrence_on_critical_path": 11,
+   "slack_histogram": 12,
+   "unattributed_hot_path": 1
+  },
+  "matches": {
+   "negative": {
+    "multi_writer": 1
+   },
+   "poor_fit": {
+    "mmio_regfile": 1
+   },
+   "positive": {
+    "recurrence": 11,
+    "width_conv": 1
+   }
+  }
+ },
+ "design": {
+  "blocks": 21,
+  "handshakes": 2,
+  "instances": 1,
+  "memories": 1,
+  "modules": 1,
+  "registers": 25
+ },
+ "findings": [
+  {"id": "recurrence_on_critical_path:0", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.read_addr_reg"], "worst_slack_ps": -14164.0},
+  {"id": "recurrence_on_critical_path:1", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.read_count_reg"], "worst_slack_ps": -14164.0},
+  {"id": "recurrence_on_critical_path:2", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.read_size_reg"], "worst_slack_ps": -14164.0},
+  {"id": "recurrence_on_critical_path:3", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.s_axi_arready_reg"], "worst_slack_ps": -14164.0},
+  {"id": "recurrence_on_critical_path:4", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.i"], "worst_slack_ps": 7643.0},
+  {"id": "recurrence_on_critical_path:5", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.s_axi_awready_reg"], "worst_slack_ps": 7643.0},
+  {"id": "recurrence_on_critical_path:6", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.s_axi_bvalid_reg"], "worst_slack_ps": 7643.0},
+  {"id": "recurrence_on_critical_path:7", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.s_axi_wready_reg"], "worst_slack_ps": 7643.0},
+  {"id": "recurrence_on_critical_path:8", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.write_addr_reg"], "worst_slack_ps": 7643.0},
+  {"id": "recurrence_on_critical_path:9", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.write_count_reg"], "worst_slack_ps": 7643.0},
+  {"id": "recurrence_on_critical_path:10", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_ram.write_size_reg"], "worst_slack_ps": 7643.0},
+  {"id": "critical_path_in_glue:0", "kind": "critical_path_in_glue", "matches": ["width_conv:axi_ram"], "worst_slack_ps": -14110.0},
+  {"id": "unattributed_hot_path:0", "kind": "unattributed_hot_path", "matches": [], "worst_slack_ps": 7643.0}
+ ],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {
+   "area": "54ab07fa9d401c419e8c0943e5ea5aa089c567d26d030c72ce91daee563e7476",
+   "regs": "a291205695a47fe2ef0e2c30c1f5bbf7d0868c8a9917ceda2df01e13405c648d",
+   "sta": "aa133f0dc7af639e4c4c94b37fc585483ff849b9b7e6086f1aca41e1ffbd872c"
+  },
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.read_addr_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 0, "score": 0.4014, "slack_ps": -14164.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.read_count_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 1, "score": 0.4014, "slack_ps": -14164.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.read_size_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 2, "score": 0.3568, "slack_ps": -14164.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.s_axi_arready_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 3, "score": 0.2676, "slack_ps": -14164.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.write_addr_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 4, "score": 0.24534, "slack_ps": 5685.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.write_count_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 5, "score": 0.24534, "slack_ps": 5685.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.i", "module": "axi_ram", "pattern": "recurrence", "rank": 6, "score": 0.21808, "slack_ps": 5685.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.write_size_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 7, "score": 0.21808, "slack_ps": 5685.0},
+  {"count": 1, "group": "positive", "key": "width_conv:axi_ram", "module": "axi_ram", "pattern": "width_conv", "rank": 8, "score": 0.20675, "slack_ps": -14110.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.s_axi_awready_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 9, "score": 0.16356, "slack_ps": 5685.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.s_axi_bvalid_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 10, "score": 0.16356, "slack_ps": 5685.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_ram.s_axi_wready_reg", "module": "axi_ram", "pattern": "recurrence", "rank": 11, "score": 0.16356, "slack_ps": 5685.0},
+  {"count": 1, "group": "poor_fit", "key": "mmio_regfile:axi_ram.mem", "module": "axi_ram", "pattern": "mmio_regfile", "rank": 12, "score": 0.016056, "slack_ps": 7643.0},
+  {"count": 1, "group": "negative", "key": "multi_writer:axi_ram.mem", "module": "axi_ram", "pattern": "multi_writer", "rank": 13, "score": 0.0, "slack_ps": 7643.0}
+ ],
+ "name": "axi_ram_a8",
+ "params": {
+  "ADDR_WIDTH": "8"
+ },
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": {
+  "area_um2": 83304.896,
+  "ff_count": 2162,
+  "paths": 154,
+  "tns_ps": -473794.0,
+  "wns_ps": -14164.0
+ },
+ "tool_version": "0.0.1",
+ "top": "axi_ram",
+ "variant": "baseline",
+ "version": 1
+}

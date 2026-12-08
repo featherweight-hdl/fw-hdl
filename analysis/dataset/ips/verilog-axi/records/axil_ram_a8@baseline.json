@@ -1,0 +1,77 @@
+{
+ "boundaries": {
+  "unknown": 5
+ },
+ "counts": {
+  "findings": {
+   "recurrence_on_critical_path": 2,
+   "slack_histogram": 2,
+   "unattributed_hot_path": 1
+  },
+  "matches": {
+   "negative": {
+    "multi_writer": 1
+   },
+   "poor_fit": {
+    "mmio_regfile": 1
+   },
+   "positive": {
+    "recurrence": 6
+   }
+  }
+ },
+ "design": {
+  "blocks": 15,
+  "handshakes": 0,
+  "instances": 1,
+  "memories": 1,
+  "modules": 1,
+  "registers": 8
+ },
+ "findings": [
+  {"id": "recurrence_on_critical_path:0", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_ram.s_axil_arready_reg"], "worst_slack_ps": 3682.0},
+  {"id": "recurrence_on_critical_path:1", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axil_ram.s_axil_rvalid_reg"], "worst_slack_ps": 3682.0},
+  {"id": "unattributed_hot_path:0", "kind": "unattributed_hot_path", "matches": [], "worst_slack_ps": 7701.0}
+ ],
+ "format": "fw-hdl-analysis/dataset-record",
+ "inputs": {
+  "reports": {
+   "area": "79b68692e60f2d5f9050e96fe451a7470d998b795d9c1d6d6aba6214a63435ed",
+   "regs": "76efd1cdc13eec3c3831b32a285a3516cf9319ee6bc8877c817e5bd27546fbf1",
+   "sta": "0c80686cf72306fe9f3b25697e504a00bb3caaa4674d058d060d7c205866464e"
+  },
+  "rtl_files": 55,
+  "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
+ },
+ "ip": "verilog-axi",
+ "matches": [
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.i", "module": "axil_ram", "pattern": "recurrence", "rank": 0, "score": 0.29352, "slack_ps": 5727.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_arready_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 1, "score": 0.2592, "slack_ps": 3682.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_rvalid_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 2, "score": 0.2592, "slack_ps": 3682.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_awready_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 3, "score": 0.22014, "slack_ps": 5727.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_bvalid_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 4, "score": 0.22014, "slack_ps": 5727.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_wready_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 5, "score": 0.22014, "slack_ps": 5727.0},
+  {"count": 1, "group": "poor_fit", "key": "mmio_regfile:axil_ram.mem", "module": "axil_ram", "pattern": "mmio_regfile", "rank": 6, "score": 0.016032, "slack_ps": 7719.0},
+  {"count": 1, "group": "negative", "key": "multi_writer:axil_ram.mem", "module": "axil_ram", "pattern": "multi_writer", "rank": 7, "score": 0.0, "slack_ps": 7719.0}
+ ],
+ "name": "axil_ram_a8",
+ "params": {
+  "ADDR_WIDTH": "8"
+ },
+ "source": {
+  "commit": "516bd5dadc3365b7f9e225d2af8fe0b8d804fe53",
+  "license": "MIT",
+  "repo": "https://github.com/alexforencich/verilog-axi"
+ },
+ "timing": {
+  "area_um2": 80021.7472,
+  "ff_count": 2084,
+  "paths": 137,
+  "tns_ps": 0.0,
+  "wns_ps": 0.0
+ },
+ "tool_version": "0.0.1",
+ "top": "axil_ram",
+ "variant": "baseline",
+ "version": 1
+}

@@ -4,7 +4,11 @@
   "unknown": 13
  },
  "counts": {
-  "findings": {},
+  "findings": {
+   "recurrence_on_critical_path": 4,
+   "slack_histogram": 4,
+   "unattributed_hot_path": 2
+  },
   "matches": {
    "positive": {
     "recurrence": 8
@@ -19,23 +23,34 @@
   "modules": 3,
   "registers": 18
  },
- "findings": [],
+ "findings": [
+  {"id": "recurrence_on_critical_path:0", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_fifo.axi_fifo_rd_inst.mem_read_data_valid_reg"], "worst_slack_ps": -9144.0},
+  {"id": "recurrence_on_critical_path:1", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_fifo.axi_fifo_rd_inst.rd_ptr_reg"], "worst_slack_ps": -9144.0},
+  {"id": "recurrence_on_critical_path:2", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_fifo.axi_fifo_wr_inst.mem_read_data_valid_reg"], "worst_slack_ps": -7202.0},
+  {"id": "recurrence_on_critical_path:3", "kind": "recurrence_on_critical_path", "matches": ["recurrence:axi_fifo.axi_fifo_wr_inst.rd_ptr_reg"], "worst_slack_ps": -7202.0},
+  {"id": "unattributed_hot_path:0", "kind": "unattributed_hot_path", "matches": [], "worst_slack_ps": -9144.0},
+  {"id": "unattributed_hot_path:1", "kind": "unattributed_hot_path", "matches": [], "worst_slack_ps": -7202.0}
+ ],
  "format": "fw-hdl-analysis/dataset-record",
  "inputs": {
-  "reports": {},
+  "reports": {
+   "area": "8fd202272d152ebc5df9fb1a3eb74e5730313a06fe1dff8acba802c74ac3ea21",
+   "regs": "8703d224cde738481dba522466143325637a05d7eea02fb5ced464263993808a",
+   "sta": "30eaa6450585c43c1a72330208c16a7be28897b7ef7dd83687d6e2577862ba36"
+  },
   "rtl_files": 55,
   "rtl_sha256": "7e78e06193c3d5f81c2e158358f2cdd2bc662d103b43674fd12291577cb4b720"
  },
  "ip": "verilog-axi",
  "matches": [
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.rd_ptr_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 0, "score": 0.216, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.wr_ptr_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 1, "score": 0.216, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.rd_ptr_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 2, "score": 0.144, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.wr_ptr_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 3, "score": 0.144, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.m_axi_wvalid_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 4, "score": 0.144, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.mem_read_data_valid_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 5, "score": 0.144, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.mem_read_data_valid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 6, "score": 0.096, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.s_axi_rvalid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 7, "score": 0.096, "slack_ps": null}
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.rd_ptr_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 0, "score": 0.336258, "slack_ps": -7202.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.rd_ptr_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 1, "score": 0.25128, "slack_ps": -9144.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.mem_read_data_valid_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 2, "score": 0.224172, "slack_ps": -7202.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.mem_read_data_valid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 3, "score": 0.16752, "slack_ps": -9144.0},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.wr_ptr_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 4, "score": 0.108, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.wr_ptr_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 5, "score": 0.072, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_wr_inst.m_axi_wvalid_reg", "module": "axi_fifo_wr", "pattern": "recurrence", "rank": 6, "score": 0.072, "slack_ps": null},
+  {"count": 1, "group": "positive", "key": "recurrence:axi_fifo.axi_fifo_rd_inst.s_axi_rvalid_reg", "module": "axi_fifo_rd", "pattern": "recurrence", "rank": 7, "score": 0.048, "slack_ps": null}
  ],
  "params": {},
  "source": {
@@ -43,7 +58,13 @@
   "license": "MIT",
   "repo": "https://github.com/alexforencich/verilog-axi"
  },
- "timing": null,
+ "timing": {
+  "area_um2": 103259.0336,
+  "ff_count": 2768,
+  "paths": 200,
+  "tns_ps": -481192.0,
+  "wns_ps": -9144.0
+ },
  "tool_version": "0.0.1",
  "top": "axi_fifo",
  "variant": "composed-guards",

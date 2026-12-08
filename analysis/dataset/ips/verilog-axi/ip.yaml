@@ -16,16 +16,32 @@ tops:                             # default parameters throughout
       regs: reports/axi_dma/ref_regs.txt.gz
       area: reports/axi_dma/ref_area.txt.gz
   - top: axi_cdma
+    reports:
+      sta: reports/axi_cdma/ref_sta.txt.gz
+      regs: reports/axi_cdma/ref_regs.txt.gz
+      area: reports/axi_cdma/ref_area.txt.gz
   - top: axi_crossbar
+    reports:
+      sta: reports/axi_crossbar/ref_sta.txt.gz
+      regs: reports/axi_crossbar/ref_regs.txt.gz
+      area: reports/axi_crossbar/ref_area.txt.gz
   - top: axi_interconnect
   - top: axi_adapter
   - top: axi_fifo
+    reports:
+      sta: reports/axi_fifo/ref_sta.txt.gz
+      regs: reports/axi_fifo/ref_regs.txt.gz
+      area: reports/axi_fifo/ref_area.txt.gz
   - top: axi_register
   - top: axi_ram
   - top: axi_dp_ram
   - top: axi_vfifo_raw
   - top: axil_register
   - top: axil_reg_if
+    reports:
+      sta: reports/axil_reg_if/ref_sta.txt.gz
+      regs: reports/axil_reg_if/ref_regs.txt.gz
+      area: reports/axil_reg_if/ref_area.txt.gz
   - top: axil_cdc
   - top: axil_crossbar
   - top: axil_interconnect
@@ -61,6 +77,10 @@ tops:                             # default parameters throughout
   - top: axi_register
     name: axi_register_t2
     params: {AW_REG_TYPE: 2, W_REG_TYPE: 2, B_REG_TYPE: 2, AR_REG_TYPE: 2, R_REG_TYPE: 2}
+    reports:
+      sta: reports/axi_register_t2/ref_sta.txt.gz
+      regs: reports/axi_register_t2/ref_regs.txt.gz
+      area: reports/axi_register_t2/ref_area.txt.gz
   - top: axil_register
     name: axil_register_t0
     params: {AW_REG_TYPE: 0, W_REG_TYPE: 0, B_REG_TYPE: 0, AR_REG_TYPE: 0, R_REG_TYPE: 0}
@@ -70,9 +90,29 @@ tops:                             # default parameters throughout
   - top: axil_register
     name: axil_register_t2
     params: {AW_REG_TYPE: 2, W_REG_TYPE: 2, B_REG_TYPE: 2, AR_REG_TYPE: 2, R_REG_TYPE: 2}
+    reports:
+      sta: reports/axil_register_t2/ref_sta.txt.gz
+      regs: reports/axil_register_t2/ref_regs.txt.gz
+      area: reports/axil_register_t2/ref_area.txt.gz
   - top: axi_dma
     name: axi_dma_nolast
     params: {AXIS_LAST_ENABLE: 0}
   - top: axi_dma
     name: axi_dma_unaligned
     params: {ENABLE_UNALIGNED: 1}
+  # D3: the RAMs at ADDR_WIDTH=8 (default 16 makes 16K-word flop arrays; slang's unroll
+  # limit stops the reference synthesis)
+  - top: axi_ram
+    name: axi_ram_a8
+    params: {ADDR_WIDTH: 8}
+    reports:
+      sta: reports/axi_ram_a8/ref_sta.txt.gz
+      regs: reports/axi_ram_a8/ref_regs.txt.gz
+      area: reports/axi_ram_a8/ref_area.txt.gz
+  - top: axil_ram
+    name: axil_ram_a8
+    params: {ADDR_WIDTH: 8}
+    reports:
+      sta: reports/axil_ram_a8/ref_sta.txt.gz
+      regs: reports/axil_ram_a8/ref_regs.txt.gz
+      area: reports/axil_ram_a8/ref_area.txt.gz
