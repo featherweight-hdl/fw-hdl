@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://featherweight-hdl.github.io/schemas/analysis/kit.schema.json",
+  "title": "fw-hdl protocol kit descriptor (<kit>.kit.json)",
+  "description": "What the analysis knows about one protocol: its channels, their pin names and payload fields, and its facts. Dumped from a fw-proto core's annotations (or hand-written for the generic valid/ready kit), so that the analysis need not elaborate the core. Status: draft (owner review, K1).",
+  "type": "object",
+  "required": ["kit", "version", "roles", "pin_fmt", "channels", "facts"],
+  "additionalProperties": false,
+  "properties": {
+    "kit": {"$ref": "#/$defs/id", "description": "Protocol name, from fw_proto_bundle; the <kit> of 'by: protocol:<kit>#<fact>'"},
+    "version": {"const": 1},
+    "source": {
+      "type": "object",
+      "description": "Where the descriptor was dumped from; absent when hand-written",
+      "required": ["package", "rev"],
+      "additionalProperties": false,
+      "properties": {
+        "package": {"type": "string"},
+        "rev": {"type": "string"},
+        "files": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "inherits": {"type": "array", "items": {"$ref": "#/$defs/id"}, "description": "Kits whose facts hold on every channel of the same handshake family (e.g. 'rv')"},
+    "roles": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1, "description": "From fw_roles; the first is the role that drives 'fwd' channels"},
+    "pin_fmt": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "string", "pattern": "\\{field\\}"},
+      "description": "Pin-name templates after the instance prefix, from fw_pin_fmt. {ch} is the channel name, {field} a payload field or 'valid'/'ready'. Matched case-insensitively"
+    },
+    "channels": {"type": "array", "items": {"$ref": "#/$defs/channel"}, "minItems": 1},
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "channel": {
+      "type": "object",
+      "required": ["name", "dir", "handshake"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z0-9_]*$", "description": "Bundle member name; '' for a kit whose pins carry no channel name"},
+        "dir": {"enum": ["fwd", "rev"], "description": "fw_fwd: driven by the first role; fw_rev: by the second"},
+        "handshake": {"$ref": "#/$defs/id", "description": "Handshake family, from the member type (fw_rv_ch -> 'rv')"},
+        "fields": {
+          "oneOf": [
+            {"type": "null", "description": "Any field names (generic kits)"},
+            {"type": "array", "items": {"$ref": "#/$defs/field"}}
+          ]
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "opt": {"type": "string", "description": "From fw_opt: the parameter that removes the field when 0"},
+        "width": {"type": "string", "description": "Width expression over the kit's parameters; informational, widths come from the pins"}
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": ["id", "channels", "stmt", "binds"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "channels": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "stmt": {"type": "string", "description": "One line, from the doc comment above the annotated item"},
+        "spec": {"type": "string", "description": "Spec section, e.g. 'A3.3.1'"},
+        "kind": {"enum": ["rule", "permission"], "default": "rule", "description": "permission: the spec allows something (e.g. W before AW); it removes an ordering the analysis might assume"},
+        "binds": {"$ref": "#/$defs/id", "description": "The role the fact constrains"},
+        "carriers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "ref"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {"enum": ["checker", "rule", "structural"]},
+              "ref": {"type": "string", "description": "checker: '<file>#<fact id>'; rule: rule class name; structural: the analysis check that carries it"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

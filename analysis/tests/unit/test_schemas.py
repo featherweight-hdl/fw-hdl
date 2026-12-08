@@ -17,6 +17,7 @@ EXAMPLES = {
     "contract": "wb_dma_de.contract.yaml",
     "dataset-record": "dataset_record.json",
     "filelist-rewrite": "fw_hdl_analysis.json",
+    "kit": "axi4.kit.json",
     "report": "report.json",
     "report-records": "report_records.json",
 }
@@ -49,6 +50,8 @@ def _break(schema, inst):
         inst["boundaries"][0]["facts"][0]["by"] = "tool"  # only designers write facts
     elif schema == "filelist-rewrite":
         del inst["substitutions"][0]["generated"]
+    elif schema == "kit":
+        inst["channels"][0]["dir"] = "both"
     elif schema == "report":
         inst["findings"][0]["id"] = "finding zero"
     elif schema == "dataset-record":

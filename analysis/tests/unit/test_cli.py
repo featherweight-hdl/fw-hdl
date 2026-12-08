@@ -8,7 +8,7 @@ def test_help_runs(capsys):
 
 def test_schemas_lists_all(capsys):
     assert main(["schemas"]) == 0
-    assert len(capsys.readouterr().out.split()) == 6   # four interfaces, report, dataset-record
+    assert len(capsys.readouterr().out.split()) == 7   # four interfaces, report, dataset-record, kit
 
 
 def test_patterns_cli(tmp_path):
