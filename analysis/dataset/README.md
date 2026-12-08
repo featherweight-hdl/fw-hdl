@@ -13,8 +13,8 @@ ips/<ip>/reports/                      timing reports when nowhere else holds th
 summary.md                             all IPs (generated)
 ```
 
-Current IPs: `wb_dma` (acceptance design, with timing), `wb_conmax`, `verilog-axi` (15 tops,
-`axi_dma` with timing).
+Current IPs: `wb_dma` (acceptance design, with timing), `wb_conmax`, `verilog-axi` (45 records:
+all 35 tops, with register slices and the DMA also at chosen parameters; 9 with timing).
 
 ## Adding or refreshing an IP
 
