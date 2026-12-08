@@ -10,6 +10,11 @@ ports, registers and child instances), back to `A`. The instance is a register f
 e.g. `case (adr)`) that reads >= `MIN_READ` other signals into an output
 of >= 8 bits.
 
+A kit payload pin of a spec bus (AXI4, AXI4-Lite, AXI4-Stream) is an address only if it is
+the channel's `addr` field: registers loaded under a decode of a response, id or last field
+(`save_axi_rdata_reg` under `m_axi_rresp`) are a datapath, not a register file (plan K6 item 3).
+Generic valid/ready payloads carry no field names and stay candidates.
+
 Params: `address`, `data` (port ids), `registers` (decoded register ids), `count`,
 `read_mux` (block ids). Confidence 0.6, +0.2 with a read mux, +0.1 if `count` >= 8.
 """
@@ -84,6 +89,17 @@ def _fold(t, exprs: dict, active: set):
     return True if True in vals else (False if all(v is False for v in vals) else None)
 
 
+def _not_addr_pins(ports) -> set[str]:
+    """Spec-bus kit payload pins at `ports` whose field is not `addr` (plan K6 item 3)."""
+    from ..kits import match_kits
+
+    out: set[str] = set()
+    for c, _kit, info in match_kits(ports):
+        if "bus" in info:
+            out |= {p for p in c.payload if p[len(c.prefix):] != "addr"}
+    return out
+
+
 def _width(accs) -> int:
     best = 0
     for a in accs:
@@ -104,6 +120,8 @@ def match(design) -> list[Match]:
         # an address is compared as a value: never read one bit at a time (`ld[0]`)
         addr_ports -= {a.signal for b in design.blocks_of(path) for a in b.reads
                        if a.lo is not None and a.hi is not None and a.hi - a.lo + 1 < MIN_ADDR}
+        if addr_ports:
+            addr_ports -= _not_addr_pins(inst.ports)
         if not addr_ports or not data_ports:
             continue
         widths = {p.name: p.width for p in inst.ports}

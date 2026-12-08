@@ -10,9 +10,6 @@
    "unattributed_hot_path": 1
   },
   "matches": {
-   "poor_fit": {
-    "mmio_regfile": 1
-   },
    "positive": {
     "fifo": 1,
     "recurrence": 51,
@@ -153,8 +150,7 @@
   {"count": 1, "group": "positive", "key": "recurrence:axi_cdma.status_fifo_tag", "module": "axi_cdma", "pattern": "recurrence", "rank": 53, "score": 0.12015, "slack_ps": 7663.0},
   {"count": 1, "group": "positive", "key": "recurrence:axi_cdma.tag_reg", "module": "axi_cdma", "pattern": "recurrence", "rank": 54, "score": 0.12015, "slack_ps": 7663.0},
   {"count": 1, "group": "positive", "key": "wide_mux:axi_cdma.axi_cmd_addr_reg", "module": "axi_cdma", "pattern": "wide_mux", "rank": 55, "score": 0.12015, "slack_ps": 7663.0},
-  {"count": 1, "group": "positive", "key": "width_conv:axi_cdma", "module": "axi_cdma", "pattern": "width_conv", "rank": 56, "score": 0.1, "slack_ps": null},
-  {"count": 11, "group": "poor_fit", "key": "mmio_regfile:axi_cdma.active_count_av_reg", "module": "axi_cdma", "pattern": "mmio_regfile", "rank": 57, "score": 0.024003, "slack_ps": -3004.0}
+  {"count": 1, "group": "positive", "key": "width_conv:axi_cdma", "module": "axi_cdma", "pattern": "width_conv", "rank": 56, "score": 0.1, "slack_ps": null}
  ],
  "params": {},
  "source": {

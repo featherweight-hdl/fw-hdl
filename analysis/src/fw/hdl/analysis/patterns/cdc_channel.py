@@ -21,10 +21,18 @@ def match(design) -> list[Match]:
     from .fixed_delay import chains
     from .handshake_register import _kit_channels
 
+    def owner(sig: str) -> str:
+        # the instance holding `sig`: its longest instance-path prefix (a register in a
+        # generate block, `axi_vfifo.axi_ch[0].x_reg`, has dots of its own)
+        path = sig.rpartition(".")[0]
+        while path and path not in design.instances:
+            path = path.rpartition(".")[0]
+        return path
+
     per: dict[str, list[dict]] = {}
     for c in chains(design):
         if c["cdc"]:
-            per.setdefault(c["stages"][0].rpartition(".")[0], []).append(c)
+            per.setdefault(owner(c["stages"][0]), []).append(c)
     out = []
     for path in sorted(per):
         ch = sorted({lbl for lbl, _p in _kit_channels(design, path).values()})

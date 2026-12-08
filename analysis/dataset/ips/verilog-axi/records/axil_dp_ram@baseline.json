@@ -8,9 +8,6 @@
    "negative": {
     "multi_writer": 1
    },
-   "poor_fit": {
-    "mmio_regfile": 1
-   },
    "positive": {
     "recurrence": 13,
     "shared_state": 1
@@ -48,8 +45,7 @@
   {"count": 1, "group": "positive", "key": "recurrence:axil_dp_ram.s_axil_b_rvalid_reg", "module": "axil_dp_ram", "pattern": "recurrence", "rank": 11, "score": 0.12, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axil_dp_ram.s_axil_b_wready_reg", "module": "axil_dp_ram", "pattern": "recurrence", "rank": 12, "score": 0.12, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "shared_state:axil_dp_ram.i", "module": "axil_dp_ram", "pattern": "shared_state", "rank": 13, "score": 0.1, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "mmio_regfile:axil_dp_ram.mem", "module": "axil_dp_ram", "pattern": "mmio_regfile", "rank": 14, "score": 0.016, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axil_dp_ram.mem", "module": "axil_dp_ram", "pattern": "multi_writer", "rank": 15, "score": 0.0, "slack_ps": null}
+  {"count": 1, "group": "negative", "key": "multi_writer:axil_dp_ram.mem", "module": "axil_dp_ram", "pattern": "multi_writer", "rank": 14, "score": 0.0, "slack_ps": null}
  ],
  "params": {},
  "source": {

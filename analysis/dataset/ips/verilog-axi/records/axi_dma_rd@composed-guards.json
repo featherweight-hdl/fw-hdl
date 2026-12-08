@@ -5,9 +5,6 @@
  "counts": {
   "findings": {},
   "matches": {
-   "poor_fit": {
-    "mmio_regfile": 1
-   },
    "positive": {
     "fifo": 1,
     "recurrence": 38,
@@ -76,8 +73,7 @@
   {"count": 1, "group": "positive", "key": "recurrence:axi_dma_rd.tag_reg", "module": "axi_dma_rd", "pattern": "recurrence", "rank": 40, "score": 0.12, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "wide_mux:axi_dma_rd.addr_reg", "module": "axi_dma_rd", "pattern": "wide_mux", "rank": 41, "score": 0.12, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "wide_mux:axi_dma_rd.m_axis_read_data_tdata_reg", "module": "axi_dma_rd", "pattern": "wide_mux", "rank": 42, "score": 0.12, "slack_ps": null},
-  {"count": 1, "group": "positive", "key": "width_conv:axi_dma_rd", "module": "axi_dma_rd", "pattern": "width_conv", "rank": 43, "score": 0.1, "slack_ps": null},
-  {"count": 20, "group": "poor_fit", "key": "mmio_regfile:axi_dma_rd.addr_reg", "module": "axi_dma_rd", "pattern": "mmio_regfile", "rank": 44, "score": 0.018, "slack_ps": null}
+  {"count": 1, "group": "positive", "key": "width_conv:axi_dma_rd", "module": "axi_dma_rd", "pattern": "width_conv", "rank": 43, "score": 0.1, "slack_ps": null}
  ],
  "params": {},
  "source": {

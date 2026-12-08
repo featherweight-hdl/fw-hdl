@@ -8,9 +8,6 @@
    "negative": {
     "multi_writer": 1
    },
-   "poor_fit": {
-    "mmio_regfile": 1
-   },
    "positive": {
     "recurrence": 6
    }
@@ -39,8 +36,7 @@
   {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_bvalid_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 3, "score": 0.12, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_rvalid_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 4, "score": 0.12, "slack_ps": null},
   {"count": 1, "group": "positive", "key": "recurrence:axil_ram.s_axil_wready_reg", "module": "axil_ram", "pattern": "recurrence", "rank": 5, "score": 0.12, "slack_ps": null},
-  {"count": 1, "group": "poor_fit", "key": "mmio_regfile:axil_ram.mem", "module": "axil_ram", "pattern": "mmio_regfile", "rank": 6, "score": 0.016, "slack_ps": null},
-  {"count": 1, "group": "negative", "key": "multi_writer:axil_ram.mem", "module": "axil_ram", "pattern": "multi_writer", "rank": 7, "score": 0.0, "slack_ps": null}
+  {"count": 1, "group": "negative", "key": "multi_writer:axil_ram.mem", "module": "axil_ram", "pattern": "multi_writer", "rank": 6, "score": 0.0, "slack_ps": null}
  ],
  "params": {},
  "source": {

@@ -271,6 +271,17 @@ def test_axil_cdc_is_cdc_channel_not_fixed_delay():
     assert rd["N"] == 2
 
 
+def test_axi_vfifo_generate_block_synchronizers():
+    """Synchronizer stages inside a generate block (`axi_ch[0].`) belong to the enclosing
+    instance: one cdc_channel for axi_vfifo, no crash."""
+    d = _vaxi("axi_vfifo", "axi_vfifo_raw.v", "axi_vfifo_raw_rd.v", "axi_vfifo_raw_wr.v",
+              "axi_vfifo_enc.v", "axi_vfifo_dec.v")
+    ms = match_all(d, {"cdc_channel"})
+    assert [m.instances for m in ms] == [["axi_vfifo"]]
+    assert sorted(s["head"] for s in ms[0].params["synchronizers"]) == \
+        ["axi_vfifo.cfg_enable_reg", "axi_vfifo.sts_sync_flag_reg"]
+
+
 SYNC_V = """
 module sync_chain(input wire a_clk, input wire b_clk, input wire x, output reg y);
   reg f = 0, s1 = 0, s2 = 0, d1 = 0, d2 = 0;
@@ -289,6 +300,57 @@ def test_cross_clock_chain_is_no_fixed_delay(tmp_path):
     ms = match_all(d, {"fixed_delay", "cdc_channel"})
     assert [(m.pattern, m.params["stages"][-1].rpartition(".")[2]) for m in ms] == \
         [("fixed_delay", "d2")]
+
+
+RESP_V = """
+module rf_mgr(input clk,
+    output [3:0] m_axil_araddr, output [2:0] m_axil_arprot, output m_axil_arvalid,
+    input m_axil_arready, input [31:0] m_axil_rdata, input [1:0] m_axil_rresp,
+    input m_axil_rvalid, output m_axil_rready);
+  reg [31:0] r0, r1, r2, r3;
+  assign {m_axil_araddr, m_axil_arprot, m_axil_arvalid, m_axil_rready} = 9'h1;
+  always @(posedge clk) if (m_axil_rvalid && m_axil_rresp == 2'd0) r0 <= m_axil_rdata;
+  always @(posedge clk) if (m_axil_rvalid && m_axil_rresp == 2'd1) r1 <= m_axil_rdata;
+  always @(posedge clk) if (m_axil_rvalid && m_axil_rresp == 2'd2) r2 <= m_axil_rdata;
+  always @(posedge clk) if (m_axil_rvalid && m_axil_rresp == 2'd3) r3 <= m_axil_rdata;
+endmodule
+
+module rf_sub(input clk,
+    input [3:0] s_axil_awaddr, input [2:0] s_axil_awprot, input s_axil_awvalid,
+    output s_axil_awready, input [31:0] s_axil_wdata, input [3:0] s_axil_wstrb,
+    input s_axil_wvalid, output s_axil_wready, output [1:0] s_axil_bresp,
+    output s_axil_bvalid, input s_axil_bready);
+  reg [31:0] c0, c1, c2, c3;
+  assign {s_axil_awready, s_axil_wready, s_axil_bresp, s_axil_bvalid} = 5'h1f;
+  always @(posedge clk) if (s_axil_wvalid && s_axil_awaddr == 4'd0) c0 <= s_axil_wdata;
+  always @(posedge clk) if (s_axil_wvalid && s_axil_awaddr == 4'd4) c1 <= s_axil_wdata;
+  always @(posedge clk) if (s_axil_wvalid && s_axil_awaddr == 4'd8) c2 <= s_axil_wdata;
+  always @(posedge clk) if (s_axil_wvalid && s_axil_awaddr == 4'd12) c3 <= s_axil_wdata;
+endmodule
+"""
+
+
+def test_mmio_regfile_needs_kit_address_field(tmp_path, monkeypatch):
+    """Registers decoded from an AXI response field are no register file; those decoded
+    from an address field still are (K6 item 3)."""
+    from fw.hdl.analysis.patterns import mmio_regfile
+
+    f = tmp_path / "rf_resp.v"
+    f.write_text(RESP_V)
+
+    def addrs(top):
+        d = build_design(load([f], top=top))
+        return [(m.params["address"], m.params["count"]) for m in match_all(d, {"mmio_regfile"})]
+    assert addrs("rf_sub") == [("rf_sub.s_axil_awaddr", 4)]
+    assert addrs("rf_mgr") == []
+    monkeypatch.setattr(mmio_regfile, "_not_addr_pins", lambda ports: set())
+    assert addrs("rf_mgr") == [("rf_mgr.m_axil_rresp", 4)]
+
+
+def test_axi_dma_rresp_decode_is_no_regfile():
+    """`save_axi_rdata_reg` and the output FIFO, loaded under `m_axi_rresp`: no mmio_regfile."""
+    for top, f in (("axi_dma_rd", "axi_dma_rd.v"), ("axi_cdma", "axi_cdma.v")):
+        assert match_all(_vaxi(top, f), {"mmio_regfile"}) == []
 
 
 def test_axi_register_contract_kit_facts(tmp_path):

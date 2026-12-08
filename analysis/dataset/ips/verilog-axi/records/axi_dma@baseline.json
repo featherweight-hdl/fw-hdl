@@ -11,7 +11,7 @@
   },
   "matches": {
    "poor_fit": {
-    "mmio_regfile": 2
+    "mmio_regfile": 1
    },
    "positive": {
     "fifo": 2,
@@ -224,8 +224,7 @@
   {"count": 1, "group": "positive", "key": "recurrence:axi_dma.axi_dma_rd_inst.tag_reg", "module": "axi_dma_rd", "pattern": "recurrence", "rank": 90, "score": 0.048072, "slack_ps": 7672.0},
   {"count": 1, "group": "positive", "key": "wide_mux:axi_dma.axi_dma_rd_inst.addr_reg", "module": "axi_dma_rd", "pattern": "wide_mux", "rank": 91, "score": 0.048072, "slack_ps": 7672.0},
   {"count": 1, "group": "positive", "key": "width_conv:axi_dma.axi_dma_rd_inst", "module": "axi_dma_rd", "pattern": "width_conv", "rank": 92, "score": 0.04, "slack_ps": null},
-  {"count": 8, "group": "poor_fit", "key": "mmio_regfile:axi_dma.axi_dma_rd_inst.out_fifo_tdata", "module": "axi_dma_rd", "pattern": "mmio_regfile", "rank": 93, "score": 0.0072, "slack_ps": null},
-  {"count": 17, "group": "poor_fit", "key": "mmio_regfile:axi_dma.axi_dma_wr_inst.active_count_av_reg", "module": "axi_dma_wr", "pattern": "mmio_regfile", "rank": 94, "score": 0.0056, "slack_ps": null}
+  {"count": 17, "group": "poor_fit", "key": "mmio_regfile:axi_dma.axi_dma_wr_inst.active_count_av_reg", "module": "axi_dma_wr", "pattern": "mmio_regfile", "rank": 93, "score": 0.0056, "slack_ps": null}
  ],
  "params": {},
  "source": {
