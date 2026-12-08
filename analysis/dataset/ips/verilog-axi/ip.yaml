@@ -1,10 +1,11 @@
-# Alex Forencich's verilog-axi (docs/analysis/verilog-axi.md). Not fetched by ivpm here:
-# pass --src <checkout>. Further work on it is in the fw-verilog-axi packet.
+# Alex Forencich's verilog-axi (docs/analysis/verilog-axi.md). Not fetched by fw-hdl's own
+# ivpm.yaml: pass --src <checkout> where it is not at $IVPM_PACKAGES/verilog-axi.
 ip: verilog-axi
 source:
   repo: https://github.com/alexforencich/verilog-axi
   commit: 516bd5dadc3365b7f9e225d2af8fe0b8d804fe53
   license: MIT
+  package: verilog-axi            # $IVPM_PACKAGES/verilog-axi (fw-verilog-axi packet)
 rtl:
   dir: rtl
   files: ["*.v"]
