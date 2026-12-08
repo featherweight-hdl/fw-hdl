@@ -255,6 +255,42 @@ def test_axi_dma_fifos_fold_per_channel():
     assert wr["kit"] == "axi4:m_axi.w" and wr["fields"] == 3
 
 
+def test_axil_cdc_is_cdc_channel_not_fixed_delay():
+    """Flag synchronizers of a CDC'd AXI-Lite channel: no fixed_delay negative; one
+    cdc_channel per instance, labelled with its kit channels (K6 item 2)."""
+    d = _vaxi("axil_cdc", "axil_cdc_wr.v", "axil_cdc_rd.v")
+    ms = match_all(d, {"fixed_delay", "cdc_channel"})
+    assert not [m for m in ms if m.pattern == "fixed_delay"]
+    by = {m.instances[0].rpartition(".")[2]: m.params for m in ms}
+    assert sorted(by) == ["axil_cdc_rd_inst", "axil_cdc_wr_inst"]
+    rd = by["axil_cdc_rd_inst"]
+    assert rd["channels"] == ["axi4l:m_axil.ar", "axi4l:m_axil.r",
+                              "axi4l:s_axil.ar", "axi4l:s_axil.r"]
+    assert sorted(s["head"].rpartition(".")[2] for s in rd["synchronizers"]) == \
+        ["m_flag_reg", "s_flag_reg"]
+    assert rd["N"] == 2
+
+
+SYNC_V = """
+module sync_chain(input wire a_clk, input wire b_clk, input wire x, output reg y);
+  reg f = 0, s1 = 0, s2 = 0, d1 = 0, d2 = 0;
+  always @(posedge a_clk) begin f <= x; d1 <= f; d2 <= d1; end
+  always @(posedge b_clk) begin s1 <= f; s2 <= s1; y <= s2 ^ d2; end
+endmodule
+"""
+
+
+def test_cross_clock_chain_is_no_fixed_delay(tmp_path):
+    """Without a kit a synchronizer is neither fixed_delay nor cdc_channel; a same-clock
+    copy chain stays fixed_delay."""
+    f = tmp_path / "sync_chain.v"
+    f.write_text(SYNC_V)
+    d = build_design(load([f], top="sync_chain"))
+    ms = match_all(d, {"fixed_delay", "cdc_channel"})
+    assert [(m.pattern, m.params["stages"][-1].rpartition(".")[2]) for m in ms] == \
+        [("fixed_delay", "d2")]
+
+
 def test_axi_register_contract_kit_facts(tmp_path):
     """Kit port channels go in the top's draft contract with their kit facts."""
     import json

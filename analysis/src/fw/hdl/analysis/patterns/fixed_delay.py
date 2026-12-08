@@ -12,6 +12,9 @@ after the head changed.
   pipeline's valid gates each stage's data, so its stages have other readers.
 - The last stage has a consumer (some register's next state reads it).
 - A head that is a top-level input is skipped: a 2-flop synchronizer, not a delay.
+- So is a head register clocked from another clock than the chain (`crosses_clock`): a
+  synchronizer of a clock-domain crossing. Where that instance carries kit channels, the
+  `cdc_channel` pattern reports it instead (plan K6 item 2).
 - A chain made only of `valid_pipeline` data-lane registers is skipped (ungated data
   with a valid copied alongside).
 
@@ -28,8 +31,9 @@ NAME = "fixed_delay"
 MIN_STAGES = 2
 
 
-def seq_fanin(design):
-    """(nxt, leaves, clk_rst): register -> nodes its seq block reads; comb-leaf function."""
+def seq_fanin(design, clocks: dict | None = None):
+    """(nxt, leaves, clk_rst): register -> nodes its seq block reads; comb-leaf function.
+    When given, `clocks` is filled: register -> its block's clock node."""
     drivers, storage = _graph(design)
     nxt: dict[str, set] = {}
     clk_rst: set[str] = set()
@@ -41,6 +45,8 @@ def seq_fanin(design):
             clk_rst.update(f"{path}.{s}" for s in cr if s)
             srcs = {f"{path}.{a.signal}" for a in b.reads if a.signal not in cr}
             for r in b.reg_writes:
+                if clocks is not None and b.clock:
+                    clocks[f"{path}.{r}"] = f"{path}.{b.clock}"
                 own = b.reg_reads.get(r)          # per register when recorded
                 rs = srcs if own is None else {f"{path}.{x}" for x in own if x not in cr}
                 nxt.setdefault(f"{path}.{r}", set()).update(rs)
@@ -66,12 +72,23 @@ def seq_fanin(design):
     return nxt, leaves, clk_rst
 
 
-def match(design) -> list[Match]:
+def crosses_clock(clocks: dict, leaves, head: str, chain: list[str]) -> bool:
+    """True if register `head` and the chain's stages are clocked from different clocks
+    (each clock traced to its comb leaves, so a port-connected clock is one clock)."""
+    if head not in clocks or chain[0] not in clocks:
+        return False
+    return leaves(clocks[head]) != leaves(clocks[chain[0]])
+
+
+def chains(design) -> list[dict]:
+    """Every valid-less register chain: {head, stages, users, cdc}; `cdc` when the head
+    is a register on another clock (a synchronizer)."""
     if not design.top:
         return []
     top = design.top[0]
     top_in = {f"{top}.{p.name}" for p in design.instances[top].ports if p.dir == "in"}
-    nxt, leaves, _cr = seq_fanin(design)
+    clocks: dict[str, str] = {}
+    nxt, leaves, _cr = seq_fanin(design, clocks)
     users: dict[str, set] = {}               # node -> registers whose next state reads it
     pred: dict[str, str] = {}                # stage -> the node it copies
     for r, srcs in nxt.items():
@@ -101,6 +118,17 @@ def match(design) -> list[Match]:
         if len(chain) < MIN_STAGES or head in top_in or not users.get(tail) \
                 or set(chain) <= in_vpipe:
             continue                         # (a valid travels with it: valid_pipeline)
+        out.append({"head": head, "stages": chain, "users": sorted(users[tail]),
+                    "cdc": crosses_clock(clocks, leaves, head, chain)})
+    return out
+
+
+def match(design) -> list[Match]:
+    out = []
+    for c in chains(design):
+        if c["cdc"]:
+            continue                         # a synchronizer (cdc_channel)
+        head, chain = c["head"], c["stages"]
         out.append(Match(
             pattern=NAME, instances=sorted({s.rpartition(".")[0] for s in chain}),
             signals=[head] + chain,
@@ -108,5 +136,5 @@ def match(design) -> list[Match]:
             confidence=0.5,
             evidence=[{"kind": "structural",
                        "ref": f"{head} copied through {len(chain)} registers, no taps, "
-                              f"sampled by {', '.join(sorted(users[tail])[:3])}"}]))
+                              f"sampled by {', '.join(c['users'][:3])}"}]))
     return out

@@ -24,7 +24,7 @@ from ..patterns import Match
 GROUPS = {
     "positive": ("recurrence", "held_read", "arbiter", "wide_mux", "fifo", "skid_buffer",
                  "handshake_register", "valid_pipeline", "credit_counter", "replicated_logic",
-                 "shared_state", "width_conv", "cross_boundary_waste"),
+                 "shared_state", "width_conv", "cross_boundary_waste", "cdc_channel"),
     "poor_fit": ("mmio_regfile", "glue", "pin_interface"),
     "negative": ("cycle_counted", "fixed_delay", "multi_writer"),
 }

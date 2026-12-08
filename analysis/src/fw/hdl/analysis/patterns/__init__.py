@@ -33,7 +33,7 @@ def name_hint(sig: str, words) -> bool:
 
 
 def _registry():
-    from . import (arbiter, credit_counter, cross_boundary_waste, cycle_counted, fifo,
+    from . import (arbiter, cdc_channel, credit_counter, cross_boundary_waste, cycle_counted, fifo,
                    fixed_delay, glue,
                    handshake_register, held_read, mmio_regfile, multi_writer, pin_interface,
                    recurrence, replicated_logic, shared_state, skid_buffer, valid_pipeline,
@@ -41,7 +41,7 @@ def _registry():
     return {m.NAME: m for m in (recurrence, held_read, arbiter, wide_mux, fifo, skid_buffer,
                                 handshake_register, valid_pipeline, credit_counter,
                                 replicated_logic, shared_state, width_conv,
-                                cross_boundary_waste,
+                                cross_boundary_waste, cdc_channel,
                                 mmio_regfile, glue, cycle_counted,
                                 pin_interface, fixed_delay, multi_writer)}
 
