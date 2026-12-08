@@ -238,6 +238,23 @@ def test_axi_register_stages_fold_per_channel():
     assert aw["kit_out"] == "axi4:m_axi.aw" and aw["fields"] == 9
 
 
+def test_axi_dma_fifos_fold_per_channel():
+    """One FIFO match per kit channel, not one per field memory (K6 item 1)."""
+    import json
+
+    from fw.hdl.analysis.emit.report import build_report, dumps
+
+    d = _vaxi("axi_dma", "axi_dma_rd.v", "axi_dma_wr.v")
+    rep = json.loads(dumps(build_report(d)))
+    ms = [m["match"] for m in rep["matches"] if m["match"]["pattern"] == "fifo"]
+    by = {m["params"]["memory"].rpartition(".")[2]: m["params"] for m in ms}
+    assert sorted(by) == ["out_fifo_tdata", "out_fifo_wdata"]
+    rd, wr = by["out_fifo_tdata"], by["out_fifo_wdata"]
+    assert rd["kit"] == "axi4s:m_axis_read_data.t" and rd["fields"] == 6
+    assert len(rd["memories"]) == 6 and rd["depth"] == 32
+    assert wr["kit"] == "axi4:m_axi.w" and wr["fields"] == 3
+
+
 def test_axi_register_contract_kit_facts(tmp_path):
     """Kit port channels go in the top's draft contract with their kit facts."""
     import json
