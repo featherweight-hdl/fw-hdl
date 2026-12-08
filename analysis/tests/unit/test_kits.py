@@ -30,10 +30,11 @@ def test_match_ports_partial():
              ("st_valid", "output"), ("st_tag", "output"),         # no ready
              ("x_ready", "input")]                                 # no valid
     chans, partial = match_ports(ports, load_kit("rv"))
-    assert [(c.name, c.role, c.payload) for c in chans] == [("a", "sink", ["a_data"])]
+    assert [(c.name, c.role, c.ready, c.variant, c.payload) for c in chans] == [
+        ("a", "sink", "a_ready", "rv", ["a_data"]),
+        ("st", "source", None, "valid_only", ["st_tag"])]
     reasons = {m.prefix: (m.reason, m.pins) for m in partial}
     assert reasons == {"a": ("valid and ready both output", ["avalid", "aready"]),
-                       "st_": ("valid without ready", ["st_valid", "st_tag"]),
                        "x_": ("ready without valid", ["x_ready"])}
 
 
@@ -44,7 +45,10 @@ def _flat():
 def test_flat_module_port_channels():
     d = _flat()
     kb = {b.id: b for b in kit_boundaries(d)}
-    assert set(kb) == {".:s_desc", ".:m_data_t"}
+    assert set(kb) == {".:s_desc", ".:m_data_t", ".:m_status"}
+    st = kb[".:m_status"]          # valid without ready: the receiver is always ready
+    assert st.kit["variant"] == "valid_only" and st.kit["role"] == "source"
+    assert st.handshake["ready"] is None and st.handshake["ready_ports"] == []
     s = kb[".:s_desc"]
     assert s.kit["role"] == "sink" and s.kit["dir"] == "in"
     assert s.handshake["data"] == ["s_desc_addr", "s_desc_len"]

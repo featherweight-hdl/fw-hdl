@@ -49,16 +49,20 @@ class KitChannel:
     kit: str
     prefix: str           # the pin-name prefix, e.g. 's_axis_desc_'
     valid: str
-    ready: str
+    ready: str | None     # None: valid-only variant, the receiver is always ready
     payload: list[str] = field(default_factory=list)
     role: str = ""        # the module's kit role: kit roles[0] if it drives valid
+
+    @property
+    def variant(self) -> str:
+        return "rv" if self.ready else "valid_only"
 
     @property
     def name(self) -> str:
         return self.prefix.rstrip("_")
 
     def pins(self) -> list[str]:
-        return [self.valid, self.ready, *self.payload]
+        return [self.valid, *([self.ready] if self.ready else []), *self.payload]
 
 
 @dataclass
@@ -99,8 +103,9 @@ def match_ports(ports: Iterable[Any], kit: dict[str, Any]) -> tuple[list[KitChan
 
     A channel is a valid pin and a ready pin with the same prefix and opposite
     directions; its payload is every other port that starts with the prefix and
-    is not claimed by a longer prefix. A valid without a ready (or the reverse),
-    or a pair in the same direction, is a partial match.
+    is not claimed by a longer prefix. A valid without a ready is a channel of the
+    valid-only variant (`ready` None: the receiver is always ready). A ready
+    without a valid, or a pair in the same direction, is a partial match.
     """
     plist = [_port(p) for p in ports]
     dirs = {n: d for n, d in plist}
@@ -123,7 +128,11 @@ def match_ports(ports: Iterable[Any], kit: dict[str, Any]) -> tuple[list[KitChan
     for pfx, v in sorted(valids.items()):
         r = readys.get(pfx)
         if r is None:
-            partial.append(PartialMatch(kit["kit"], pfx, [v], "valid without ready"))
+            if dirs[v] in ("input", "output"):
+                role = roles[0] if dirs[v] == "output" else roles[1 % len(roles)]
+                channels.append(KitChannel(kit["kit"], pfx, v, None, role=role))
+            else:
+                partial.append(PartialMatch(kit["kit"], pfx, [v], f"valid without ready, {dirs[v]}"))
             continue
         dv, dr = dirs[v], dirs[r]
         if dv == dr or "inout" in (dv, dr):
@@ -136,7 +145,7 @@ def match_ports(ports: Iterable[Any], kit: dict[str, Any]) -> tuple[list[KitChan
             partial.append(PartialMatch(kit["kit"], pfx, [r], "ready without valid"))
 
     # payload: longest matching prefix wins; channel and partial prefixes both claim
-    hs_pins = {p for c in channels for p in (c.valid, c.ready)} | {p for m in partial for p in m.pins}
+    hs_pins = {p for c in channels for p in (c.valid, c.ready) if p} | {p for m in partial for p in m.pins}
     claim = sorted([(c.prefix, c) for c in channels] + [(m.prefix, m) for m in partial],
                    key=lambda t: -len(t[0]))
     for name, _ in plist:

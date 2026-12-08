@@ -248,12 +248,13 @@ def kit_boundaries(design, kits=("rv",)) -> list[Boundary]:
                     id=f"{_rel(design, top)}:{c.name}", producer=top, consumer=top,
                     ports=[[x, x] for x in c.pins()], width=sum(widths[x] for x in fpins),
                     handshake={"side": "port", "instance": _rel(design, top),
-                               "valid": c.valid, "ready": c.ready, "ready_ports": [c.ready],
+                               "valid": c.valid, "ready": c.ready, "ready_ports": [c.ready] if c.ready else [],
                                "data": sorted(c.payload), "data_held_under_stall": None,
                                "valid_depends_on_ready_comb": None,
                                "ready_depends_on_valid_comb": None},
                     kind="channel",
                     kit={"kit": kit["kit"], "channel": c.name, "role": c.role, "dir": dirs[c.valid],
+                     "variant": c.variant,
                          "facts": [{"id": f["id"], "stmt": f["stmt"], "by": f"protocol:{kit['kit']}"}
                                    for f in kit["facts"]]}))
     return sorted(out, key=lambda b: b.id)
