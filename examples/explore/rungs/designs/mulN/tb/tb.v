@@ -2,7 +2,7 @@
 // pipeline registers: sampled 1 ns after each edge, the product of the vector
 // applied 1 + STAGES edges earlier is visible). Corner cases plus 20000
 // random. Compile with -DDUT=<module>; variant copies define P_WIDTH,
-// P_STAGES (and P_ARCH). Prints PASS or FAIL.
+// P_STAGES (and P_PPG, P_RED, P_FINAL; unused here). Prints PASS or FAIL.
 `ifndef DUT
 `define DUT mulN
 `endif

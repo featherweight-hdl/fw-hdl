@@ -16,6 +16,9 @@ import collections, glob, json, re, sys
 sys.path.insert(0, 'explore/results/phase1')
 
 
+BASE = {'mulN2b': 'mulN'}   # sweep-file tag -> design name
+
+
 def objectives():
     bw = lambda lo: (lambda c, P: c['bits_per_cycle'] * 1000 / P >= lo)   # bits/ns
     lat = lambda hi: (lambda c, P: c['latency_cycles'] * P <= hi)          # ps
@@ -40,7 +43,7 @@ def main(argv):
         if not m:
             continue
         d = json.load(open(f))
-        files[f] = {'flow_note': 'post-fix' if m[1] in ('addN', 'mulN') else 'pre-fix (ABC -D not applied)'}
+        files[f] = {'flow_note': 'post-fix' if m[1] in ('addN', 'mulN', 'mulN2b') else 'pre-fix (ABC -D not applied)'}
         by = collections.defaultdict(list)
         for p in d['points']:
             g = p['group']
@@ -60,8 +63,9 @@ def main(argv):
 
     O = objectives()
     cases = []
-    for (des, pdk, g), byP in sorted(S.items()):
+    for (tag, pdk, g), byP in sorted(S.items()):
         grp = json.loads(g)
+        des = BASE.get(tag, tag)   # mulN2b sweeps: 144-config mulN (2b.3), design mulN
         for P, (f, d, pts) in sorted(byP.items()):
             skipped = [s['name'] for s in d.get('skipped', [])]
             for on, ob in [('area', None)] + O.get((des, pdk), []):
@@ -91,20 +95,20 @@ def main(argv):
                         a0, best, hits = None, None, []
                     params = sorted({k for p in pts for k in p['choices'] if k not in grp})
                     cases.append({
-                        'id': f'{des}/{pdk}/{",".join(f"{k}={v}" for k, v in grp.items()) or "-"}/{P}/{on}/{F}',
-                        'design': des, 'pdk': pdk, 'group': grp, 'period_ps': P,
+                        'id': f'{tag}/{pdk}/{",".join(f"{k}={v}" for k, v in grp.items()) or "-"}/{P}/{on}/{F}',
+                        'design': des, 'space_tag': tag, 'pdk': pdk, 'group': grp, 'period_ps': P,
                         'objective': on, 'F': F, 'band_pct': band, 'sweep': f,
                         'flow': files[f]['flow_note'], 'params': params,
                         'space': len(var), 'evaluated': len(pts), 'best': best, 'best_area': a0, 'hits': hits,
                         'variants': var})
     json.dump({'source': 'explore/results/phase2/ground_truth.py', 'cases': cases},
               open(out, 'w'), indent=1, sort_keys=True)
-    cnt = collections.Counter((c['design'], c['pdk'], c['objective'], c['F']) for c in cases)
+    cnt = collections.Counter((c['space_tag'], c['pdk'], c['objective'], c['F']) for c in cases)
     print(f'{len(cases)} cases -> {out}')
     print('| design | node | objective | F | cases | with a feasible pick | median hits | space |')
     print('|---|---|---|---|---|---|---|---|')
     for k in sorted(cnt):
-        cs = [c for c in cases if (c['design'], c['pdk'], c['objective'], c['F']) == k]
+        cs = [c for c in cases if (c['space_tag'], c['pdk'], c['objective'], c['F']) == k]
         h = sorted(len(c['hits']) for c in cs if c['best'])
         print(f'| {k[0]} | {k[1]} | {k[2]} | {k[3]} | {cnt[k]} | {len(h)} | {h[len(h)//2] if h else "-"} | {min(c['space'] for c in cs)}-{max(c['space'] for c in cs)} |')
 

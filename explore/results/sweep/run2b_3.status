@@ -1,0 +1,23 @@
+start sky130hd 1600 14:16
+mulN sky130hd 1600 exit 0 14:41
+start sky130hd 2500 14:41
+mulN sky130hd 2500 exit 0 15:06
+start sky130hd 4000 15:06
+mulN sky130hd 4000 exit 0 15:31
+start sky130hd 6300 15:31
+start sky130hd 6300 15:47
+mulN sky130hd 6300 exit 0 15:58
+start sky130hd 10000 15:58
+mulN sky130hd 10000 exit 0 16:23
+start asap7 200 16:23
+mulN asap7 200 exit 0 16:57
+start asap7 315 16:57
+start asap7 315 17:13
+mulN asap7 315 exit 0 17:33
+start asap7 500 17:33
+mulN asap7 500 exit 0 18:07
+start asap7 800 18:07
+mulN asap7 800 exit 0 18:41
+start asap7 1250 18:41
+start asap7 1250 18:41
+mulN asap7 1250 exit 0 19:15

@@ -1,19 +1,51 @@
 {
  "params": {
-  "ARCH": {
+  "PPG": {
    "domain": [
-    "array",
-    "wallace"
+    "and",
+    "booth4"
    ],
    "kind": "implementation",
    "latency": false
+  },
+  "RED": {
+   "domain": [
+    "array",
+    "wallace",
+    "dadda"
+   ],
+   "kind": "implementation",
+   "latency": false,
+   "wns_order": [
+    "array",
+    "dadda",
+    "wallace"
+   ]
+  },
+  "FINAL": {
+   "domain": [
+    "ripple",
+    "ks",
+    "bk",
+    "sklansky"
+   ],
+   "kind": "implementation",
+   "latency": false,
+   "wns_order": [
+    "ripple",
+    "bk",
+    "sklansky",
+    "ks"
+   ]
   },
   "STAGES": {
    "domain": [
     0,
     1,
     2,
-    3
+    3,
+    4,
+    5
    ],
    "kind": "implementation",
    "latency": true
