@@ -1,0 +1,24 @@
+{
+ "mulN": {
+  "runs": 1120,
+  "solve_calls": 5769,
+  "calls_per_run": 5.150892857142857,
+  "unsat_calls": 34,
+  "excl_median": 2,
+  "excl_max": 8,
+  "t_solve_s": 0.22042036254424602,
+  "t_prune_s": 0.08730536210350692,
+  "ms_per_solve": 0.03820772448331531
+ },
+ "axireg": {
+  "runs": 360,
+  "solve_calls": 5912,
+  "calls_per_run": 16.42222222222222,
+  "unsat_calls": 3,
+  "excl_median": 10.0,
+  "excl_max": 27,
+  "t_solve_s": 0.6373973411973566,
+  "t_prune_s": 0.24926240008790046,
+  "ms_per_solve": 0.10781416461389658
+ }
+}

@@ -1,0 +1,43 @@
+
+20. Printing statistics.
+
+=== mulN__v649f4c1c ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1468        - wires
+     1529        - wire bits
+      206        - public wires
+      267        - public wire bits
+        4        - ports
+       65        - port bits
+     1204  157.493 cells
+      102    8.923   AND2x2_ASAP7_75t_R
+        2    0.292   AND2x4_ASAP7_75t_R
+       17    1.487   AND3x1_ASAP7_75t_R
+        5     0.51   AND4x1_ASAP7_75t_R
+        8      0.7   AO21x1_ASAP7_75t_R
+        1    0.102   AO21x2_ASAP7_75t_R
+        3    0.437   AO221x1_ASAP7_75t_R
+        2    0.233   AO32x1_ASAP7_75t_R
+       53    3.864   BUFx2_ASAP7_75t_R
+        1    0.087   BUFx3_ASAP7_75t_R
+        3    0.437   BUFx6f_ASAP7_75t_R
+      136   49.572   DFFHQx4_ASAP7_75t_R
+      191   38.987   FAx1_ASAP7_75t_R
+      101   13.253   HAxp5_ASAP7_75t_R
+      355   15.528   INVx1_ASAP7_75t_R
+        9    1.181   MAJx2_ASAP7_75t_R
+      153   13.384   NAND2x1_ASAP7_75t_R
+       14    1.225   NOR2x1_ASAP7_75t_R
+        1    0.117   OA211x2_ASAP7_75t_R
+        3    0.306   OA21x2_ASAP7_75t_R
+        5    0.583   OAI21x1_ASAP7_75t_R
+        2     0.35   XNOR2x1_ASAP7_75t_R
+       26     4.17   XNOR2x2_ASAP7_75t_R
+       11    1.764   XOR2x2_ASAP7_75t_R
+
+   Chip area for module '\mulN__v649f4c1c': 157.493160
+     of which used for sequential elements: 49.572000 (31.48%)
+

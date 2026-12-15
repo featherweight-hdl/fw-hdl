@@ -1,0 +1,227 @@
+{
+ "design": "mulN",
+ "pdk": "sky130hd",
+ "period_ps": 1600,
+ "k2": 3,
+ "k3": 5,
+ "space_sha256": "ccfade4d3b73e27e747f9a06a3c6eb08523d494ad86e538d4b3fced102a80fbd",
+ "points_total": 24,
+ "illegal": 0,
+ "evaluated": 2,
+ "mode": "at_period",
+ "skipped": [
+  {
+   "name": "mulN__v685721bf",
+   "prior_period": 5494
+  },
+  {
+   "name": "mulN__v4eb0f45b",
+   "prior_period": 4785
+  },
+  {
+   "name": "mulN__v7e733363",
+   "prior_period": 2700
+  },
+  {
+   "name": "mulN__v649f4c1c",
+   "prior_period": 5819
+  },
+  {
+   "name": "mulN__ve37b9a37",
+   "prior_period": 5927
+  },
+  {
+   "name": "mulN__vebf73d96",
+   "prior_period": 6468
+  },
+  {
+   "name": "mulN__vc8b693d9",
+   "prior_period": 3635
+  },
+  {
+   "name": "mulN__v2c182f6c",
+   "prior_period": 3785
+  },
+  {
+   "name": "mulN__vd721fe8e",
+   "prior_period": 3785
+  },
+  {
+   "name": "mulN__vf1a30bbc",
+   "prior_period": 7120
+  },
+  {
+   "name": "mulN__v4b71a6f1",
+   "prior_period": 4050
+  },
+  {
+   "name": "mulN__v316013c7",
+   "prior_period": 7906
+  },
+  {
+   "name": "mulN__vad69e563",
+   "prior_period": 4398
+  },
+  {
+   "name": "mulN__ved4a43a4",
+   "prior_period": 4635
+  },
+  {
+   "name": "mulN__v4d2b889f",
+   "prior_period": 5834
+  },
+  {
+   "name": "mulN__vadc38691",
+   "prior_period": 7503
+  },
+  {
+   "name": "mulN__v5c22d7fe",
+   "prior_period": 4971
+  },
+  {
+   "name": "mulN__v3a48a5e1",
+   "prior_period": 4798
+  },
+  {
+   "name": "mulN__vac154508",
+   "prior_period": 5982
+  },
+  {
+   "name": "mulN__vcf7e6a49",
+   "prior_period": 12684
+  },
+  {
+   "name": "mulN__v929b82d9",
+   "prior_period": 3808
+  },
+  {
+   "name": "mulN__v0de60f91",
+   "prior_period": 5527
+  }
+ ],
+ "sampled": false,
+ "tool_time_s": 10.798653196077794,
+ "band_F2_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "band_F3_pct": null,
+ "points": [
+  {
+   "name": "mulN__v2b806724",
+   "choices": {
+    "ARCH": "wallace",
+    "STAGES": 3,
+    "WIDTH": 8
+   },
+   "group": "{\"WIDTH\":8}",
+   "bits_per_cycle": 16.0,
+   "F2": {
+    "k": 3,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 1600,
+    "wns": -111.9,
+    "area": 4866.0,
+    "area_spread_pct": 0.08220304151253596,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "mulN__v2b806724",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -111.9,
+     "area_um2": 4866.0,
+     "cells": 389.0,
+     "runtime_s": 1.7164664210285991
+    },
+    {
+     "name": "mulN__v2b806724__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -111.9,
+     "area_um2": 4862.0,
+     "cells": 389.0,
+     "runtime_s": 1.6661536589963362
+    },
+    {
+     "name": "mulN__v2b806724__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -111.9,
+     "area_um2": 4866.0,
+     "cells": 389.0,
+     "runtime_s": 1.7163996669696644
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  },
+  {
+   "name": "mulN__vef45f430",
+   "choices": {
+    "ARCH": "wallace",
+    "STAGES": 3,
+    "WIDTH": 12
+   },
+   "group": "{\"WIDTH\":12}",
+   "bits_per_cycle": 24.0,
+   "F2": {
+    "k": 3,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 1600,
+    "wns": -237.7,
+    "area": 9620.0,
+    "area_spread_pct": 0.19750519750519752,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "mulN__vef45f430",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -238.5,
+     "area_um2": 9623.0,
+     "cells": 847.0,
+     "runtime_s": 1.8664483310421929
+    },
+    {
+     "name": "mulN__vef45f430__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -237.7,
+     "area_um2": 9604.0,
+     "cells": 845.0,
+     "runtime_s": 1.916600240045227
+    },
+    {
+     "name": "mulN__vef45f430__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -237.7,
+     "area_um2": 9620.0,
+     "cells": 847.0,
+     "runtime_s": 1.9165848779957741
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  }
+ ],
+ "util": 40,
+ "timeout_s": 600.0
+}

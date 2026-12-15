@@ -100,7 +100,7 @@
   }
  ],
  "sampled": false,
- "tool_time_s": 10.798653196077794,
+ "tool_time_s": 11.299715823843144,
  "band_F2_pct": {
   "time": 1.0,
   "area": 1.0
@@ -122,9 +122,9 @@
     "feasible": false,
     "timeouts": 0,
     "period": 1600,
-    "wns": -111.9,
-    "area": 4866.0,
-    "area_spread_pct": 0.08220304151253596,
+    "wns": -123.4,
+    "area": 4746.0,
+    "area_spread_pct": 0.08428150021070376,
     "period_spread_pct": 0.0,
     "time_spread_pct": 0.0,
     "time": null
@@ -135,30 +135,30 @@
      "seed": 0,
      "status": "ok",
      "met": false,
-     "wns_ps": -111.9,
-     "area_um2": 4866.0,
-     "cells": 389.0,
-     "runtime_s": 1.7164664210285991
+     "wns_ps": -123.4,
+     "area_um2": 4746.0,
+     "cells": 375.0,
+     "runtime_s": 1.7160586859099567
     },
     {
      "name": "mulN__v2b806724__p1",
      "seed": 1,
      "status": "ok",
      "met": false,
-     "wns_ps": -111.9,
-     "area_um2": 4862.0,
-     "cells": 389.0,
-     "runtime_s": 1.6661536589963362
+     "wns_ps": -123.4,
+     "area_um2": 4742.0,
+     "cells": 375.0,
+     "runtime_s": 1.816630057990551
     },
     {
      "name": "mulN__v2b806724__p2",
      "seed": 2,
      "status": "ok",
      "met": false,
-     "wns_ps": -111.9,
-     "area_um2": 4866.0,
-     "cells": 389.0,
-     "runtime_s": 1.7163996669696644
+     "wns_ps": -123.4,
+     "area_um2": 4746.0,
+     "cells": 375.0,
+     "runtime_s": 1.8165347420144826
     }
    ],
    "near_front_F2": false,
@@ -180,8 +180,8 @@
     "timeouts": 0,
     "period": 1600,
     "wns": -237.7,
-    "area": 9620.0,
-    "area_spread_pct": 0.19750519750519752,
+    "area": 9540.0,
+    "area_spread_pct": 0.19916142557651992,
     "period_spread_pct": 0.0,
     "time_spread_pct": 0.0,
     "time": null
@@ -193,9 +193,9 @@
      "status": "ok",
      "met": false,
      "wns_ps": -238.5,
-     "area_um2": 9623.0,
-     "cells": 847.0,
-     "runtime_s": 1.8664483310421929
+     "area_um2": 9540.0,
+     "cells": 843.0,
+     "runtime_s": 1.9668150139041245
     },
     {
      "name": "mulN__vef45f430__p1",
@@ -203,9 +203,9 @@
      "status": "ok",
      "met": false,
      "wns_ps": -237.7,
-     "area_um2": 9604.0,
-     "cells": 845.0,
-     "runtime_s": 1.916600240045227
+     "area_um2": 9523.0,
+     "cells": 840.0,
+     "runtime_s": 2.0168681680224836
     },
     {
      "name": "mulN__vef45f430__p2",
@@ -213,9 +213,9 @@
      "status": "ok",
      "met": false,
      "wns_ps": -237.7,
-     "area_um2": 9620.0,
-     "cells": 847.0,
-     "runtime_s": 1.9165848779957741
+     "area_um2": 9542.0,
+     "cells": 843.0,
+     "runtime_s": 1.9668091560015455
     }
    ],
    "near_front_F2": false,

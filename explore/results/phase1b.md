@@ -266,6 +266,11 @@ Findings:
 
 ## 1b.4 Does the pick change with period?
 
+> **Superseded for addN and mulN (phase 2, step 2.0).** These numbers came from a flow
+> in which ABC never saw the clock period, so every run was sized for best delay.
+> The addN/mulN sweeps are being rerun after the liborfs fix (pre-fix JSONs:
+> `explore/results/sweep/prefix_abcD/`). See `explore/results/phase2.md` §2.0.
+
 `python3 explore/results/phase1/verdict.py --period` (reads the 1b.3
 `<d>_<pdk>_at<P>.json`, not `_B2`; full per-group table with the pick at
 every period: [phase1b/verdict_period.md](phase1b/verdict_period.md)).
@@ -359,6 +364,11 @@ Findings:
 
 
 ## 1b.5 Datasheet per family, fit, cross-node ratio
+
+> **Superseded for addN and mulN (phase 2, step 2.0).** These numbers came from a flow
+> in which ABC never saw the clock period, so every run was sized for best delay.
+> The addN/mulN sweeps are being rerun after the liborfs fix (pre-fix JSONs:
+> `explore/results/sweep/prefix_abcD/`). See `explore/results/phase2.md` §2.0.
 
 `python3 explore/results/phase1b/datasheet.py --md explore/results/phase1b/datasheet.md`
 (reads every `<d>_<pdk>_at<P>[_B2].json`; full datasheet, one table per

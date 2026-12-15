@@ -1,0 +1,45 @@
+== pre-fix
+addN__v69e35bce_asap7_100          area    61.236000 cells   374 types  22
+addN__v69e35bce_asap7_315          area    61.236000 cells   374 types  22
+addN__v69e35bce_asap7_2000         area    61.236000 cells   374 types  22
+addN__v69e35bce_sky130hd_1000      area  4021.356800 cells   274 types  41
+addN__v69e35bce_sky130hd_4000      area  4021.356800 cells   274 types  41
+addN__v69e35bce_sky130hd_25000     area  4021.356800 cells   274 types  41
+mulN__v649f4c1c_asap7_80           area   159.417720 cells  1220 types  35
+mulN__v649f4c1c_asap7_200          area   159.417720 cells  1220 types  35
+mulN__v649f4c1c_asap7_1250         area   159.417720 cells  1220 types  35
+mulN__v649f4c1c_sky130hd_500       area 10762.822400 cells   636 types  32
+mulN__v649f4c1c_sky130hd_1600      area 10762.822400 cells   636 types  32
+mulN__v649f4c1c_sky130hd_10000     area 10762.822400 cells   636 types  32
+== post-fix
+addN__v69e35bce_asap7_100          area    58.349160 cells   345 types  17
+addN__v69e35bce_asap7_315          area    58.349160 cells   345 types  17
+addN__v69e35bce_asap7_2000         area    58.305420 cells   345 types  15
+addN__v69e35bce_sky130hd_1000      area  3781.126400 cells   235 types  28
+addN__v69e35bce_sky130hd_4000      area  3726.073600 cells   235 types  24
+addN__v69e35bce_sky130hd_25000     area  3726.073600 cells   235 types  24
+mulN__v649f4c1c_asap7_80           area   157.493160 cells  1204 types  24
+mulN__v649f4c1c_asap7_200          area   157.099500 cells  1204 types  19
+mulN__v649f4c1c_asap7_1250         area   157.099500 cells  1204 types  19
+mulN__v649f4c1c_sky130hd_500       area 10714.025600 cells   631 types  26
+mulN__v649f4c1c_sky130hd_1600      area 10702.764800 cells   631 types  22
+mulN__v649f4c1c_sky130hd_10000     area 10702.764800 cells   631 types  22
+== histogram diff (post-fix) addN__v69e35bce_sky130hd_1000 vs addN__v69e35bce_sky130hd_25000
+  sky130_fd_sc_hd__a311oi_1                   0    2
+  sky130_fd_sc_hd__a311oi_2                   1    0
+  sky130_fd_sc_hd__a311oi_4                   1    0
+  sky130_fd_sc_hd__nor3_1                     7   11
+  sky130_fd_sc_hd__nor3_2                     4    0
+  sky130_fd_sc_hd__o21ai_0                    7   11
+  sky130_fd_sc_hd__o21ai_1                    1    0
+  sky130_fd_sc_hd__o21ai_2                    3    0
+== histogram diff (post-fix) mulN__v649f4c1c_asap7_80 vs mulN__v649f4c1c_asap7_1250
+  AND2x2_ASAP7_75t_R                        102  104
+  AND2x4_ASAP7_75t_R                          2    0
+  AO21x1_ASAP7_75t_R                          8    9
+  AO21x2_ASAP7_75t_R                          1    0
+  BUFx2_ASAP7_75t_R                          53   57
+  BUFx3_ASAP7_75t_R                           1    0
+  BUFx6f_ASAP7_75t_R                          3    0
+  XNOR2x1_ASAP7_75t_R                         2    0
+  XNOR2x2_ASAP7_75t_R                        26   28

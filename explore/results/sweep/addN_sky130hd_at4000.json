@@ -84,7 +84,7 @@
   }
  ],
  "sampled": false,
- "tool_time_s": 0.0,
+ "tool_time_s": 10.845730695058592,
  "band_F2_pct": {
   "time": 1.0,
   "area": 1.0
@@ -105,8 +105,8 @@
     "feasible": false,
     "timeouts": 0,
     "period": 4000,
-    "wns": -876.0,
-    "area": 1789.0,
+    "wns": -549.4,
+    "area": 1782.0,
     "area_spread_pct": 0.0,
     "period_spread_pct": 0.0,
     "time_spread_pct": 0.0,
@@ -118,30 +118,30 @@
      "seed": 0,
      "status": "ok",
      "met": false,
-     "wns_ps": -556.3,
-     "area_um2": 1789.0,
-     "cells": 139.0,
-     "runtime_s": 1.516249528969638
+     "wns_ps": -229.2,
+     "area_um2": 1782.0,
+     "cells": 140.0,
+     "runtime_s": 1.515543480985798
     },
     {
      "name": "addN__v19eafec2__p1",
      "seed": 1,
      "status": "ok",
      "met": false,
-     "wns_ps": -876.0,
-     "area_um2": 1789.0,
-     "cells": 139.0,
-     "runtime_s": 1.465678449952975
+     "wns_ps": -549.4,
+     "area_um2": 1782.0,
+     "cells": 140.0,
+     "runtime_s": 1.4655961151001975
     },
     {
      "name": "addN__v19eafec2__p2",
      "seed": 2,
      "status": "ok",
      "met": false,
-     "wns_ps": -876.0,
-     "area_um2": 1789.0,
-     "cells": 139.0,
-     "runtime_s": 1.5157557108905166
+     "wns_ps": -549.4,
+     "area_um2": 1782.0,
+     "cells": 140.0,
+     "runtime_s": 1.515554778976366
     }
    ],
    "near_front_F2": false,
@@ -161,8 +161,8 @@
     "feasible": false,
     "timeouts": 0,
     "period": 4000,
-    "wns": -523.6,
-    "area": 8417.0,
+    "wns": -2502.0,
+    "area": 7935.0,
     "area_spread_pct": 0.0,
     "period_spread_pct": 0.0,
     "time_spread_pct": 0.0,
@@ -174,30 +174,30 @@
      "seed": 0,
      "status": "ok",
      "met": false,
-     "wns_ps": -523.6,
-     "area_um2": 8417.0,
-     "cells": 833.0,
-     "runtime_s": 2.116443692939356
+     "wns_ps": -2502.0,
+     "area_um2": 7935.0,
+     "cells": 787.0,
+     "runtime_s": 2.1162625410361215
     },
     {
      "name": "addN__vaeb8f53e__p1",
      "seed": 1,
      "status": "ok",
      "met": false,
-     "wns_ps": -523.6,
-     "area_um2": 8417.0,
-     "cells": 833.0,
-     "runtime_s": 2.1164254369214177
+     "wns_ps": -2502.0,
+     "area_um2": 7935.0,
+     "cells": 787.0,
+     "runtime_s": 2.1163932509953156
     },
     {
      "name": "addN__vaeb8f53e__p2",
      "seed": 2,
      "status": "ok",
      "met": false,
-     "wns_ps": -642.0,
-     "area_um2": 8417.0,
-     "cells": 833.0,
-     "runtime_s": 2.1167830859776586
+     "wns_ps": -2620.2,
+     "area_um2": 7935.0,
+     "cells": 787.0,
+     "runtime_s": 2.116380527964793
     }
    ],
    "near_front_F2": false,

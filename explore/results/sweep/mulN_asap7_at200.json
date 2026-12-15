@@ -100,7 +100,7 @@
   }
  ],
  "sampled": false,
- "tool_time_s": 69.50026752892882,
+ "tool_time_s": 72.40058171702549,
  "band_F2_pct": {
   "time": 1.0,
   "area": 1.0
@@ -126,7 +126,7 @@
     "timeouts": 0,
     "period": 200,
     "wns": 4.5,
-    "area": 80.0,
+    "area": 79.0,
     "area_spread_pct": 0.0,
     "period_spread_pct": 0.0,
     "time_spread_pct": 0.0,
@@ -139,9 +139,9 @@
      "status": "ok",
      "met": true,
      "wns_ps": 4.5,
-     "area_um2": 80.0,
-     "cells": 439.0,
-     "runtime_s": 2.8672556079691276
+     "area_um2": 79.0,
+     "cells": 435.0,
+     "runtime_s": 2.9678628479596227
     },
     {
      "name": "mulN__v2b806724__p1",
@@ -149,9 +149,9 @@
      "status": "ok",
      "met": true,
      "wns_ps": 4.5,
-     "area_um2": 80.0,
-     "cells": 439.0,
-     "runtime_s": 2.8673399169929326
+     "area_um2": 79.0,
+     "cells": 435.0,
+     "runtime_s": 3.017299411003478
     },
     {
      "name": "mulN__v2b806724__p2",
@@ -159,9 +159,9 @@
      "status": "ok",
      "met": true,
      "wns_ps": 4.5,
-     "area_um2": 80.0,
-     "cells": 439.0,
-     "runtime_s": 2.9176785880699754
+     "area_um2": 79.0,
+     "cells": 435.0,
+     "runtime_s": 2.9674185200128704
     }
    ],
    "near_front_F2": true,
@@ -172,8 +172,8 @@
     "feasible": true,
     "timeouts": 0,
     "period": 200,
-    "wns": 1.9,
-    "area": 85.2,
+    "wns": 4.1,
+    "area": 84.2,
     "area_spread_pct": 0.0,
     "period_spread_pct": 0.0,
     "time_spread_pct": 0.0,
@@ -185,50 +185,50 @@
      "seed": 0,
      "status": "ok",
      "met": true,
-     "wns_ps": 4.7,
-     "area_um2": 85.2,
-     "cells": 565.0,
-     "runtime_s": 10.377365341992117
+     "wns_ps": 4.9,
+     "area_um2": 84.2,
+     "cells": 558.0,
+     "runtime_s": 10.728165346081369
     },
     {
      "name": "mulN__v2b806724__p1",
      "seed": 1,
      "status": "ok",
      "met": true,
-     "wns_ps": 1.9,
-     "area_um2": 85.2,
-     "cells": 565.0,
-     "runtime_s": 10.478641191963106
+     "wns_ps": 4.1,
+     "area_um2": 84.2,
+     "cells": 558.0,
+     "runtime_s": 11.13140315504279
     },
     {
      "name": "mulN__v2b806724__p2",
      "seed": 2,
      "status": "ok",
      "met": true,
-     "wns_ps": 1.9,
-     "area_um2": 85.2,
-     "cells": 565.0,
-     "runtime_s": 10.279528849991038
+     "wns_ps": 2.5,
+     "area_um2": 84.2,
+     "cells": 558.0,
+     "runtime_s": 10.677696862025186
     },
     {
      "name": "mulN__v2b806724__p3",
      "seed": 3,
      "status": "ok",
      "met": true,
-     "wns_ps": 0.4,
-     "area_um2": 85.2,
-     "cells": 565.0,
-     "runtime_s": 10.280430056038313
+     "wns_ps": 0.2,
+     "area_um2": 84.2,
+     "cells": 558.0,
+     "runtime_s": 10.778711359016597
     },
     {
      "name": "mulN__v2b806724__p4",
      "seed": 4,
      "status": "ok",
      "met": true,
-     "wns_ps": 4.3,
-     "area_um2": 85.2,
-     "cells": 565.0,
-     "runtime_s": 10.228549047955312
+     "wns_ps": 5.4,
+     "area_um2": 84.2,
+     "cells": 558.0,
+     "runtime_s": 10.73006180091761
     }
    ],
    "front_F3": true
@@ -250,7 +250,7 @@
     "period": 200,
     "wns": -38.8,
     "area": 154.0,
-    "area_spread_pct": 0.0,
+    "area_spread_pct": 0.6493506493506493,
     "period_spread_pct": 0.0,
     "time_spread_pct": 0.0,
     "time": null
@@ -263,8 +263,8 @@
      "met": false,
      "wns_ps": -38.8,
      "area_um2": 154.0,
-     "cells": 931.0,
-     "runtime_s": 3.0676377039635554
+     "cells": 929.0,
+     "runtime_s": 3.0669757520081475
     },
     {
      "name": "mulN__vef45f430__p1",
@@ -272,9 +272,9 @@
      "status": "ok",
      "met": false,
      "wns_ps": -29.0,
-     "area_um2": 154.0,
-     "cells": 926.0,
-     "runtime_s": 3.0679721910273656
+     "area_um2": 153.0,
+     "cells": 924.0,
+     "runtime_s": 3.1173522890312597
     },
     {
      "name": "mulN__vef45f430__p2",
@@ -283,8 +283,8 @@
      "met": false,
      "wns_ps": -38.8,
      "area_um2": 154.0,
-     "cells": 931.0,
-     "runtime_s": 3.067869032965973
+     "cells": 929.0,
+     "runtime_s": 3.2176343739265576
     }
    ],
    "near_front_F2": false,

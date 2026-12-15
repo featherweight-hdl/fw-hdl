@@ -1,0 +1,36 @@
+
+20. Printing statistics.
+
+=== addN__v69e35bce ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      388        - wires
+      481        - wire bits
+      104        - public wires
+      197        - public wire bits
+        6        - ports
+       99        - port bits
+      345   58.349 cells
+        1    0.087   AND2x2_ASAP7_75t_R
+        7    0.612   AND3x1_ASAP7_75t_R
+        6    0.525   AO21x1_ASAP7_75t_R
+       98   35.721   DFFHQx4_ASAP7_75t_R
+        9    1.837   FAx1_ASAP7_75t_R
+       61    8.004   HAxp5_ASAP7_75t_R
+      102    4.461   INVx1_ASAP7_75t_R
+        5    0.437   NAND2x1_ASAP7_75t_R
+        4     0.35   NOR2x1_ASAP7_75t_R
+        9     1.05   OA211x2_ASAP7_75t_R
+        5     0.51   OA21x2_ASAP7_75t_R
+        5    0.437   OR2x2_ASAP7_75t_R
+        1    0.117   OR2x4_ASAP7_75t_R
+       13    1.137   OR3x1_ASAP7_75t_R
+        1    0.175   XNOR2x1_ASAP7_75t_R
+        5    0.802   XNOR2x2_ASAP7_75t_R
+       13    2.085   XOR2x2_ASAP7_75t_R
+
+   Chip area for module '\addN__v69e35bce': 58.349160
+     of which used for sequential elements: 35.721000 (61.22%)
+
