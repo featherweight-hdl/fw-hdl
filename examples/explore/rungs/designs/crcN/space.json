@@ -1,0 +1,20 @@
+{
+ "params": {
+  "DW": {
+   "domain": [
+    1,
+    8,
+    32,
+    64
+   ],
+   "kind": "implementation",
+   "latency": true
+  }
+ },
+ "derived": {
+  "latency_cycles": "3",
+  "throughput": "1",
+  "bits_per_cycle": "DW"
+ },
+ "legal": []
+}

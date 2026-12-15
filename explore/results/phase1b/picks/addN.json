@@ -1,0 +1,383 @@
+[
+ {
+  "design": "addN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {
+   "WIDTH": 16
+  },
+  "band_F3_pct": {
+   "time": 14.465621709514927,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 6888.0,
+   "area": 1508.9,
+   "ties": [
+    "ARCH=sklansky",
+    "ARCH=bk"
+   ],
+   "F2_best": "ARCH=ripple"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 4993.0,
+   "area": 1991.9,
+   "ties": [
+    "ARCH=ripple",
+    "ARCH=bk",
+    "ARCH=sklansky"
+   ],
+   "F2_best": "ARCH=ripple"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 4993.0,
+   "area": 1991.9,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   },
+   "lat2ns": {
+    "objective": "lat2ns",
+    "bounds": [
+     "latency_ps_max=2000.0"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   }
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {
+   "WIDTH": 32
+  },
+  "band_F3_pct": {
+   "time": 14.465621709514927,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 14596.0,
+   "area": 2970.3,
+   "ties": [],
+   "F2_best": "ARCH=ripple"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 5808.0,
+   "area": 4396.7,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 5808.0,
+   "area": 4396.7,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   },
+   "lat2ns": {
+    "objective": "lat2ns",
+    "bounds": [
+     "latency_ps_max=2000.0"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   }
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {
+   "WIDTH": 64
+  },
+  "band_F3_pct": {
+   "time": 14.465621709514927,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 26281.0,
+   "area": 5893.2,
+   "ties": [],
+   "F2_best": "ARCH=ripple"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 4914.0,
+   "area": 9146.3,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 4914.0,
+   "area": 9146.3,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   },
+   "lat2ns": {
+    "objective": "lat2ns",
+    "bounds": [
+     "latency_ps_max=2000.0"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   }
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {
+   "WIDTH": 16
+  },
+  "band_F3_pct": {
+   "time": 6.626506024096385,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 640.0,
+   "area": 29.8,
+   "ties": [
+    "ARCH=sklansky",
+    "ARCH=bk"
+   ],
+   "F2_best": "ARCH=ripple"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 383.0,
+   "area": 35.6,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 383.0,
+   "area": 35.6,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 1,
+    "n_meet_F3": 1,
+    "best": "ARCH=ks",
+    "time": 383.0,
+    "area": 35.6,
+    "period": 383,
+    "capability": {
+     "latency_cycles": 2,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "ARCH=ks",
+    "F2_best_has_F3": true,
+    "F2_area": 29.0
+   },
+   "lat2ns": {
+    "objective": "lat2ns",
+    "bounds": [
+     "latency_ps_max=2000.0"
+    ],
+    "n_meet_F2": 4,
+    "n_meet_F3": 4,
+    "best": "ARCH=ripple",
+    "time": 640.0,
+    "area": 29.8,
+    "period": 640,
+    "capability": {
+     "latency_cycles": 2,
+     "throughput": 1
+    },
+    "ties": [
+     "ARCH=sklansky",
+     "ARCH=bk"
+    ],
+    "F2_best": "ARCH=ripple",
+    "F2_best_has_F3": true,
+    "F2_area": 24.0
+   }
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {
+   "WIDTH": 32
+  },
+  "band_F3_pct": {
+   "time": 6.626506024096385,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 3,
+  "area": {
+   "best": "ARCH=bk",
+   "time": 1118.0,
+   "area": 56.8,
+   "ties": [],
+   "F2_best": "ARCH=bk"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 611.0,
+   "area": 72.7,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 611.0,
+   "area": 72.7,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   },
+   "lat2ns": {
+    "objective": "lat2ns",
+    "bounds": [
+     "latency_ps_max=2000.0"
+    ],
+    "n_meet_F2": 2,
+    "n_meet_F3": 2,
+    "best": "ARCH=sklansky",
+    "time": 792.0,
+    "area": 63.2,
+    "period": 792,
+    "capability": {
+     "latency_cycles": 2,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "ARCH=sklansky",
+    "F2_best_has_F3": true,
+    "F2_area": 52.0
+   }
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {
+   "WIDTH": 64
+  },
+  "band_F3_pct": {
+   "time": 6.626506024096385,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 2311.0,
+   "area": 113.3,
+   "ties": [
+    "ARCH=bk"
+   ],
+   "F2_best": "ARCH=bk"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 529.0,
+   "area": 153.6,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 529.0,
+   "area": 153.6,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   },
+   "lat2ns": {
+    "objective": "lat2ns",
+    "bounds": [
+     "latency_ps_max=2000.0"
+    ],
+    "n_meet_F2": 1,
+    "n_meet_F3": 1,
+    "best": "ARCH=ks",
+    "time": 529.0,
+    "area": 153.6,
+    "period": 529,
+    "capability": {
+     "latency_cycles": 2,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "ARCH=ks",
+    "F2_best_has_F3": true,
+    "F2_area": 133.0
+   }
+  }
+ }
+]

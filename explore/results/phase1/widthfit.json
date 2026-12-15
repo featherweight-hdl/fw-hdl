@@ -1,0 +1,1647 @@
+{
+ "param": "WIDTH",
+ "rows": [
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=bk",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured": 35.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 35.10714285714286,
+   "prior_err_pct": 0.30612244897960345,
+   "prior_in_band": true,
+   "pow": 35.35139842815225,
+   "pow_err_pct": 1.0039955090064316,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=bk",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured": 833,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 4.464925674882826,
+   "interp": true,
+   "prior": 961.5258838612194,
+   "prior_err_pct": 15.429277774456114,
+   "prior_in_band": false,
+   "pow": 875.8463582375945,
+   "pow_err_pct": 5.14362043668601,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=ripple",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured": 35.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 35.49999999999999,
+   "prior_err_pct": 1.4285714285714082,
+   "prior_in_band": false,
+   "pow": 35.60573378013965,
+   "pow_err_pct": 1.730667943256147,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=ripple",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured": 944,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 4.464925674882826,
+   "interp": true,
+   "prior": 894.3571428571427,
+   "prior_err_pct": -5.258777239709464,
+   "prior_in_band": false,
+   "pow": 894.9956837764314,
+   "pow_err_pct": -5.191135193174639,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=ks",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured": 43.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "WlogW",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 44.28799921447482,
+   "prior_err_pct": 2.9953470104065647,
+   "prior_in_band": false,
+   "pow": 45.00517536986168,
+   "pow_err_pct": 4.663198534562051,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=ks",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured": 600,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 4.464925674882826,
+   "interp": true,
+   "prior": 459.9784521291267,
+   "prior_err_pct": -23.336924645145547,
+   "prior_in_band": false,
+   "pow": 448.8569393919823,
+   "pow_err_pct": -25.190510101336287,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=sklansky",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured": 36.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "WlogW",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 37.09245795510515,
+   "prior_err_pct": 3.034605430847629,
+   "prior_in_band": false,
+   "pow": 37.25653264871592,
+   "pow_err_pct": 3.4903684686553285,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=sklansky",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured": 746,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 4.464925674882826,
+   "interp": true,
+   "prior": 817.0120816426693,
+   "prior_err_pct": 9.51904579660446,
+   "prior_in_band": false,
+   "pow": 765.7081462186366,
+   "pow_err_pct": 2.641842656653694,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=bk",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured": 70.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 69.71428571428572,
+   "prior_err_pct": -0.40816326530611086,
+   "prior_in_band": true,
+   "pow": 69.5892973951499,
+   "pow_err_pct": -0.586718006928716,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=bk",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured": 1585,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 4.464925674882826,
+   "interp": true,
+   "prior": 1693.5258838612194,
+   "prior_err_pct": 6.847058918688923,
+   "prior_in_band": false,
+   "pow": 1593.2577567232313,
+   "pow_err_pct": 0.5209941150303656,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=ripple",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured": 70.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 69.99999999999999,
+   "prior_err_pct": -2.030122102171715e-14,
+   "prior_in_band": true,
+   "pow": 70.08995703619699,
+   "pow_err_pct": 0.12851005170998878,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=ripple",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured": 1814,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 4.464925674882826,
+   "interp": true,
+   "prior": 1682.7142857142856,
+   "prior_err_pct": -7.237360214206971,
+   "prior_in_band": false,
+   "pow": 1699.9154576344358,
+   "pow_err_pct": -6.2891147941325345,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=ks",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured": 99.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "WlogW",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 95.55068197325345,
+   "prior_err_pct": -3.4841596229763163,
+   "prior_in_band": false,
+   "pow": 96.38052327561806,
+   "pow_err_pct": -2.6459360852342826,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=ks",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured": 574,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 4.464925674882826,
+   "interp": true,
+   "prior": 523.4784521291267,
+   "prior_err_pct": -8.801663392138204,
+   "prior_in_band": false,
+   "pow": 520.3979762557473,
+   "pow_err_pct": -9.3383316627618,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=sklansky",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured": 73.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "WlogW",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 75.03934628995714,
+   "prior_err_pct": 2.793625054735805,
+   "prior_in_band": false,
+   "pow": 76.80630967746431,
+   "pow_err_pct": 5.2141228458415245,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "family": "ARCH=sklansky",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured": 1282,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 4.464925674882826,
+   "interp": true,
+   "prior": 1361.5120816426693,
+   "prior_err_pct": 6.202190455746433,
+   "prior_in_band": false,
+   "pow": 1278.5669207794797,
+   "pow_err_pct": -0.2677908908362178,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=bk",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured": 2022.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 2027.9642857142858,
+   "prior_err_pct": 0.29496961989543913,
+   "prior_in_band": true,
+   "pow": 2018.9731340328306,
+   "pow_err_pct": -0.1496966353694086,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=bk",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured": 9039,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 12.237682481751825,
+   "interp": true,
+   "prior": 11254.66388680038,
+   "prior_err_pct": 24.51226780396481,
+   "prior_in_band": false,
+   "pow": 10398.940834926934,
+   "pow_err_pct": 15.045257605121522,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=ripple",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured": 1962.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 1961.5357142857142,
+   "prior_err_pct": -0.023663899810692113,
+   "prior_in_band": true,
+   "pow": 1965.807334082245,
+   "pow_err_pct": 0.1940537248850666,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=ripple",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured": 10525,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 12.237682481751825,
+   "interp": true,
+   "prior": 10098.42857142857,
+   "prior_err_pct": -4.05293518832712,
+   "prior_in_band": true,
+   "pow": 9972.017127641728,
+   "pow_err_pct": -5.253994036658169,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=ks",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured": 2753.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "WlogW",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 2841.636184453252,
+   "prior_err_pct": 3.2196216655739955,
+   "prior_in_band": false,
+   "pow": 2847.526692937748,
+   "pow_err_pct": 3.4335885556755565,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=ks",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured": 5569,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 12.237682481751825,
+   "interp": true,
+   "prior": 5008.046599873076,
+   "prior_err_pct": -10.072785062433542,
+   "prior_in_band": true,
+   "pow": 4998.96641523993,
+   "pow_err_pct": -10.235833807866223,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=sklansky",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured": 2192.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "WlogW",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 2218.160083836484,
+   "prior_err_pct": 1.193434481591417,
+   "prior_in_band": false,
+   "pow": 2177.549755904754,
+   "pow_err_pct": -0.6592264641991804,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=sklansky",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured": 8489,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 12.237682481751825,
+   "interp": true,
+   "prior": 8602.581439123047,
+   "prior_err_pct": 1.337983733337813,
+   "prior_in_band": true,
+   "pow": 8150.6584165419945,
+   "pow_err_pct": -3.985647113417428,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=bk",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured": 4034.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 4184.428571428572,
+   "prior_err_pct": 3.729017635809905,
+   "prior_in_band": false,
+   "pow": 4167.313524734348,
+   "pow_err_pct": 3.304747762378483,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=bk",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured": 17048,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 12.237682481751825,
+   "interp": true,
+   "prior": 18951.16388680038,
+   "prior_err_pct": 11.16356104411297,
+   "prior_in_band": true,
+   "pow": 18030.656496234536,
+   "pow_err_pct": 5.764057345345709,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=ripple",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured": 3884.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 3883.5714285714284,
+   "prior_err_pct": -0.011034279829339817,
+   "prior_in_band": true,
+   "pow": 3887.090974851757,
+   "pow_err_pct": 0.07958225673936618,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=ripple",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured": 20588,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "W",
+   "band_pct": 12.237682481751825,
+   "interp": true,
+   "prior": 19080.85714285714,
+   "prior_err_pct": -7.3204918260290395,
+   "prior_in_band": true,
+   "pow": 19362.31103310067,
+   "pow_err_pct": -5.9534144496761785,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=ks",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured": 6274.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "WlogW",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 6084.563508147011,
+   "prior_err_pct": -3.019389414296925,
+   "prior_in_band": false,
+   "pow": 6176.483665143119,
+   "pow_err_pct": -1.5542928730774825,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=ks",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured": 5111,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 12.237682481751825,
+   "interp": true,
+   "prior": 4832.046599873076,
+   "prior_err_pct": -5.457902565582547,
+   "prior_in_band": true,
+   "pow": 4815.148314783438,
+   "pow_err_pct": -5.788528374419138,
+   "pow_in_band": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=sklansky",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured": 4487.0,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "WlogW",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 4705.494218305881,
+   "prior_err_pct": 4.8694945020254305,
+   "prior_in_band": false,
+   "pow": 4813.915239925985,
+   "pow_err_pct": 7.285831065878865,
+   "pow_in_band": false
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "family": "ARCH=sklansky",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured": 14143,
+   "train_widths": [
+    16.0,
+    32.0,
+    64.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 12.237682481751825,
+   "interp": true,
+   "prior": 13742.081439123047,
+   "prior_err_pct": -2.8347490693413917,
+   "prior_in_band": true,
+   "pow": 13046.549048154518,
+   "pow_err_pct": -7.752605188754023,
+   "pow_in_band": true
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=array,STAGES=3",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 147.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 150.0,
+   "prior_err_pct": 2.0408163265306123,
+   "prior_in_band": false,
+   "pow": 153.44632787393405,
+   "pow_err_pct": 4.385257057097995,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=array,STAGES=3",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 363,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 400.5,
+   "prior_err_pct": 10.330578512396695,
+   "prior_in_band": false,
+   "pow": 405.8004468843582,
+   "pow_err_pct": 11.790756717454057,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=wallace,STAGES=2",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 119.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 118.66666666666666,
+   "prior_err_pct": -0.2801120448179351,
+   "prior_in_band": true,
+   "pow": 122.28488446094183,
+   "pow_err_pct": 2.760407110035147,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=wallace,STAGES=2",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 452,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 512.5639377127411,
+   "prior_err_pct": 13.399101263880777,
+   "prior_in_band": false,
+   "pow": 489.97757788247316,
+   "pow_err_pct": 8.402119000547158,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=array,STAGES=1",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 97.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 96.75,
+   "prior_err_pct": -0.25773195876288657,
+   "prior_in_band": true,
+   "pow": 98.83780959261091,
+   "pow_err_pct": 1.8946490645473295,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=array,STAGES=1",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 498,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 565.0,
+   "prior_err_pct": 13.453815261044177,
+   "prior_in_band": false,
+   "pow": 569.7166777168945,
+   "pow_err_pct": 14.400939300581232,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=wallace,STAGES=1",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 97.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 94.83333333333334,
+   "prior_err_pct": -2.2336769759450075,
+   "prior_in_band": false,
+   "pow": 97.55050483700177,
+   "pow_err_pct": 0.5675307597956366,
+   "pow_in_band": true
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=wallace,STAGES=1",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 496,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 532.3714501644235,
+   "prior_err_pct": 7.332953662182168,
+   "prior_in_band": false,
+   "pow": 519.7540740374861,
+   "pow_err_pct": 4.789127830138334,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=wallace,STAGES=3",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 154.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 145.0,
+   "prior_err_pct": -5.8441558441558445,
+   "prior_in_band": false,
+   "pow": 150.63234889752286,
+   "pow_err_pct": -2.186786430179961,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=wallace,STAGES=3",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 239,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 256.8361000750002,
+   "prior_err_pct": 7.462803378661179,
+   "prior_in_band": false,
+   "pow": 251.41736551731574,
+   "pow_err_pct": 5.195550425655123,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=array,STAGES=0",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 72.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 66.91666666666667,
+   "prior_err_pct": -7.060185185185179,
+   "prior_in_band": false,
+   "pow": 68.64281421705937,
+   "pow_err_pct": -4.66275803186199,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=array,STAGES=0",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 884,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 1006.5,
+   "prior_err_pct": 13.857466063348417,
+   "prior_in_band": false,
+   "pow": 1006.1298868326646,
+   "pow_err_pct": 13.815598057993737,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=wallace,STAGES=0",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 81.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 76.58333333333333,
+   "prior_err_pct": -5.452674897119348,
+   "prior_in_band": false,
+   "pow": 77.86078028139762,
+   "pow_err_pct": -3.875579899509107,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=wallace,STAGES=0",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 682,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 721.7143127055294,
+   "prior_err_pct": 5.8232130066758705,
+   "prior_in_band": false,
+   "pow": 707.258573888225,
+   "pow_err_pct": 3.7036032094171536,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=array,STAGES=2",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 122.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 124.0,
+   "prior_err_pct": 1.639344262295082,
+   "prior_in_band": false,
+   "pow": 125.70687343123171,
+   "pow_err_pct": 3.0384208452718964,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "family": "ARCH=array,STAGES=2",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 396,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 465.0,
+   "prior_err_pct": 17.424242424242426,
+   "prior_in_band": false,
+   "pow": 465.3623923039243,
+   "pow_err_pct": 17.515755632304117,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=array,STAGES=3",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 9072.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 9126.166666666666,
+   "prior_err_pct": 0.597075249853021,
+   "prior_in_band": true,
+   "pow": 9281.448774621897,
+   "pow_err_pct": 2.308738697331311,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=array,STAGES=3",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 3635,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.95350867417066,
+   "interp": true,
+   "prior": 4285.0,
+   "prior_err_pct": 17.881705639614857,
+   "prior_in_band": false,
+   "pow": 4341.346599167172,
+   "pow_err_pct": 19.431818409000606,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=wallace,STAGES=2",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 7616.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 7623.166666666666,
+   "prior_err_pct": 0.09410014005601444,
+   "prior_in_band": true,
+   "pow": 7800.948627836012,
+   "pow_err_pct": 2.428422109191332,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=wallace,STAGES=2",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 4398,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 1.95350867417066,
+   "interp": true,
+   "prior": 4794.246776215869,
+   "prior_err_pct": 9.009703870301715,
+   "prior_in_band": false,
+   "pow": 4718.653893469957,
+   "pow_err_pct": 7.290902534560196,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=array,STAGES=1",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 6203.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 6218.333333333334,
+   "prior_err_pct": 0.24719221881886086,
+   "prior_in_band": true,
+   "pow": 6302.417450398599,
+   "pow_err_pct": 1.6027317491310447,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=array,STAGES=1",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 5527,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.95350867417066,
+   "interp": true,
+   "prior": 5633.0,
+   "prior_err_pct": 1.9178577890356432,
+   "prior_in_band": true,
+   "pow": 5713.9389205326725,
+   "pow_err_pct": 3.382285517146236,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=wallace,STAGES=1",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 6476.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 6210.083333333334,
+   "prior_err_pct": -4.106186946674893,
+   "prior_in_band": false,
+   "pow": 6296.862496705676,
+   "pow_err_pct": -2.7661751589611523,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=wallace,STAGES=1",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 4635,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 1.95350867417066,
+   "interp": true,
+   "prior": 5467.04820061154,
+   "prior_err_pct": 17.951417488922115,
+   "prior_in_band": false,
+   "pow": 5450.770358433515,
+   "pow_err_pct": 17.60022348292373,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=wallace,STAGES=3",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 9620.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 9206.416666666666,
+   "prior_err_pct": -4.299203049203055,
+   "prior_in_band": false,
+   "pow": 9504.29315794043,
+   "pow_err_pct": -1.2027738259830527,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=wallace,STAGES=3",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 1838,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 1.95350867417066,
+   "interp": true,
+   "prior": 2289.9429507125024,
+   "prior_err_pct": 24.588843890778147,
+   "prior_in_band": false,
+   "pow": 2234.8297444568257,
+   "pow_err_pct": 21.59030165706342,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=array,STAGES=0",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 5244.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 4880.583333333334,
+   "prior_err_pct": -6.930142384947866,
+   "prior_in_band": false,
+   "pow": 4922.138338395563,
+   "pow_err_pct": -6.137712845240987,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=array,STAGES=0",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 7906,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.95350867417066,
+   "interp": true,
+   "prior": 9902.0,
+   "prior_err_pct": 25.246648115355427,
+   "prior_in_band": false,
+   "pow": 9981.014578830454,
+   "pow_err_pct": 26.246073600182825,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=wallace,STAGES=0",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 5644.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 5351.583333333334,
+   "prior_err_pct": -5.1810181904086825,
+   "prior_in_band": false,
+   "pow": 5360.274290389369,
+   "pow_err_pct": -5.027032416914093,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=wallace,STAGES=0",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 5927,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "log2W",
+   "band_pct": 1.95350867417066,
+   "interp": true,
+   "prior": 6810.302413703609,
+   "prior_err_pct": 14.903027057594214,
+   "prior_in_band": false,
+   "pow": 6759.030597658268,
+   "pow_err_pct": 14.037971953066773,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=array,STAGES=2",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured": 7649.0,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W^2",
+   "band_pct": 1.0,
+   "interp": true,
+   "prior": 7796.833333333334,
+   "prior_err_pct": 1.932714516058752,
+   "prior_in_band": false,
+   "pow": 7860.624012634097,
+   "pow_err_pct": 2.76668862118051,
+   "pow_in_band": false
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "family": "ARCH=array,STAGES=2",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured": 4050,
+   "train_widths": [
+    8.0,
+    16.0
+   ],
+   "prior_model": "W",
+   "band_pct": 1.95350867417066,
+   "interp": true,
+   "prior": 4883.5,
+   "prior_err_pct": 20.580246913580247,
+   "prior_in_band": false,
+   "pow": 4947.035612467621,
+   "pow_err_pct": 22.14902746833632,
+   "pow_in_band": false
+  }
+ ],
+ "picks": [
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured_best": [
+    "ARCH=bk",
+    "ARCH=ripple"
+   ],
+   "prior_pick": "ARCH=bk",
+   "prior_ok": true,
+   "pow_pick": "ARCH=bk",
+   "pow_ok": true
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured_best": [
+    "ARCH=ks"
+   ],
+   "prior_pick": "ARCH=ks",
+   "prior_ok": true,
+   "pow_pick": "ARCH=ks",
+   "pow_ok": true
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured_best": [
+    "ARCH=bk",
+    "ARCH=ripple"
+   ],
+   "prior_pick": "ARCH=bk",
+   "prior_ok": true,
+   "pow_pick": "ARCH=bk",
+   "pow_ok": true
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured_best": [
+    "ARCH=ks"
+   ],
+   "prior_pick": "ARCH=ks",
+   "prior_ok": true,
+   "pow_pick": "ARCH=ks",
+   "pow_ok": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "WIDTH": 24.0,
+   "metric": "area",
+   "measured_best": [
+    "ARCH=ripple"
+   ],
+   "prior_pick": "ARCH=ripple",
+   "prior_ok": true,
+   "pow_pick": "ARCH=ripple",
+   "pow_ok": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "WIDTH": 24.0,
+   "metric": "period",
+   "measured_best": [
+    "ARCH=ks"
+   ],
+   "prior_pick": "ARCH=ks",
+   "prior_ok": true,
+   "pow_pick": "ARCH=ks",
+   "pow_ok": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "WIDTH": 48.0,
+   "metric": "area",
+   "measured_best": [
+    "ARCH=ripple"
+   ],
+   "prior_pick": "ARCH=ripple",
+   "prior_ok": true,
+   "pow_pick": "ARCH=ripple",
+   "pow_ok": true
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "WIDTH": 48.0,
+   "metric": "period",
+   "measured_best": [
+    "ARCH=ks"
+   ],
+   "prior_pick": "ARCH=ks",
+   "prior_ok": true,
+   "pow_pick": "ARCH=ks",
+   "pow_ok": true
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured_best": [
+    "ARCH=array,STAGES=0"
+   ],
+   "prior_pick": "ARCH=array,STAGES=0",
+   "prior_ok": true,
+   "pow_pick": "ARCH=array,STAGES=0",
+   "pow_ok": true
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured_best": [
+    "ARCH=wallace,STAGES=3"
+   ],
+   "prior_pick": "ARCH=wallace,STAGES=3",
+   "prior_ok": true,
+   "pow_pick": "ARCH=wallace,STAGES=3",
+   "pow_ok": true
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "WIDTH": 12.0,
+   "metric": "area",
+   "measured_best": [
+    "ARCH=array,STAGES=0"
+   ],
+   "prior_pick": "ARCH=array,STAGES=0",
+   "prior_ok": true,
+   "pow_pick": "ARCH=array,STAGES=0",
+   "pow_ok": true
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "WIDTH": 12.0,
+   "metric": "period",
+   "measured_best": [
+    "ARCH=wallace,STAGES=3"
+   ],
+   "prior_pick": "ARCH=wallace,STAGES=3",
+   "prior_ok": true,
+   "pow_pick": "ARCH=wallace,STAGES=3",
+   "pow_ok": true
+  }
+ ],
+ "summary": [
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "metric": "area",
+   "n": 8,
+   "band_pct": 1.0,
+   "prior_median_abs_err": 2.1110982416536066,
+   "prior_max_abs_err": 3.4841596229763163,
+   "prior_in_band": 3,
+   "pow_median_abs_err": 2.188302014245215,
+   "pow_max_abs_err": 5.2141228458415245,
+   "pow_in_band": 2
+  },
+  {
+   "design": "addN",
+   "pdk": "asap7",
+   "metric": "period",
+   "n": 8,
+   "band_pct": 4.464925674882826,
+   "prior_median_abs_err": 8.019511803172588,
+   "prior_max_abs_err": 23.336924645145547,
+   "prior_in_band": 0,
+   "pow_median_abs_err": 5.167377814930324,
+   "pow_max_abs_err": 25.190510101336287,
+   "pow_in_band": 3
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "metric": "area",
+   "n": 8,
+   "band_pct": 1.0,
+   "prior_median_abs_err": 2.106411947944171,
+   "prior_max_abs_err": 4.8694945020254305,
+   "prior_in_band": 3,
+   "pow_median_abs_err": 1.1067596686383314,
+   "pow_max_abs_err": 7.285831065878865,
+   "pow_in_band": 4
+  },
+  {
+   "design": "addN",
+   "pdk": "sky130hd",
+   "metric": "period",
+   "n": 8,
+   "band_pct": 12.237682481751825,
+   "prior_median_abs_err": 6.389197195805793,
+   "prior_max_abs_err": 24.51226780396481,
+   "prior_in_band": 7,
+   "pow_median_abs_err": 5.870971412047658,
+   "pow_max_abs_err": 15.045257605121522,
+   "pow_in_band": 7
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "metric": "area",
+   "n": 8,
+   "band_pct": 1.0,
+   "prior_median_abs_err": 2.1372466512378097,
+   "prior_max_abs_err": 7.060185185185179,
+   "prior_in_band": 2,
+   "pow_median_abs_err": 2.8994139776535217,
+   "pow_max_abs_err": 4.66275803186199,
+   "pow_in_band": 1
+  },
+  {
+   "design": "mulN",
+   "pdk": "asap7",
+   "metric": "period",
+   "n": 8,
+   "band_pct": 1.0,
+   "prior_median_abs_err": 11.864839888138736,
+   "prior_max_abs_err": 17.424242424242426,
+   "prior_in_band": 0,
+   "pow_median_abs_err": 10.096437859000607,
+   "pow_max_abs_err": 17.515755632304117,
+   "pow_in_band": 0
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "metric": "area",
+   "n": 8,
+   "band_pct": 1.0,
+   "prior_median_abs_err": 3.0194507313668226,
+   "prior_max_abs_err": 6.930142384947866,
+   "prior_in_band": 3,
+   "pow_median_abs_err": 2.597298634076242,
+   "pow_max_abs_err": 6.137712845240987,
+   "pow_in_band": 0
+  },
+  {
+   "design": "mulN",
+   "pdk": "sky130hd",
+   "metric": "period",
+   "n": 8,
+   "band_pct": 1.95350867417066,
+   "prior_median_abs_err": 17.916561564268484,
+   "prior_max_abs_err": 25.246648115355427,
+   "prior_in_band": 1,
+   "pow_median_abs_err": 18.51602094596217,
+   "pow_max_abs_err": 26.246073600182825,
+   "pow_in_band": 0
+  }
+ ]
+}

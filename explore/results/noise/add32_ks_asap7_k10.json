@@ -1,0 +1,216 @@
+[
+ {
+  "design": "add32_ks",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 12.776979609043337,
+    "name": "add32_ks",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.43188100703992,
+    "name": "add32_ks__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.451226719887927,
+    "name": "add32_ks__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.433838460012339,
+    "name": "add32_ks__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.458027330110781,
+    "name": "add32_ks__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.461867244099267,
+    "name": "add32_ks__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.486821310012601,
+    "name": "add32_ks__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.496591818053275,
+    "name": "add32_ks__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.644111695117317,
+    "name": "add32_ks__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 594,
+    "lo_fail_ps": 582,
+    "area_um2": 61.0,
+    "cells": 374.0,
+    "evals": 3,
+    "runtime_s": 8.447591923060827,
+    "name": "add32_ks__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "add32_ks",
+  "rung": "F3",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 620,
+    "lo_fail_ps": 611,
+    "area_um2": 72.4,
+    "cells": 562.0,
+    "evals": 5,
+    "runtime_s": 67.85968312097248,
+    "name": "add32_ks",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 621,
+    "lo_fail_ps": 612,
+    "area_um2": 72.4,
+    "cells": 562.0,
+    "evals": 5,
+    "runtime_s": 51.12847066298127,
+    "name": "add32_ks__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 607,
+    "lo_fail_ps": 599,
+    "area_um2": 72.8,
+    "cells": 566.0,
+    "evals": 5,
+    "runtime_s": 51.18794448801782,
+    "name": "add32_ks__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 633,
+    "lo_fail_ps": 620,
+    "area_um2": 72.4,
+    "cells": 562.0,
+    "evals": 4,
+    "runtime_s": 40.93518637295347,
+    "name": "add32_ks__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 608,
+    "lo_fail_ps": 600,
+    "area_um2": 72.8,
+    "cells": 566.0,
+    "evals": 5,
+    "runtime_s": 51.15707403991837,
+    "name": "add32_ks__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 611,
+    "lo_fail_ps": 602,
+    "area_um2": 72.7,
+    "cells": 565.0,
+    "evals": 5,
+    "runtime_s": 51.47551386419218,
+    "name": "add32_ks__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 607,
+    "lo_fail_ps": 599,
+    "area_um2": 72.8,
+    "cells": 566.0,
+    "evals": 5,
+    "runtime_s": 51.1377317761071,
+    "name": "add32_ks__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 608,
+    "lo_fail_ps": 600,
+    "area_um2": 72.8,
+    "cells": 566.0,
+    "evals": 5,
+    "runtime_s": 51.1879402580671,
+    "name": "add32_ks__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 632,
+    "lo_fail_ps": 619,
+    "area_um2": 72.4,
+    "cells": 562.0,
+    "evals": 4,
+    "runtime_s": 40.96670040895697,
+    "name": "add32_ks__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 620,
+    "lo_fail_ps": 611,
+    "area_um2": 72.4,
+    "cells": 562.0,
+    "evals": 5,
+    "runtime_s": 51.14572086604312,
+    "name": "add32_ks__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

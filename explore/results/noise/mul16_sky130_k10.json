@@ -1,0 +1,343 @@
+[
+ {
+  "design": "mul16",
+  "rung": "F1",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.353540315059945,
+    "name": "mul16",
+    "seed": 0
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.284762481926009,
+    "name": "mul16__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.17396080493927,
+    "name": "mul16__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.145810212008655,
+    "name": "mul16__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.162217442994006,
+    "name": "mul16__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.145830419030972,
+    "name": "mul16__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.168184373062104,
+    "name": "mul16__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.2034700870281085,
+    "name": "mul16__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.14201523095835,
+    "name": "mul16__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 3997.0,
+    "depth": 125.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 2.126990246004425,
+    "name": "mul16__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "mul16",
+  "rung": "F2",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.517819407978095,
+    "name": "mul16",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.29268373316154,
+    "name": "mul16__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.30601054697763,
+    "name": "mul16__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.34400720812846,
+    "name": "mul16__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.44082076905761,
+    "name": "mul16__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.340208951965906,
+    "name": "mul16__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.33004356198944,
+    "name": "mul16__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.363522936822847,
+    "name": "mul16__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.301058954908513,
+    "name": "mul16__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 8232,
+    "lo_fail_ps": 8067,
+    "area_um2": 9045.0,
+    "cells": 837.0,
+    "evals": 3,
+    "runtime_s": 19.304928868892603,
+    "name": "mul16__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "mul16",
+  "rung": "F3",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 8692,
+    "lo_fail_ps": 8518,
+    "area_um2": 9461.6,
+    "cells": 903.0,
+    "evals": 5,
+    "runtime_s": 81.66764754103497,
+    "name": "mul16",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 8705,
+    "lo_fail_ps": 8530,
+    "area_um2": 9446.6,
+    "cells": 901.0,
+    "evals": 5,
+    "runtime_s": 81.62127525394317,
+    "name": "mul16__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 8715,
+    "lo_fail_ps": 8540,
+    "area_um2": 9431.5,
+    "cells": 899.0,
+    "evals": 5,
+    "runtime_s": 81.64235526090488,
+    "name": "mul16__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 8715,
+    "lo_fail_ps": 8540,
+    "area_um2": 9431.5,
+    "cells": 899.0,
+    "evals": 5,
+    "runtime_s": 81.49492672889028,
+    "name": "mul16__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 8705,
+    "lo_fail_ps": 8530,
+    "area_um2": 9446.6,
+    "cells": 901.0,
+    "evals": 5,
+    "runtime_s": 82.29563231079374,
+    "name": "mul16__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 8705,
+    "lo_fail_ps": 8530,
+    "area_um2": 9446.6,
+    "cells": 901.0,
+    "evals": 5,
+    "runtime_s": 81.67344794096425,
+    "name": "mul16__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 8705,
+    "lo_fail_ps": 8530,
+    "area_um2": 9446.6,
+    "cells": 901.0,
+    "evals": 5,
+    "runtime_s": 81.90387137094513,
+    "name": "mul16__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 8705,
+    "lo_fail_ps": 8530,
+    "area_um2": 9446.6,
+    "cells": 901.0,
+    "evals": 5,
+    "runtime_s": 81.7875435348833,
+    "name": "mul16__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 8705,
+    "lo_fail_ps": 8530,
+    "area_um2": 9446.6,
+    "cells": 901.0,
+    "evals": 5,
+    "runtime_s": 81.84343311015982,
+    "name": "mul16__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 8705,
+    "lo_fail_ps": 8530,
+    "area_um2": 9446.6,
+    "cells": 901.0,
+    "evals": 5,
+    "runtime_s": 81.85176181280985,
+    "name": "mul16__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

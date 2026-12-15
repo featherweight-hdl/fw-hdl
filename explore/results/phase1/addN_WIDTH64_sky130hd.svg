@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" font-family="sans-serif" font-size="11">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="20" font-size="14">addN {"WIDTH":64} sky130hd @1500 ps</text>
+<rect x="80" y="40" width="540" height="340" fill="none" stroke="black"/>
+<text x="80.0" y="395" text-anchor="middle">2830</text>
+<text x="76" y="384.0" text-anchor="end">5632</text>
+<text x="215.0" y="395" text-anchor="middle">10286</text>
+<text x="76" y="299.0" text-anchor="end">6578</text>
+<text x="350.0" y="395" text-anchor="middle">17742</text>
+<text x="76" y="214.0" text-anchor="end">7524</text>
+<text x="485.0" y="395" text-anchor="middle">25199</text>
+<text x="76" y="129.0" text-anchor="end">8469</text>
+<text x="620.0" y="395" text-anchor="middle">32655</text>
+<text x="76" y="44.0" text-anchor="end">9415</text>
+<text x="360" y="420" text-anchor="middle">time = period / bits_per_cycle (ps)</text>
+<text x="15" y="220" transform="rotate(-90 15 220)" text-anchor="middle">area (um2)</text>
+<polyline fill="none" stroke="red" stroke-width="1.5" points="117.7,64.1 334.0,237.4 470.3,314.9 504.6,356.6"/>
+<line x1="429.1" y1="314.9" x2="497.0" y2="314.9" stroke="blue"/>
+<line x1="470.3" y1="314.9" x2="470.3" y2="314.9" stroke="blue"/>
+<circle cx="470.3" cy="314.9" r="3.5" fill="blue" stroke="blue"/>
+<text x="475.3" y="310.9" font-size="8" fill="blue">ARCH=bk</text>
+<line x1="117.2" y1="64.1" x2="121.9" y2="64.1" stroke="blue"/>
+<line x1="117.7" y1="64.1" x2="117.7" y2="63.4" stroke="blue"/>
+<circle cx="117.7" cy="64.1" r="3.5" fill="blue" stroke="blue"/>
+<text x="122.7" y="60.1" font-size="8" fill="blue">ARCH=ks</text>
+<line x1="330.4" y1="237.4" x2="357.4" y2="237.4" stroke="blue"/>
+<line x1="334.0" y1="240.5" x2="334.0" y2="237.4" stroke="blue"/>
+<circle cx="334.0" cy="237.4" r="3.5" fill="blue" stroke="blue"/>
+<text x="339.0" y="233.4" font-size="8" fill="blue">ARCH=sklansky</text>
+<line x1="499.1" y1="356.6" x2="582.8" y2="356.6" stroke="blue"/>
+<line x1="504.6" y1="356.6" x2="504.6" y2="356.6" stroke="blue"/>
+<circle cx="504.6" cy="356.6" r="3.5" fill="blue" stroke="blue"/>
+<text x="509.6" y="352.6" font-size="8" fill="blue">ARCH=ripple</text>
+<text x="80" y="34" font-size="9">filled blue: F3 median, bars = replicate min..max; hollow gray: F2 only; red: F3 front</text>
+</svg>

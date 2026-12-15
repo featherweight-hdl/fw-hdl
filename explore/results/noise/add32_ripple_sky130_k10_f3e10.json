@@ -1,0 +1,109 @@
+[
+ {
+  "design": "add32_ripple",
+  "rung": "F3",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 13217,
+    "lo_fail_ps": 12977,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 7,
+    "runtime_s": 82.56774312979542,
+    "name": "add32_ripple",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 15601,
+    "lo_fail_ps": 15304,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 9,
+    "runtime_s": 88.02469150081743,
+    "name": "add32_ripple__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 15585,
+    "lo_fail_ps": 15288,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 9,
+    "runtime_s": 85.35369890287984,
+    "name": "add32_ripple__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 14566,
+    "lo_fail_ps": 14417,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 10,
+    "runtime_s": 89.17252115707379,
+    "name": "add32_ripple__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 15639,
+    "lo_fail_ps": 15341,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 9,
+    "runtime_s": 85.18745929002762,
+    "name": "add32_ripple__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 13254,
+    "lo_fail_ps": 13014,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 7,
+    "runtime_s": 80.56487803091295,
+    "name": "add32_ripple__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 14466,
+    "lo_fail_ps": 14317,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 10,
+    "runtime_s": 91.23496504279319,
+    "name": "add32_ripple__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 15621,
+    "lo_fail_ps": 15323,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 9,
+    "runtime_s": 86.11427797563374,
+    "name": "add32_ripple__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 14484,
+    "lo_fail_ps": 14334,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 10,
+    "runtime_s": 92.47760991018731,
+    "name": "add32_ripple__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 14437,
+    "lo_fail_ps": 14288,
+    "area_um2": 2970.3,
+    "cells": 228.0,
+    "evals": 10,
+    "runtime_s": 93.64612538530491,
+    "name": "add32_ripple__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

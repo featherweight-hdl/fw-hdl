@@ -56,6 +56,29 @@ package:
       url: https://github.com/dv-flow/dv-flow-libhdltest.git
     - name: pytest-dfm
       url: https://github.com/dv-flow/pytest-dfm.git
+    # Implementation-option exploration (exploration.md): the evaluator calls
+    # tools only through dv-flow tasks. liborfs = OpenROAD/OpenSTA flow and
+    # QoR report/compare tasks (brings openroad-bin and the nangate45 and
+    # sky130 platform data); libsynth = synthesis tasks (synth.yosys.Synth).
+    - name: dv-flow-liborfs
+      url: https://github.com/dv-flow/dv-flow-liborfs.git
+      dep-set: default-dev
+    - name: dv-flow-libsynth
+      url: https://github.com/dv-flow/dv-flow-libsynth.git
+    - name: openroad-pdk-sky130
+      url: https://github.com/EDAPack/openroad-bin
+      src: gh-rls
+      file: openroad-pdk-sky130.tar.gz
+      cache: true
+      prerelease: true
+    # Second PDK for exploration (exploration.md §9); liborfs has no asap7
+    # platform task yet.
+    - name: openroad-pdk-asap7
+      url: https://github.com/EDAPack/openroad-bin
+      src: gh-rls
+      file: openroad-pdk-asap7.tar.gz
+      cache: true
+      prerelease: true
     # cocotb bridges of generated transactors (docs/design/xtor-shell-plan.md
     # T7); cocotb 2.x needs Verilator >= 5.036.
     - name: cocotb

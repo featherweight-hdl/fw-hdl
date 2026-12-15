@@ -1,0 +1,7 @@
+axififo sky130hd 1500 exit 0
+axififo asap7 400 exit 0
+axififo sky130hd 1500 40 exit 0
+axififo asap7 400 40 exit 0
+axireg sky130hd 1500 8 exit 0
+axireg sky130hd 1500 8 exit 0
+axireg asap7 400 8 exit 0

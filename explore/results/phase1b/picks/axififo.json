@@ -1,0 +1,186 @@
+[
+ {
+  "design": "axififo",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {},
+  "band_F3_pct": {
+   "time": 11.080340839926963,
+   "area": 1.492083858259143
+  },
+  "n": 12,
+  "n_F3": 4,
+  "area": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 1855.0,
+   "area": 17827.1,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0"
+  },
+  "balanced": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 1855.0,
+   "area": 17827.1,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=1,READ_DELAY=0"
+  },
+  "freq": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 1855.0,
+   "area": 17827.1,
+   "ties": [],
+   "F2_best": "DEPTH=64,WRITE_DELAY=0,READ_DELAY=0"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   },
+   "nowait": {
+    "objective": "nowait",
+    "bounds": [
+     "aw_wait_beats_max_max=0.0",
+     "ar_wait_beats_max_max=0.0"
+    ],
+    "n_meet_F2": 3,
+    "n_meet_F3": 2,
+    "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+    "time": 1855.0,
+    "area": 17827.1,
+    "period": 1855,
+    "capability": {
+     "ar_wait_beats_max": 0,
+     "aw_wait_beats_max": 0,
+     "data_throughput": 1.0,
+     "latency_cycles": 3,
+     "throughput": 1.0
+    },
+    "ties": [],
+    "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+    "F2_best_has_F3": true,
+    "F2_area": 17579.0
+   },
+   "nowait_p": {
+    "objective": "nowait_p",
+    "bounds": [
+     "aw_wait_beats_max_max=0.0",
+     "ar_wait_beats_max_max=0.0",
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   }
+  }
+ },
+ {
+  "design": "axififo",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {},
+  "band_F3_pct": {
+   "time": 6.310679611650485,
+   "area": 1.2244897959183807
+  },
+  "n": 12,
+  "n_F3": 1,
+  "area": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 206.0,
+   "area": 343.0,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0"
+  },
+  "balanced": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 206.0,
+   "area": 343.0,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0"
+  },
+  "freq": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 206.0,
+   "area": 343.0,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 6,
+    "n_meet_F3": 1,
+    "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+    "time": 206.0,
+    "area": 343.0,
+    "period": 206,
+    "capability": {
+     "ar_wait_beats_max": 0,
+     "aw_wait_beats_max": 0,
+     "data_throughput": 1.0,
+     "latency_cycles": 3,
+     "throughput": 1.0
+    },
+    "ties": [],
+    "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+    "F2_best_has_F3": true,
+    "F2_area": 335.0
+   },
+   "nowait": {
+    "objective": "nowait",
+    "bounds": [
+     "aw_wait_beats_max_max=0.0",
+     "ar_wait_beats_max_max=0.0"
+    ],
+    "n_meet_F2": 3,
+    "n_meet_F3": 1,
+    "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+    "time": 206.0,
+    "area": 343.0,
+    "period": 206,
+    "capability": {
+     "ar_wait_beats_max": 0,
+     "aw_wait_beats_max": 0,
+     "data_throughput": 1.0,
+     "latency_cycles": 3,
+     "throughput": 1.0
+    },
+    "ties": [],
+    "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+    "F2_best_has_F3": true,
+    "F2_area": 335.0
+   },
+   "nowait_p": {
+    "objective": "nowait_p",
+    "bounds": [
+     "aw_wait_beats_max_max=0.0",
+     "ar_wait_beats_max_max=0.0",
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 3,
+    "n_meet_F3": 1,
+    "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+    "time": 206.0,
+    "area": 343.0,
+    "period": 206,
+    "capability": {
+     "ar_wait_beats_max": 0,
+     "aw_wait_beats_max": 0,
+     "data_throughput": 1.0,
+     "latency_cycles": 3,
+     "throughput": 1.0
+    },
+    "ties": [],
+    "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+    "F2_best_has_F3": true,
+    "F2_area": 335.0
+   }
+  }
+ }
+]

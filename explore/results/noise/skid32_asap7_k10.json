@@ -1,0 +1,216 @@
+[
+ {
+  "design": "skid32",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 143,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 10,
+    "runtime_s": 32.20333680708427,
+    "name": "skid32",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 143,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 10,
+    "runtime_s": 27.909899331978522,
+    "name": "skid32__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 142,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 9,
+    "runtime_s": 25.140558658051305,
+    "name": "skid32__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 142,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 9,
+    "runtime_s": 25.13313346891664,
+    "name": "skid32__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 142,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 9,
+    "runtime_s": 25.125183201977052,
+    "name": "skid32__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 142,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 9,
+    "runtime_s": 25.14432237111032,
+    "name": "skid32__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 143,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 10,
+    "runtime_s": 28.20379817893263,
+    "name": "skid32__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 142,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 9,
+    "runtime_s": 25.104757910012268,
+    "name": "skid32__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 145,
+    "lo_fail_ps": 142,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 9,
+    "runtime_s": 25.149453260120936,
+    "name": "skid32__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 146,
+    "lo_fail_ps": 144,
+    "area_um2": 45.0,
+    "cells": 296.0,
+    "evals": 10,
+    "runtime_s": 27.854136569076218,
+    "name": "skid32__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "skid32",
+  "rung": "F3",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 149,
+    "lo_fail_ps": 141,
+    "area_um2": 52.7,
+    "cells": 433.0,
+    "evals": 10,
+    "runtime_s": 118.43230821494944,
+    "name": "skid32",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 156,
+    "lo_fail_ps": 147,
+    "area_um2": 52.6,
+    "cells": 433.0,
+    "evals": 10,
+    "runtime_s": 102.47376394411549,
+    "name": "skid32__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 159,
+    "lo_fail_ps": 150,
+    "area_um2": 52.6,
+    "cells": 434.0,
+    "evals": 10,
+    "runtime_s": 102.20169078721665,
+    "name": "skid32__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 159,
+    "lo_fail_ps": 150,
+    "area_um2": 52.5,
+    "cells": 432.0,
+    "evals": 10,
+    "runtime_s": 102.79093183693476,
+    "name": "skid32__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 159,
+    "lo_fail_ps": 150,
+    "area_um2": 52.4,
+    "cells": 431.0,
+    "evals": 10,
+    "runtime_s": 102.65475962811615,
+    "name": "skid32__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 159,
+    "lo_fail_ps": 150,
+    "area_um2": 52.6,
+    "cells": 434.0,
+    "evals": 10,
+    "runtime_s": 102.36129480297677,
+    "name": "skid32__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 158,
+    "lo_fail_ps": 149,
+    "area_um2": 52.5,
+    "cells": 433.0,
+    "evals": 10,
+    "runtime_s": 102.73969688999932,
+    "name": "skid32__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 159,
+    "lo_fail_ps": 150,
+    "area_um2": 52.6,
+    "cells": 434.0,
+    "evals": 10,
+    "runtime_s": 102.50148232397623,
+    "name": "skid32__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 159,
+    "lo_fail_ps": 150,
+    "area_um2": 52.5,
+    "cells": 432.0,
+    "evals": 10,
+    "runtime_s": 101.96873953880277,
+    "name": "skid32__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 156,
+    "lo_fail_ps": 147,
+    "area_um2": 52.6,
+    "cells": 433.0,
+    "evals": 10,
+    "runtime_s": 102.32890518894419,
+    "name": "skid32__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

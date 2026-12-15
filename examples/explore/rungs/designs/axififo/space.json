@@ -1,0 +1,38 @@
+{
+ "params": {
+  "DEPTH": {
+   "domain": [
+    4,
+    16,
+    64
+   ],
+   "kind": "implementation",
+   "latency": false
+  },
+  "WRITE_DELAY": {
+   "domain": [
+    0,
+    1
+   ],
+   "kind": "implementation",
+   "latency": true
+  },
+  "READ_DELAY": {
+   "domain": [
+    0,
+    1
+   ],
+   "kind": "implementation",
+   "latency": true
+  }
+ },
+ "legal": [],
+ "derived": {
+  "latency_cycles": "3",
+  "throughput": "1.0",
+  "data_throughput": "1.0",
+  "aw_wait_beats_max": "DEPTH if WRITE_DELAY else 0",
+  "ar_wait_beats_max": "DEPTH if READ_DELAY else 0"
+ },
+ "_capability_note": "latency_cycles: W beat s->m (FIFO, 3 edges); with WRITE_DELAY AW is held until the burst is stored or the FIFO is full: up to min(burst, DEPTH)+1 edges. READ_DELAY figure by symmetry (not measured). Measured: explore/results/phase1b/probe."
+}

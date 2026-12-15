@@ -1,0 +1,314 @@
+{
+ "design": "axififo",
+ "pdk": "sky130hd",
+ "period_ps": 4000,
+ "k2": 3,
+ "k3": 5,
+ "space_sha256": "236c622d307bf2f5a959ff62ba1e8ca7c981660e107cbfe0984e029d60d97c92",
+ "points_total": 12,
+ "illegal": 0,
+ "evaluated": 2,
+ "mode": "at_period",
+ "skipped": [
+  {
+   "name": "axififo__vecb7be18",
+   "prior_period": 6319
+  },
+  {
+   "name": "axififo__v7aece80b",
+   "prior_period": 7243
+  },
+  {
+   "name": "axififo__ve79e1417",
+   "prior_period": 5839
+  },
+  {
+   "name": "axififo__v57303b3f",
+   "prior_period": 6040
+  },
+  {
+   "name": "axififo__v9653bec7",
+   "prior_period": 6086
+  },
+  {
+   "name": "axififo__vecd8f7a5",
+   "prior_period": 6716
+  },
+  {
+   "name": "axififo__v740485c4",
+   "prior_period": 5819
+  },
+  {
+   "name": "axififo__v2f0a7b62",
+   "prior_period": 8324
+  },
+  {
+   "name": "axififo__ve974cf5b",
+   "prior_period": 6368
+  },
+  {
+   "name": "axififo__v30ec9427",
+   "prior_period": 5222
+  }
+ ],
+ "sampled": false,
+ "tool_time_s": 195.16793927480467,
+ "band_F2_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "band_F3_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "points": [
+  {
+   "name": "axififo__v97d216a8",
+   "choices": {
+    "DEPTH": 64,
+    "WRITE_DELAY": 0,
+    "READ_DELAY": 0
+   },
+   "group": "{}",
+   "bits_per_cycle": 1.0,
+   "F2": {
+    "k": 3,
+    "met": 3,
+    "feasible": true,
+    "timeouts": 0,
+    "period": 4000,
+    "wns": 312.8,
+    "area": 192953.0,
+    "area_spread_pct": 0.4260104792358761,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": 4000.0
+   },
+   "F2_rows": [
+    {
+     "name": "axififo__v97d216a8",
+     "seed": 0,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 135.8,
+     "area_um2": 192779.0,
+     "cells": 8005.0,
+     "runtime_s": 5.577842544997111
+    },
+    {
+     "name": "axififo__v97d216a8__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 312.8,
+     "area_um2": 193601.0,
+     "cells": 8516.0,
+     "runtime_s": 5.374176115030423
+    },
+    {
+     "name": "axififo__v97d216a8__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 343.7,
+     "area_um2": 192953.0,
+     "cells": 7995.0,
+     "runtime_s": 5.329851916059852
+    }
+   ],
+   "near_front_F2": true,
+   "front_F2": true,
+   "F3": {
+    "k": 5,
+    "met": 5,
+    "feasible": true,
+    "timeouts": 0,
+    "period": 4000,
+    "wns": 377.5,
+    "area": 197929.8,
+    "area_spread_pct": 0.5588344958667194,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": 4000.0
+   },
+   "F3_rows": [
+    {
+     "name": "axififo__v97d216a8",
+     "seed": 0,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 243.2,
+     "area_um2": 197215.4,
+     "cells": 8140.0,
+     "runtime_s": 16.157786055933684
+    },
+    {
+     "name": "axififo__v97d216a8__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 567.5,
+     "area_um2": 198275.2,
+     "cells": 8693.0,
+     "runtime_s": 16.262738854973577
+    },
+    {
+     "name": "axififo__v97d216a8__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 74.8,
+     "area_um2": 197847.3,
+     "cells": 8171.0,
+     "runtime_s": 16.321091600926593
+    },
+    {
+     "name": "axififo__v97d216a8__p3",
+     "seed": 3,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 484.0,
+     "area_um2": 197929.8,
+     "cells": 8453.0,
+     "runtime_s": 16.62836824497208
+    },
+    {
+     "name": "axififo__v97d216a8__p4",
+     "seed": 4,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 377.5,
+     "area_um2": 198321.5,
+     "cells": 8454.0,
+     "runtime_s": 16.274470250005834
+    }
+   ],
+   "front_F3": true
+  },
+  {
+   "name": "axififo__v85902988",
+   "choices": {
+    "DEPTH": 64,
+    "WRITE_DELAY": 1,
+    "READ_DELAY": 0
+   },
+   "group": "{}",
+   "bits_per_cycle": 1.0,
+   "F2": {
+    "k": 3,
+    "met": 3,
+    "feasible": true,
+    "timeouts": 0,
+    "period": 4000,
+    "wns": 87.4,
+    "area": 194784.0,
+    "area_spread_pct": 0.04620502710694924,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": 4000.0
+   },
+   "F2_rows": [
+    {
+     "name": "axififo__v85902988",
+     "seed": 0,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 87.4,
+     "area_um2": 194784.0,
+     "cells": 8094.0,
+     "runtime_s": 5.279996227938682
+    },
+    {
+     "name": "axififo__v85902988__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 72.5,
+     "area_um2": 194813.0,
+     "cells": 8138.0,
+     "runtime_s": 5.140086598927155
+    },
+    {
+     "name": "axififo__v85902988__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 189.5,
+     "area_um2": 194723.0,
+     "cells": 8134.0,
+     "runtime_s": 5.130172149045393
+    }
+   ],
+   "near_front_F2": true,
+   "front_F2": true,
+   "F3": {
+    "k": 5,
+    "met": 5,
+    "feasible": true,
+    "timeouts": 0,
+    "period": 4000,
+    "wns": 599.2,
+    "area": 200124.4,
+    "area_spread_pct": 0.28637187669270003,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": 4000.0
+   },
+   "F3_rows": [
+    {
+     "name": "axififo__v85902988",
+     "seed": 0,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 637.5,
+     "area_um2": 200392.2,
+     "cells": 8397.0,
+     "runtime_s": 16.611917748930864
+    },
+    {
+     "name": "axififo__v85902988__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 395.2,
+     "area_um2": 200247.1,
+     "cells": 8503.0,
+     "runtime_s": 16.615881873993203
+    },
+    {
+     "name": "axififo__v85902988__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 483.5,
+     "area_um2": 200010.6,
+     "cells": 8461.0,
+     "runtime_s": 16.265240684966557
+    },
+    {
+     "name": "axififo__v85902988__p3",
+     "seed": 3,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 599.2,
+     "area_um2": 200124.4,
+     "cells": 8445.0,
+     "runtime_s": 16.21441944304388
+    },
+    {
+     "name": "axififo__v85902988__p4",
+     "seed": 4,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 600.0,
+     "area_um2": 199819.1,
+     "cells": 8385.0,
+     "runtime_s": 15.98389896505978
+    }
+   ],
+   "front_F3": true
+  }
+ ],
+ "util": 40,
+ "timeout_s": 600.0
+}

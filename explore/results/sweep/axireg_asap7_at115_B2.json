@@ -1,0 +1,81 @@
+{
+ "design": "axireg",
+ "pdk": "asap7",
+ "period_ps": 115,
+ "k2": 3,
+ "k3": 5,
+ "space_sha256": "905e4433af344dce79d2ee58cc359577d7ed6133aed5118c8812f5ca7e037a25",
+ "points_total": 1,
+ "illegal": 0,
+ "evaluated": 1,
+ "mode": "at_period",
+ "skipped": [],
+ "sampled": false,
+ "tool_time_s": 5.643716937978752,
+ "band_F2_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "band_F3_pct": null,
+ "points": [
+  {
+   "name": "axireg__v782c2a39",
+   "choices": {
+    "ADDR_REG_TYPE": 0,
+    "DATA_REG_TYPE": 0,
+    "B_REG_TYPE": 2
+   },
+   "group": "{}",
+   "bits_per_cycle": 1.0,
+   "F2": {
+    "k": 3,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 115,
+    "wns": -8.6,
+    "area": 25.0,
+    "area_spread_pct": 0.0,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "axireg__v782c2a39",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -8.6,
+     "area_um2": 25.0,
+     "cells": 258.0,
+     "runtime_s": 2.796919513028115
+    },
+    {
+     "name": "axireg__v782c2a39__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -8.6,
+     "area_um2": 25.0,
+     "cells": 258.0,
+     "runtime_s": 2.823418851941824
+    },
+    {
+     "name": "axireg__v782c2a39__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -8.6,
+     "area_um2": 25.0,
+     "cells": 258.0,
+     "runtime_s": 2.820298086036928
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  }
+ ],
+ "util": 8,
+ "timeout_s": 600.0
+}

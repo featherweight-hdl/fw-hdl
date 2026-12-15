@@ -1,0 +1,109 @@
+# Explorer evaluation rungs (exploration.md §6, step 0.2).
+#   f1: generic yosys gates, logic depth (no technology)
+#   f2: yosys+ABC to liberty, OpenSTA on the netlist, no wires
+#   f3: floorplan + placement, wire parasitics estimated from placement
+# Each writes qor.json (schema qor/v0) with run.fidelity set.
+# Run from this dir:
+#   dfm run all / f1 / f2 / f3 -D design=gcd -D clock_period_ps=1100
+# Design sources: designs/<design>/*.v and designs/<design>/constraint.sdc
+# (top module = <design>). PDK: sky130hd; swap with --override pdk=... (guess,
+# to be checked in step 0.3).
+package:
+  name: rungs
+  imports:
+  - name: orfs
+  - name: orfs.sky130hd
+  - name: orfs.asap7
+  - name: synth.yosys
+  with:
+    design:
+      type: str
+      value: gcd
+    clock_period_ps:
+      type: int
+      value: 1100
+    core_utilization:
+      type: int
+      value: 40
+
+  tasks:
+  - name: pdk
+    uses: orfs.sky130hd.Platform
+  - name: pdk_asap7
+    uses: orfs.asap7.Platform
+  - name: rtl
+    uses: std.FileSet
+    with:
+      type: verilogSource
+      base: "designs/${{ design }}"
+      include: "*.v"
+  - name: sdc
+    uses: std.FileSet
+    with:
+      type: sdc
+      base: "designs/${{ design }}"
+      include: "constraint.sdc"
+  - name: design_cfg
+    uses: orfs.DesignConfig
+    needs: [rtl, sdc]
+    with:
+      design_name: "${{ design }}"
+      clock_period_ps: "${{ clock_period_ps }}"
+  - name: synth
+    uses: orfs.Synth
+    needs: [pdk, design_cfg]
+  - name: f2
+    uses: orfs.SynthReport
+    needs: [pdk, design_cfg, synth]
+    with:
+      fidelity: F2
+  - name: floorplan
+    uses: orfs.Floorplan
+    needs: [pdk, design_cfg, synth]
+    with:
+      core_utilization: "${{ core_utilization }}"
+  - name: place
+    uses: orfs.Place
+    needs: [pdk, design_cfg, floorplan]
+  - name: f3
+    uses: orfs.SynthReport
+    needs: [pdk, design_cfg, place]
+    with:
+      fidelity: F3
+  # f4 (step 0.6c3): CTS + global/detailed route + finish, report on the
+  # routed design (6_final.odb, propagated clocks, spef if written).
+  # Not in `all` (slow).
+  - name: cts
+    uses: orfs.CTS
+    needs: [pdk, design_cfg, place]
+  - name: grt
+    uses: orfs.GlobalRoute
+    needs: [pdk, design_cfg, cts]
+  - name: route
+    uses: orfs.Route
+    needs: [pdk, design_cfg, grt]
+  - name: finish
+    uses: orfs.Finish
+    needs: [pdk, design_cfg, route]
+  - name: f4
+    uses: orfs.SynthReport
+    needs: [pdk, design_cfg, finish]
+    with:
+      fidelity: F4
+  - name: f1_synth
+    uses: synth.yosys.Synth
+    needs: [rtl]
+    with:
+      target: generic
+      top: "${{ design }}"
+      sim_netlist: false
+      args: ["abc -g AND", "opt_clean", "ltp -noff"]
+  - name: f1
+    uses: orfs.YosysQoR
+    needs: [f1_synth]
+    with:
+      design: "${{ design }}"
+      clock_period_ps: "${{ clock_period_ps }}"
+  - name: all
+    uses: std.Null
+    needs: [f1, f2, f3]

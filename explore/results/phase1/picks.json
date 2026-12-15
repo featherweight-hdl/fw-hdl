@@ -1,0 +1,562 @@
+[
+ {
+  "design": "addN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {
+   "WIDTH": 16
+  },
+  "band_F3_pct": {
+   "time": 14.465621709514927,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 6888.0,
+   "area": 1508.9,
+   "ties": [
+    "ARCH=sklansky",
+    "ARCH=bk"
+   ],
+   "F2_best": "ARCH=ripple"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 4993.0,
+   "area": 1991.9,
+   "ties": [
+    "ARCH=ripple",
+    "ARCH=bk",
+    "ARCH=sklansky"
+   ],
+   "F2_best": "ARCH=ripple"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 4993.0,
+   "area": 1991.9,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {
+   "WIDTH": 32
+  },
+  "band_F3_pct": {
+   "time": 14.465621709514927,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 14596.0,
+   "area": 2970.3,
+   "ties": [],
+   "F2_best": "ARCH=ripple"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 5808.0,
+   "area": 4396.7,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 5808.0,
+   "area": 4396.7,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {
+   "WIDTH": 64
+  },
+  "band_F3_pct": {
+   "time": 14.465621709514927,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 26281.0,
+   "area": 5893.2,
+   "ties": [],
+   "F2_best": "ARCH=ripple"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 4914.0,
+   "area": 9146.3,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 4914.0,
+   "area": 9146.3,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {
+   "WIDTH": 16
+  },
+  "band_F3_pct": {
+   "time": 6.626506024096385,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 640.0,
+   "area": 29.8,
+   "ties": [
+    "ARCH=sklansky",
+    "ARCH=bk"
+   ],
+   "F2_best": "ARCH=ripple"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 383.0,
+   "area": 35.6,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 383.0,
+   "area": 35.6,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {
+   "WIDTH": 32
+  },
+  "band_F3_pct": {
+   "time": 6.626506024096385,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 3,
+  "area": {
+   "best": "ARCH=bk",
+   "time": 1118.0,
+   "area": 56.8,
+   "ties": [],
+   "F2_best": "ARCH=bk"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 611.0,
+   "area": 72.7,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 611.0,
+   "area": 72.7,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  }
+ },
+ {
+  "design": "addN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {
+   "WIDTH": 64
+  },
+  "band_F3_pct": {
+   "time": 6.626506024096385,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "ARCH=ripple",
+   "time": 2311.0,
+   "area": 113.3,
+   "ties": [
+    "ARCH=bk"
+   ],
+   "F2_best": "ARCH=bk"
+  },
+  "balanced": {
+   "best": "ARCH=ks",
+   "time": 529.0,
+   "area": 153.6,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  },
+  "freq": {
+   "best": "ARCH=ks",
+   "time": 529.0,
+   "area": 153.6,
+   "ties": [],
+   "F2_best": "ARCH=ks"
+  }
+ },
+ {
+  "design": "mulN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {
+   "WIDTH": 8
+  },
+  "band_F3_pct": {
+   "time": 2.7640401042045064,
+   "area": 1.0
+  },
+  "n": 8,
+  "n_F3": 8,
+  "area": {
+   "best": "ARCH=array,STAGES=0",
+   "time": 437.75,
+   "area": 2481.1,
+   "ties": [],
+   "F2_best": "ARCH=array,STAGES=0"
+  },
+  "balanced": {
+   "best": "ARCH=wallace,STAGES=3",
+   "time": 115.25,
+   "area": 4986.0,
+   "ties": [],
+   "F2_best": "ARCH=wallace,STAGES=3"
+  },
+  "freq": {
+   "best": "ARCH=wallace,STAGES=3",
+   "time": 115.25,
+   "area": 4986.0,
+   "ties": [],
+   "F2_best": "ARCH=wallace,STAGES=3"
+  }
+ },
+ {
+  "design": "mulN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {
+   "WIDTH": 16
+  },
+  "band_F3_pct": {
+   "time": 2.7640401042045064,
+   "area": 1.0
+  },
+  "n": 8,
+  "n_F3": 6,
+  "area": {
+   "best": "ARCH=array,STAGES=0",
+   "time": 406.28125,
+   "area": 8729.6,
+   "ties": [],
+   "F2_best": "ARCH=array,STAGES=0"
+  },
+  "balanced": {
+   "best": "ARCH=wallace,STAGES=3",
+   "time": 84.90625,
+   "area": 15628.7,
+   "ties": [],
+   "F2_best": "ARCH=wallace,STAGES=3"
+  },
+  "freq": {
+   "best": "ARCH=wallace,STAGES=3",
+   "time": 84.90625,
+   "area": 15628.7,
+   "ties": [],
+   "F2_best": "ARCH=wallace,STAGES=3"
+  }
+ },
+ {
+  "design": "mulN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {
+   "WIDTH": 8
+  },
+  "band_F3_pct": {
+   "time": 2.3282968355771265,
+   "area": 1.0
+  },
+  "n": 8,
+  "n_F3": 7,
+  "area": {
+   "best": "ARCH=array,STAGES=0",
+   "time": 42.8125,
+   "area": 38.1,
+   "ties": [],
+   "F2_best": "ARCH=array,STAGES=0"
+  },
+  "balanced": {
+   "best": "ARCH=wallace,STAGES=3",
+   "time": 12.4375,
+   "area": 85.2,
+   "ties": [],
+   "F2_best": "ARCH=wallace,STAGES=3"
+  },
+  "freq": {
+   "best": "ARCH=wallace,STAGES=3",
+   "time": 12.4375,
+   "area": 85.2,
+   "ties": [],
+   "F2_best": "ARCH=wallace,STAGES=3"
+  }
+ },
+ {
+  "design": "mulN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {
+   "WIDTH": 16
+  },
+  "band_F3_pct": {
+   "time": 2.3282968355771265,
+   "area": 1.0
+  },
+  "n": 8,
+  "n_F3": 5,
+  "area": {
+   "best": "ARCH=array,STAGES=0",
+   "time": 43.3125,
+   "area": 119.2,
+   "ties": [],
+   "F2_best": "ARCH=array,STAGES=0"
+  },
+  "balanced": {
+   "best": "ARCH=wallace,STAGES=3",
+   "time": 8.8125,
+   "area": 242.5,
+   "ties": [],
+   "F2_best": "ARCH=wallace,STAGES=3"
+  },
+  "freq": {
+   "best": "ARCH=wallace,STAGES=3",
+   "time": 8.8125,
+   "area": 242.5,
+   "ties": [],
+   "F2_best": "ARCH=wallace,STAGES=3"
+  }
+ },
+ {
+  "design": "crcN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {},
+  "band_F3_pct": {
+   "time": 3.2438567632231368,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "DW=1",
+   "time": 1393.0,
+   "area": 2414.8,
+   "ties": [],
+   "F2_best": "DW=1"
+  },
+  "balanced": {
+   "best": "DW=32",
+   "time": 116.4375,
+   "area": 6142.1,
+   "ties": [],
+   "F2_best": "DW=32"
+  },
+  "freq": {
+   "best": "DW=64",
+   "time": 101.640625,
+   "area": 11021.8,
+   "ties": [],
+   "F2_best": "DW=64"
+  }
+ },
+ {
+  "design": "crcN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {},
+  "band_F3_pct": {
+   "time": 3.032050050178293,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "DW=1",
+   "time": 141.0,
+   "area": 41.4,
+   "ties": [],
+   "F2_best": "DW=1"
+  },
+  "balanced": {
+   "best": "DW=32",
+   "time": 12.5625,
+   "area": 101.7,
+   "ties": [],
+   "F2_best": "DW=32"
+  },
+  "freq": {
+   "best": "DW=64",
+   "time": 10.921875,
+   "area": 167.8,
+   "ties": [],
+   "F2_best": "DW=64"
+  }
+ },
+ {
+  "design": "axififo",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {},
+  "band_F3_pct": {
+   "time": 11.080340839926963,
+   "area": 1.492083858259143
+  },
+  "n": 12,
+  "n_F3": 4,
+  "area": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 1855.0,
+   "area": 17827.1,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0"
+  },
+  "balanced": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 1855.0,
+   "area": 17827.1,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=1,READ_DELAY=0"
+  },
+  "freq": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 1855.0,
+   "area": 17827.1,
+   "ties": [],
+   "F2_best": "DEPTH=64,WRITE_DELAY=0,READ_DELAY=0"
+  }
+ },
+ {
+  "design": "axififo",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {},
+  "band_F3_pct": {
+   "time": 6.310679611650485,
+   "area": 1.2244897959183807
+  },
+  "n": 12,
+  "n_F3": 1,
+  "area": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 206.0,
+   "area": 343.0,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0"
+  },
+  "balanced": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 206.0,
+   "area": 343.0,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0"
+  },
+  "freq": {
+   "best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0",
+   "time": 206.0,
+   "area": 343.0,
+   "ties": [],
+   "F2_best": "DEPTH=4,WRITE_DELAY=0,READ_DELAY=0"
+  }
+ },
+ {
+  "design": "axireg",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {},
+  "band_F3_pct": {
+   "time": 1.6842105263157894,
+   "area": 1.0
+  },
+  "n": 26,
+  "n_F3": 1,
+  "area": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 950.0,
+   "area": 319.1,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "balanced": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 950.0,
+   "area": 319.1,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "freq": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 950.0,
+   "area": 319.1,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  }
+ },
+ {
+  "design": "axireg",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {},
+  "band_F3_pct": {
+   "time": 8.816187097621864,
+   "area": 1.0
+  },
+  "n": 26,
+  "n_F3": 6,
+  "area": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 102.0,
+   "area": 9.5,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "balanced": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 102.0,
+   "area": 9.5,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "freq": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 102.0,
+   "area": 9.5,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=1,DATA_REG_TYPE=0,B_REG_TYPE=0"
+  }
+ }
+]

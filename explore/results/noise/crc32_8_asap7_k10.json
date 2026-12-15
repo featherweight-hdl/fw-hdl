@@ -1,0 +1,216 @@
+[
+ {
+  "design": "crc32_8",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 15.647676500026137,
+    "name": "crc32_8",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.243863450945355,
+    "name": "crc32_8__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.287723298068158,
+    "name": "crc32_8__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.27572828088887,
+    "name": "crc32_8__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.273231250001118,
+    "name": "crc32_8__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.318705214071088,
+    "name": "crc32_8__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.299199986853637,
+    "name": "crc32_8__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.271999109885655,
+    "name": "crc32_8__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.29280857811682,
+    "name": "crc32_8__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 220,
+    "lo_fail_ps": 215,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.313315592939034,
+    "name": "crc32_8__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "crc32_8",
+  "rung": "F3",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 224,
+    "lo_fail_ps": 220,
+    "area_um2": 55.1,
+    "cells": 403.0,
+    "evals": 5,
+    "runtime_s": 66.38090263411868,
+    "name": "crc32_8",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 224,
+    "lo_fail_ps": 220,
+    "area_um2": 55.1,
+    "cells": 403.0,
+    "evals": 5,
+    "runtime_s": 50.3354284549132,
+    "name": "crc32_8__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 228,
+    "lo_fail_ps": 223,
+    "area_um2": 54.9,
+    "cells": 400.0,
+    "evals": 4,
+    "runtime_s": 40.66717346385121,
+    "name": "crc32_8__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 224,
+    "lo_fail_ps": 220,
+    "area_um2": 55.1,
+    "cells": 403.0,
+    "evals": 5,
+    "runtime_s": 50.33193833602127,
+    "name": "crc32_8__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 225,
+    "lo_fail_ps": 221,
+    "area_um2": 55.0,
+    "cells": 402.0,
+    "evals": 5,
+    "runtime_s": 50.47337805398274,
+    "name": "crc32_8__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 224,
+    "lo_fail_ps": 220,
+    "area_um2": 54.9,
+    "cells": 401.0,
+    "evals": 5,
+    "runtime_s": 50.55775518796872,
+    "name": "crc32_8__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 224,
+    "lo_fail_ps": 220,
+    "area_um2": 55.1,
+    "cells": 403.0,
+    "evals": 5,
+    "runtime_s": 50.393175148172304,
+    "name": "crc32_8__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 225,
+    "lo_fail_ps": 221,
+    "area_um2": 55.1,
+    "cells": 403.0,
+    "evals": 5,
+    "runtime_s": 50.444301339099184,
+    "name": "crc32_8__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 228,
+    "lo_fail_ps": 223,
+    "area_um2": 54.8,
+    "cells": 400.0,
+    "evals": 4,
+    "runtime_s": 40.62237226590514,
+    "name": "crc32_8__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 224,
+    "lo_fail_ps": 220,
+    "area_um2": 54.9,
+    "cells": 401.0,
+    "evals": 5,
+    "runtime_s": 50.42951914994046,
+    "name": "crc32_8__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

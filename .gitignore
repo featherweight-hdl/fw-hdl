@@ -256,3 +256,10 @@ rundir/
 
 # Vendor tool output (proprietary; regenerate with run.tcl)
 docs/design/research/sv-class-synth/out/
+
+# Exploration database (exploration.md §5)
+explore/db/
+
+# Planning notes (local working files, not tracked)
+/exploration.md
+/characterization.md

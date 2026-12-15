@@ -1,0 +1,235 @@
+{
+ "design": "axireg",
+ "pdk": "sky130hd",
+ "period_ps": 1000,
+ "k2": 3,
+ "k3": 5,
+ "space_sha256": "905e4433af344dce79d2ee58cc359577d7ed6133aed5118c8812f5ca7e037a25",
+ "points_total": 26,
+ "illegal": 0,
+ "evaluated": 2,
+ "mode": "at_period",
+ "skipped": [
+  {
+   "name": "axireg__v7647f14b",
+   "prior_period": 3417
+  },
+  {
+   "name": "axireg__v7660600a",
+   "prior_period": 4459
+  },
+  {
+   "name": "axireg__v08a277d8",
+   "prior_period": 1864
+  },
+  {
+   "name": "axireg__v26214c39",
+   "prior_period": 1937
+  },
+  {
+   "name": "axireg__v2d14b602",
+   "prior_period": 3417
+  },
+  {
+   "name": "axireg__v895a1d9b",
+   "prior_period": 2903
+  },
+  {
+   "name": "axireg__v8fe56f2a",
+   "prior_period": 2916
+  },
+  {
+   "name": "axireg__v1e5dd317",
+   "prior_period": 3381
+  },
+  {
+   "name": "axireg__v1dc58540",
+   "prior_period": 1951
+  },
+  {
+   "name": "axireg__vb89da9fc",
+   "prior_period": 1880
+  },
+  {
+   "name": "axireg__v8d215550",
+   "prior_period": 3417
+  },
+  {
+   "name": "axireg__vccb917f6",
+   "prior_period": 2856
+  },
+  {
+   "name": "axireg__v8310ccc5",
+   "prior_period": 2856
+  },
+  {
+   "name": "axireg__ve5b2025f",
+   "prior_period": 3417
+  },
+  {
+   "name": "axireg__v487ef1dc",
+   "prior_period": 3632
+  },
+  {
+   "name": "axireg__vd21bd65e",
+   "prior_period": 1864
+  },
+  {
+   "name": "axireg__v50b4f746",
+   "prior_period": 3417
+  },
+  {
+   "name": "axireg__va78e026b",
+   "prior_period": 2856
+  },
+  {
+   "name": "axireg__v18078bca",
+   "prior_period": 2789
+  },
+  {
+   "name": "axireg__v2938bf5b",
+   "prior_period": 1625
+  },
+  {
+   "name": "axireg__v158ed083",
+   "prior_period": 1880
+  },
+  {
+   "name": "axireg__vb6a41bb5",
+   "prior_period": 1646
+  },
+  {
+   "name": "axireg__vb3c6603b",
+   "prior_period": 3417
+  },
+  {
+   "name": "axireg__v3b6701aa",
+   "prior_period": 1685
+  }
+ ],
+ "sampled": false,
+ "tool_time_s": 9.16363156272564,
+ "band_F2_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "band_F3_pct": null,
+ "points": [
+  {
+   "name": "axireg__v782c2a39",
+   "choices": {
+    "ADDR_REG_TYPE": 0,
+    "DATA_REG_TYPE": 0,
+    "B_REG_TYPE": 2
+   },
+   "group": "{}",
+   "bits_per_cycle": 1.0,
+   "F2": {
+    "k": 3,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 1000,
+    "wns": -227.2,
+    "area": 1972.0,
+    "area_spread_pct": 0.0,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "axireg__v782c2a39",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -227.2,
+     "area_um2": 1972.0,
+     "cells": 219.0,
+     "runtime_s": 1.5244602259481326
+    },
+    {
+     "name": "axireg__v782c2a39__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -227.2,
+     "area_um2": 1972.0,
+     "cells": 219.0,
+     "runtime_s": 1.5693374229595065
+    },
+    {
+     "name": "axireg__v782c2a39__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -227.2,
+     "area_um2": 1972.0,
+     "cells": 219.0,
+     "runtime_s": 1.5701501809526235
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  },
+  {
+   "name": "axireg__vec6193b1",
+   "choices": {
+    "ADDR_REG_TYPE": 0,
+    "DATA_REG_TYPE": 0,
+    "B_REG_TYPE": 1
+   },
+   "group": "{}",
+   "bits_per_cycle": 1.0,
+   "F2": {
+    "k": 3,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 1000,
+    "wns": -37.4,
+    "area": 1613.0,
+    "area_spread_pct": 0.0,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "axireg__vec6193b1",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -37.4,
+     "area_um2": 1613.0,
+     "cells": 194.0,
+     "runtime_s": 1.5180442739510909
+    },
+    {
+     "name": "axireg__vec6193b1__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -14.5,
+     "area_um2": 1613.0,
+     "cells": 194.0,
+     "runtime_s": 1.465674462961033
+    },
+    {
+     "name": "axireg__vec6193b1__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -37.4,
+     "area_um2": 1613.0,
+     "cells": 194.0,
+     "runtime_s": 1.5159649959532544
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  }
+ ],
+ "util": 8,
+ "timeout_s": 600.0
+}

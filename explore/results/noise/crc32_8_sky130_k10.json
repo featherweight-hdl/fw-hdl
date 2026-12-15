@@ -1,0 +1,343 @@
+[
+ {
+  "design": "crc32_8",
+  "rung": "F1",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.7477955169742927,
+    "name": "crc32_8",
+    "seed": 0
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.8202950310660526,
+    "name": "crc32_8__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.6988311070017517,
+    "name": "crc32_8__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.6851329669589177,
+    "name": "crc32_8__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.6865334180183709,
+    "name": "crc32_8__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.6955062090419233,
+    "name": "crc32_8__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.7256111060269177,
+    "name": "crc32_8__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.6948000330012292,
+    "name": "crc32_8__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.6828180539887398,
+    "name": "crc32_8__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 632.0,
+    "depth": 23.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.6944112159544602,
+    "name": "crc32_8__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "crc32_8",
+  "rung": "F2",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.61408031906467,
+    "name": "crc32_8",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.657441920950077,
+    "name": "crc32_8__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.678610751987435,
+    "name": "crc32_8__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.66869528312236,
+    "name": "crc32_8__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.655142888077535,
+    "name": "crc32_8__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.638198124011979,
+    "name": "crc32_8__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.637171654962003,
+    "name": "crc32_8__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.693740570917726,
+    "name": "crc32_8__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.693730133003555,
+    "name": "crc32_8__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1936,
+    "area_um2": 2987.0,
+    "cells": 246.0,
+    "evals": 3,
+    "runtime_s": 12.665260098059662,
+    "name": "crc32_8__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "crc32_8",
+  "rung": "F3",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 1964,
+    "lo_fail_ps": 1893,
+    "area_um2": 3208.1,
+    "cells": 292.0,
+    "evals": 6,
+    "runtime_s": 74.6741220530821,
+    "name": "crc32_8",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 1979,
+    "lo_fail_ps": 1907,
+    "area_um2": 3208.1,
+    "cells": 292.0,
+    "evals": 6,
+    "runtime_s": 74.749527862994,
+    "name": "crc32_8__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 1970,
+    "lo_fail_ps": 1896,
+    "area_um2": 3200.6,
+    "cells": 291.0,
+    "evals": 6,
+    "runtime_s": 74.58866282692179,
+    "name": "crc32_8__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 1976,
+    "lo_fail_ps": 1904,
+    "area_um2": 3215.6,
+    "cells": 293.0,
+    "evals": 6,
+    "runtime_s": 74.5186970201321,
+    "name": "crc32_8__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 1929,
+    "lo_fail_ps": 1890,
+    "area_um2": 3209.3,
+    "cells": 289.0,
+    "evals": 4,
+    "runtime_s": 49.759584267041646,
+    "name": "crc32_8__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 1918,
+    "lo_fail_ps": 1879,
+    "area_um2": 3219.3,
+    "cells": 292.0,
+    "evals": 4,
+    "runtime_s": 49.81728357099928,
+    "name": "crc32_8__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 1979,
+    "lo_fail_ps": 1907,
+    "area_um2": 3208.1,
+    "cells": 292.0,
+    "evals": 6,
+    "runtime_s": 74.68408504105173,
+    "name": "crc32_8__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 1962,
+    "lo_fail_ps": 1889,
+    "area_um2": 3208.1,
+    "cells": 292.0,
+    "evals": 6,
+    "runtime_s": 74.65237620193511,
+    "name": "crc32_8__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 2020,
+    "lo_fail_ps": 1947,
+    "area_um2": 3213.1,
+    "cells": 291.0,
+    "evals": 6,
+    "runtime_s": 74.61190519318916,
+    "name": "crc32_8__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 1918,
+    "lo_fail_ps": 1879,
+    "area_um2": 3219.3,
+    "cells": 292.0,
+    "evals": 4,
+    "runtime_s": 49.80168479902204,
+    "name": "crc32_8__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

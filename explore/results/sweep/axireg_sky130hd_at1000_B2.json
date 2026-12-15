@@ -1,0 +1,81 @@
+{
+ "design": "axireg",
+ "pdk": "sky130hd",
+ "period_ps": 1000,
+ "k2": 3,
+ "k3": 5,
+ "space_sha256": "905e4433af344dce79d2ee58cc359577d7ed6133aed5118c8812f5ca7e037a25",
+ "points_total": 1,
+ "illegal": 0,
+ "evaluated": 1,
+ "mode": "at_period",
+ "skipped": [],
+ "sampled": false,
+ "tool_time_s": 0.0,
+ "band_F2_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "band_F3_pct": null,
+ "points": [
+  {
+   "name": "axireg__v782c2a39",
+   "choices": {
+    "ADDR_REG_TYPE": 0,
+    "DATA_REG_TYPE": 0,
+    "B_REG_TYPE": 2
+   },
+   "group": "{}",
+   "bits_per_cycle": 1.0,
+   "F2": {
+    "k": 3,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 1000,
+    "wns": -227.2,
+    "area": 1972.0,
+    "area_spread_pct": 0.0,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "axireg__v782c2a39",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -227.2,
+     "area_um2": 1972.0,
+     "cells": 219.0,
+     "runtime_s": 1.5244602259481326
+    },
+    {
+     "name": "axireg__v782c2a39__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -227.2,
+     "area_um2": 1972.0,
+     "cells": 219.0,
+     "runtime_s": 1.5693374229595065
+    },
+    {
+     "name": "axireg__v782c2a39__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -227.2,
+     "area_um2": 1972.0,
+     "cells": 219.0,
+     "runtime_s": 1.5701501809526235
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  }
+ ],
+ "util": 8,
+ "timeout_s": 600.0
+}

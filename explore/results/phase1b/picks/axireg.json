@@ -1,0 +1,202 @@
+[
+ {
+  "design": "axireg",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {},
+  "band_F3_pct": {
+   "time": 1.6842105263157894,
+   "area": 1.0
+  },
+  "n": 26,
+  "n_F3": 1,
+  "area": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 950.0,
+   "area": 319.1,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "balanced": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 950.0,
+   "area": 319.1,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "freq": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 950.0,
+   "area": 319.1,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 2,
+    "n_meet_F3": 1,
+    "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+    "time": 950.0,
+    "area": 319.1,
+    "period": 950,
+    "capability": {
+     "data_throughput": 1.0,
+     "latency_cycles": 1,
+     "throughput": 0.5
+    },
+    "ties": [],
+    "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+    "F2_best_has_F3": true,
+    "F2_area": 1613.0
+   },
+   "tp1": {
+    "objective": "tp1",
+    "bounds": [
+     "throughput_min=1.0"
+    ],
+    "n_meet_F2": 7,
+    "n_meet_F3": 0,
+    "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=2",
+    "F2_best_has_F3": false,
+    "F2_area": 1972.0
+   },
+   "dtp1": {
+    "objective": "dtp1",
+    "bounds": [
+     "data_throughput_min=1.0"
+    ],
+    "n_meet_F2": 17,
+    "n_meet_F3": 1,
+    "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+    "time": 950.0,
+    "area": 319.1,
+    "period": 950,
+    "capability": {
+     "data_throughput": 1.0,
+     "latency_cycles": 1,
+     "throughput": 0.5
+    },
+    "ties": [],
+    "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+    "F2_best_has_F3": true,
+    "F2_area": 1613.0
+   },
+   "tp1_p": {
+    "objective": "tp1_p",
+    "bounds": [
+     "throughput_min=1.0",
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 1,
+    "n_meet_F3": 0,
+    "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=2",
+    "F2_best_has_F3": false,
+    "F2_area": 1972.0
+   }
+  }
+ },
+ {
+  "design": "axireg",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {},
+  "band_F3_pct": {
+   "time": 8.816187097621864,
+   "area": 1.0
+  },
+  "n": 26,
+  "n_F3": 6,
+  "area": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 102.0,
+   "area": 9.5,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "balanced": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 102.0,
+   "area": 9.5,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1"
+  },
+  "freq": {
+   "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+   "time": 102.0,
+   "area": 9.5,
+   "ties": [],
+   "F2_best": "ADDR_REG_TYPE=1,DATA_REG_TYPE=0,B_REG_TYPE=0"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 26,
+    "n_meet_F3": 6,
+    "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+    "time": 102.0,
+    "area": 9.5,
+    "period": 102,
+    "capability": {
+     "data_throughput": 1.0,
+     "latency_cycles": 1,
+     "throughput": 0.5
+    },
+    "ties": [],
+    "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+    "F2_best_has_F3": true,
+    "F2_area": 18.0
+   },
+   "tp1": {
+    "objective": "tp1",
+    "bounds": [
+     "throughput_min=1.0"
+    ],
+    "n_meet_F2": 7,
+    "n_meet_F3": 0,
+    "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=2",
+    "F2_best_has_F3": false,
+    "F2_area": 25.0
+   },
+   "dtp1": {
+    "objective": "dtp1",
+    "bounds": [
+     "data_throughput_min=1.0"
+    ],
+    "n_meet_F2": 17,
+    "n_meet_F3": 3,
+    "best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+    "time": 102.0,
+    "area": 9.5,
+    "period": 102,
+    "capability": {
+     "data_throughput": 1.0,
+     "latency_cycles": 1,
+     "throughput": 0.5
+    },
+    "ties": [],
+    "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=1",
+    "F2_best_has_F3": true,
+    "F2_area": 18.0
+   },
+   "tp1_p": {
+    "objective": "tp1_p",
+    "bounds": [
+     "throughput_min=1.0",
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 7,
+    "n_meet_F3": 0,
+    "F2_best": "ADDR_REG_TYPE=0,DATA_REG_TYPE=0,B_REG_TYPE=2",
+    "F2_best_has_F3": false,
+    "F2_area": 25.0
+   }
+  }
+ }
+]

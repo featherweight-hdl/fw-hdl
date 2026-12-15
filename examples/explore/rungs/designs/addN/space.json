@@ -1,0 +1,29 @@
+{
+ "params": {
+  "ARCH": {
+   "domain": [
+    "ripple",
+    "sklansky",
+    "ks",
+    "bk"
+   ],
+   "kind": "implementation",
+   "latency": false
+  },
+  "WIDTH": {
+   "domain": [
+    16,
+    24,
+    32,
+    48,
+    64
+   ],
+   "kind": "functional"
+  }
+ },
+ "legal": [],
+ "derived": {
+  "latency_cycles": "2",
+  "throughput": "1"
+ }
+}

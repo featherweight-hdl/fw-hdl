@@ -1,0 +1,41 @@
+{
+ "params": {
+  "ADDR_REG_TYPE": {
+   "domain": [
+    0,
+    1,
+    2
+   ],
+   "kind": "implementation",
+   "latency": true
+  },
+  "DATA_REG_TYPE": {
+   "domain": [
+    0,
+    1,
+    2
+   ],
+   "kind": "implementation",
+   "latency": true
+  },
+  "B_REG_TYPE": {
+   "domain": [
+    0,
+    1,
+    2
+   ],
+   "kind": "implementation",
+   "latency": true
+  }
+ },
+ "legal": [
+  "not (ADDR_REG_TYPE == 0 and DATA_REG_TYPE == 0 and B_REG_TYPE == 0)"
+ ],
+ "_note": "all-bypass (no register at all) is a wire: excluded, it is not a register slice",
+ "derived": {
+  "latency_cycles": "max(0 if t == 0 else 1 for t in (ADDR_REG_TYPE, DATA_REG_TYPE, B_REG_TYPE))",
+  "throughput": "min(0.5 if t == 1 else 1.0 for t in (ADDR_REG_TYPE, DATA_REG_TYPE, B_REG_TYPE))",
+  "data_throughput": "0.5 if DATA_REG_TYPE == 1 else 1.0"
+ },
+ "_capability_note": "latency_cycles: worst channel (0 bypass, 1 simple/skid buffer); throughput: transfers/cycle on the slowest channel (simple buffer = 0.5, single-beat worst case); data_throughput: W/R beats per cycle in a burst. Measured: explore/results/phase1b/probe."
+}

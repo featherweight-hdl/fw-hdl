@@ -1,0 +1,109 @@
+[
+ {
+  "design": "gcd",
+  "rung": "F3",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 4354,
+    "lo_fail_ps": 4308,
+    "area_um2": 2683.8,
+    "cells": 300.0,
+    "evals": 10,
+    "runtime_s": 96.44242882484104,
+    "name": "gcd",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 4153,
+    "lo_fail_ps": 4069,
+    "area_um2": 2745.1,
+    "cells": 308.0,
+    "evals": 5,
+    "runtime_s": 64.60132273018826,
+    "name": "gcd__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 4297,
+    "lo_fail_ps": 4216,
+    "area_um2": 2671.3,
+    "cells": 295.0,
+    "evals": 7,
+    "runtime_s": 83.74904409109149,
+    "name": "gcd__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 4250,
+    "lo_fail_ps": 4165,
+    "area_um2": 2728.9,
+    "cells": 306.0,
+    "evals": 5,
+    "runtime_s": 68.64795993315056,
+    "name": "gcd__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 4149,
+    "lo_fail_ps": 4066,
+    "area_um2": 2745.1,
+    "cells": 307.0,
+    "evals": 4,
+    "runtime_s": 54.39337045804132,
+    "name": "gcd__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 4409,
+    "lo_fail_ps": 4362,
+    "area_um2": 2673.8,
+    "cells": 294.0,
+    "evals": 10,
+    "runtime_s": 99.04378736205399,
+    "name": "gcd__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 4179,
+    "lo_fail_ps": 4102,
+    "area_um2": 2698.8,
+    "cells": 302.0,
+    "evals": 7,
+    "runtime_s": 83.28843059309293,
+    "name": "gcd__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 4408,
+    "lo_fail_ps": 4361,
+    "area_um2": 2668.8,
+    "cells": 295.0,
+    "evals": 10,
+    "runtime_s": 94.89077067526523,
+    "name": "gcd__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 4253,
+    "lo_fail_ps": 4207,
+    "area_um2": 2703.8,
+    "cells": 301.0,
+    "evals": 10,
+    "runtime_s": 97.4959437311627,
+    "name": "gcd__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 4299,
+    "lo_fail_ps": 4220,
+    "area_um2": 2671.3,
+    "cells": 295.0,
+    "evals": 7,
+    "runtime_s": 84.45915353589226,
+    "name": "gcd__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

@@ -1,0 +1,350 @@
+[
+ {
+  "design": "axififo__ve79e1417",
+  "pdk": "sky130hd",
+  "period_ps": 1854.999947537017,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 248.41099297445712,
+    "min_period_ps": 1544.4862063189457
+   },
+   "reg2reg": {
+    "slack_ps": 74.03599790611892,
+    "min_period_ps": 1780.9639496308982
+   },
+   "reg2out": {
+    "slack_ps": 518.8349853263442,
+    "min_period_ps": 1206.456215879087
+   },
+   "in2out": {
+    "slack_ps": 1108.5579686478386,
+    "min_period_ps": 7.403333123952862
+   }
+  },
+  "choices": {
+   "DEPTH": 4,
+   "WRITE_DELAY": 0,
+   "READ_DELAY": 0
+  },
+  "f3_period_ps": 1855
+ },
+ {
+  "design": "axififo__v97d216a8",
+  "pdk": "sky130hd",
+  "period_ps": 3285.999907065573,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 305.5149913594457,
+    "min_period_ps": 2904.106167866266
+   },
+   "reg2reg": {
+    "slack_ps": 136.39699614242937,
+    "min_period_ps": 3149.6029109231436
+   },
+   "reg2out": {
+    "slack_ps": 1077.2129695343358,
+    "min_period_ps": 1939.4836951476536
+   },
+   "in2out": {
+    "slack_ps": 1971.4259442442649,
+    "min_period_ps": 0.2899999917983634
+   }
+  },
+  "choices": {
+   "DEPTH": 64,
+   "WRITE_DELAY": 0,
+   "READ_DELAY": 0
+  },
+  "f3_period_ps": 3286
+ },
+ {
+  "design": "axififo__v85902988",
+  "pdk": "sky130hd",
+  "period_ps": 3198.999909526101,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 204.43899421807023,
+    "min_period_ps": 2943.4511667535135
+   },
+   "reg2reg": {
+    "slack_ps": 153.71899565252977,
+    "min_period_ps": 3045.280913873571
+   },
+   "reg2out": {
+    "slack_ps": 1182.7329665500263,
+    "min_period_ps": 1720.583701338568
+   },
+   "in2out": {
+    "slack_ps": 1919.1999457213171,
+    "min_period_ps": 0.33333332390554204
+   }
+  },
+  "choices": {
+   "DEPTH": 64,
+   "WRITE_DELAY": 1,
+   "READ_DELAY": 0
+  },
+  "f3_period_ps": 3199
+ },
+ {
+  "design": "axififo__v30ec9427",
+  "pdk": "sky130hd",
+  "period_ps": 2846.9999194813413,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 805.376977222383,
+    "min_period_ps": 1840.2786979533626
+   },
+   "reg2reg": {
+    "slack_ps": -18.40499947947105,
+    "min_period_ps": 2865.404918960812
+   },
+   "reg2out": {
+    "slack_ps": 1082.1119693957826,
+    "min_period_ps": 1494.359957736613
+   },
+   "in2out": {
+    "slack_ps": 1707.7279517021536,
+    "min_period_ps": 0.7866666444180385
+   }
+  },
+  "choices": {
+   "DEPTH": 4,
+   "WRITE_DELAY": 1,
+   "READ_DELAY": 0
+  },
+  "f3_period_ps": 2847
+ },
+ {
+  "design": "axififo__ve79e1417",
+  "pdk": "asap7",
+  "period_ps": 205.99999917686463,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 18.96083292423625,
+    "min_period_ps": 182.29895802156932
+   },
+   "reg2reg": {
+    "slack_ps": 3.4139219863586407,
+    "min_period_ps": 202.58607719050596
+   },
+   "reg2out": {
+    "slack_ps": 25.6984158973142,
+    "min_period_ps": 173.87697930522188
+   },
+   "in2out": {
+    "slack_ps": 123.27459650741902,
+    "min_period_ps": 0.5423383311662563
+   }
+  },
+  "choices": {
+   "DEPTH": 4,
+   "WRITE_DELAY": 0,
+   "READ_DELAY": 0
+  },
+  "f3_period_ps": 206
+ },
+ {
+  "design": "axireg__vec6193b1",
+  "pdk": "sky130hd",
+  "period_ps": 949.9999731321651,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 21.809999383171075,
+    "min_period_ps": 922.7374739032012
+   },
+   "reg2reg": {
+    "slack_ps": 2.259999936082835,
+    "min_period_ps": 947.7399731960822
+   },
+   "reg2out": {
+    "slack_ps": 229.98799349549515,
+    "min_period_ps": 662.5149812627961
+   },
+   "in2out": {
+    "slack_ps": 568.9129839100415,
+    "min_period_ps": 1.8116666154291123
+   }
+  },
+  "choices": {
+   "ADDR_REG_TYPE": 0,
+   "DATA_REG_TYPE": 0,
+   "B_REG_TYPE": 1
+  },
+  "f3_period_ps": 950
+ },
+ {
+  "design": "axireg__v08a277d8",
+  "pdk": "asap7",
+  "period_ps": 128.99999948454143,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 32.83274486880683,
+    "min_period_ps": 87.9590683985329
+   },
+   "reg2reg": {
+    "slack_ps": 6.371180974542017,
+    "min_period_ps": 122.62881850999942
+   },
+   "reg2out": {
+    "slack_ps": 5.2176879791511475,
+    "min_period_ps": 122.47788951060251
+   },
+   "in2out": {
+    "slack_ps": 77.38798469077287,
+    "min_period_ps": 0.020024999919988004
+   }
+  },
+  "choices": {
+   "ADDR_REG_TYPE": 1,
+   "DATA_REG_TYPE": 1,
+   "B_REG_TYPE": 0
+  },
+  "f3_period_ps": 129
+ },
+ {
+  "design": "axireg__vb89da9fc",
+  "pdk": "asap7",
+  "period_ps": 128.99999948454143,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 37.4248698504576,
+    "min_period_ps": 82.21891217146944
+   },
+   "reg2reg": {
+    "slack_ps": 2.3825109904799557,
+    "min_period_ps": 126.61748849406149
+   },
+   "reg2out": {
+    "slack_ps": 5.842520976654438,
+    "min_period_ps": 121.6968482637234
+   },
+   "in2out": {
+    "slack_ps": 77.39615569074023,
+    "min_period_ps": 0.006406666641063564
+   }
+  },
+  "choices": {
+   "ADDR_REG_TYPE": 1,
+   "DATA_REG_TYPE": 0,
+   "B_REG_TYPE": 1
+  },
+  "f3_period_ps": 129
+ },
+ {
+  "design": "axireg__vec6193b1",
+  "pdk": "asap7",
+  "period_ps": 101.99999959242811,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 25.478494898192956,
+    "min_period_ps": 70.15188096968691
+   },
+   "reg2reg": {
+    "slack_ps": 0.46429499814476877,
+    "min_period_ps": 101.53570459428335
+   },
+   "reg2out": {
+    "slack_ps": 11.873161952557187,
+    "min_period_ps": 87.15854715173163
+   },
+   "in2out": {
+    "slack_ps": 60.75091875725131,
+    "min_period_ps": 0.7484683303426174
+   }
+  },
+  "choices": {
+   "ADDR_REG_TYPE": 0,
+   "DATA_REG_TYPE": 0,
+   "B_REG_TYPE": 1
+  },
+  "f3_period_ps": 102
+ },
+ {
+  "design": "axireg__v2938bf5b",
+  "pdk": "asap7",
+  "period_ps": 117.99999952849527,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 35.79334585697685,
+    "min_period_ps": 73.25831720727422
+   },
+   "reg2reg": {
+    "slack_ps": 0.6570299973746377,
+    "min_period_ps": 117.34296953112063
+   },
+   "reg2out": {
+    "slack_ps": 1.19745899521519,
+    "min_period_ps": 116.50317578447628
+   },
+   "in2out": {
+    "slack_ps": 70.7929837171252,
+    "min_period_ps": 0.011693333286602195
+   }
+  },
+  "choices": {
+   "ADDR_REG_TYPE": 0,
+   "DATA_REG_TYPE": 1,
+   "B_REG_TYPE": 1
+  },
+  "f3_period_ps": 118
+ },
+ {
+  "design": "axireg__v158ed083",
+  "pdk": "asap7",
+  "period_ps": 122.99999950851625,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 30.908711876494884,
+    "min_period_ps": 84.36410966289766
+   },
+   "reg2reg": {
+    "slack_ps": 3.1979069872217942,
+    "min_period_ps": 119.80209252129445
+   },
+   "reg2out": {
+    "slack_ps": 2.5510289898065914,
+    "min_period_ps": 119.81121327125801
+   },
+   "in2out": {
+    "slack_ps": 73.79296870513785,
+    "min_period_ps": 0.011718333286510237
+   }
+  },
+  "choices": {
+   "ADDR_REG_TYPE": 1,
+   "DATA_REG_TYPE": 0,
+   "B_REG_TYPE": 0
+  },
+  "f3_period_ps": 123
+ },
+ {
+  "design": "axireg__vb6a41bb5",
+  "pdk": "asap7",
+  "period_ps": 126.99999949253305,
+  "groups": {
+   "in2reg": {
+    "slack_ps": 41.715236833314144,
+    "min_period_ps": 74.85595345089037
+   },
+   "reg2reg": {
+    "slack_ps": -0.07468999970155349,
+    "min_period_ps": 127.0746894922346
+   },
+   "reg2out": {
+    "slack_ps": 0.46664099813539456,
+    "min_period_ps": 126.4166982448638
+   },
+   "in2out": {
+    "slack_ps": 76.16525969565865,
+    "min_period_ps": 0.057899999768660844
+   }
+  },
+  "choices": {
+   "ADDR_REG_TYPE": 0,
+   "DATA_REG_TYPE": 1,
+   "B_REG_TYPE": 0
+  },
+  "f3_period_ps": 127
+ }
+]

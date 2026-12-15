@@ -1,0 +1,82 @@
+[
+ {
+  "design": "add32_ripple",
+  "rung": "F1",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 579.0,
+    "depth": 132.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.8455601230962202,
+    "name": "add32_ripple",
+    "seed": 0
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 579.0,
+    "depth": 132.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.7481691379798576,
+    "name": "add32_ripple__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": null,
+    "area_um2": null,
+    "cells": 579.0,
+    "depth": 132.0,
+    "wns_ps": null,
+    "period_ps": 1500,
+    "evals": 1,
+    "runtime_s": 1.686002527945675,
+    "name": "add32_ripple__p2",
+    "seed": 2
+   }
+  ]
+ },
+ {
+  "design": "add32_ripple",
+  "rung": "F2",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 12656,
+    "lo_fail_ps": 12402,
+    "area_um2": 2602.0,
+    "cells": 130.0,
+    "evals": 3,
+    "runtime_s": 11.912034461158328,
+    "name": "add32_ripple",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 14925,
+    "lo_fail_ps": 14626,
+    "area_um2": 2602.0,
+    "cells": 130.0,
+    "evals": 3,
+    "runtime_s": 12.091084924060851,
+    "name": "add32_ripple__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 14925,
+    "lo_fail_ps": 14626,
+    "area_um2": 2602.0,
+    "cells": 130.0,
+    "evals": 3,
+    "runtime_s": 12.206974462023936,
+    "name": "add32_ripple__p2",
+    "seed": 2
+   }
+  ]
+ }
+]

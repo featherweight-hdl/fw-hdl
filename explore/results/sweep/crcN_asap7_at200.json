@@ -1,0 +1,212 @@
+{
+ "design": "crcN",
+ "pdk": "asap7",
+ "period_ps": 200,
+ "k2": 3,
+ "k3": 5,
+ "space_sha256": "7d2a02b96baef30bb9c5123b0c9c2a8149bb7eb1169fbe31585e5552dcf55344",
+ "points_total": 4,
+ "illegal": 0,
+ "evaluated": 2,
+ "mode": "at_period",
+ "skipped": [
+  {
+   "name": "crcN__v52aaf67f",
+   "prior_period": 671
+  },
+  {
+   "name": "crcN__v2a5bb730",
+   "prior_period": 402
+  }
+ ],
+ "sampled": false,
+ "tool_time_s": 0.0,
+ "band_F2_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "band_F3_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "points": [
+  {
+   "name": "crcN__vdb90ec8e",
+   "choices": {
+    "DW": 1
+   },
+   "group": "{}",
+   "bits_per_cycle": 1.0,
+   "F2": {
+    "k": 3,
+    "met": 3,
+    "feasible": true,
+    "timeouts": 0,
+    "period": 200,
+    "wns": 59.1,
+    "area": 37.0,
+    "area_spread_pct": 0.0,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": 200.0
+   },
+   "F2_rows": [
+    {
+     "name": "crcN__vdb90ec8e",
+     "seed": 0,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 59.1,
+     "area_um2": 37.0,
+     "cells": 207.0,
+     "runtime_s": 2.717014943016693
+    },
+    {
+     "name": "crcN__vdb90ec8e__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 59.1,
+     "area_um2": 37.0,
+     "cells": 207.0,
+     "runtime_s": 2.767295323079452
+    },
+    {
+     "name": "crcN__vdb90ec8e__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 59.1,
+     "area_um2": 37.0,
+     "cells": 207.0,
+     "runtime_s": 2.7172615439631045
+    }
+   ],
+   "near_front_F2": true,
+   "front_F2": true,
+   "F3": {
+    "k": 5,
+    "met": 5,
+    "feasible": true,
+    "timeouts": 0,
+    "period": 200,
+    "wns": 7.9,
+    "area": 40.8,
+    "area_spread_pct": 0.24509803921568976,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": 200.0
+   },
+   "F3_rows": [
+    {
+     "name": "crcN__vdb90ec8e",
+     "seed": 0,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 8.0,
+     "area_um2": 40.8,
+     "cells": 303.0,
+     "runtime_s": 9.979575786041096
+    },
+    {
+     "name": "crcN__vdb90ec8e__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 8.8,
+     "area_um2": 40.9,
+     "cells": 304.0,
+     "runtime_s": 10.229362744023092
+    },
+    {
+     "name": "crcN__vdb90ec8e__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 7.8,
+     "area_um2": 40.8,
+     "cells": 303.0,
+     "runtime_s": 9.979369160020724
+    },
+    {
+     "name": "crcN__vdb90ec8e__p3",
+     "seed": 3,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 7.9,
+     "area_um2": 40.8,
+     "cells": 303.0,
+     "runtime_s": 9.979630046989769
+    },
+    {
+     "name": "crcN__vdb90ec8e__p4",
+     "seed": 4,
+     "status": "ok",
+     "met": true,
+     "wns_ps": 7.9,
+     "area_um2": 40.8,
+     "cells": 303.0,
+     "runtime_s": 9.977255014004186
+    }
+   ],
+   "front_F3": true
+  },
+  {
+   "name": "crcN__v79bbc2f4",
+   "choices": {
+    "DW": 8
+   },
+   "group": "{}",
+   "bits_per_cycle": 8.0,
+   "F2": {
+    "k": 3,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 200,
+    "wns": -20.0,
+    "area": 49.0,
+    "area_spread_pct": 0.0,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "crcN__v79bbc2f4",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -20.0,
+     "area_um2": 49.0,
+     "cells": 281.0,
+     "runtime_s": 2.8176248780218884
+    },
+    {
+     "name": "crcN__v79bbc2f4__p1",
+     "seed": 1,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -20.0,
+     "area_um2": 49.0,
+     "cells": 281.0,
+     "runtime_s": 2.817301912000403
+    },
+    {
+     "name": "crcN__v79bbc2f4__p2",
+     "seed": 2,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -20.0,
+     "area_um2": 49.0,
+     "cells": 281.0,
+     "runtime_s": 2.8177034180844203
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  }
+ ],
+ "util": 40,
+ "timeout_s": 600.0
+}

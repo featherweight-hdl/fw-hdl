@@ -1,0 +1,243 @@
+[
+ {
+  "design": "crcN",
+  "pdk": "sky130hd",
+  "period_ps": 1500,
+  "group": {},
+  "band_F3_pct": {
+   "time": 3.2438567632231368,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "DW=1",
+   "time": 1393.0,
+   "area": 2414.8,
+   "ties": [],
+   "F2_best": "DW=1"
+  },
+  "balanced": {
+   "best": "DW=32",
+   "time": 116.4375,
+   "area": 6142.1,
+   "ties": [],
+   "F2_best": "DW=32"
+  },
+  "freq": {
+   "best": "DW=64",
+   "time": 101.640625,
+   "area": 11021.8,
+   "ties": [],
+   "F2_best": "DW=64"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 1,
+    "n_meet_F3": 1,
+    "best": "DW=1",
+    "time": 1393.0,
+    "area": 2414.8,
+    "period": 1393,
+    "capability": {
+     "bits_per_cycle": 1,
+     "latency_cycles": 3,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "DW=1",
+    "F2_best_has_F3": true,
+    "F2_area": 2273.0
+   },
+   "t300": {
+    "objective": "t300",
+    "bounds": [
+     "time_max=300.0"
+    ],
+    "n_meet_F2": 3,
+    "n_meet_F3": 3,
+    "best": "DW=8",
+    "time": 239.375,
+    "area": 3226.8,
+    "period": 1915,
+    "capability": {
+     "bits_per_cycle": 8,
+     "latency_cycles": 3,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "DW=8",
+    "F2_best_has_F3": true,
+    "F2_area": 2987.0
+   },
+   "t120": {
+    "objective": "t120",
+    "bounds": [
+     "time_max=120.0"
+    ],
+    "n_meet_F2": 2,
+    "n_meet_F3": 2,
+    "best": "DW=32",
+    "time": 116.4375,
+    "area": 6142.1,
+    "period": 3726,
+    "capability": {
+     "bits_per_cycle": 32,
+     "latency_cycles": 3,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "DW=32",
+    "F2_best_has_F3": true,
+    "F2_area": 5465.0
+   },
+   "t30": {
+    "objective": "t30",
+    "bounds": [
+     "time_max=30.0"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   },
+   "t10": {
+    "objective": "t10",
+    "bounds": [
+     "time_max=10.0"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   }
+  }
+ },
+ {
+  "design": "crcN",
+  "pdk": "asap7",
+  "period_ps": 400,
+  "group": {},
+  "band_F3_pct": {
+   "time": 3.032050050178293,
+   "area": 1.0
+  },
+  "n": 4,
+  "n_F3": 4,
+  "area": {
+   "best": "DW=1",
+   "time": 141.0,
+   "area": 41.4,
+   "ties": [],
+   "F2_best": "DW=1"
+  },
+  "balanced": {
+   "best": "DW=32",
+   "time": 12.5625,
+   "area": 101.7,
+   "ties": [],
+   "F2_best": "DW=32"
+  },
+  "freq": {
+   "best": "DW=64",
+   "time": 10.921875,
+   "area": 167.8,
+   "ties": [],
+   "F2_best": "DW=64"
+  },
+  "constrained": {
+   "period": {
+    "objective": "period",
+    "bounds": [
+     "period_max=sweep"
+    ],
+    "n_meet_F2": 2,
+    "n_meet_F3": 2,
+    "best": "DW=1",
+    "time": 141.0,
+    "area": 41.4,
+    "period": 141,
+    "capability": {
+     "bits_per_cycle": 1,
+     "latency_cycles": 3,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "DW=1",
+    "F2_best_has_F3": true,
+    "F2_area": 37.0
+   },
+   "t300": {
+    "objective": "t300",
+    "bounds": [
+     "time_max=300.0"
+    ],
+    "n_meet_F2": 4,
+    "n_meet_F3": 4,
+    "best": "DW=1",
+    "time": 141.0,
+    "area": 41.4,
+    "period": 141,
+    "capability": {
+     "bits_per_cycle": 1,
+     "latency_cycles": 3,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "DW=1",
+    "F2_best_has_F3": true,
+    "F2_area": 37.0
+   },
+   "t120": {
+    "objective": "t120",
+    "bounds": [
+     "time_max=120.0"
+    ],
+    "n_meet_F2": 3,
+    "n_meet_F3": 3,
+    "best": "DW=8",
+    "time": 28.0,
+    "area": 55.1,
+    "period": 224,
+    "capability": {
+     "bits_per_cycle": 8,
+     "latency_cycles": 3,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "DW=8",
+    "F2_best_has_F3": true,
+    "F2_area": 49.0
+   },
+   "t30": {
+    "objective": "t30",
+    "bounds": [
+     "time_max=30.0"
+    ],
+    "n_meet_F2": 3,
+    "n_meet_F3": 3,
+    "best": "DW=8",
+    "time": 28.0,
+    "area": 55.1,
+    "period": 224,
+    "capability": {
+     "bits_per_cycle": 8,
+     "latency_cycles": 3,
+     "throughput": 1
+    },
+    "ties": [],
+    "F2_best": "DW=8",
+    "F2_best_has_F3": true,
+    "F2_area": 49.0
+   },
+   "t10": {
+    "objective": "t10",
+    "bounds": [
+     "time_max=10.0"
+    ],
+    "n_meet_F2": 0,
+    "n_meet_F3": 0
+   }
+  }
+ }
+]

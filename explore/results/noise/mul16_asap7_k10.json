@@ -1,0 +1,216 @@
+[
+ {
+  "design": "mul16",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 17.176199821056798,
+    "name": "mul16",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.534538058098406,
+    "name": "mul16__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.562447991920635,
+    "name": "mul16__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.52689337998163,
+    "name": "mul16__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.5486405211268,
+    "name": "mul16__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.758364358916879,
+    "name": "mul16__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.62482572789304,
+    "name": "mul16__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.558484502020292,
+    "name": "mul16__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.537331165047362,
+    "name": "mul16__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 798,
+    "lo_fail_ps": 782,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.530696816043928,
+    "name": "mul16__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "mul16",
+  "rung": "F3",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 813,
+    "lo_fail_ps": 801,
+    "area_um2": 144.2,
+    "cells": 1447.0,
+    "evals": 5,
+    "runtime_s": 81.29774923098739,
+    "name": "mul16",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 808,
+    "lo_fail_ps": 796,
+    "area_um2": 144.0,
+    "cells": 1445.0,
+    "evals": 5,
+    "runtime_s": 60.88604455895256,
+    "name": "mul16__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 827,
+    "lo_fail_ps": 810,
+    "area_um2": 143.0,
+    "cells": 1434.0,
+    "evals": 4,
+    "runtime_s": 48.86316422314849,
+    "name": "mul16__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 827,
+    "lo_fail_ps": 810,
+    "area_um2": 143.0,
+    "cells": 1434.0,
+    "evals": 4,
+    "runtime_s": 48.81115278590005,
+    "name": "mul16__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 808,
+    "lo_fail_ps": 796,
+    "area_um2": 144.0,
+    "cells": 1445.0,
+    "evals": 5,
+    "runtime_s": 61.21609411505051,
+    "name": "mul16__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 808,
+    "lo_fail_ps": 796,
+    "area_um2": 144.0,
+    "cells": 1445.0,
+    "evals": 5,
+    "runtime_s": 60.91868250013795,
+    "name": "mul16__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 808,
+    "lo_fail_ps": 796,
+    "area_um2": 144.0,
+    "cells": 1445.0,
+    "evals": 5,
+    "runtime_s": 60.86558751913253,
+    "name": "mul16__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 808,
+    "lo_fail_ps": 796,
+    "area_um2": 144.0,
+    "cells": 1445.0,
+    "evals": 5,
+    "runtime_s": 60.90818292880431,
+    "name": "mul16__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 808,
+    "lo_fail_ps": 796,
+    "area_um2": 144.0,
+    "cells": 1445.0,
+    "evals": 5,
+    "runtime_s": 60.956659074057825,
+    "name": "mul16__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 808,
+    "lo_fail_ps": 796,
+    "area_um2": 144.0,
+    "cells": 1445.0,
+    "evals": 5,
+    "runtime_s": 61.242524748900905,
+    "name": "mul16__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

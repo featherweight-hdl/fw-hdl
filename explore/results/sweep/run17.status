@@ -1,0 +1,5 @@
+crcN asap7 400 exit 0
+addN sky130hd 1500 exit 0
+addN asap7 400 exit 0
+mulN sky130hd 1500 exit 0
+mulN asap7 400 exit 0

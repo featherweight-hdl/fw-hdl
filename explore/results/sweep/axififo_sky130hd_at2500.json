@@ -1,0 +1,72 @@
+{
+ "design": "axififo",
+ "pdk": "sky130hd",
+ "period_ps": 2500,
+ "k2": 3,
+ "k3": 5,
+ "space_sha256": "236c622d307bf2f5a959ff62ba1e8ca7c981660e107cbfe0984e029d60d97c92",
+ "points_total": 12,
+ "illegal": 0,
+ "evaluated": 0,
+ "mode": "at_period",
+ "skipped": [
+  {
+   "name": "axififo__vecb7be18",
+   "prior_period": 6319
+  },
+  {
+   "name": "axififo__v7aece80b",
+   "prior_period": 7243
+  },
+  {
+   "name": "axififo__ve79e1417",
+   "prior_period": 5839
+  },
+  {
+   "name": "axififo__v97d216a8",
+   "prior_period": 3640
+  },
+  {
+   "name": "axififo__v57303b3f",
+   "prior_period": 6040
+  },
+  {
+   "name": "axififo__v9653bec7",
+   "prior_period": 6086
+  },
+  {
+   "name": "axififo__vecd8f7a5",
+   "prior_period": 6716
+  },
+  {
+   "name": "axififo__v85902988",
+   "prior_period": 3904
+  },
+  {
+   "name": "axififo__v740485c4",
+   "prior_period": 5819
+  },
+  {
+   "name": "axififo__v2f0a7b62",
+   "prior_period": 8324
+  },
+  {
+   "name": "axififo__ve974cf5b",
+   "prior_period": 6368
+  },
+  {
+   "name": "axififo__v30ec9427",
+   "prior_period": 5222
+  }
+ ],
+ "sampled": false,
+ "tool_time_s": 0.0,
+ "band_F2_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "band_F3_pct": null,
+ "points": [],
+ "util": 40,
+ "timeout_s": 600.0
+}

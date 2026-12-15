@@ -1,0 +1,36 @@
+{
+ "params": {
+  "ARCH": {
+   "domain": [
+    "array",
+    "wallace"
+   ],
+   "kind": "implementation",
+   "latency": false
+  },
+  "STAGES": {
+   "domain": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kind": "implementation",
+   "latency": true
+  },
+  "WIDTH": {
+   "domain": [
+    8,
+    12,
+    16
+   ],
+   "kind": "functional"
+  }
+ },
+ "legal": [],
+ "derived": {
+  "latency_cycles": "2 + STAGES",
+  "throughput": "1",
+  "bits_per_cycle": "2 * WIDTH"
+ }
+}

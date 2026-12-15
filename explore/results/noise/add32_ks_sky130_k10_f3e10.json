@@ -1,0 +1,109 @@
+[
+ {
+  "design": "add32_ks",
+  "rung": "F3",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 5691,
+    "lo_fail_ps": 5630,
+    "area_um2": 4404.2,
+    "cells": 471.0,
+    "evals": 10,
+    "runtime_s": 95.32211037410889,
+    "name": "add32_ks",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 5656,
+    "lo_fail_ps": 5542,
+    "area_um2": 4426.7,
+    "cells": 474.0,
+    "evals": 5,
+    "runtime_s": 64.03990067203995,
+    "name": "add32_ks__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 5735,
+    "lo_fail_ps": 5673,
+    "area_um2": 4411.7,
+    "cells": 472.0,
+    "evals": 10,
+    "runtime_s": 95.42104433116037,
+    "name": "add32_ks__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 5672,
+    "lo_fail_ps": 5558,
+    "area_um2": 4426.7,
+    "cells": 474.0,
+    "evals": 5,
+    "runtime_s": 64.21124720806256,
+    "name": "add32_ks__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 5666,
+    "lo_fail_ps": 5552,
+    "area_um2": 4411.7,
+    "cells": 472.0,
+    "evals": 5,
+    "runtime_s": 63.96832834300585,
+    "name": "add32_ks__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 5680,
+    "lo_fail_ps": 5566,
+    "area_um2": 4419.2,
+    "cells": 473.0,
+    "evals": 5,
+    "runtime_s": 64.00041023700032,
+    "name": "add32_ks__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 5735,
+    "lo_fail_ps": 5673,
+    "area_um2": 4411.7,
+    "cells": 472.0,
+    "evals": 10,
+    "runtime_s": 95.33165691897739,
+    "name": "add32_ks__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 5658,
+    "lo_fail_ps": 5544,
+    "area_um2": 4426.7,
+    "cells": 474.0,
+    "evals": 5,
+    "runtime_s": 64.00457197998185,
+    "name": "add32_ks__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 5732,
+    "lo_fail_ps": 5670,
+    "area_um2": 4396.7,
+    "cells": 470.0,
+    "evals": 10,
+    "runtime_s": 95.34380817099009,
+    "name": "add32_ks__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 5652,
+    "lo_fail_ps": 5538,
+    "area_um2": 4434.3,
+    "cells": 475.0,
+    "evals": 5,
+    "runtime_s": 64.30711105582304,
+    "name": "add32_ks__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

@@ -1,0 +1,76 @@
+[
+ {
+  "design": "crc32_8",
+  "rung": "F3",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 1928,
+    "lo_fail_ps": 1893,
+    "area_um2": 3204.3,
+    "cells": 290.0,
+    "evals": 7,
+    "runtime_s": 31.550017998786643,
+    "name": "crc32_8",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 1943,
+    "lo_fail_ps": 1907,
+    "area_um2": 3215.6,
+    "cells": 293.0,
+    "evals": 7,
+    "runtime_s": 31.593108874862082,
+    "name": "crc32_8__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 1933,
+    "lo_fail_ps": 1896,
+    "area_um2": 3211.8,
+    "cells": 291.0,
+    "evals": 7,
+    "runtime_s": 31.587471838807687,
+    "name": "crc32_8__p2",
+    "seed": 2
+   }
+  ]
+ },
+ {
+  "design": "crc32_8",
+  "rung": "F4",
+  "pdk": "sky130hd",
+  "rows": [
+   {
+    "min_period_ps": 1787,
+    "lo_fail_ps": 1762,
+    "area_um2": 3623.5,
+    "cells": 316.0,
+    "evals": 5,
+    "runtime_s": 92.01727354503237,
+    "name": "crc32_8",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 1821,
+    "lo_fail_ps": 1784,
+    "area_um2": 3611.0,
+    "cells": 315.0,
+    "evals": 4,
+    "runtime_s": 156.8683633300243,
+    "name": "crc32_8__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 1815,
+    "lo_fail_ps": 1789,
+    "area_um2": 3634.7,
+    "cells": 313.0,
+    "evals": 5,
+    "runtime_s": 80.73039864806924,
+    "name": "crc32_8__p2",
+    "seed": 2
+   }
+  ]
+ }
+]

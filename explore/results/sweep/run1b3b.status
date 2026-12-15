@@ -1,0 +1,27 @@
+axireg sky130hd 1000 exit 0 00:16
+axireg sky130hd 1000 B2 exit 0 00:16
+axireg sky130hd 1600 exit 0 00:18
+axireg sky130hd 1600 B2 exit 0 00:18
+axireg sky130hd 2500 exit 0 00:24
+axireg sky130hd 2500 B2 exit 0 00:24
+axireg sky130hd 4000 exit 0 00:39
+axireg sky130hd 4000 B2 exit 0 00:39
+axireg asap7 100 exit 0 00:40
+axireg asap7 100 B2 exit 0 00:40
+axireg asap7 115 exit 0 00:44
+axireg asap7 115 B2 exit 0 00:44
+axireg asap7 130 exit 0 01:00
+axireg asap7 130 B2 exit 0 01:00
+axireg asap7 150 exit 0 01:39
+axireg asap7 150 B2 exit 0 01:39
+axireg asap7 175 exit 0 02:08
+axireg asap7 175 B2 exit 0 02:08
+axififo sky130hd 2500 exit 0 02:08
+axififo sky130hd 4000 exit 0 02:12
+axififo sky130hd 5000 exit 0 02:16
+axififo sky130hd 6300 exit 0 02:27
+axififo sky130hd 8000 exit 0 02:41
+axififo asap7 200 exit 0 02:42
+axififo asap7 315 exit 0 02:51
+axififo asap7 500 exit 0 03:04
+axififo asap7 800 exit 0 03:31

@@ -1,0 +1,10 @@
+addN W=16: MEASURE latency_cycles=2 throughput=1 (new result every cycle)
+addN W=64: MEASURE latency_cycles=2 throughput=1 (new result every cycle)
+mulN STAGES=0: MEASURE latency_cycles=2 throughput=1 (new result every cycle)
+mulN STAGES=1: MEASURE latency_cycles=3 throughput=1 (new result every cycle)
+mulN STAGES=2: MEASURE latency_cycles=4 throughput=1 (new result every cycle)
+mulN STAGES=3: MEASURE latency_cycles=5 throughput=1 (new result every cycle)
+MEASURE crcN DW=1 latency_cycles=3
+MEASURE crcN DW=8 latency_cycles=3
+MEASURE crcN DW=32 latency_cycles=3
+MEASURE crcN DW=64 latency_cycles=3

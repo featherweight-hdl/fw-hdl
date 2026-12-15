@@ -1,0 +1,216 @@
+[
+ {
+  "design": "gcd",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 501,
+    "lo_fail_ps": 490,
+    "area_um2": 41.0,
+    "cells": 312.0,
+    "evals": 3,
+    "runtime_s": 13.386005078908056,
+    "name": "gcd",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 497,
+    "lo_fail_ps": 487,
+    "area_um2": 39.0,
+    "cells": 300.0,
+    "evals": 3,
+    "runtime_s": 8.582207693019882,
+    "name": "gcd__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 514,
+    "lo_fail_ps": 503,
+    "area_um2": 37.0,
+    "cells": 273.0,
+    "evals": 3,
+    "runtime_s": 8.590383857022971,
+    "name": "gcd__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 494,
+    "lo_fail_ps": 484,
+    "area_um2": 40.0,
+    "cells": 310.0,
+    "evals": 3,
+    "runtime_s": 8.646671554073691,
+    "name": "gcd__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 496,
+    "lo_fail_ps": 486,
+    "area_um2": 39.0,
+    "cells": 300.0,
+    "evals": 3,
+    "runtime_s": 8.592099779983982,
+    "name": "gcd__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 515,
+    "lo_fail_ps": 504,
+    "area_um2": 37.0,
+    "cells": 272.0,
+    "evals": 3,
+    "runtime_s": 8.592234370997176,
+    "name": "gcd__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 494,
+    "lo_fail_ps": 484,
+    "area_um2": 40.0,
+    "cells": 310.0,
+    "evals": 3,
+    "runtime_s": 8.680603600223549,
+    "name": "gcd__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 515,
+    "lo_fail_ps": 504,
+    "area_um2": 37.0,
+    "cells": 272.0,
+    "evals": 3,
+    "runtime_s": 8.57846932800021,
+    "name": "gcd__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 501,
+    "lo_fail_ps": 490,
+    "area_um2": 41.0,
+    "cells": 312.0,
+    "evals": 3,
+    "runtime_s": 8.77565141802188,
+    "name": "gcd__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 528,
+    "lo_fail_ps": 517,
+    "area_um2": 40.0,
+    "cells": 311.0,
+    "evals": 3,
+    "runtime_s": 8.597651812830009,
+    "name": "gcd__p9",
+    "seed": 9
+   }
+  ]
+ },
+ {
+  "design": "gcd",
+  "rung": "F3",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 443,
+    "lo_fail_ps": 437,
+    "area_um2": 46.9,
+    "cells": 431.0,
+    "evals": 5,
+    "runtime_s": 68.10788174986374,
+    "name": "gcd",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 446,
+    "lo_fail_ps": 440,
+    "area_um2": 45.2,
+    "cells": 419.0,
+    "evals": 5,
+    "runtime_s": 51.43748572980985,
+    "name": "gcd__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 440,
+    "lo_fail_ps": 433,
+    "area_um2": 43.7,
+    "cells": 394.0,
+    "evals": 5,
+    "runtime_s": 51.870948127121665,
+    "name": "gcd__p2",
+    "seed": 2
+   },
+   {
+    "min_period_ps": 460,
+    "lo_fail_ps": 453,
+    "area_um2": 46.5,
+    "cells": 432.0,
+    "evals": 5,
+    "runtime_s": 51.657653326983564,
+    "name": "gcd__p3",
+    "seed": 3
+   },
+   {
+    "min_period_ps": 439,
+    "lo_fail_ps": 433,
+    "area_um2": 45.0,
+    "cells": 417.0,
+    "evals": 5,
+    "runtime_s": 51.43323375505861,
+    "name": "gcd__p4",
+    "seed": 4
+   },
+   {
+    "min_period_ps": 441,
+    "lo_fail_ps": 435,
+    "area_um2": 43.8,
+    "cells": 396.0,
+    "evals": 5,
+    "runtime_s": 51.82903278816957,
+    "name": "gcd__p5",
+    "seed": 5
+   },
+   {
+    "min_period_ps": 467,
+    "lo_fail_ps": 459,
+    "area_um2": 46.1,
+    "cells": 427.0,
+    "evals": 7,
+    "runtime_s": 72.60841779597104,
+    "name": "gcd__p6",
+    "seed": 6
+   },
+   {
+    "min_period_ps": 436,
+    "lo_fail_ps": 430,
+    "area_um2": 43.7,
+    "cells": 395.0,
+    "evals": 5,
+    "runtime_s": 51.8798885201104,
+    "name": "gcd__p7",
+    "seed": 7
+   },
+   {
+    "min_period_ps": 446,
+    "lo_fail_ps": 440,
+    "area_um2": 46.8,
+    "cells": 430.0,
+    "evals": 5,
+    "runtime_s": 51.79344361508265,
+    "name": "gcd__p8",
+    "seed": 8
+   },
+   {
+    "min_period_ps": 472,
+    "lo_fail_ps": 462,
+    "area_um2": 46.0,
+    "cells": 424.0,
+    "evals": 4,
+    "runtime_s": 41.32091015903279,
+    "name": "gcd__p9",
+    "seed": 9
+   }
+  ]
+ }
+]

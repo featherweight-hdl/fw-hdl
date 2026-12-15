@@ -1,0 +1,13 @@
+axireg ADDR=1 DATA=0 B=0: MEASURE w_latency=0 aw_latency=1 b_latency=0 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axireg ADDR=0 DATA=0 B=1: MEASURE w_latency=0 aw_latency=0 b_latency=1 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axireg ADDR=0 DATA=0 B=2: MEASURE w_latency=0 aw_latency=0 b_latency=1 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axireg ADDR=1 DATA=1 B=0: MEASURE w_latency=1 aw_latency=1 b_latency=0 w_beats_per_cycle=0.516 w_beats_out=16 w_in=16
+axireg ADDR=1 DATA=1 B=1: MEASURE w_latency=1 aw_latency=1 b_latency=1 w_beats_per_cycle=0.516 w_beats_out=16 w_in=16
+axireg ADDR=1 DATA=1 B=2: MEASURE w_latency=1 aw_latency=1 b_latency=1 w_beats_per_cycle=0.516 w_beats_out=16 w_in=16
+axireg ADDR=2 DATA=2 B=0: MEASURE w_latency=1 aw_latency=1 b_latency=0 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axireg ADDR=2 DATA=2 B=1: MEASURE w_latency=1 aw_latency=1 b_latency=1 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axireg ADDR=2 DATA=2 B=2: MEASURE w_latency=1 aw_latency=1 b_latency=1 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axififo DEPTH=4 WRITE_DELAY=0: MEASURE w_latency=3 aw_latency=0 b_latency=0 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axififo DEPTH=16 WRITE_DELAY=0: MEASURE w_latency=3 aw_latency=0 b_latency=0 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axififo DEPTH=4 WRITE_DELAY=1: MEASURE w_latency=3 aw_latency=5 b_latency=0 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
+axififo DEPTH=16 WRITE_DELAY=1: MEASURE w_latency=3 aw_latency=17 b_latency=0 w_beats_per_cycle=1.000 w_beats_out=16 w_in=16
