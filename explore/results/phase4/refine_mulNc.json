@@ -1,0 +1,138 @@
+{
+ "mulNc/asap7/and_wallace_ks_2": {
+  "T": 11,
+  "model_cuts": [
+   3,
+   7
+  ],
+  "model_pred": 331.5,
+  "fixed_cuts": [
+   3,
+   6
+  ],
+  "fixed_pred": 359.9,
+  "runs": {
+   "model": {
+    "best": [
+     3,
+     7
+    ],
+    "best_period": 317.0,
+    "evals": 5,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [3, 7] | PASS 20009 vectors | 317 | 209 | 3..7 (u_core.bnd[3].row[2].q.q -> u_core.abnd[1].q.pq) | yes |\n| 1 | end 7->5 | [3, 5] | PASS 20009 vectors | 619 | 201 | 5..12 (u_core.bnd[5].row[1].q.q -> p) | no |\n| 2 | end 7->6 | [3, 6] | PASS 20009 vectors | 653 | 196 | 6..12 (u_core.bnd[6].row[1].q.q -> p) | no |\n| 3 | start 3->6 | [6, 7] | PASS 20009 vectors | 446 | 186 | -1..6 (b_q -> u_core.bnd[6].row[0].q.q) | no |\n| 4 | start 3->4 | [4, 7] | PASS 20009 vectors | 358 | 196 | -1..4 (b_q -> u_core.bnd[4].row[0].q.q) | no |"
+   },
+   "fixed": {
+    "best": [
+     3,
+     7
+    ],
+    "best_period": 317.0,
+    "evals": 7,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [3, 6] | PASS 20009 vectors | 653 | 196 | 6..12 (u_core.bnd[6].row[1].q.q -> p) | yes |\n| 1 | start 6->10 | [3, 10] | PASS 20009 vectors | 500 | 209 | 3..10 (u_core.bnd[3].row[2].q.q -> u_core.abnd[4].q.gq) | yes |\n| 2 | end 10->9 | [3, 9] | PASS 20009 vectors | 402 | 212 | 3..9 (u_core.bnd[3].row[5].q.q -> u_core.abnd[3].q.pq) | yes |\n| 3 | end 9->8 | [3, 8] | PASS 20009 vectors | 386 | 212 | 3..8 (u_core.bnd[3].row[5].q.q -> u_core.abnd[2].q.gq) | yes |\n| 4 | end 8->5 | [3, 5] | PASS 20009 vectors | 619 | 201 | 5..12 (u_core.bnd[5].row[1].q.q -> p) | no |\n| 5 | end 8->7 | [3, 7] | PASS 20009 vectors | 317 | 209 | 3..7 (u_core.bnd[3].row[2].q.q -> u_core.abnd[1].q.pq) | yes |\n| 6 | start 3->6 | [6, 7] | PASS 20009 vectors | 446 | 186 | -1..6 (b_q -> u_core.bnd[6].row[0].q.q) | no |"
+   }
+  }
+ },
+ "mulNc/asap7/and_array_bk_2": {
+  "T": 23,
+  "model_cuts": [
+   7,
+   14
+  ],
+  "model_pred": 494.3,
+  "fixed_cuts": [
+   7,
+   13
+  ],
+  "fixed_pred": 537.4,
+  "runs": {
+   "model": {
+    "best": [
+     7,
+     15
+    ],
+    "best_period": 528.0,
+    "evals": 6,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [7, 14] | PASS 20009 vectors | 572 | 189 | 14..24 (u_core.bnd[14].row[1].q.q -> p) | yes |\n| 1 | start 14->20 | [7, 20] | PASS 20009 vectors | 571 | 197 | 7..20 (u_core.bnd[7].row[2].q.q -> u_core.abnd[6].q.gq) | no |\n| 2 | start 14->15 | [7, 15] | PASS 20009 vectors | 528 | 196 | 7..15 (u_core.bnd[7].row[1].q.q -> u_core.abnd[1].q.pq) | yes |\n| 3 | end 15->11 | [7, 11] | PASS 20009 vectors | 727 | 205 | 11..24 (u_core.bnd[11].row[2].q.q -> p) | no |\n| 4 | start 7->12 | [12, 15] | PASS 20009 vectors | 693 | 171 | -1..12 (b_q -> u_core.bnd[12].row[0].q.q) | no |\n| 5 | start 7->8 | [8, 15] | PASS 20009 vectors | 514 | 191 | -1..8 (a_q -> u_core.bnd[8].row[0].q.q) | no |"
+   },
+   "fixed": {
+    "best": [
+     8,
+     19
+    ],
+    "best_period": 513.5,
+    "evals": 6,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [7, 13] | PASS 20009 vectors | 612 | 193 | 13..24 (u_core.bnd[13].row[2].q.q -> p) | yes |\n| 1 | start 13->19 | [7, 19] | PASS 20009 vectors | 560 | 197 | 7..19 (u_core.bnd[7].row[2].q.q -> u_core.abnd[5].q.pq) | yes |\n| 2 | end 19->18 | [7, 18] | PASS 20009 vectors | 560 | 197 | 7..18 (u_core.bnd[7].row[2].q.q -> u_core.abnd[4].q.pq) | no |\n| 3 | start 7->14 | [14, 19] | PASS 20009 vectors | 779 | 161 | -1..14 (b_q -> u_core.bnd[14].row[0].q.q) | no |\n| 4 | start 7->8 | [8, 19] | PASS 20009 vectors | 514 | 192 | -1..8 (a_q -> u_core.bnd[8].row[0].q.q) | yes |\n| 5 | end 8->3 | [3, 19] | PASS 20009 vectors | 753 | 220 | 3..19 (u_core.bnd[3].row[1].q.q -> u_core.abnd[5].q.pq) | no |"
+   }
+  }
+ },
+ "mulNc/sky130hd/and_array_bk_2": {
+  "T": 23,
+  "model_cuts": [
+   7,
+   16
+  ],
+  "model_pred": 3872.7,
+  "fixed_cuts": [
+   7,
+   13
+  ],
+  "fixed_pred": 5089.3,
+  "runs": {
+   "model": {
+    "best": [
+     7,
+     16
+    ],
+    "best_period": 4890.6,
+    "evals": 5,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [7, 16] | PASS 20009 vectors | 4891 | 12541 | 7..16 (u_core.bnd[7].row[2].q.q -> u_core.abnd[2].q.gq) | yes |\n| 1 | end 16->11 | [7, 11] | PASS 20009 vectors | 8861 | 12706 | 11..24 (u_core.bnd[11].row[2].q.q -> p) | no |\n| 2 | end 16->15 | [7, 15] | PASS 20009 vectors | 4793 | 12650 | 7..15 (u_core.bnd[7].row[2].q.q -> u_core.abnd[1].q.pq) | no |\n| 3 | start 7->12 | [12, 16] | PASS 20009 vectors | 6987 | 10666 | -1..12 (b_q -> u_core.bnd[12].row[0].q.q) | no |\n| 4 | start 7->8 | [8, 16] | PASS 20009 vectors | 5027 | 12209 | -1..8 (b_q -> u_core.bnd[8].row[0].q.q) | no |"
+   },
+   "fixed": {
+    "best": [
+     7,
+     19
+    ],
+    "best_period": 4980.6,
+    "evals": 5,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [7, 13] | PASS 20009 vectors | 7592 | 12309 | 13..24 (u_core.bnd[13].row[2].q.q -> p) | yes |\n| 1 | start 13->19 | [7, 19] | PASS 20009 vectors | 4981 | 12618 | 7..19 (u_core.bnd[7].row[2].q.q -> u_core.abnd[5].q.gq) | yes |\n| 2 | end 19->18 | [7, 18] | PASS 20009 vectors | 4981 | 12616 | 7..18 (u_core.bnd[7].row[2].q.q -> u_core.abnd[4].q.gq) | no |\n| 3 | start 7->14 | [14, 19] | PASS 20009 vectors | 7848 | 9930 | -1..14 (b_q -> u_core.bnd[14].row[0].q.q) | no |\n| 4 | start 7->8 | [8, 19] | PASS 20009 vectors | 5001 | 12195 | -1..8 (b_q -> u_core.bnd[8].row[0].q.q) | no |"
+   }
+  }
+ },
+ "mulNc/sky130hd/and_wallace_ks_3": {
+  "T": 11,
+  "model_cuts": [
+   1,
+   5,
+   8
+  ],
+  "model_pred": 2143.9,
+  "fixed_cuts": [
+   3,
+   5,
+   7
+  ],
+  "fixed_pred": 2568.6,
+  "runs": {
+   "model": {
+    "best": [
+     2,
+     4,
+     8
+    ],
+    "best_period": 1984.4,
+    "evals": 7,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [1, 5, 8] | PASS 20008 vectors | 2636 | 16750 | 1..5 (u_core.bnd[1].row[8].q.q -> u_core.bnd[5].row[0].q.q) | yes |\n| 1 | end 5->3 | [1, 3, 8] | PASS 20008 vectors | 2676 | 17862 | 3..8 (u_core.bnd[3].row[5].q.q -> u_core.abnd[2].q.gq) | no |\n| 2 | end 5->4 | [1, 4, 8] | PASS 20008 vectors | 2132 | 16909 | 1..4 (u_core.bnd[1].row[8].q.q -> u_core.bnd[4].row[0].q.q) | yes |\n| 3 | end 4->2 | [1, 2, 8] | PASS 20008 vectors | 3131 | 18034 | 2..8 (u_core.bnd[2].row[5].q.q -> u_core.abnd[2].q.gq) | no |\n| 4 | start 1->3 | [3, 4, 8] | PASS 20008 vectors | 2575 | 15156 | -1..3 (b_q -> u_core.bnd[3].row[0].q.q) | no |\n| 5 | start 1->2 | [2, 4, 8] | PASS 20008 vectors | 1984 | 15771 | -1..2 (b_q -> u_core.bnd[2].row[0].q.q) | yes |\n| 6 | end 2->0 | [0, 4, 8] | PASS 20008 vectors | 2609 | 18544 | 0..4 (u_core.bnd[0].row[14].q.q -> u_core.bnd[4].row[0].q.q) | no |"
+   },
+   "fixed": {
+    "best": [
+     2,
+     4,
+     7
+    ],
+    "best_period": 1982.0,
+    "evals": 7,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [3, 5, 7] | PASS 20008 vectors | 2641 | 15183 | -1..3 (b_q -> u_core.bnd[3].row[0].q.q) | yes |\n| 1 | end 3->1 | [1, 5, 7] | PASS 20008 vectors | 2669 | 16776 | 1..5 (u_core.bnd[1].row[8].q.q -> u_core.bnd[5].row[0].q.q) | no |\n| 2 | end 3->2 | [2, 5, 7] | PASS 20008 vectors | 2098 | 15640 | 2..5 (u_core.bnd[2].row[5].q.q -> u_core.bnd[5].row[0].q.q) | yes |\n| 3 | end 5->3 | [2, 3, 7] | PASS 20008 vectors | 2534 | 16485 | 3..7 (u_core.bnd[3].row[2].q.q -> u_core.abnd[1].q.pq) | no |\n| 4 | end 5->4 | [2, 4, 7] | PASS 20008 vectors | 1982 | 15900 | 4..7 (u_core.bnd[4].row[2].q.q -> u_core.abnd[1].q.pq) | yes |\n| 5 | end 7->5 | [2, 4, 5] | PASS 20008 vectors | 5317 | 15318 | 5..12 (u_core.bnd[5].row[1].q.q -> p) | no |\n| 6 | end 7->6 | [2, 4, 6] | PASS 20008 vectors | 5484 | 15191 | 6..12 (u_core.bnd[6].row[1].q.q -> p) | no |"
+   }
+  }
+ }
+}

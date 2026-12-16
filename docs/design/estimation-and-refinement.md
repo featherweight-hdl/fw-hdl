@@ -185,6 +185,16 @@ or three F2 runs is good enough; a perfect estimator is not needed.
 
 Retiming stays off throughout: the loop, not ABC, decides where registers go.
 
+What batch 9 (2026-12-16) showed about step 6: on datapaths (mulNc, macN) the
+moves are cut moves and the model placement is usually already optimal; on a
+control-heavy block (G-form axi_dma) the worst path was a *lowering artifact*
+(reset-state mux on every state read), so the move set must include
+lowering/emit options (`LowerOptions` fixes, operator rewrites such as
+sub-over-select), not only cuts. Handshake controller changes (`none`,
+`credit`) are moves only for a fixed-rate pipelined loop that the handshake
+classifier labels static; on axi_dma no channel is, and its handshake nets have
+~2.3 ns of slack. Results: `explore/results/phase4.md` 9.1-9.5.
+
 ### 4.3 Order of work
 
 | When | What | Why then |

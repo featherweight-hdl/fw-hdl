@@ -1,0 +1,242 @@
+{
+ "macNcs/asap7/F1S2": {
+  "T": 14,
+  "model_cuts": [
+   4,
+   9
+  ],
+  "model_pred": 374.5521503436155,
+  "fixed_cuts": [
+   4,
+   8
+  ],
+  "runs": {
+   "model": {
+    "best": [
+     4,
+     9
+    ],
+    "best_period": 857.5,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [4, 9] | PASS 4008 checks | 858 | 803 | 15..15 (as -> lo) | yes |"
+   },
+   "fixed": {
+    "best": [
+     4,
+     12
+    ],
+    "best_period": 876.8,
+    "evals": 2,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [4, 8] | PASS 4008 checks | 984 | 769 | 8..15 (u_core.bnd[8].row[1].q.q -> as) | yes |\n| 1 | start 8->12 | [4, 12] | PASS 4008 checks | 877 | 822 | 15..15 (as -> lo) | yes |"
+   }
+  }
+ },
+ "macNcs/asap7/F1S3": {
+  "T": 14,
+  "model_cuts": [
+   2,
+   6,
+   10
+  ],
+  "model_pred": 322.13592402331983,
+  "fixed_cuts": [
+   3,
+   6,
+   9
+  ],
+  "runs": {
+   "model": {
+    "best": [
+     2,
+     6,
+     10
+    ],
+    "best_period": 789.6,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [2, 6, 10] | PASS 4008 checks | 790 | 957 | 15..15 (as -> lo) | yes |"
+   },
+   "fixed": {
+    "best": [
+     3,
+     6,
+     9
+    ],
+    "best_period": 847.2,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [3, 6, 9] | PASS 4008 checks | 847 | 916 | 15..15 (as -> lo) | yes |"
+   }
+  }
+ },
+ "macNcs/asap7/F1S4": {
+  "T": 14,
+  "model_cuts": [
+   2,
+   5,
+   8,
+   11
+  ],
+  "model_pred": 281.3185344602437,
+  "fixed_cuts": [
+   3,
+   5,
+   7,
+   10
+  ],
+  "runs": {
+   "model": {
+    "best": [
+     2,
+     5,
+     8,
+     11
+    ],
+    "best_period": 873.5,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [2, 5, 8, 11] | PASS 4008 checks | 874 | 1019 | 15..15 (as -> lo) | yes |"
+   },
+   "fixed": {
+    "best": [
+     3,
+     5,
+     7,
+     10
+    ],
+    "best_period": 805.2,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [3, 5, 7, 10] | PASS 4008 checks | 805 | 992 | 15..15 (as -> lo) | yes |"
+   }
+  }
+ },
+ "macNcs/asap7/F2S2": {
+  "T": 14,
+  "model_cuts": [
+   3,
+   9
+  ],
+  "model_pred": 336.9605443786887,
+  "fixed_cuts": [
+   4,
+   8
+  ],
+  "runs": {
+   "model": {
+    "best": [
+     3,
+     9
+    ],
+    "best_period": 809.2,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [3, 9] | PASS 4008 checks | 809 | 605 | 15..15 (ac -> lo) | yes |"
+   },
+   "fixed": {
+    "best": [
+     4,
+     8
+    ],
+    "best_period": 822.1,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [4, 8] | PASS 4008 checks | 822 | 555 | 15..15 (as -> lo) | yes |"
+   }
+  }
+ },
+ "macNcs/sky130hd/F1S2": {
+  "T": 14,
+  "model_cuts": [
+   4,
+   10
+  ],
+  "model_pred": 2952.164561584389,
+  "fixed_cuts": [
+   4,
+   8
+  ],
+  "runs": {
+   "model": {
+    "best": [
+     4,
+     10
+    ],
+    "best_period": 8389.7,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [4, 10] | PASS 4008 checks | 8390 | 57730 | 15..15 (as -> lo) | yes |"
+   },
+   "fixed": {
+    "best": [
+     4,
+     12
+    ],
+    "best_period": 7669.4,
+    "evals": 2,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [4, 8] | PASS 4008 checks | 8831 | 54969 | 8..15 (u_core.bnd[8].row[1].q.q -> as) | yes |\n| 1 | start 8->12 | [4, 12] | PASS 4008 checks | 7669 | 58350 | 15..15 (as -> lo) | yes |"
+   }
+  }
+ },
+ "macNcs/sky130hd/F1S3": {
+  "T": 14,
+  "model_cuts": [
+   2,
+   7,
+   11
+  ],
+  "model_pred": 2451.5738092262586,
+  "fixed_cuts": [
+   3,
+   6,
+   9
+  ],
+  "runs": {
+   "model": {
+    "best": [
+     2,
+     7,
+     11
+    ],
+    "best_period": 7828.8,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [2, 7, 11] | PASS 4008 checks | 7829 | 68083 | 15..15 (as -> lo) | yes |"
+   },
+   "fixed": {
+    "best": [
+     3,
+     6,
+     9
+    ],
+    "best_period": 7286.6,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [3, 6, 9] | PASS 4008 checks | 7287 | 61914 | 15..15 (as -> lo) | yes |"
+   }
+  }
+ },
+ "macN/asap7/F1S2": {
+  "T": 14,
+  "model_cuts": [
+   4,
+   9
+  ],
+  "model_pred": 374.5521503436155,
+  "fixed_cuts": [
+   4,
+   8
+  ],
+  "runs": {
+   "model": {
+    "best": [
+     4,
+     9
+    ],
+    "best_period": 1350.0,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [4, 9] | PASS 4008 checks | 1350 | 694 | 15..15 (acc -> acc) | yes |"
+   },
+   "fixed": {
+    "best": [
+     4,
+     8
+    ],
+    "best_period": 1485.3,
+    "evals": 1,
+    "table": "| it | move | cuts | check | period | area | worst stage (start -> end) | kept |\n|---|---|---|---|---|---|---|---|\n| 0 | start | [4, 8] | PASS 4008 checks | 1485 | 655 | 15..15 (acc -> acc) | yes |"
+   }
+  }
+ }
+}

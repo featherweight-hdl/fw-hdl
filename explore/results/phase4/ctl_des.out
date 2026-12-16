@@ -1,0 +1,8 @@
+sky130hd global  tgt  4000 min_per  5470.0 ach  5883.7 wns  -1883.7 area  113971.0 (+0.0%) cells 16617 ff 1043
+sky130hd valid   tgt  4000 min_per  5460.0 ach  5973.9 wns  -1973.9 area  113700.0 (-0.2%) cells 16537 ff 1043
+sky130hd none    tgt  4000 min_per  5310.0 ach  5746.8 wns  -1746.8 area  111531.0 (-2.1%) cells 15463 ff 984
+sky130hd credit  tgt  4000 min_per  5330.0 ach  5695.4 wns  -1695.4 area  137208.0 (+20.4%) cells 18935 ff 1563
+asap7    global  tgt  1000 min_per   765.2 ach   917.8 wns     82.2 area    1976.0 (+0.0%) cells 17063 ff 1043
+asap7    valid   tgt  1000 min_per   745.2 ach   898.6 wns    101.4 area    1983.0 (+0.4%) cells 17187 ff 1043
+asap7    none    tgt  1000 min_per   760.4 ach   898.7 wns    101.3 area    1920.0 (-2.8%) cells 16543 ff 984
+asap7    credit  tgt  1000 min_per   837.8 ach   985.3 wns     14.7 area    2398.0 (+21.4%) cells 20003 ff 1563
