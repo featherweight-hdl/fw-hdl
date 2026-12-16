@@ -1,0 +1,20 @@
+| node | F1 metric | F2 metric | n | Spearman all | Spearman per STAGES (min..max) | pairs > 1 % | concordant |
+|---|---|---|---|---|---|---|---|
+| sky130hd | depth | period | 144 | 0.932 | 0.55..0.93 | 10158 | 0.897 |
+| sky130hd | cells | area | 144 | 0.268 | -0.48..0.41 | 10066 | 0.593 |
+| sky130hd | logic | area | 144 | -0.624 | -0.62..0.41 | 10066 | 0.276 |
+| sky130hd | and | area | 144 | -0.841 | -0.77..0.20 | 10066 | 0.171 |
+| sky130hd | ffs | area | 144 | 0.989 | nan..nan | 10066 | 0.960 |
+| asap7 | depth | period | 144 | 0.942 | 0.51..0.94 | 10045 | 0.915 |
+| asap7 | cells | area | 144 | 0.288 | -0.41..0.85 | 10129 | 0.601 |
+| asap7 | logic | area | 144 | -0.610 | -0.60..0.85 | 10129 | 0.284 |
+| asap7 | and | area | 144 | -0.836 | -0.79..0.46 | 10129 | 0.176 |
+| asap7 | ffs | area | 144 | 0.991 | nan..nan | 10129 | 0.961 |
+
+F1 runtime per run: mean 2.01 s, max 8.56 s
+F1 replicate spread: {'cells_pct_max': 1.7616191904047975, 'cells_any': 43, 'depth_any': 4, 'depth_max': 3.0}
+
+| node | calibrated F1 area (c0 + a*logic + b*FF) | Spearman all | per STAGES | pairs > 1 % concordant | median abs err |
+|---|---|---|---|---|---|
+| sky130hd | c0=-2800.0 a=1.9478 b=22.432 | 0.989 | 0.41..0.98 | 0.967 | 2.4 % |
+| asap7 | c0=-135.8 a=0.0453 b=0.421 | 0.995 | 0.79..0.99 | 0.978 | 2.6 % |

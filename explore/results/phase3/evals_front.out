@@ -1,0 +1,14 @@
+== sky130hd: 259 candidates, front 29 pts
+  fastest true point ('and', 'dadda', 'sklansky', 5, -1, 0) 1914 ps: model rank 69; first within 5% of it at model rank 13 (10 such pts)
+  evals to full front: model-ranked 259, random mean 250; model-ranked to 90% of front: 253
+  margin 0%: model stops for P < 1719 ps; best true 1914 ps -> ok
+  margin 20%: model stops for P < 1375 ps; best true 1914 ps -> ok
+  margin 30%: model stops for P < 1203 ps; best true 1914 ps -> ok
+  margin 40%: model stops for P < 1032 ps; best true 1914 ps -> ok
+== asap7: 248 candidates, front 23 pts
+  fastest true point ('and', 'dadda', 'sklansky', 5, 682, 0) 180 ps: model rank 5; first within 5% of it at model rank 1 (3 such pts)
+  evals to full front: model-ranked 241, random mean 239; model-ranked to 90% of front: 239
+  margin 0%: model stops for P < 246 ps; best true 180 ps -> FALSE EMPTY
+  margin 20%: model stops for P < 196 ps; best true 180 ps -> FALSE EMPTY
+  margin 30%: model stops for P < 172 ps; best true 180 ps -> ok
+  margin 40%: model stops for P < 147 ps; best true 180 ps -> ok

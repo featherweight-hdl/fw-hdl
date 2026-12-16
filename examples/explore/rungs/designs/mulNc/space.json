@@ -1,0 +1,206 @@
+{
+ "params": {
+  "PPG": {
+   "domain": [
+    "and",
+    "booth4"
+   ],
+   "kind": "implementation",
+   "latency": false
+  },
+  "RED": {
+   "domain": [
+    "array",
+    "wallace",
+    "dadda"
+   ],
+   "kind": "implementation",
+   "latency": false,
+   "wns_order": [
+    "array",
+    "dadda",
+    "wallace"
+   ]
+  },
+  "FINAL": {
+   "domain": [
+    "ripple",
+    "ks",
+    "bk",
+    "sklansky"
+   ],
+   "kind": "implementation",
+   "latency": false,
+   "wns_order": [
+    "ripple",
+    "bk",
+    "sklansky",
+    "ks"
+   ]
+  },
+  "STAGES": {
+   "domain": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kind": "implementation",
+   "latency": true
+  },
+  "WIDTH": {
+   "domain": [
+    16
+   ],
+   "kind": "functional"
+  },
+  "CUTA": {
+   "domain": [
+    -1,
+    64,
+    66,
+    68,
+    128,
+    136,
+    145,
+    146,
+    165,
+    256,
+    264,
+    289,
+    290,
+    292,
+    293,
+    329,
+    331,
+    341,
+    520,
+    528,
+    546,
+    580,
+    657,
+    658,
+    676,
+    677,
+    682,
+    841,
+    1024,
+    1040,
+    1056,
+    1090,
+    1092,
+    1161,
+    1170,
+    1314,
+    1317,
+    1682,
+    2048,
+    2064,
+    2184,
+    2194,
+    2308,
+    2337,
+    2341,
+    2629,
+    4096,
+    4160,
+    4228,
+    4388,
+    4676,
+    4681,
+    4692,
+    5186,
+    5393,
+    8224,
+    8256,
+    8712,
+    8738,
+    9506,
+    16512,
+    16912,
+    17474,
+    17554,
+    18705,
+    32896,
+    33808,
+    33824,
+    34952,
+    37448,
+    65536,
+    65664,
+    69764,
+    74274,
+    74312,
+    131072,
+    133152,
+    135200,
+    147720,
+    262144,
+    266272,
+    270608,
+    331908,
+    524288,
+    558096,
+    559240,
+    1048576,
+    1049088,
+    1188104,
+    4202528,
+    8389120,
+    8392704,
+    8421504,
+    16777216,
+    16777728,
+    16778240,
+    16779264,
+    16843272,
+    16908544,
+    16909328,
+    17043520,
+    33558528,
+    33587328,
+    67112960,
+    67637280,
+    134348928,
+    134349056,
+    268439552,
+    268501056,
+    268698112,
+    268960256,
+    269488144,
+    537395712,
+    538976320,
+    1077952640,
+    1082196488,
+    1082263584
+   ],
+   "kind": "implementation",
+   "latency": false
+  },
+  "CUTB": {
+   "domain": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    64,
+    129
+   ],
+   "kind": "implementation",
+   "latency": false
+  }
+ },
+ "legal": [
+  "(PPG, RED, FINAL, STAGES, CUTA, CUTB) in {('and', 'array', 'bk', 0, -1, 0), ('and', 'array', 'bk', 1, -1, 0), ('and', 'array', 'bk', 1, 2048, 0), ('and', 'array', 'bk', 1, 4096, 0), ('and', 'array', 'bk', 2, -1, 0), ('and', 'array', 'bk', 2, 16512, 0), ('and', 'array', 'bk', 2, 65664, 0), ('and', 'array', 'bk', 3, -1, 0), ('and', 'array', 'bk', 3, 133152, 0), ('and', 'array', 'bk', 3, 266272, 0), ('and', 'array', 'bk', 4, -1, 0), ('and', 'array', 'bk', 4, 270608, 0), ('and', 'array', 'bk', 4, 558096, 0), ('and', 'array', 'bk', 5, -1, 0), ('and', 'array', 'bk', 5, 559240, 0), ('and', 'array', 'bk', 5, 1188104, 0), ('and', 'array', 'ks', 0, -1, 0), ('and', 'array', 'ks', 1, -1, 0), ('and', 'array', 'ks', 2, -1, 0), ('and', 'array', 'ks', 2, 4160, 0), ('and', 'array', 'ks', 2, 8224, 0), ('and', 'array', 'ks', 3, -1, 0), ('and', 'array', 'ks', 3, 16912, 0), ('and', 'array', 'ks', 3, 33808, 0), ('and', 'array', 'ks', 4, -1, 0), ('and', 'array', 'ks', 4, 34952, 0), ('and', 'array', 'ks', 4, 69764, 0), ('and', 'array', 'ks', 5, -1, 0), ('and', 'array', 'ks', 5, 37448, 0), ('and', 'array', 'ks', 5, 74274, 0), ('and', 'array', 'ripple', 0, -1, 0), ('and', 'array', 'ripple', 1, -1, 0), ('and', 'array', 'ripple', 1, 1048576, 0), ('and', 'array', 'ripple', 1, 16777216, 0), ('and', 'array', 'ripple', 2, -1, 0), ('and', 'array', 'ripple', 2, 65536, 1), ('and', 'array', 'ripple', 2, 268439552, 0), ('and', 'array', 'ripple', 3, -1, 0), ('and', 'array', 'ripple', 3, 1049088, 4), ('and', 'array', 'ripple', 3, 8392704, 8), ('and', 'array', 'ripple', 4, -1, 0), ('and', 'array', 'ripple', 4, 33587328, 16), ('and', 'array', 'ripple', 4, 268960256, 64), ('and', 'array', 'ripple', 5, -1, 0), ('and', 'array', 'ripple', 5, 16908544, 129), ('and', 'array', 'ripple', 5, 538976320, 64), ('and', 'array', 'sklansky', 0, -1, 0), ('and', 'array', 'sklansky', 1, -1, 0), ('and', 'array', 'sklansky', 1, 1024, 0), ('and', 'array', 'sklansky', 1, 2048, 0), ('and', 'array', 'sklansky', 2, -1, 0), ('and', 'array', 'sklansky', 2, 8256, 0), ('and', 'array', 'sklansky', 2, 32896, 0), ('and', 'array', 'sklansky', 3, -1, 0), ('and', 'array', 'sklansky', 3, 33824, 0), ('and', 'array', 'sklansky', 3, 135200, 0), ('and', 'array', 'sklansky', 4, -1, 0), ('and', 'array', 'sklansky', 4, 34952, 0), ('and', 'array', 'sklansky', 4, 147720, 0), ('and', 'array', 'sklansky', 5, -1, 0), ('and', 'array', 'sklansky', 5, 74312, 0), ('and', 'array', 'sklansky', 5, 331908, 0), ('and', 'dadda', 'bk', 0, -1, 0), ('and', 'dadda', 'bk', 1, -1, 0), ('and', 'dadda', 'bk', 1, 128, 0), ('and', 'dadda', 'bk', 2, -1, 0), ('and', 'dadda', 'bk', 2, 528, 0), ('and', 'dadda', 'bk', 2, 1056, 0), ('and', 'dadda', 'bk', 3, -1, 0), ('and', 'dadda', 'bk', 3, 2184, 0), ('and', 'dadda', 'bk', 4, -1, 0), ('and', 'dadda', 'bk', 4, 4388, 0), ('and', 'dadda', 'bk', 4, 4676, 0), ('and', 'dadda', 'bk', 5, -1, 0), ('and', 'dadda', 'bk', 5, 4692, 0), ('and', 'dadda', 'bk', 5, 9506, 0), ('and', 'dadda', 'ks', 0, -1, 0), ('and', 'dadda', 'ks', 1, -1, 0), ('and', 'dadda', 'ks', 2, -1, 0), ('and', 'dadda', 'ks', 2, 136, 0), ('and', 'dadda', 'ks', 3, -1, 0), ('and', 'dadda', 'ks', 3, 290, 0), ('and', 'dadda', 'ks', 3, 292, 0), ('and', 'dadda', 'ks', 4, -1, 0), ('and', 'dadda', 'ks', 4, 658, 0), ('and', 'dadda', 'ks', 5, -1, 0), ('and', 'dadda', 'ks', 5, 677, 0), ('and', 'dadda', 'ks', 5, 682, 0), ('and', 'dadda', 'ripple', 0, -1, 0), ('and', 'dadda', 'ripple', 1, -1, 0), ('and', 'dadda', 'ripple', 1, 131072, 0), ('and', 'dadda', 'ripple', 1, 262144, 0), ('and', 'dadda', 'ripple', 2, -1, 0), ('and', 'dadda', 'ripple', 2, 16778240, 0), ('and', 'dadda', 'ripple', 2, 33558528, 0), ('and', 'dadda', 'ripple', 3, -1, 0), ('and', 'dadda', 'ripple', 3, 134348928, 0), ('and', 'dadda', 'ripple', 3, 268698112, 0), ('and', 'dadda', 'ripple', 4, -1, 0), ('and', 'dadda', 'ripple', 4, 538976320, 0), ('and', 'dadda', 'ripple', 4, 1077952640, 0), ('and', 'dadda', 'ripple', 5, -1, 0), ('and', 'dadda', 'ripple', 5, 16909328, 1), ('and', 'dadda', 'ripple', 5, 17043520, 1), ('and', 'dadda', 'sklansky', 0, -1, 0), ('and', 'dadda', 'sklansky', 1, -1, 0), ('and', 'dadda', 'sklansky', 1, 64, 0), ('and', 'dadda', 'sklansky', 1, 128, 0), ('and', 'dadda', 'sklansky', 2, -1, 0), ('and', 'dadda', 'sklansky', 2, 136, 0), ('and', 'dadda', 'sklansky', 2, 528, 0), ('and', 'dadda', 'sklansky', 3, -1, 0), ('and', 'dadda', 'sklansky', 3, 292, 0), ('and', 'dadda', 'sklansky', 3, 580, 0), ('and', 'dadda', 'sklansky', 4, -1, 0), ('and', 'dadda', 'sklansky', 4, 676, 0), ('and', 'dadda', 'sklansky', 4, 1314, 0), ('and', 'dadda', 'sklansky', 5, -1, 0), ('and', 'dadda', 'sklansky', 5, 682, 0), ('and', 'dadda', 'sklansky', 5, 1682, 0), ('and', 'wallace', 'bk', 0, -1, 0), ('and', 'wallace', 'bk', 1, -1, 0), ('and', 'wallace', 'bk', 1, 128, 0), ('and', 'wallace', 'bk', 2, -1, 0), ('and', 'wallace', 'bk', 2, 528, 0), ('and', 'wallace', 'bk', 2, 1056, 0), ('and', 'wallace', 'bk', 3, -1, 0), ('and', 'wallace', 'bk', 3, 2184, 0), ('and', 'wallace', 'bk', 4, -1, 0), ('and', 'wallace', 'bk', 4, 4388, 0), ('and', 'wallace', 'bk', 4, 4676, 0), ('and', 'wallace', 'bk', 5, -1, 0), ('and', 'wallace', 'bk', 5, 4692, 0), ('and', 'wallace', 'bk', 5, 9506, 0), ('and', 'wallace', 'ks', 0, -1, 0), ('and', 'wallace', 'ks', 1, -1, 0), ('and', 'wallace', 'ks', 2, -1, 0), ('and', 'wallace', 'ks', 2, 136, 0), ('and', 'wallace', 'ks', 3, -1, 0), ('and', 'wallace', 'ks', 3, 290, 0), ('and', 'wallace', 'ks', 3, 292, 0), ('and', 'wallace', 'ks', 4, -1, 0), ('and', 'wallace', 'ks', 4, 658, 0), ('and', 'wallace', 'ks', 5, -1, 0), ('and', 'wallace', 'ks', 5, 677, 0), ('and', 'wallace', 'ks', 5, 682, 0), ('and', 'wallace', 'ripple', 0, -1, 0), ('and', 'wallace', 'ripple', 1, -1, 0), ('and', 'wallace', 'ripple', 1, 131072, 0), ('and', 'wallace', 'ripple', 1, 262144, 0), ('and', 'wallace', 'ripple', 2, -1, 0), ('and', 'wallace', 'ripple', 2, 16778240, 0), ('and', 'wallace', 'ripple', 2, 33558528, 0), ('and', 'wallace', 'ripple', 3, -1, 0), ('and', 'wallace', 'ripple', 3, 134348928, 0), ('and', 'wallace', 'ripple', 3, 268698112, 0), ('and', 'wallace', 'ripple', 4, -1, 0), ('and', 'wallace', 'ripple', 4, 538976320, 0), ('and', 'wallace', 'ripple', 4, 1077952640, 0), ('and', 'wallace', 'ripple', 5, -1, 0), ('and', 'wallace', 'ripple', 5, 16909328, 1), ('and', 'wallace', 'ripple', 5, 17043520, 1), ('and', 'wallace', 'sklansky', 0, -1, 0), ('and', 'wallace', 'sklansky', 1, -1, 0), ('and', 'wallace', 'sklansky', 1, 64, 0), ('and', 'wallace', 'sklansky', 1, 128, 0), ('and', 'wallace', 'sklansky', 2, -1, 0), ('and', 'wallace', 'sklansky', 2, 136, 0), ('and', 'wallace', 'sklansky', 2, 528, 0), ('and', 'wallace', 'sklansky', 3, -1, 0), ('and', 'wallace', 'sklansky', 3, 292, 0), ('and', 'wallace', 'sklansky', 3, 580, 0), ('and', 'wallace', 'sklansky', 4, -1, 0), ('and', 'wallace', 'sklansky', 4, 676, 0), ('and', 'wallace', 'sklansky', 4, 1314, 0), ('and', 'wallace', 'sklansky', 5, -1, 0), ('and', 'wallace', 'sklansky', 5, 682, 0), ('and', 'wallace', 'sklansky', 5, 1682, 0), ('booth4', 'array', 'bk', 0, -1, 0), ('booth4', 'array', 'bk', 1, -1, 0), ('booth4', 'array', 'bk', 1, 128, 0), ('booth4', 'array', 'bk', 1, 256, 0), ('booth4', 'array', 'bk', 2, -1, 0), ('booth4', 'array', 'bk', 2, 1040, 0), ('booth4', 'array', 'bk', 2, 2064, 0), ('booth4', 'array', 'bk', 3, -1, 0), ('booth4', 'array', 'bk', 3, 4228, 0), ('booth4', 'array', 'bk', 3, 8712, 0), ('booth4', 'array', 'bk', 4, -1, 0), ('booth4', 'array', 'bk', 4, 8738, 0), ('booth4', 'array', 'bk', 4, 17474, 0), ('booth4', 'array', 'bk', 5, -1, 0), ('booth4', 'array', 'bk', 5, 17554, 0), ('booth4', 'array', 'bk', 5, 18705, 0), ('booth4', 'array', 'ks', 0, -1, 0), ('booth4', 'array', 'ks', 1, -1, 0), ('booth4', 'array', 'ks', 1, 64, 0), ('booth4', 'array', 'ks', 2, -1, 0), ('booth4', 'array', 'ks', 2, 264, 0), ('booth4', 'array', 'ks', 2, 520, 0), ('booth4', 'array', 'ks', 3, -1, 0), ('booth4', 'array', 'ks', 3, 546, 0), ('booth4', 'array', 'ks', 3, 1090, 0), ('booth4', 'array', 'ks', 4, -1, 0), ('booth4', 'array', 'ks', 4, 1161, 0), ('booth4', 'array', 'ks', 4, 1170, 0), ('booth4', 'array', 'ks', 5, -1, 0), ('booth4', 'array', 'ks', 5, 1317, 0), ('booth4', 'array', 'ks', 5, 2629, 0), ('booth4', 'array', 'ripple', 0, -1, 0), ('booth4', 'array', 'ripple', 1, -1, 0), ('booth4', 'array', 'ripple', 1, 131072, 0), ('booth4', 'array', 'ripple', 1, 524288, 0), ('booth4', 'array', 'ripple', 2, -1, 0), ('booth4', 'array', 'ripple', 2, 16777728, 0), ('booth4', 'array', 'ripple', 2, 67112960, 0), ('booth4', 'array', 'ripple', 3, -1, 0), ('booth4', 'array', 'ripple', 3, 268501056, 0), ('booth4', 'array', 'ripple', 3, 537395712, 0), ('booth4', 'array', 'ripple', 4, -1, 0), ('booth4', 'array', 'ripple', 4, 4202528, 1), ('booth4', 'array', 'ripple', 4, 8421504, 1), ('booth4', 'array', 'ripple', 5, -1, 0), ('booth4', 'array', 'ripple', 5, 16843272, 2), ('booth4', 'array', 'ripple', 5, 67637280, 4), ('booth4', 'array', 'sklansky', 0, -1, 0), ('booth4', 'array', 'sklansky', 1, -1, 0), ('booth4', 'array', 'sklansky', 1, 64, 0), ('booth4', 'array', 'sklansky', 1, 256, 0), ('booth4', 'array', 'sklansky', 2, -1, 0), ('booth4', 'array', 'sklansky', 2, 264, 0), ('booth4', 'array', 'sklansky', 2, 1040, 0), ('booth4', 'array', 'sklansky', 3, -1, 0), ('booth4', 'array', 'sklansky', 3, 1092, 0), ('booth4', 'array', 'sklansky', 3, 2308, 0), ('booth4', 'array', 'sklansky', 4, -1, 0), ('booth4', 'array', 'sklansky', 4, 1170, 0), ('booth4', 'array', 'sklansky', 4, 5186, 0), ('booth4', 'array', 'sklansky', 5, -1, 0), ('booth4', 'array', 'sklansky', 5, 2341, 0), ('booth4', 'array', 'sklansky', 5, 5393, 0), ('booth4', 'dadda', 'bk', 0, -1, 0), ('booth4', 'dadda', 'bk', 1, -1, 0), ('booth4', 'dadda', 'bk', 1, 64, 0), ('booth4', 'dadda', 'bk', 2, -1, 0), ('booth4', 'dadda', 'bk', 2, 264, 0), ('booth4', 'dadda', 'bk', 2, 520, 0), ('booth4', 'dadda', 'bk', 3, -1, 0), ('booth4', 'dadda', 'bk', 3, 546, 0), ('booth4', 'dadda', 'bk', 3, 1090, 0), ('booth4', 'dadda', 'bk', 4, -1, 0), ('booth4', 'dadda', 'bk', 4, 2194, 0), ('booth4', 'dadda', 'bk', 4, 2337, 0), ('booth4', 'dadda', 'bk', 5, -1, 0), ('booth4', 'dadda', 'bk', 5, 2341, 0), ('booth4', 'dadda', 'bk', 5, 4681, 0), ('booth4', 'dadda', 'ks', 0, -1, 0), ('booth4', 'dadda', 'ks', 1, -1, 0), ('booth4', 'dadda', 'ks', 2, -1, 0), ('booth4', 'dadda', 'ks', 2, 66, 0), ('booth4', 'dadda', 'ks', 2, 68, 0), ('booth4', 'dadda', 'ks', 3, -1, 0), ('booth4', 'dadda', 'ks', 3, 145, 0), ('booth4', 'dadda', 'ks', 3, 146, 0), ('booth4', 'dadda', 'ks', 4, -1, 0), ('booth4', 'dadda', 'ks', 4, 165, 0), ('booth4', 'dadda', 'ks', 4, 329, 0), ('booth4', 'dadda', 'ks', 5, -1, 0), ('booth4', 'dadda', 'ks', 5, 331, 0), ('booth4', 'dadda', 'ks', 5, 341, 0), ('booth4', 'dadda', 'ripple', 0, -1, 0), ('booth4', 'dadda', 'ripple', 1, -1, 0), ('booth4', 'dadda', 'ripple', 1, 65536, 0), ('booth4', 'dadda', 'ripple', 1, 131072, 0), ('booth4', 'dadda', 'ripple', 2, -1, 0), ('booth4', 'dadda', 'ripple', 2, 8389120, 0), ('booth4', 'dadda', 'ripple', 2, 16779264, 0), ('booth4', 'dadda', 'ripple', 3, -1, 0), ('booth4', 'dadda', 'ripple', 3, 134349056, 0), ('booth4', 'dadda', 'ripple', 4, -1, 0), ('booth4', 'dadda', 'ripple', 4, 269488144, 0), ('booth4', 'dadda', 'ripple', 4, 538976320, 0), ('booth4', 'dadda', 'ripple', 5, -1, 0), ('booth4', 'dadda', 'ripple', 5, 1082196488, 0), ('booth4', 'dadda', 'ripple', 5, 1082263584, 0), ('booth4', 'dadda', 'sklansky', 0, -1, 0), ('booth4', 'dadda', 'sklansky', 1, -1, 0), ('booth4', 'dadda', 'sklansky', 1, 64, 0), ('booth4', 'dadda', 'sklansky', 2, -1, 0), ('booth4', 'dadda', 'sklansky', 2, 68, 0), ('booth4', 'dadda', 'sklansky', 2, 264, 0), ('booth4', 'dadda', 'sklansky', 3, -1, 0), ('booth4', 'dadda', 'sklansky', 3, 146, 0), ('booth4', 'dadda', 'sklansky', 3, 289, 0), ('booth4', 'dadda', 'sklansky', 4, -1, 0), ('booth4', 'dadda', 'sklansky', 4, 293, 0), ('booth4', 'dadda', 'sklansky', 4, 657, 0), ('booth4', 'dadda', 'sklansky', 5, -1, 0), ('booth4', 'dadda', 'sklansky', 5, 341, 0), ('booth4', 'dadda', 'sklansky', 5, 841, 0), ('booth4', 'wallace', 'bk', 0, -1, 0), ('booth4', 'wallace', 'bk', 1, -1, 0), ('booth4', 'wallace', 'bk', 1, 64, 0), ('booth4', 'wallace', 'bk', 2, -1, 0), ('booth4', 'wallace', 'bk', 2, 264, 0), ('booth4', 'wallace', 'bk', 2, 520, 0), ('booth4', 'wallace', 'bk', 3, -1, 0), ('booth4', 'wallace', 'bk', 3, 546, 0), ('booth4', 'wallace', 'bk', 3, 1090, 0), ('booth4', 'wallace', 'bk', 4, -1, 0), ('booth4', 'wallace', 'bk', 4, 2194, 0), ('booth4', 'wallace', 'bk', 4, 2337, 0), ('booth4', 'wallace', 'bk', 5, -1, 0), ('booth4', 'wallace', 'bk', 5, 2341, 0), ('booth4', 'wallace', 'bk', 5, 4681, 0), ('booth4', 'wallace', 'ks', 0, -1, 0), ('booth4', 'wallace', 'ks', 1, -1, 0), ('booth4', 'wallace', 'ks', 2, -1, 0), ('booth4', 'wallace', 'ks', 2, 66, 0), ('booth4', 'wallace', 'ks', 2, 68, 0), ('booth4', 'wallace', 'ks', 3, -1, 0), ('booth4', 'wallace', 'ks', 3, 145, 0), ('booth4', 'wallace', 'ks', 3, 146, 0), ('booth4', 'wallace', 'ks', 4, -1, 0), ('booth4', 'wallace', 'ks', 4, 165, 0), ('booth4', 'wallace', 'ks', 4, 329, 0), ('booth4', 'wallace', 'ks', 5, -1, 0), ('booth4', 'wallace', 'ks', 5, 331, 0), ('booth4', 'wallace', 'ks', 5, 341, 0), ('booth4', 'wallace', 'ripple', 0, -1, 0), ('booth4', 'wallace', 'ripple', 1, -1, 0), ('booth4', 'wallace', 'ripple', 1, 65536, 0), ('booth4', 'wallace', 'ripple', 1, 131072, 0), ('booth4', 'wallace', 'ripple', 2, -1, 0), ('booth4', 'wallace', 'ripple', 2, 8389120, 0), ('booth4', 'wallace', 'ripple', 2, 16779264, 0), ('booth4', 'wallace', 'ripple', 3, -1, 0), ('booth4', 'wallace', 'ripple', 3, 134349056, 0), ('booth4', 'wallace', 'ripple', 4, -1, 0), ('booth4', 'wallace', 'ripple', 4, 269488144, 0), ('booth4', 'wallace', 'ripple', 4, 538976320, 0), ('booth4', 'wallace', 'ripple', 5, -1, 0), ('booth4', 'wallace', 'ripple', 5, 1082196488, 0), ('booth4', 'wallace', 'ripple', 5, 1082263584, 0), ('booth4', 'wallace', 'sklansky', 0, -1, 0), ('booth4', 'wallace', 'sklansky', 1, -1, 0), ('booth4', 'wallace', 'sklansky', 1, 64, 0), ('booth4', 'wallace', 'sklansky', 2, -1, 0), ('booth4', 'wallace', 'sklansky', 2, 68, 0), ('booth4', 'wallace', 'sklansky', 2, 264, 0), ('booth4', 'wallace', 'sklansky', 3, -1, 0), ('booth4', 'wallace', 'sklansky', 3, 146, 0), ('booth4', 'wallace', 'sklansky', 3, 289, 0), ('booth4', 'wallace', 'sklansky', 4, -1, 0), ('booth4', 'wallace', 'sklansky', 4, 293, 0), ('booth4', 'wallace', 'sklansky', 4, 657, 0), ('booth4', 'wallace', 'sklansky', 5, -1, 0), ('booth4', 'wallace', 'sklansky', 5, 341, 0), ('booth4', 'wallace', 'sklansky', 5, 841, 0)}"
+ ],
+ "derived": {
+  "latency_cycles": "2 + STAGES",
+  "throughput": "1",
+  "bits_per_cycle": "2 * WIDTH",
+  "cut_rule": "'fixed' if CUTA < 0 else 'model'"
+ }
+}

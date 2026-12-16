@@ -1,0 +1,16 @@
+start macN sky130hd 4000 22:08
+macN sky130hd 4000 exit 0 22:09
+start macN sky130hd 6300 22:09
+macN sky130hd 6300 exit 0 22:10
+start macN sky130hd 10000 22:10
+macN sky130hd 10000 exit 0 22:12
+start macN asap7 500 22:12
+macN asap7 500 exit 0 22:13
+start macN asap7 800 22:13
+macN asap7 800 exit 0 22:15
+start macN asap7 1250 22:15
+macN asap7 1250 exit 0 22:17
+start mulNc sky130hd 2500 22:17
+mulNc sky130hd 2500 exit 0 22:36
+start mulNc asap7 315 22:36
+mulNc asap7 315 exit 0 23:03

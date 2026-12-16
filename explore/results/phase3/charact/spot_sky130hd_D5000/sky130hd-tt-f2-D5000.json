@@ -1,0 +1,107 @@
+{
+ "format": "zuspec.delay-model",
+ "version": 2,
+ "name": "sky130hd-tt-f2-D5000",
+ "target": {
+  "kind": "asic",
+  "techlib": "sky130hd",
+  "corner": "tt"
+ },
+ "units": "ps",
+ "area_units": "nand2",
+ "area_ref": 3.7536,
+ "comment": "sky130_fd_sc_hd tt, seeds 1. Op delays exclude the routing hop into the operator ('wire'). 'ite' is by mux inputs, 'table' by inputs (8 outputs). Tree-shaped ops interpolate on log2(x), carry chains, mul and tables on x.",
+ "clk_to_q": 298,
+ "setup": 96,
+ "wire": 0,
+ "lut_k": 0,
+ "lut_delay": 0,
+ "margin": 0,
+ "reg": {
+  "area": 5.333
+ },
+ "ops": {
+  "add": {
+   "by": "width",
+   "points": [
+    [
+     32,
+     6052,
+     443.667
+    ]
+   ]
+  },
+  "sub": {
+   "by": "width",
+   "points": [
+    [
+     16,
+     2671,
+     211.0
+    ]
+   ]
+  },
+  "eq": {
+   "by": "width",
+   "points": [
+    [
+     32,
+     607,
+     92.333
+    ]
+   ],
+   "scale": "log2"
+  },
+  "xor": {
+   "by": "fanin",
+   "points": [
+    [
+     16,
+     606,
+     280.0
+    ]
+   ],
+   "scale": "log2"
+  },
+  "ite": {
+   "by": "inputs",
+   "points": [
+    [
+     8,
+     1740,
+     498.0
+    ]
+   ],
+   "scale": "log2"
+  },
+  "mul": {
+   "by": "width",
+   "points": [
+    [
+     16,
+     6961,
+     914.667
+    ]
+   ]
+  }
+ },
+ "provenance": {
+  "tool": "zuspec.synth.charact 0.2.0",
+  "flow": "orfs",
+  "opensta": "3.2.0",
+  "tier": "synth",
+  "abc_period_ps": 5000,
+  "techlib": "sky130hd",
+  "techlib_sha256": "45203a79109c5cfb24a17d1518ef94a2bb2af0d065c193268142d6825f5dd61e",
+  "corner": {
+   "liberty": [
+    "lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+   ]
+  },
+  "seeds": [
+   1
+  ],
+  "date": "2026-12-15"
+ },
+ "distribution": "private"
+}

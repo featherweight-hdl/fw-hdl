@@ -17,6 +17,11 @@
 // Pipeline cuts sit at the level boundaries closest to equal delay, counting
 // Booth encode+select as 2 units, a 3:2 level as 2 and a prefix level as 1;
 // two cuts never share a boundary.
+//   CUTA/CUTB  explicit cut list (phase 3.4a): if CUTA >= 0, a register sits
+//              at global boundary bb iff bit bb of CUTA (bb < 31) or bit
+//              bb-31 of CUTB is set (boundary 0 = after PPG, 1..NL = after
+//              each 3:2 level, NL+m = after prefix level m). The number of
+//              set bits must equal STAGES. CUTA = -1 keeps the rule above.
 // Phase-1 mapping: old ARCH=array|wallace == PPG=and, RED=array|wallace,
 // FINAL=ks (same structure and cut placement); old RTL kept in
 // explore/results/phase2b/mulN_v1/.
@@ -25,7 +30,9 @@ module mulN_core #(
   parameter PPG = "and",
   parameter RED = "wallace",
   parameter FINAL = "ks",
-  parameter STAGES = 0
+  parameter STAGES = 0,
+  parameter integer CUTA = -1,
+  parameter integer CUTB = 0
 ) (
   input  wire               clk,
   input  wire [WIDTH-1:0]   a,
@@ -125,6 +132,9 @@ module mulN_core #(
     integer i, c, f, prev;
     begin
       cut = 0; prev = -1;
+      if (CUTA >= 0)
+        cut = (bb < 31) ? ((CUTA >> bb) & 1) : ((CUTB >> (bb - 31)) & 1);
+      else
       for (i = 1; i <= STAGES; i = i + 1) begin
         f = -1;
         for (c = T; c >= 0; c = c - 1)
@@ -246,7 +256,9 @@ module mulN #(
   parameter PPG = "and",
   parameter RED = "wallace",
   parameter FINAL = "ks",
-  parameter STAGES = 0
+  parameter STAGES = 0,
+  parameter integer CUTA = -1,
+  parameter integer CUTB = 0
 ) (
   input  wire               clk,
   input  wire [WIDTH-1:0]   a,
@@ -256,7 +268,7 @@ module mulN #(
   reg [WIDTH-1:0] a_q, b_q;
   wire [2*WIDTH-1:0] pc;
   mulN_core #(.WIDTH(WIDTH), .PPG(PPG), .RED(RED), .FINAL(FINAL),
-              .STAGES(STAGES)) u_core (
+              .STAGES(STAGES), .CUTA(CUTA), .CUTB(CUTB)) u_core (
     .clk(clk), .a(a_q), .b(b_q), .p(pc));
   always @(posedge clk) begin
     a_q <= a; b_q <= b;

@@ -1,0 +1,197 @@
+{
+ "techlib": "asap7",
+ "corner": "tt",
+ "seeds": null,
+ "rows": {
+  "add:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.8989,
+     "clk_to_q": 0.069,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 44
+    }
+   ],
+   "op_ns": 0.8170000000000001,
+   "sink_ok": true,
+   "area": 402.0,
+   "cells": {
+    "cells": 409,
+    "AND3x1_ASAP7_75t_R": 15,
+    "AO21x1_ASAP7_75t_R": 1,
+    "AO221x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 107,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 76,
+    "INVx1_ASAP7_75t_R": 124,
+    "NAND2x1_ASAP7_75t_R": 7,
+    "NAND3x1_ASAP7_75t_R": 2,
+    "NOR2x1_ASAP7_75t_R": 17,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 3,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 30,
+    "XOR2x2_ASAP7_75t_R": 12
+   }
+  },
+  "sub:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.4672,
+     "clk_to_q": 0.0658,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 20
+    }
+   ],
+   "op_ns": 0.3967,
+   "sink_ok": true,
+   "area": 187.5,
+   "cells": {
+    "cells": 194,
+    "AND3x1_ASAP7_75t_R": 5,
+    "AO221x1_ASAP7_75t_R": 3,
+    "DFFHQx4_ASAP7_75t_R": 53,
+    "FAx1_ASAP7_75t_R": 2,
+    "HAxp5_ASAP7_75t_R": 35,
+    "INVx1_ASAP7_75t_R": 58,
+    "NAND2x1_ASAP7_75t_R": 4,
+    "NOR2x1_ASAP7_75t_R": 7,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 13,
+    "XOR2x2_ASAP7_75t_R": 8
+   }
+  },
+  "mul:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9479000000000001,
+     "clk_to_q": 0.0656,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 35
+    }
+   ],
+   "op_ns": 0.8694000000000001,
+   "sink_ok": true,
+   "area": 883.0,
+   "cells": {
+    "cells": 597,
+    "AND2x2_ASAP7_75t_R": 122,
+    "AND4x1_ASAP7_75t_R": 7,
+    "AO21x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 19,
+    "DFFHQx4_ASAP7_75t_R": 53,
+    "FAx1_ASAP7_75t_R": 85,
+    "HAxp5_ASAP7_75t_R": 33,
+    "INVx1_ASAP7_75t_R": 204,
+    "NAND2x1_ASAP7_75t_R": 14,
+    "NOR2x1_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 48,
+    "XOR2x2_ASAP7_75t_R": 7
+   }
+  },
+  "mux:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[10]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2636,
+     "clk_to_q": 0.0648,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.1858,
+   "sink_ok": true,
+   "area": 682.0,
+   "cells": {
+    "cells": 827,
+    "AND2x2_ASAP7_75t_R": 2,
+    "BUFx2_ASAP7_75t_R": 41,
+    "DFFHQx4_ASAP7_75t_R": 302,
+    "INVx1_ASAP7_75t_R": 161,
+    "NAND2x1_ASAP7_75t_R": 128,
+    "NOR2x1_ASAP7_75t_R": 2,
+    "OA211x2_ASAP7_75t_R": 128,
+    "OR4x1_ASAP7_75t_R": 32,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "eq:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2025,
+     "clk_to_q": 0.0618,
+     "setup": 0.0136,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.12710000000000002,
+   "sink_ok": true,
+   "area": 105.75,
+   "cells": {
+    "cells": 107,
+    "AND4x1_ASAP7_75t_R": 9,
+    "AND5x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 65,
+    "XNOR2x2_ASAP7_75t_R": 32
+   }
+  },
+  "xor:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2059,
+     "clk_to_q": 0.0663,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.1267,
+   "sink_ok": true,
+   "area": 330.0,
+   "cells": {
+    "cells": 266,
+    "DFFHQx4_ASAP7_75t_R": 139,
+    "XNOR2x2_ASAP7_75t_R": 116,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  }
+ }
+}

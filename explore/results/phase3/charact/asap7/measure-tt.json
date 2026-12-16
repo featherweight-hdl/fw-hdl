@@ -1,0 +1,3134 @@
+{
+ "techlib": "asap7",
+ "corner": "tt",
+ "seeds": null,
+ "rows": {
+  "add:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3778,
+     "clk_to_q": 0.0618,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 15
+    }
+   ],
+   "op_ns": 0.3031,
+   "sink_ok": true,
+   "area": 38.5,
+   "cells": {
+    "cells": 56,
+    "DFFHQx4_ASAP7_75t_R": 27,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 1,
+    "INVx1_ASAP7_75t_R": 13,
+    "XNOR2x2_ASAP7_75t_R": 5,
+    "XOR2x2_ASAP7_75t_R": 4
+   }
+  },
+  "add:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5031,
+     "clk_to_q": 0.0618,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 21
+    }
+   ],
+   "op_ns": 0.42839999999999995,
+   "sink_ok": true,
+   "area": 168.5,
+   "cells": {
+    "cells": 178,
+    "AND3x1_ASAP7_75t_R": 4,
+    "AO221x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 53,
+    "FAx1_ASAP7_75t_R": 5,
+    "HAxp5_ASAP7_75t_R": 29,
+    "INVx1_ASAP7_75t_R": 51,
+    "NAND2x1_ASAP7_75t_R": 3,
+    "NOR2x1_ASAP7_75t_R": 5,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 2,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 14,
+    "XOR2x2_ASAP7_75t_R": 7
+   }
+  },
+  "add:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.8989,
+     "clk_to_q": 0.069,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 44
+    }
+   ],
+   "op_ns": 0.8170000000000001,
+   "sink_ok": true,
+   "area": 402.0,
+   "cells": {
+    "cells": 409,
+    "AND3x1_ASAP7_75t_R": 15,
+    "AO21x1_ASAP7_75t_R": 1,
+    "AO221x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 107,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 76,
+    "INVx1_ASAP7_75t_R": 124,
+    "NAND2x1_ASAP7_75t_R": 7,
+    "NAND3x1_ASAP7_75t_R": 2,
+    "NOR2x1_ASAP7_75t_R": 17,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 3,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 30,
+    "XOR2x2_ASAP7_75t_R": 12
+   }
+  },
+  "add:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[63]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.4249999999999998,
+     "clk_to_q": 0.0673,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 64
+    }
+   ],
+   "op_ns": 1.3448,
+   "sink_ok": true,
+   "area": 906.25,
+   "cells": {
+    "cells": 866,
+    "AND2x2_ASAP7_75t_R": 5,
+    "AND3x1_ASAP7_75t_R": 18,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 15,
+    "AO221x1_ASAP7_75t_R": 4,
+    "AO32x1_ASAP7_75t_R": 3,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "AOI22x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 213,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 141,
+    "INVx1_ASAP7_75t_R": 235,
+    "NAND2x1_ASAP7_75t_R": 14,
+    "NAND3x1_ASAP7_75t_R": 1,
+    "NOR2x1_ASAP7_75t_R": 22,
+    "OA211x2_ASAP7_75t_R": 11,
+    "OA21x2_ASAP7_75t_R": 25,
+    "OAI21x1_ASAP7_75t_R": 5,
+    "OR2x2_ASAP7_75t_R": 9,
+    "OR3x1_ASAP7_75t_R": 22,
+    "OR4x1_ASAP7_75t_R": 6,
+    "OR5x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 69,
+    "XOR2x2_ASAP7_75t_R": 38
+   }
+  },
+  "sub:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3579,
+     "clk_to_q": 0.0658,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 14
+    }
+   ],
+   "op_ns": 0.2791,
+   "sink_ok": true,
+   "area": 38.5,
+   "cells": {
+    "cells": 56,
+    "DFFHQx4_ASAP7_75t_R": 27,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 1,
+    "INVx1_ASAP7_75t_R": 13,
+    "XNOR2x2_ASAP7_75t_R": 6,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "sub:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.4672,
+     "clk_to_q": 0.0658,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 20
+    }
+   ],
+   "op_ns": 0.3967,
+   "sink_ok": true,
+   "area": 187.5,
+   "cells": {
+    "cells": 194,
+    "AND3x1_ASAP7_75t_R": 5,
+    "AO221x1_ASAP7_75t_R": 3,
+    "DFFHQx4_ASAP7_75t_R": 53,
+    "FAx1_ASAP7_75t_R": 2,
+    "HAxp5_ASAP7_75t_R": 35,
+    "INVx1_ASAP7_75t_R": 58,
+    "NAND2x1_ASAP7_75t_R": 4,
+    "NOR2x1_ASAP7_75t_R": 7,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 13,
+    "XOR2x2_ASAP7_75t_R": 8
+   }
+  },
+  "sub:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[31]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.0004,
+     "clk_to_q": 0.0658,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 47
+    }
+   ],
+   "op_ns": 0.9217,
+   "sink_ok": true,
+   "area": 396.75,
+   "cells": {
+    "cells": 388,
+    "AND2x2_ASAP7_75t_R": 3,
+    "AND3x1_ASAP7_75t_R": 8,
+    "AO21x1_ASAP7_75t_R": 3,
+    "AOI221x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 107,
+    "FAx1_ASAP7_75t_R": 9,
+    "HAxp5_ASAP7_75t_R": 73,
+    "INVx1_ASAP7_75t_R": 106,
+    "NAND2x1_ASAP7_75t_R": 8,
+    "NAND3x1_ASAP7_75t_R": 5,
+    "NOR2x1_ASAP7_75t_R": 8,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 5,
+    "XNOR2x2_ASAP7_75t_R": 31,
+    "XOR2x2_ASAP7_75t_R": 15
+   }
+  },
+  "sub:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[63]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.5541999999999998,
+     "clk_to_q": 0.0658,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 67
+    }
+   ],
+   "op_ns": 1.4754999999999998,
+   "sink_ok": true,
+   "area": 903.0,
+   "cells": {
+    "cells": 858,
+    "AND2x2_ASAP7_75t_R": 4,
+    "AND3x1_ASAP7_75t_R": 20,
+    "AND4x1_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 13,
+    "AO221x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "AOI221x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 213,
+    "FAx1_ASAP7_75t_R": 5,
+    "HAxp5_ASAP7_75t_R": 139,
+    "INVx1_ASAP7_75t_R": 220,
+    "NAND2x1_ASAP7_75t_R": 15,
+    "NAND3x1_ASAP7_75t_R": 2,
+    "NOR2x1_ASAP7_75t_R": 16,
+    "OA211x2_ASAP7_75t_R": 13,
+    "OA21x2_ASAP7_75t_R": 28,
+    "OAI21x1_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 8,
+    "OR3x1_ASAP7_75t_R": 40,
+    "OR4x1_ASAP7_75t_R": 3,
+    "OR5x1_ASAP7_75t_R": 2,
+    "XNOR2x2_ASAP7_75t_R": 62,
+    "XOR2x2_ASAP7_75t_R": 47
+   }
+  },
+  "eq:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1685,
+     "clk_to_q": 0.0618,
+     "setup": 0.014,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.09270000000000002,
+   "sink_ok": true,
+   "area": 25.75,
+   "cells": {
+    "cells": 27,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AND5x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 17,
+    "XNOR2x2_ASAP7_75t_R": 8
+   }
+  },
+  "eq:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.192,
+     "clk_to_q": 0.0618,
+     "setup": 0.0134,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.11680000000000001,
+   "sink_ok": true,
+   "area": 52.75,
+   "cells": {
+    "cells": 54,
+    "AND3x1_ASAP7_75t_R": 1,
+    "AND4x1_ASAP7_75t_R": 3,
+    "AND5x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 33,
+    "XNOR2x2_ASAP7_75t_R": 16
+   }
+  },
+  "eq:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2025,
+     "clk_to_q": 0.0618,
+     "setup": 0.0136,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.12710000000000002,
+   "sink_ok": true,
+   "area": 105.75,
+   "cells": {
+    "cells": 107,
+    "AND4x1_ASAP7_75t_R": 9,
+    "AND5x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 65,
+    "XNOR2x2_ASAP7_75t_R": 32
+   }
+  },
+  "ult:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.22340000000000002,
+     "clk_to_q": 0.0658,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.1529,
+   "sink_ok": true,
+   "area": 29.5,
+   "cells": {
+    "cells": 37,
+    "AND2x2_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 2,
+    "AO22x1_ASAP7_75t_R": 1,
+    "AOI22x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 17,
+    "INVx1_ASAP7_75t_R": 9,
+    "MAJx2_ASAP7_75t_R": 4,
+    "NOR2x1_ASAP7_75t_R": 1,
+    "OA222x2_ASAP7_75t_R": 1
+   }
+  },
+  "ult:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.28040000000000004,
+     "clk_to_q": 0.0673,
+     "setup": 0.0053,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.20780000000000004,
+   "sink_ok": true,
+   "area": 84.5,
+   "cells": {
+    "cells": 86,
+    "AND2x2_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 5,
+    "AO221x1_ASAP7_75t_R": 2,
+    "AO22x1_ASAP7_75t_R": 1,
+    "AOI22x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 33,
+    "HAxp5_ASAP7_75t_R": 6,
+    "INVx1_ASAP7_75t_R": 18,
+    "MAJx2_ASAP7_75t_R": 2,
+    "NAND2x1_ASAP7_75t_R": 2,
+    "NOR2x1_ASAP7_75t_R": 2,
+    "OA211x2_ASAP7_75t_R": 4,
+    "OA21x2_ASAP7_75t_R": 2,
+    "OA222x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 1,
+    "OR5x1_ASAP7_75t_R": 2,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "ult:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2761,
+     "clk_to_q": 0.0673,
+     "setup": 0.0044,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 0.20440000000000003,
+   "sink_ok": true,
+   "area": 186.5,
+   "cells": {
+    "cells": 185,
+    "AND2x2_ASAP7_75t_R": 2,
+    "AND3x1_ASAP7_75t_R": 1,
+    "AND4x1_ASAP7_75t_R": 3,
+    "AO21x1_ASAP7_75t_R": 10,
+    "AO221x1_ASAP7_75t_R": 3,
+    "AO222x2_ASAP7_75t_R": 2,
+    "AO31x2_ASAP7_75t_R": 1,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "AOI22x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 65,
+    "HAxp5_ASAP7_75t_R": 11,
+    "INVx1_ASAP7_75t_R": 42,
+    "MAJx2_ASAP7_75t_R": 7,
+    "NAND2x1_ASAP7_75t_R": 4,
+    "NOR2x1_ASAP7_75t_R": 1,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 7,
+    "OA222x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 7,
+    "OR3x1_ASAP7_75t_R": 3,
+    "OR4x1_ASAP7_75t_R": 2,
+    "OR5x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 2,
+    "XOR2x2_ASAP7_75t_R": 4
+   }
+  },
+  "slt:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2226,
+     "clk_to_q": 0.0658,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.1439,
+   "sink_ok": true,
+   "area": 28.75,
+   "cells": {
+    "cells": 36,
+    "AO221x1_ASAP7_75t_R": 1,
+    "AO22x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 17,
+    "INVx1_ASAP7_75t_R": 8,
+    "MAJx2_ASAP7_75t_R": 5,
+    "NAND2x1_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1
+   }
+  },
+  "slt:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2399,
+     "clk_to_q": 0.0673,
+     "setup": 0.0046,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.168,
+   "sink_ok": true,
+   "area": 82.5,
+   "cells": {
+    "cells": 84,
+    "AND2x2_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 2,
+    "AO221x1_ASAP7_75t_R": 2,
+    "AO222x2_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 33,
+    "HAxp5_ASAP7_75t_R": 4,
+    "INVx1_ASAP7_75t_R": 18,
+    "MAJx2_ASAP7_75t_R": 8,
+    "NAND2x1_ASAP7_75t_R": 1,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 3,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XOR2x2_ASAP7_75t_R": 4
+   }
+  },
+  "slt:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2862,
+     "clk_to_q": 0.0658,
+     "setup": 0.0046,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 9
+    }
+   ],
+   "op_ns": 0.21580000000000002,
+   "sink_ok": true,
+   "area": 190.25,
+   "cells": {
+    "cells": 184,
+    "AND2x2_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 4,
+    "AO221x1_ASAP7_75t_R": 2,
+    "AO222x2_ASAP7_75t_R": 1,
+    "AO22x1_ASAP7_75t_R": 2,
+    "DFFHQx4_ASAP7_75t_R": 65,
+    "HAxp5_ASAP7_75t_R": 15,
+    "INVx1_ASAP7_75t_R": 44,
+    "MAJx2_ASAP7_75t_R": 11,
+    "NAND2x1_ASAP7_75t_R": 2,
+    "NOR2x1_ASAP7_75t_R": 1,
+    "OA211x2_ASAP7_75t_R": 6,
+    "OA21x2_ASAP7_75t_R": 5,
+    "OA222x2_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 6,
+    "OR4x1_ASAP7_75t_R": 4,
+    "OR5x1_ASAP7_75t_R": 1,
+    "XOR2x2_ASAP7_75t_R": 8
+   }
+  },
+  "and:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.09730000000000001,
+     "clk_to_q": 0.0656,
+     "setup": 0.0128,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.018900000000000007,
+   "sink_ok": true,
+   "area": 12.0,
+   "cells": {
+    "cells": 42,
+    "AND2x2_ASAP7_75t_R": 8,
+    "DFFHQx4_ASAP7_75t_R": 27,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "and:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1089,
+     "clk_to_q": 0.0657,
+     "setup": 0.0136,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.0296,
+   "sink_ok": true,
+   "area": 14.0,
+   "cells": {
+    "cells": 58,
+    "AND4x1_ASAP7_75t_R": 8,
+    "DFFHQx4_ASAP7_75t_R": 43,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "and:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.14980000000000002,
+     "clk_to_q": 0.0657,
+     "setup": 0.014,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.07010000000000002,
+   "sink_ok": true,
+   "area": 30.0,
+   "cells": {
+    "cells": 98,
+    "AND4x1_ASAP7_75t_R": 8,
+    "AND5x1_ASAP7_75t_R": 8,
+    "DFFHQx4_ASAP7_75t_R": 75,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "or:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.0966,
+     "clk_to_q": 0.0656,
+     "setup": 0.0127,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.0183,
+   "sink_ok": true,
+   "area": 12.0,
+   "cells": {
+    "cells": 42,
+    "DFFHQx4_ASAP7_75t_R": 27,
+    "OR2x2_ASAP7_75t_R": 8,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "or:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1031,
+     "clk_to_q": 0.0613,
+     "setup": 0.0054,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.036399999999999995,
+   "sink_ok": true,
+   "area": 14.0,
+   "cells": {
+    "cells": 58,
+    "DFFHQx4_ASAP7_75t_R": 43,
+    "OR4x1_ASAP7_75t_R": 8,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "or:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.14900000000000002,
+     "clk_to_q": 0.0613,
+     "setup": 0.0057,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.08200000000000003,
+   "sink_ok": true,
+   "area": 30.0,
+   "cells": {
+    "cells": 98,
+    "DFFHQx4_ASAP7_75t_R": 75,
+    "OR4x1_ASAP7_75t_R": 8,
+    "OR5x1_ASAP7_75t_R": 8,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "xor:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.10629999999999999,
+     "clk_to_q": 0.0618,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.03159999999999999,
+   "sink_ok": true,
+   "area": 22.0,
+   "cells": {
+    "cells": 42,
+    "DFFHQx4_ASAP7_75t_R": 27,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "xor:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1412,
+     "clk_to_q": 0.0663,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.06199999999999999,
+   "sink_ok": true,
+   "area": 66.0,
+   "cells": {
+    "cells": 74,
+    "DFFHQx4_ASAP7_75t_R": 43,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "xor:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1702,
+     "clk_to_q": 0.0618,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.0955,
+   "sink_ok": true,
+   "area": 154.0,
+   "cells": {
+    "cells": 138,
+    "DFFHQx4_ASAP7_75t_R": 75,
+    "XNOR2x2_ASAP7_75t_R": 52,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "xor:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2059,
+     "clk_to_q": 0.0663,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.1267,
+   "sink_ok": true,
+   "area": 330.0,
+   "cells": {
+    "cells": 266,
+    "DFFHQx4_ASAP7_75t_R": 139,
+    "XNOR2x2_ASAP7_75t_R": 116,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "xor:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.23399999999999999,
+     "clk_to_q": 0.0618,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 0.1593,
+   "sink_ok": true,
+   "area": 682.0,
+   "cells": {
+    "cells": 522,
+    "DFFHQx4_ASAP7_75t_R": 267,
+    "XNOR2x2_ASAP7_75t_R": 228,
+    "XOR2x2_ASAP7_75t_R": 27
+   }
+  },
+  "mux:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[10]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.148,
+     "clk_to_q": 0.064,
+     "setup": 0.0131,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.07089999999999999,
+   "sink_ok": true,
+   "area": 104.25,
+   "cells": {
+    "cells": 210,
+    "AND2x2_ASAP7_75t_R": 32,
+    "AO21x1_ASAP7_75t_R": 32,
+    "BUFx2_ASAP7_75t_R": 6,
+    "DFFHQx4_ASAP7_75t_R": 108,
+    "INVx1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "mux:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[10]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.23429999999999998,
+     "clk_to_q": 0.0648,
+     "setup": 0.0046,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 0.1649,
+   "sink_ok": true,
+   "area": 337.75,
+   "cells": {
+    "cells": 449,
+    "AND2x2_ASAP7_75t_R": 32,
+    "AO21x1_ASAP7_75t_R": 32,
+    "BUFx2_ASAP7_75t_R": 20,
+    "DFFHQx4_ASAP7_75t_R": 173,
+    "INVx1_ASAP7_75t_R": 65,
+    "NAND2x1_ASAP7_75t_R": 32,
+    "OA211x2_ASAP7_75t_R": 32,
+    "OA21x2_ASAP7_75t_R": 32,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "mux:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[10]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2636,
+     "clk_to_q": 0.0648,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.1858,
+   "sink_ok": true,
+   "area": 682.0,
+   "cells": {
+    "cells": 827,
+    "AND2x2_ASAP7_75t_R": 2,
+    "BUFx2_ASAP7_75t_R": 41,
+    "DFFHQx4_ASAP7_75t_R": 302,
+    "INVx1_ASAP7_75t_R": 161,
+    "NAND2x1_ASAP7_75t_R": 128,
+    "NOR2x1_ASAP7_75t_R": 2,
+    "OA211x2_ASAP7_75t_R": 128,
+    "OR4x1_ASAP7_75t_R": 32,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "mux:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[31]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.27849999999999997,
+     "clk_to_q": 0.0656,
+     "setup": 0.0137,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.1992,
+   "sink_ok": true,
+   "area": 1424.75,
+   "cells": {
+    "cells": 1557,
+    "BUFx2_ASAP7_75t_R": 97,
+    "DFFHQx4_ASAP7_75t_R": 559,
+    "INVx1_ASAP7_75t_R": 258,
+    "NAND2x1_ASAP7_75t_R": 290,
+    "OA211x2_ASAP7_75t_R": 256,
+    "OA33x2_ASAP7_75t_R": 64,
+    "OR2x2_ASAP7_75t_R": 2,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "mux:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[13]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3817,
+     "clk_to_q": 0.0656,
+     "setup": 0.0131,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 10
+    }
+   ],
+   "op_ns": 0.303,
+   "sink_ok": true,
+   "area": 2963.25,
+   "cells": {
+    "cells": 3115,
+    "AND2x2_ASAP7_75t_R": 79,
+    "AND3x1_ASAP7_75t_R": 25,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 171,
+    "AO221x1_ASAP7_75t_R": 16,
+    "AO222x2_ASAP7_75t_R": 1,
+    "AO22x1_ASAP7_75t_R": 5,
+    "AO32x1_ASAP7_75t_R": 4,
+    "AO33x2_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 186,
+    "DFFHQx4_ASAP7_75t_R": 1072,
+    "INVx1_ASAP7_75t_R": 406,
+    "NAND2x1_ASAP7_75t_R": 383,
+    "NOR2x1_ASAP7_75t_R": 13,
+    "OA211x2_ASAP7_75t_R": 399,
+    "OA21x2_ASAP7_75t_R": 66,
+    "OA33x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 73,
+    "OAI22x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 95,
+    "OR3x1_ASAP7_75t_R": 29,
+    "OR4x1_ASAP7_75t_R": 45,
+    "OR5x1_ASAP7_75t_R": 12,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "table:3": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[5]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1597,
+     "clk_to_q": 0.0612,
+     "setup": 0.0131,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.0854,
+   "sink_ok": true,
+   "area": 26.5,
+   "cells": {
+    "cells": 40,
+    "AND2x2_ASAP7_75t_R": 1,
+    "AND3x1_ASAP7_75t_R": 3,
+    "AO21x1_ASAP7_75t_R": 3,
+    "BUFx2_ASAP7_75t_R": 2,
+    "DFFHQx4_ASAP7_75t_R": 14,
+    "INVx1_ASAP7_75t_R": 3,
+    "NOR2x1_ASAP7_75t_R": 3,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 2,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "table:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[5]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2492,
+     "clk_to_q": 0.0619,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 0.17440000000000003,
+   "sink_ok": true,
+   "area": 53.0,
+   "cells": {
+    "cells": 56,
+    "AND2x2_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 5,
+    "AO221x1_ASAP7_75t_R": 1,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 2,
+    "DFFHQx4_ASAP7_75t_R": 15,
+    "HAxp5_ASAP7_75t_R": 4,
+    "INVx1_ASAP7_75t_R": 6,
+    "NAND2x1_ASAP7_75t_R": 5,
+    "NOR2x1_ASAP7_75t_R": 2,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 5,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "table:5": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[6]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2817,
+     "clk_to_q": 0.0625,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 0.2062,
+   "sink_ok": true,
+   "area": 139.75,
+   "cells": {
+    "cells": 108,
+    "AND2x2_ASAP7_75t_R": 4,
+    "AND3x1_ASAP7_75t_R": 3,
+    "AO21x1_ASAP7_75t_R": 13,
+    "AO221x1_ASAP7_75t_R": 4,
+    "AO222x2_ASAP7_75t_R": 1,
+    "AO22x1_ASAP7_75t_R": 1,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 2,
+    "BUFx2_ASAP7_75t_R": 8,
+    "DFFHQx4_ASAP7_75t_R": 16,
+    "HAxp5_ASAP7_75t_R": 3,
+    "INVx1_ASAP7_75t_R": 9,
+    "NAND2x1_ASAP7_75t_R": 6,
+    "NOR2x1_ASAP7_75t_R": 4,
+    "OA211x2_ASAP7_75t_R": 6,
+    "OA21x2_ASAP7_75t_R": 8,
+    "OA33x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 2,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 4,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 5,
+    "XOR2x2_ASAP7_75t_R": 5
+   }
+  },
+  "table:6": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[4]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.34130000000000005,
+     "clk_to_q": 0.0637,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 0.26470000000000005,
+   "sink_ok": true,
+   "area": 227.25,
+   "cells": {
+    "cells": 168,
+    "AND2x2_ASAP7_75t_R": 9,
+    "AND3x1_ASAP7_75t_R": 10,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 25,
+    "AO221x1_ASAP7_75t_R": 3,
+    "AO22x1_ASAP7_75t_R": 2,
+    "AO32x1_ASAP7_75t_R": 5,
+    "AOI21x1_ASAP7_75t_R": 3,
+    "BUFx2_ASAP7_75t_R": 12,
+    "DFFHQx4_ASAP7_75t_R": 17,
+    "HAxp5_ASAP7_75t_R": 10,
+    "INVx1_ASAP7_75t_R": 17,
+    "NAND2x1_ASAP7_75t_R": 13,
+    "NOR2x1_ASAP7_75t_R": 2,
+    "OA211x2_ASAP7_75t_R": 10,
+    "OA21x2_ASAP7_75t_R": 6,
+    "OA22x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 4,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 8,
+    "XNOR2x2_ASAP7_75t_R": 5,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "shl:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[6]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.21889999999999998,
+     "clk_to_q": 0.0612,
+     "setup": 0.0134,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 0.14429999999999998,
+   "sink_ok": true,
+   "area": 67.0,
+   "cells": {
+    "cells": 74,
+    "AND2x2_ASAP7_75t_R": 10,
+    "AND3x1_ASAP7_75t_R": 3,
+    "AO21x1_ASAP7_75t_R": 10,
+    "AO221x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 3,
+    "DFFHQx4_ASAP7_75t_R": 22,
+    "INVx1_ASAP7_75t_R": 4,
+    "NAND2x1_ASAP7_75t_R": 3,
+    "NOR2x1_ASAP7_75t_R": 3,
+    "OA211x2_ASAP7_75t_R": 3,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 3,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "shl:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_SDFF_PP0_",
+     "sink_ok": true,
+     "total": 0.28,
+     "clk_to_q": 0.0656,
+     "setup": 0.0044,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 9
+    }
+   ],
+   "op_ns": 0.21000000000000005,
+   "sink_ok": true,
+   "area": 187.75,
+   "cells": {
+    "cells": 180,
+    "AND2x2_ASAP7_75t_R": 17,
+    "AND3x1_ASAP7_75t_R": 3,
+    "AO21x1_ASAP7_75t_R": 17,
+    "AO221x1_ASAP7_75t_R": 2,
+    "AO222x2_ASAP7_75t_R": 1,
+    "AO22x1_ASAP7_75t_R": 1,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 5,
+    "BUFx2_ASAP7_75t_R": 9,
+    "DFFHQx4_ASAP7_75t_R": 41,
+    "INVx1_ASAP7_75t_R": 16,
+    "NAND2x1_ASAP7_75t_R": 10,
+    "NOR2x1_ASAP7_75t_R": 6,
+    "OA211x2_ASAP7_75t_R": 7,
+    "OA21x2_ASAP7_75t_R": 14,
+    "OAI21x1_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 7,
+    "OR3x1_ASAP7_75t_R": 4,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 10,
+    "XOR2x2_ASAP7_75t_R": 5
+   }
+  },
+  "shl:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[28]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3201,
+     "clk_to_q": 0.0666,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 9
+    }
+   ],
+   "op_ns": 0.2406,
+   "sink_ok": true,
+   "area": 442.5,
+   "cells": {
+    "cells": 383,
+    "AND2x2_ASAP7_75t_R": 25,
+    "AND3x1_ASAP7_75t_R": 6,
+    "AO21x1_ASAP7_75t_R": 22,
+    "AO221x1_ASAP7_75t_R": 16,
+    "AO222x2_ASAP7_75t_R": 3,
+    "AO22x1_ASAP7_75t_R": 22,
+    "AO32x1_ASAP7_75t_R": 2,
+    "AOI21x1_ASAP7_75t_R": 4,
+    "AOI221x1_ASAP7_75t_R": 4,
+    "BUFx2_ASAP7_75t_R": 22,
+    "DFFHQx4_ASAP7_75t_R": 80,
+    "INVx1_ASAP7_75t_R": 36,
+    "NAND2x1_ASAP7_75t_R": 42,
+    "NOR2x1_ASAP7_75t_R": 11,
+    "OA211x2_ASAP7_75t_R": 9,
+    "OA21x2_ASAP7_75t_R": 32,
+    "OA222x2_ASAP7_75t_R": 1,
+    "OA33x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 2,
+    "OAI22x1_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 5,
+    "OR3x1_ASAP7_75t_R": 4,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "lshr:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[3]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2209,
+     "clk_to_q": 0.0656,
+     "setup": 0.0131,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 0.1422,
+   "sink_ok": true,
+   "area": 69.5,
+   "cells": {
+    "cells": 76,
+    "AND2x2_ASAP7_75t_R": 6,
+    "AND3x1_ASAP7_75t_R": 4,
+    "AO21x1_ASAP7_75t_R": 9,
+    "AOI211x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 3,
+    "DFFHQx4_ASAP7_75t_R": 22,
+    "INVx1_ASAP7_75t_R": 6,
+    "NAND2x1_ASAP7_75t_R": 4,
+    "NOR2x1_ASAP7_75t_R": 5,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 2,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "lshr:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[2]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2791,
+     "clk_to_q": 0.0612,
+     "setup": 0.0139,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 0.20400000000000001,
+   "sink_ok": true,
+   "area": 188.5,
+   "cells": {
+    "cells": 179,
+    "AND2x2_ASAP7_75t_R": 19,
+    "AND3x1_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 18,
+    "AO221x1_ASAP7_75t_R": 1,
+    "AO222x2_ASAP7_75t_R": 1,
+    "AO22x1_ASAP7_75t_R": 2,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 8,
+    "BUFx2_ASAP7_75t_R": 9,
+    "DFFHQx4_ASAP7_75t_R": 41,
+    "INVx1_ASAP7_75t_R": 14,
+    "NAND2x1_ASAP7_75t_R": 9,
+    "NOR2x1_ASAP7_75t_R": 8,
+    "OA211x2_ASAP7_75t_R": 5,
+    "OA21x2_ASAP7_75t_R": 12,
+    "OAI21x1_ASAP7_75t_R": 5,
+    "OR2x2_ASAP7_75t_R": 6,
+    "OR3x1_ASAP7_75t_R": 2,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 10,
+    "XOR2x2_ASAP7_75t_R": 5
+   }
+  },
+  "lshr:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[1]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3057,
+     "clk_to_q": 0.0627,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 10
+    }
+   ],
+   "op_ns": 0.23010000000000003,
+   "sink_ok": true,
+   "area": 450.25,
+   "cells": {
+    "cells": 387,
+    "AND2x2_ASAP7_75t_R": 25,
+    "AND3x1_ASAP7_75t_R": 4,
+    "AO21x1_ASAP7_75t_R": 22,
+    "AO221x1_ASAP7_75t_R": 13,
+    "AO222x2_ASAP7_75t_R": 3,
+    "AO22x1_ASAP7_75t_R": 21,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 6,
+    "AOI221x1_ASAP7_75t_R": 8,
+    "AOI22x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 22,
+    "DFFHQx4_ASAP7_75t_R": 80,
+    "INVx1_ASAP7_75t_R": 39,
+    "NAND2x1_ASAP7_75t_R": 41,
+    "NOR2x1_ASAP7_75t_R": 14,
+    "OA211x2_ASAP7_75t_R": 13,
+    "OA21x2_ASAP7_75t_R": 30,
+    "OAI21x1_ASAP7_75t_R": 2,
+    "OAI22x1_ASAP7_75t_R": 2,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 6,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "ashr:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[1]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.20779999999999998,
+     "clk_to_q": 0.0664,
+     "setup": 0.0051,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 0.13629999999999998,
+   "sink_ok": true,
+   "area": 74.0,
+   "cells": {
+    "cells": 76,
+    "AND2x2_ASAP7_75t_R": 8,
+    "AND3x1_ASAP7_75t_R": 4,
+    "AO21x1_ASAP7_75t_R": 14,
+    "AO221x1_ASAP7_75t_R": 2,
+    "AO22x1_ASAP7_75t_R": 2,
+    "BUFx2_ASAP7_75t_R": 3,
+    "DFFHQx4_ASAP7_75t_R": 21,
+    "INVx1_ASAP7_75t_R": 3,
+    "NOR2x1_ASAP7_75t_R": 2,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 2,
+    "OR2x2_ASAP7_75t_R": 3,
+    "OR3x1_ASAP7_75t_R": 3,
+    "XNOR2x2_ASAP7_75t_R": 4,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "ashr:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[3]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2681,
+     "clk_to_q": 0.0673,
+     "setup": 0.0053,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.1955,
+   "sink_ok": true,
+   "area": 237.5,
+   "cells": {
+    "cells": 209,
+    "AND2x2_ASAP7_75t_R": 19,
+    "AND3x1_ASAP7_75t_R": 1,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 28,
+    "AO221x1_ASAP7_75t_R": 4,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 6,
+    "BUFx2_ASAP7_75t_R": 12,
+    "DFFHQx4_ASAP7_75t_R": 40,
+    "INVx1_ASAP7_75t_R": 14,
+    "NAND2x1_ASAP7_75t_R": 19,
+    "NOR2x1_ASAP7_75t_R": 7,
+    "OA211x2_ASAP7_75t_R": 19,
+    "OA21x2_ASAP7_75t_R": 10,
+    "OR2x2_ASAP7_75t_R": 7,
+    "OR3x1_ASAP7_75t_R": 5,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 10,
+    "XOR2x2_ASAP7_75t_R": 5
+   }
+  },
+  "ashr:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[1]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3173,
+     "clk_to_q": 0.0707,
+     "setup": 0.005,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.24160000000000004,
+   "sink_ok": true,
+   "area": 559.25,
+   "cells": {
+    "cells": 448,
+    "AND2x2_ASAP7_75t_R": 44,
+    "AND3x1_ASAP7_75t_R": 7,
+    "AO21x1_ASAP7_75t_R": 53,
+    "AO221x1_ASAP7_75t_R": 8,
+    "AO222x2_ASAP7_75t_R": 7,
+    "AO22x1_ASAP7_75t_R": 14,
+    "AO32x1_ASAP7_75t_R": 5,
+    "AO33x2_ASAP7_75t_R": 1,
+    "AOI211x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 10,
+    "AOI221x1_ASAP7_75t_R": 9,
+    "BUFx2_ASAP7_75t_R": 29,
+    "DFFHQx4_ASAP7_75t_R": 79,
+    "INVx1_ASAP7_75t_R": 32,
+    "NAND2x1_ASAP7_75t_R": 32,
+    "NOR2x1_ASAP7_75t_R": 19,
+    "NOR3x1_ASAP7_75t_R": 1,
+    "OA211x2_ASAP7_75t_R": 16,
+    "OA21x2_ASAP7_75t_R": 24,
+    "OA222x2_ASAP7_75t_R": 5,
+    "OAI21x1_ASAP7_75t_R": 4,
+    "OAI22x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 10,
+    "OR3x1_ASAP7_75t_R": 3,
+    "OR4x1_ASAP7_75t_R": 3,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 11
+   }
+  },
+  "redor:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.14830000000000002,
+     "clk_to_q": 0.0612,
+     "setup": 0.0057,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.08140000000000001,
+   "sink_ok": true,
+   "area": 3.75,
+   "cells": {
+    "cells": 11,
+    "DFFHQx4_ASAP7_75t_R": 9,
+    "OR4x1_ASAP7_75t_R": 1,
+    "OR5x1_ASAP7_75t_R": 1
+   }
+  },
+  "redor:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.17600000000000002,
+     "clk_to_q": 0.0613,
+     "setup": 0.005,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.10970000000000002,
+   "sink_ok": true,
+   "area": 8.75,
+   "cells": {
+    "cells": 22,
+    "DFFHQx4_ASAP7_75t_R": 17,
+    "OR3x1_ASAP7_75t_R": 1,
+    "OR4x1_ASAP7_75t_R": 3,
+    "OR5x1_ASAP7_75t_R": 1
+   }
+  },
+  "redor:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1865,
+     "clk_to_q": 0.0613,
+     "setup": 0.0054,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.1198,
+   "sink_ok": true,
+   "area": 16.75,
+   "cells": {
+    "cells": 42,
+    "DFFHQx4_ASAP7_75t_R": 33,
+    "OR4x1_ASAP7_75t_R": 5,
+    "OR5x1_ASAP7_75t_R": 4
+   }
+  },
+  "redor:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.22149999999999997,
+     "clk_to_q": 0.0613,
+     "setup": 0.0054,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.1548,
+   "sink_ok": true,
+   "area": 34.75,
+   "cells": {
+    "cells": 84,
+    "DFFHQx4_ASAP7_75t_R": 65,
+    "OR4x1_ASAP7_75t_R": 13,
+    "OR5x1_ASAP7_75t_R": 6
+   }
+  },
+  "redand:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1494,
+     "clk_to_q": 0.0657,
+     "setup": 0.014,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.06970000000000001,
+   "sink_ok": true,
+   "area": 3.75,
+   "cells": {
+    "cells": 11,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AND5x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 9
+   }
+  },
+  "redand:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1729,
+     "clk_to_q": 0.0657,
+     "setup": 0.0134,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.09380000000000001,
+   "sink_ok": true,
+   "area": 8.75,
+   "cells": {
+    "cells": 22,
+    "AND3x1_ASAP7_75t_R": 1,
+    "AND4x1_ASAP7_75t_R": 3,
+    "AND5x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 17
+   }
+  },
+  "redand:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1798,
+     "clk_to_q": 0.0657,
+     "setup": 0.0136,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.10049999999999999,
+   "sink_ok": true,
+   "area": 16.75,
+   "cells": {
+    "cells": 42,
+    "AND4x1_ASAP7_75t_R": 5,
+    "AND5x1_ASAP7_75t_R": 4,
+    "DFFHQx4_ASAP7_75t_R": 33
+   }
+  },
+  "redand:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2076,
+     "clk_to_q": 0.0657,
+     "setup": 0.0136,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.12830000000000003,
+   "sink_ok": true,
+   "area": 34.75,
+   "cells": {
+    "cells": 84,
+    "AND3x1_ASAP7_75t_R": 1,
+    "AND4x1_ASAP7_75t_R": 11,
+    "AND5x1_ASAP7_75t_R": 7,
+    "DFFHQx4_ASAP7_75t_R": 65
+   }
+  },
+  "redxor:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1696,
+     "clk_to_q": 0.0617,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.095,
+   "sink_ok": true,
+   "area": 19.25,
+   "cells": {
+    "cells": 16,
+    "DFFHQx4_ASAP7_75t_R": 9,
+    "XNOR2x2_ASAP7_75t_R": 6,
+    "XOR2x2_ASAP7_75t_R": 1
+   }
+  },
+  "redxor:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2059,
+     "clk_to_q": 0.0663,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.1267,
+   "sink_ok": true,
+   "area": 41.25,
+   "cells": {
+    "cells": 32,
+    "DFFHQx4_ASAP7_75t_R": 17,
+    "XNOR2x2_ASAP7_75t_R": 14,
+    "XOR2x2_ASAP7_75t_R": 1
+   }
+  },
+  "redxor:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.23399999999999999,
+     "clk_to_q": 0.0618,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 0.1593,
+   "sink_ok": true,
+   "area": 85.25,
+   "cells": {
+    "cells": 64,
+    "DFFHQx4_ASAP7_75t_R": 33,
+    "XNOR2x2_ASAP7_75t_R": 28,
+    "XOR2x2_ASAP7_75t_R": 3
+   }
+  },
+  "redxor:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2697,
+     "clk_to_q": 0.0663,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 0.1905,
+   "sink_ok": true,
+   "area": 173.25,
+   "cells": {
+    "cells": 128,
+    "DFFHQx4_ASAP7_75t_R": 65,
+    "XNOR2x2_ASAP7_75t_R": 56,
+    "XOR2x2_ASAP7_75t_R": 7
+   }
+  },
+  "mul:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5749000000000001,
+     "clk_to_q": 0.0656,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 15
+    }
+   ],
+   "op_ns": 0.49640000000000006,
+   "sink_ok": true,
+   "area": 205.5,
+   "cells": {
+    "cells": 152,
+    "AND2x2_ASAP7_75t_R": 30,
+    "AND4x1_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 2,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 4,
+    "DFFHQx4_ASAP7_75t_R": 27,
+    "FAx1_ASAP7_75t_R": 12,
+    "HAxp5_ASAP7_75t_R": 10,
+    "INVx1_ASAP7_75t_R": 33,
+    "NAND2x1_ASAP7_75t_R": 5,
+    "NAND3x1_ASAP7_75t_R": 1,
+    "NOR2x1_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 18,
+    "XOR2x2_ASAP7_75t_R": 5
+   }
+  },
+  "mul:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9479000000000001,
+     "clk_to_q": 0.0656,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 35
+    }
+   ],
+   "op_ns": 0.8694000000000001,
+   "sink_ok": true,
+   "area": 883.0,
+   "cells": {
+    "cells": 597,
+    "AND2x2_ASAP7_75t_R": 122,
+    "AND4x1_ASAP7_75t_R": 7,
+    "AO21x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 19,
+    "DFFHQx4_ASAP7_75t_R": 53,
+    "FAx1_ASAP7_75t_R": 85,
+    "HAxp5_ASAP7_75t_R": 33,
+    "INVx1_ASAP7_75t_R": 204,
+    "NAND2x1_ASAP7_75t_R": 14,
+    "NOR2x1_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 48,
+    "XOR2x2_ASAP7_75t_R": 7
+   }
+  },
+  "mul:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[31]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.4632999999999998,
+     "clk_to_q": 0.0686,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 52
+    }
+   ],
+   "op_ns": 1.3818,
+   "sink_ok": true,
+   "area": 3708.25,
+   "cells": {
+    "cells": 2399,
+    "AND2x2_ASAP7_75t_R": 463,
+    "AND3x1_ASAP7_75t_R": 14,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 7,
+    "AO22x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 94,
+    "DFFHQx4_ASAP7_75t_R": 107,
+    "FAx1_ASAP7_75t_R": 407,
+    "HAxp5_ASAP7_75t_R": 133,
+    "INVx1_ASAP7_75t_R": 938,
+    "NAND2x1_ASAP7_75t_R": 69,
+    "NAND3x1_ASAP7_75t_R": 1,
+    "NOR2x1_ASAP7_75t_R": 8,
+    "OA211x2_ASAP7_75t_R": 5,
+    "OA21x2_ASAP7_75t_R": 11,
+    "OAI21x1_ASAP7_75t_R": 6,
+    "OAI22x1_ASAP7_75t_R": 2,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 5,
+    "XNOR2x2_ASAP7_75t_R": 104,
+    "XOR2x2_ASAP7_75t_R": 21
+   }
+  },
+  "mux1:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1118,
+     "clk_to_q": 0.0657,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.033100000000000004,
+   "sink_ok": true,
+   "area": 3.75,
+   "cells": {
+    "cells": 7,
+    "AND2x2_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 4,
+    "INVx1_ASAP7_75t_R": 1
+   }
+  },
+  "mux1:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.1518,
+     "clk_to_q": 0.068,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.07089999999999999,
+   "sink_ok": true,
+   "area": 10.5,
+   "cells": {
+    "cells": 15,
+    "AND2x2_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 7,
+    "INVx1_ASAP7_75t_R": 3,
+    "NAND2x1_ASAP7_75t_R": 1,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 1
+   }
+  },
+  "mux1:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.17450000000000002,
+     "clk_to_q": 0.0705,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 0.09100000000000003,
+   "sink_ok": true,
+   "area": 22.75,
+   "cells": {
+    "cells": 29,
+    "AND2x2_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 3,
+    "DFFHQx4_ASAP7_75t_R": 12,
+    "INVx1_ASAP7_75t_R": 6,
+    "NAND2x1_ASAP7_75t_R": 2,
+    "OA211x2_ASAP7_75t_R": 3,
+    "OA21x2_ASAP7_75t_R": 1
+   }
+  },
+  "mux1:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.2479,
+     "clk_to_q": 0.0656,
+     "setup": 0.0128,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 0.1695,
+   "sink_ok": true,
+   "area": 49.25,
+   "cells": {
+    "cells": 56,
+    "AND3x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 2,
+    "DFFHQx4_ASAP7_75t_R": 21,
+    "INVx1_ASAP7_75t_R": 11,
+    "NAND2x1_ASAP7_75t_R": 10,
+    "OA211x2_ASAP7_75t_R": 8,
+    "OA33x2_ASAP7_75t_R": 1,
+    "OR4x1_ASAP7_75t_R": 2
+   }
+  },
+  "mux1:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3305,
+     "clk_to_q": 0.0656,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 0.2519,
+   "sink_ok": true,
+   "area": 93.25,
+   "cells": {
+    "cells": 102,
+    "AND2x2_ASAP7_75t_R": 2,
+    "AO33x2_ASAP7_75t_R": 2,
+    "BUFx2_ASAP7_75t_R": 3,
+    "DFFHQx4_ASAP7_75t_R": 38,
+    "INVx1_ASAP7_75t_R": 17,
+    "NAND2x1_ASAP7_75t_R": 20,
+    "NOR2x1_ASAP7_75t_R": 2,
+    "OA211x2_ASAP7_75t_R": 13,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OR5x1_ASAP7_75t_R": 4
+   }
+  },
+  "mul4:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[18]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.7442,
+     "clk_to_q": 0.0656,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 32
+    }
+   ],
+   "op_ns": 0.6657,
+   "sink_ok": true,
+   "area": 422.5,
+   "cells": {
+    "cells": 326,
+    "AND2x2_ASAP7_75t_R": 48,
+    "AND3x1_ASAP7_75t_R": 11,
+    "AO21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 5,
+    "DFFHQx4_ASAP7_75t_R": 48,
+    "FAx1_ASAP7_75t_R": 29,
+    "HAxp5_ASAP7_75t_R": 42,
+    "INVx1_ASAP7_75t_R": 85,
+    "NAND2x1_ASAP7_75t_R": 16,
+    "NOR2x1_ASAP7_75t_R": 9,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 2,
+    "OAI21x1_ASAP7_75t_R": 2,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 17,
+    "XOR2x2_ASAP7_75t_R": 8
+   }
+  },
+  "mul4:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[34]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.1667999999999998,
+     "clk_to_q": 0.0693,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 49
+    }
+   ],
+   "op_ns": 1.0845,
+   "sink_ok": true,
+   "area": 871.25,
+   "cells": {
+    "cells": 642,
+    "AND2x2_ASAP7_75t_R": 111,
+    "AND3x1_ASAP7_75t_R": 15,
+    "AO221x1_ASAP7_75t_R": 2,
+    "BUFx2_ASAP7_75t_R": 12,
+    "DFFHQx4_ASAP7_75t_R": 85,
+    "FAx1_ASAP7_75t_R": 65,
+    "HAxp5_ASAP7_75t_R": 79,
+    "INVx1_ASAP7_75t_R": 167,
+    "NAND2x1_ASAP7_75t_R": 19,
+    "NOR2x1_ASAP7_75t_R": 15,
+    "OA211x2_ASAP7_75t_R": 4,
+    "OA21x2_ASAP7_75t_R": 7,
+    "OAI21x1_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 6,
+    "XNOR2x2_ASAP7_75t_R": 32,
+    "XOR2x2_ASAP7_75t_R": 19
+   }
+  },
+  "mul8:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[23]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.8241,
+     "clk_to_q": 0.0656,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 29
+    }
+   ],
+   "op_ns": 0.7455,
+   "sink_ok": true,
+   "area": 936.5,
+   "cells": {
+    "cells": 653,
+    "AND2x2_ASAP7_75t_R": 109,
+    "AND3x1_ASAP7_75t_R": 7,
+    "AND4x1_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 7,
+    "AO221x1_ASAP7_75t_R": 3,
+    "AOI21x1_ASAP7_75t_R": 2,
+    "BUFx2_ASAP7_75t_R": 20,
+    "DFFHQx4_ASAP7_75t_R": 57,
+    "FAx1_ASAP7_75t_R": 82,
+    "HAxp5_ASAP7_75t_R": 50,
+    "INVx1_ASAP7_75t_R": 212,
+    "NAND2x1_ASAP7_75t_R": 23,
+    "NOR2x1_ASAP7_75t_R": 6,
+    "OA211x2_ASAP7_75t_R": 4,
+    "OA21x2_ASAP7_75t_R": 7,
+    "OAI21x1_ASAP7_75t_R": 7,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 7,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 28,
+    "XOR2x2_ASAP7_75t_R": 17
+   }
+  },
+  "mul8:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[39]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.271,
+     "clk_to_q": 0.07,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 48
+    }
+   ],
+   "op_ns": 1.188,
+   "sink_ok": true,
+   "area": 1850.0,
+   "cells": {
+    "cells": 1264,
+    "AND2x2_ASAP7_75t_R": 248,
+    "AND3x1_ASAP7_75t_R": 11,
+    "AND4x1_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 7,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 29,
+    "DFFHQx4_ASAP7_75t_R": 94,
+    "FAx1_ASAP7_75t_R": 179,
+    "HAxp5_ASAP7_75t_R": 88,
+    "INVx1_ASAP7_75t_R": 432,
+    "NAND2x1_ASAP7_75t_R": 17,
+    "NOR2x1_ASAP7_75t_R": 3,
+    "OA211x2_ASAP7_75t_R": 10,
+    "OA21x2_ASAP7_75t_R": 27,
+    "OA22x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 12,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 23,
+    "OR4x1_ASAP7_75t_R": 7,
+    "OR5x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 43,
+    "XOR2x2_ASAP7_75t_R": 27
+   }
+  },
+  "mul16:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[47]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.3474,
+     "clk_to_q": 0.0672,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 45
+    }
+   ],
+   "op_ns": 1.2672,
+   "sink_ok": true,
+   "area": 3687.0,
+   "cells": {
+    "cells": 2436,
+    "AND2x2_ASAP7_75t_R": 486,
+    "AND3x1_ASAP7_75t_R": 12,
+    "AND4x1_ASAP7_75t_R": 10,
+    "AO21x1_ASAP7_75t_R": 10,
+    "AO221x1_ASAP7_75t_R": 4,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "AOI22x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 93,
+    "DFFHQx4_ASAP7_75t_R": 112,
+    "FAx1_ASAP7_75t_R": 418,
+    "HAxp5_ASAP7_75t_R": 140,
+    "INVx1_ASAP7_75t_R": 960,
+    "NAND2x1_ASAP7_75t_R": 36,
+    "NOR2x1_ASAP7_75t_R": 10,
+    "OA211x2_ASAP7_75t_R": 8,
+    "OA21x2_ASAP7_75t_R": 14,
+    "OAI21x1_ASAP7_75t_R": 13,
+    "OR2x2_ASAP7_75t_R": 5,
+    "OR3x1_ASAP7_75t_R": 14,
+    "XNOR2x2_ASAP7_75t_R": 62,
+    "XOR2x2_ASAP7_75t_R": 26
+   }
+  },
+  "addc:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3904,
+     "clk_to_q": 0.0632,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 15
+    }
+   ],
+   "op_ns": 0.3143,
+   "sink_ok": true,
+   "area": 39.75,
+   "cells": {
+    "cells": 57,
+    "DFFHQx4_ASAP7_75t_R": 28,
+    "FAx1_ASAP7_75t_R": 7,
+    "INVx1_ASAP7_75t_R": 13,
+    "XNOR2x2_ASAP7_75t_R": 5,
+    "XOR2x2_ASAP7_75t_R": 4
+   }
+  },
+  "addc:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[14]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.4961,
+     "clk_to_q": 0.0632,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 22
+    }
+   ],
+   "op_ns": 0.41989999999999994,
+   "sink_ok": true,
+   "area": 193.75,
+   "cells": {
+    "cells": 202,
+    "AND3x1_ASAP7_75t_R": 8,
+    "AO21x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 54,
+    "FAx1_ASAP7_75t_R": 3,
+    "HAxp5_ASAP7_75t_R": 34,
+    "INVx1_ASAP7_75t_R": 62,
+    "NAND2x1_ASAP7_75t_R": 2,
+    "NOR2x1_ASAP7_75t_R": 7,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 4,
+    "XNOR2x2_ASAP7_75t_R": 14,
+    "XOR2x2_ASAP7_75t_R": 7
+   }
+  },
+  "addc:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9574,
+     "clk_to_q": 0.0632,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 45
+    }
+   ],
+   "op_ns": 0.8812,
+   "sink_ok": true,
+   "area": 402.25,
+   "cells": {
+    "cells": 410,
+    "AND2x2_ASAP7_75t_R": 2,
+    "AND3x1_ASAP7_75t_R": 18,
+    "AO21x1_ASAP7_75t_R": 2,
+    "AO32x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 108,
+    "FAx1_ASAP7_75t_R": 7,
+    "HAxp5_ASAP7_75t_R": 74,
+    "INVx1_ASAP7_75t_R": 123,
+    "NAND2x1_ASAP7_75t_R": 4,
+    "NOR2x1_ASAP7_75t_R": 15,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 5,
+    "OR5x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 27,
+    "XOR2x2_ASAP7_75t_R": 17
+   }
+  },
+  "addc:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[63]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.5497999999999998,
+     "clk_to_q": 0.0679,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 70
+    }
+   ],
+   "op_ns": 1.4689999999999999,
+   "sink_ok": true,
+   "area": 885.5,
+   "cells": {
+    "cells": 857,
+    "AND2x2_ASAP7_75t_R": 4,
+    "AND3x1_ASAP7_75t_R": 21,
+    "AO21x1_ASAP7_75t_R": 14,
+    "AO32x1_ASAP7_75t_R": 6,
+    "DFFHQx4_ASAP7_75t_R": 214,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 136,
+    "INVx1_ASAP7_75t_R": 229,
+    "NAND2x1_ASAP7_75t_R": 17,
+    "NOR2x1_ASAP7_75t_R": 18,
+    "OA211x2_ASAP7_75t_R": 16,
+    "OA21x2_ASAP7_75t_R": 23,
+    "OA22x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 2,
+    "OR2x2_ASAP7_75t_R": 8,
+    "OR3x1_ASAP7_75t_R": 29,
+    "OR4x1_ASAP7_75t_R": 8,
+    "XNOR2x2_ASAP7_75t_R": 62,
+    "XOR2x2_ASAP7_75t_R": 43
+   }
+  },
+  "subc:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.393,
+     "clk_to_q": 0.0658,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 13
+    }
+   ],
+   "op_ns": 0.3143,
+   "sink_ok": true,
+   "area": 64.75,
+   "cells": {
+    "cells": 74,
+    "AO21x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 28,
+    "FAx1_ASAP7_75t_R": 4,
+    "HAxp5_ASAP7_75t_R": 10,
+    "INVx1_ASAP7_75t_R": 19,
+    "NAND2x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 7,
+    "XOR2x2_ASAP7_75t_R": 4
+   }
+  },
+  "subc:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5485,
+     "clk_to_q": 0.0613,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 22
+    }
+   ],
+   "op_ns": 0.47429999999999994,
+   "sink_ok": true,
+   "area": 226.5,
+   "cells": {
+    "cells": 218,
+    "AND3x1_ASAP7_75t_R": 2,
+    "AO21x1_ASAP7_75t_R": 4,
+    "DFFHQx4_ASAP7_75t_R": 54,
+    "FAx1_ASAP7_75t_R": 4,
+    "HAxp5_ASAP7_75t_R": 46,
+    "INVx1_ASAP7_75t_R": 70,
+    "NAND2x1_ASAP7_75t_R": 1,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 6,
+    "OAI21x1_ASAP7_75t_R": 4,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 2,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 14,
+    "XOR2x2_ASAP7_75t_R": 8
+   }
+  },
+  "subc:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9452,
+     "clk_to_q": 0.0613,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 39
+    }
+   ],
+   "op_ns": 0.8792,
+   "sink_ok": true,
+   "area": 428.0,
+   "cells": {
+    "cells": 400,
+    "AND2x2_ASAP7_75t_R": 5,
+    "AND3x1_ASAP7_75t_R": 5,
+    "AO21x1_ASAP7_75t_R": 4,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 108,
+    "FAx1_ASAP7_75t_R": 12,
+    "HAxp5_ASAP7_75t_R": 80,
+    "INVx1_ASAP7_75t_R": 103,
+    "NAND2x1_ASAP7_75t_R": 1,
+    "NAND3x1_ASAP7_75t_R": 1,
+    "NOR2x1_ASAP7_75t_R": 3,
+    "OA211x2_ASAP7_75t_R": 3,
+    "OA21x2_ASAP7_75t_R": 13,
+    "OAI21x1_ASAP7_75t_R": 2,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 4,
+    "OR4x1_ASAP7_75t_R": 5,
+    "XNOR2x2_ASAP7_75t_R": 31,
+    "XOR2x2_ASAP7_75t_R": 17
+   }
+  },
+  "subc:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[63]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.4324999999999999,
+     "clk_to_q": 0.0658,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 55
+    }
+   ],
+   "op_ns": 1.3538,
+   "sink_ok": true,
+   "area": 826.5,
+   "cells": {
+    "cells": 759,
+    "AND2x2_ASAP7_75t_R": 10,
+    "AND3x1_ASAP7_75t_R": 7,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 38,
+    "AO32x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 2,
+    "DFFHQx4_ASAP7_75t_R": 214,
+    "FAx1_ASAP7_75t_R": 15,
+    "HAxp5_ASAP7_75t_R": 141,
+    "INVx1_ASAP7_75t_R": 143,
+    "NAND2x1_ASAP7_75t_R": 6,
+    "NOR2x1_ASAP7_75t_R": 5,
+    "OA211x2_ASAP7_75t_R": 9,
+    "OA21x2_ASAP7_75t_R": 37,
+    "OAI21x1_ASAP7_75t_R": 4,
+    "OR2x2_ASAP7_75t_R": 7,
+    "OR3x1_ASAP7_75t_R": 6,
+    "OR4x1_ASAP7_75t_R": 2,
+    "OR5x1_ASAP7_75t_R": 2,
+    "XNOR2x2_ASAP7_75t_R": 61,
+    "XOR2x2_ASAP7_75t_R": 48
+   }
+  },
+  "addw:20": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[19]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.6057,
+     "clk_to_q": 0.0618,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 26
+    }
+   ],
+   "op_ns": 0.531,
+   "sink_ok": true,
+   "area": 222.75,
+   "cells": {
+    "cells": 235,
+    "AND3x1_ASAP7_75t_R": 8,
+    "AO221x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 68,
+    "FAx1_ASAP7_75t_R": 5,
+    "HAxp5_ASAP7_75t_R": 41,
+    "INVx1_ASAP7_75t_R": 68,
+    "NAND2x1_ASAP7_75t_R": 3,
+    "NOR2x1_ASAP7_75t_R": 9,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OR2x2_ASAP7_75t_R": 1,
+    "OR3x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 18,
+    "XOR2x2_ASAP7_75t_R": 8
+   }
+  },
+  "addw:24": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[23]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.7564000000000001,
+     "clk_to_q": 0.0618,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 35
+    }
+   ],
+   "op_ns": 0.6817000000000001,
+   "sink_ok": true,
+   "area": 272.75,
+   "cells": {
+    "cells": 288,
+    "AND3x1_ASAP7_75t_R": 12,
+    "AO21x1_ASAP7_75t_R": 1,
+    "AO221x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 81,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 52,
+    "INVx1_ASAP7_75t_R": 86,
+    "NAND2x1_ASAP7_75t_R": 4,
+    "NOR2x1_ASAP7_75t_R": 13,
+    "OA21x2_ASAP7_75t_R": 2,
+    "XNOR2x2_ASAP7_75t_R": 21,
+    "XOR2x2_ASAP7_75t_R": 9
+   }
+  },
+  "addw:40": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[38]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.0215999999999998,
+     "clk_to_q": 0.0673,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 42
+    }
+   ],
+   "op_ns": 0.9495999999999998,
+   "sink_ok": true,
+   "area": 531.0,
+   "cells": {
+    "cells": 517,
+    "AND2x2_ASAP7_75t_R": 3,
+    "AND3x1_ASAP7_75t_R": 6,
+    "AO21x1_ASAP7_75t_R": 7,
+    "AO221x1_ASAP7_75t_R": 6,
+    "AO32x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "AOI22x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 134,
+    "FAx1_ASAP7_75t_R": 3,
+    "HAxp5_ASAP7_75t_R": 87,
+    "INVx1_ASAP7_75t_R": 141,
+    "NAND2x1_ASAP7_75t_R": 11,
+    "NOR2x1_ASAP7_75t_R": 12,
+    "OA211x2_ASAP7_75t_R": 9,
+    "OA21x2_ASAP7_75t_R": 10,
+    "OAI21x1_ASAP7_75t_R": 6,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 12,
+    "OR4x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 39,
+    "XOR2x2_ASAP7_75t_R": 25
+   }
+  },
+  "addw:48": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[47]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.1444999999999999,
+     "clk_to_q": 0.0663,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 38
+    }
+   ],
+   "op_ns": 1.0653,
+   "sink_ok": true,
+   "area": 669.5,
+   "cells": {
+    "cells": 632,
+    "AND2x2_ASAP7_75t_R": 4,
+    "AND3x1_ASAP7_75t_R": 11,
+    "AO21x1_ASAP7_75t_R": 10,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 160,
+    "FAx1_ASAP7_75t_R": 5,
+    "HAxp5_ASAP7_75t_R": 94,
+    "INVx1_ASAP7_75t_R": 154,
+    "NAND2x1_ASAP7_75t_R": 11,
+    "NOR2x1_ASAP7_75t_R": 5,
+    "OA211x2_ASAP7_75t_R": 14,
+    "OA21x2_ASAP7_75t_R": 29,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 5,
+    "OR3x1_ASAP7_75t_R": 31,
+    "OR4x1_ASAP7_75t_R": 7,
+    "OR5x1_ASAP7_75t_R": 5,
+    "XNOR2x2_ASAP7_75t_R": 48,
+    "XOR2x2_ASAP7_75t_R": 37
+   }
+  },
+  "mac:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5949,
+     "clk_to_q": 0.0656,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 17
+    }
+   ],
+   "op_ns": 0.5164,
+   "sink_ok": true,
+   "area": 240.0,
+   "cells": {
+    "cells": 178,
+    "AND2x2_ASAP7_75t_R": 26,
+    "AO21x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 4,
+    "DFFHQx4_ASAP7_75t_R": 35,
+    "FAx1_ASAP7_75t_R": 19,
+    "HAxp5_ASAP7_75t_R": 11,
+    "INVx1_ASAP7_75t_R": 43,
+    "NAND2x1_ASAP7_75t_R": 12,
+    "NOR2x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 21,
+    "XOR2x2_ASAP7_75t_R": 4
+   }
+  },
+  "mac:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.0041,
+     "clk_to_q": 0.0648,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 36
+    }
+   ],
+   "op_ns": 0.9264,
+   "sink_ok": true,
+   "area": 960.5,
+   "cells": {
+    "cells": 660,
+    "AND2x2_ASAP7_75t_R": 105,
+    "AND4x1_ASAP7_75t_R": 4,
+    "AO21x1_ASAP7_75t_R": 1,
+    "AOI21x1_ASAP7_75t_R": 2,
+    "BUFx2_ASAP7_75t_R": 21,
+    "DFFHQx4_ASAP7_75t_R": 69,
+    "FAx1_ASAP7_75t_R": 100,
+    "HAxp5_ASAP7_75t_R": 35,
+    "INVx1_ASAP7_75t_R": 235,
+    "NAND2x1_ASAP7_75t_R": 31,
+    "NOR2x1_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 2,
+    "XNOR2x2_ASAP7_75t_R": 46,
+    "XOR2x2_ASAP7_75t_R": 8
+   }
+  },
+  "mac:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[31]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.2667,
+     "clk_to_q": 0.0656,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 53
+    }
+   ],
+   "op_ns": 1.1964,
+   "sink_ok": true,
+   "area": 3853.75,
+   "cells": {
+    "cells": 2505,
+    "AND2x2_ASAP7_75t_R": 435,
+    "AND3x1_ASAP7_75t_R": 14,
+    "AND4x1_ASAP7_75t_R": 3,
+    "AO21x1_ASAP7_75t_R": 5,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 94,
+    "DFFHQx4_ASAP7_75t_R": 139,
+    "FAx1_ASAP7_75t_R": 439,
+    "HAxp5_ASAP7_75t_R": 134,
+    "INVx1_ASAP7_75t_R": 978,
+    "NAND2x1_ASAP7_75t_R": 98,
+    "NAND3x1_ASAP7_75t_R": 1,
+    "NOR2x1_ASAP7_75t_R": 10,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 7,
+    "OAI21x1_ASAP7_75t_R": 12,
+    "OAI22x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 4,
+    "OR3x1_ASAP7_75t_R": 3,
+    "XNOR2x2_ASAP7_75t_R": 102,
+    "XOR2x2_ASAP7_75t_R": 23
+   }
+  },
+  "addult:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.3969,
+     "clk_to_q": 0.0663,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 13
+    }
+   ],
+   "op_ns": 0.3259,
+   "sink_ok": true,
+   "area": 61.25,
+   "cells": {
+    "cells": 61,
+    "AO221x1_ASAP7_75t_R": 1,
+    "AO22x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 25,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 1,
+    "INVx1_ASAP7_75t_R": 19,
+    "MAJx2_ASAP7_75t_R": 3,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OA222x2_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 2
+   }
+  },
+  "addult:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.618,
+     "clk_to_q": 0.0618,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 28
+    }
+   ],
+   "op_ns": 0.5515,
+   "sink_ok": true,
+   "area": 220.0,
+   "cells": {
+    "cells": 188,
+    "AND2x2_ASAP7_75t_R": 3,
+    "AND3x1_ASAP7_75t_R": 7,
+    "AO21x1_ASAP7_75t_R": 3,
+    "AO221x1_ASAP7_75t_R": 3,
+    "AO22x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 49,
+    "FAx1_ASAP7_75t_R": 6,
+    "HAxp5_ASAP7_75t_R": 29,
+    "INVx1_ASAP7_75t_R": 56,
+    "MAJx2_ASAP7_75t_R": 7,
+    "NAND2x1_ASAP7_75t_R": 2,
+    "NAND3x1_ASAP7_75t_R": 1,
+    "NOR2x1_ASAP7_75t_R": 6,
+    "OA211x2_ASAP7_75t_R": 2,
+    "OA21x2_ASAP7_75t_R": 2,
+    "OA222x2_ASAP7_75t_R": 2,
+    "OR2x2_ASAP7_75t_R": 3,
+    "OR3x1_ASAP7_75t_R": 2,
+    "XNOR2x2_ASAP7_75t_R": 2,
+    "XOR2x2_ASAP7_75t_R": 2
+   }
+  },
+  "addult:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9759,
+     "clk_to_q": 0.0673,
+     "setup": 0.0047,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 32
+    }
+   ],
+   "op_ns": 0.9038999999999999,
+   "sink_ok": true,
+   "area": 561.0,
+   "cells": {
+    "cells": 437,
+    "AND2x2_ASAP7_75t_R": 10,
+    "AND3x1_ASAP7_75t_R": 7,
+    "AND4x1_ASAP7_75t_R": 1,
+    "AO21x1_ASAP7_75t_R": 20,
+    "AO221x1_ASAP7_75t_R": 4,
+    "AO22x1_ASAP7_75t_R": 2,
+    "AO32x1_ASAP7_75t_R": 2,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "DFFHQx4_ASAP7_75t_R": 97,
+    "FAx1_ASAP7_75t_R": 1,
+    "HAxp5_ASAP7_75t_R": 69,
+    "INVx1_ASAP7_75t_R": 102,
+    "MAJx2_ASAP7_75t_R": 19,
+    "NAND2x1_ASAP7_75t_R": 2,
+    "NOR2x1_ASAP7_75t_R": 2,
+    "NOR3x1_ASAP7_75t_R": 1,
+    "OA211x2_ASAP7_75t_R": 15,
+    "OA21x2_ASAP7_75t_R": 17,
+    "OA222x2_ASAP7_75t_R": 1,
+    "OA22x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 4,
+    "OR2x2_ASAP7_75t_R": 10,
+    "OR3x1_ASAP7_75t_R": 19,
+    "OR4x1_ASAP7_75t_R": 2,
+    "OR5x1_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 25,
+    "XOR2x2_ASAP7_75t_R": 2
+   }
+  },
+  "pp4:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.7665000000000001,
+     "clk_to_q": 0.0643,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 27
+    }
+   ],
+   "op_ns": 0.6893,
+   "sink_ok": true,
+   "area": 396.25,
+   "cells": {
+    "cells": 298,
+    "AND2x2_ASAP7_75t_R": 31,
+    "AND3x1_ASAP7_75t_R": 3,
+    "AO32x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 4,
+    "DFFHQx4_ASAP7_75t_R": 57,
+    "FAx1_ASAP7_75t_R": 45,
+    "HAxp5_ASAP7_75t_R": 19,
+    "INVx1_ASAP7_75t_R": 79,
+    "NAND2x1_ASAP7_75t_R": 30,
+    "NOR2x1_ASAP7_75t_R": 3,
+    "OA21x2_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 20,
+    "XOR2x2_ASAP7_75t_R": 5
+   }
+  },
+  "pp4:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.0089,
+     "clk_to_q": 0.0633,
+     "setup": 0.013,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 37
+    }
+   ],
+   "op_ns": 0.9325999999999999,
+   "sink_ok": true,
+   "area": 930.0,
+   "cells": {
+    "cells": 671,
+    "AND2x2_ASAP7_75t_R": 53,
+    "AND3x1_ASAP7_75t_R": 8,
+    "AO21x1_ASAP7_75t_R": 3,
+    "AO221x1_ASAP7_75t_R": 4,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 12,
+    "DFFHQx4_ASAP7_75t_R": 111,
+    "FAx1_ASAP7_75t_R": 94,
+    "HAxp5_ASAP7_75t_R": 67,
+    "INVx1_ASAP7_75t_R": 172,
+    "NAND2x1_ASAP7_75t_R": 74,
+    "NOR2x1_ASAP7_75t_R": 10,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 3,
+    "OAI21x1_ASAP7_75t_R": 4,
+    "OR2x2_ASAP7_75t_R": 2,
+    "OR3x1_ASAP7_75t_R": 3,
+    "XNOR2x2_ASAP7_75t_R": 32,
+    "XOR2x2_ASAP7_75t_R": 17
+   }
+  },
+  "pp8:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.885,
+     "clk_to_q": 0.0612,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 31
+    }
+   ],
+   "op_ns": 0.8109,
+   "sink_ok": true,
+   "area": 701.25,
+   "cells": {
+    "cells": 485,
+    "AND2x2_ASAP7_75t_R": 70,
+    "AND3x1_ASAP7_75t_R": 5,
+    "AND4x1_ASAP7_75t_R": 3,
+    "AOI21x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 19,
+    "DFFHQx4_ASAP7_75t_R": 61,
+    "FAx1_ASAP7_75t_R": 78,
+    "HAxp5_ASAP7_75t_R": 26,
+    "INVx1_ASAP7_75t_R": 149,
+    "NAND2x1_ASAP7_75t_R": 28,
+    "NOR2x1_ASAP7_75t_R": 5,
+    "NOR3x1_ASAP7_75t_R": 1,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 1,
+    "OAI21x1_ASAP7_75t_R": 1,
+    "OR2x2_ASAP7_75t_R": 1,
+    "XNOR2x2_ASAP7_75t_R": 28,
+    "XOR2x2_ASAP7_75t_R": 7
+   }
+  },
+  "pp8:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[31]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.1191,
+     "clk_to_q": 0.0694,
+     "setup": 0.0129,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 45
+    }
+   ],
+   "op_ns": 1.0368000000000002,
+   "sink_ok": true,
+   "area": 1668.5,
+   "cells": {
+    "cells": 1140,
+    "AND2x2_ASAP7_75t_R": 174,
+    "AND3x1_ASAP7_75t_R": 1,
+    "AND4x1_ASAP7_75t_R": 3,
+    "AO21x1_ASAP7_75t_R": 8,
+    "AOI21x1_ASAP7_75t_R": 2,
+    "AOI221x1_ASAP7_75t_R": 1,
+    "BUFx2_ASAP7_75t_R": 45,
+    "DFFHQx4_ASAP7_75t_R": 115,
+    "FAx1_ASAP7_75t_R": 191,
+    "HAxp5_ASAP7_75t_R": 65,
+    "INVx1_ASAP7_75t_R": 385,
+    "NAND2x1_ASAP7_75t_R": 58,
+    "NOR2x1_ASAP7_75t_R": 3,
+    "OA211x2_ASAP7_75t_R": 1,
+    "OA21x2_ASAP7_75t_R": 16,
+    "OAI21x1_ASAP7_75t_R": 7,
+    "OR3x1_ASAP7_75t_R": 6,
+    "XNOR2x2_ASAP7_75t_R": 38,
+    "XOR2x2_ASAP7_75t_R": 21
+   }
+  }
+ }
+}

@@ -1,0 +1,224 @@
+[
+ {
+  "design": "gcd",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 597,
+    "lo_fail_ps": 585,
+    "area_um2": 37.0,
+    "cells": 293.0,
+    "evals": 3,
+    "runtime_s": 8.580273831030354,
+    "name": "gcd",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 617,
+    "lo_fail_ps": 604,
+    "area_um2": 37.0,
+    "cells": 288.0,
+    "evals": 3,
+    "runtime_s": 8.560225974069908,
+    "name": "gcd__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 617,
+    "lo_fail_ps": 604,
+    "area_um2": 35.0,
+    "cells": 258.0,
+    "evals": 3,
+    "runtime_s": 8.49430399585981,
+    "name": "gcd__p2",
+    "seed": 2
+   }
+  ]
+ },
+ {
+  "design": "add32_ripple",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 1033,
+    "lo_fail_ps": 1012,
+    "area_um2": 45.0,
+    "cells": 194.0,
+    "evals": 3,
+    "runtime_s": 8.159927270025946,
+    "name": "add32_ripple",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 1105,
+    "lo_fail_ps": 1082,
+    "area_um2": 45.0,
+    "cells": 194.0,
+    "evals": 3,
+    "runtime_s": 8.151323358993977,
+    "name": "add32_ripple__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 1105,
+    "lo_fail_ps": 1082,
+    "area_um2": 45.0,
+    "cells": 194.0,
+    "evals": 3,
+    "runtime_s": 8.208667236031033,
+    "name": "add32_ripple__p2",
+    "seed": 2
+   }
+  ]
+ },
+ {
+  "design": "add32_ks",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 803,
+    "lo_fail_ps": 786,
+    "area_um2": 58.0,
+    "cells": 345.0,
+    "evals": 3,
+    "runtime_s": 8.6262847550679,
+    "name": "add32_ks",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 803,
+    "lo_fail_ps": 786,
+    "area_um2": 58.0,
+    "cells": 345.0,
+    "evals": 3,
+    "runtime_s": 8.458427267032675,
+    "name": "add32_ks__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 803,
+    "lo_fail_ps": 786,
+    "area_um2": 58.0,
+    "cells": 345.0,
+    "evals": 3,
+    "runtime_s": 8.43325357499998,
+    "name": "add32_ks__p2",
+    "seed": 2
+   }
+  ]
+ },
+ {
+  "design": "mul16",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 789,
+    "lo_fail_ps": 773,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.51585734996479,
+    "name": "mul16",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 789,
+    "lo_fail_ps": 773,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.532048968947493,
+    "name": "mul16__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 789,
+    "lo_fail_ps": 773,
+    "area_um2": 137.0,
+    "cells": 1284.0,
+    "evals": 3,
+    "runtime_s": 11.562486758106388,
+    "name": "mul16__p2",
+    "seed": 2
+   }
+  ]
+ },
+ {
+  "design": "crc32_8",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 227,
+    "lo_fail_ps": 222,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.25292288698256,
+    "name": "crc32_8",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 227,
+    "lo_fail_ps": 222,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.238451545126736,
+    "name": "crc32_8__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 227,
+    "lo_fail_ps": 222,
+    "area_um2": 49.0,
+    "cells": 281.0,
+    "evals": 4,
+    "runtime_s": 11.250220137881115,
+    "name": "crc32_8__p2",
+    "seed": 2
+   }
+  ]
+ },
+ {
+  "design": "skid32",
+  "rung": "F2",
+  "pdk": "asap7",
+  "rows": [
+   {
+    "min_period_ps": 176,
+    "lo_fail_ps": 169,
+    "area_um2": 45.0,
+    "cells": 324.0,
+    "evals": 6,
+    "runtime_s": 16.546475569950417,
+    "name": "skid32",
+    "seed": 0
+   },
+   {
+    "min_period_ps": 173,
+    "lo_fail_ps": 166,
+    "area_um2": 45.0,
+    "cells": 324.0,
+    "evals": 6,
+    "runtime_s": 16.567034984822385,
+    "name": "skid32__p1",
+    "seed": 1
+   },
+   {
+    "min_period_ps": 177,
+    "lo_fail_ps": 169,
+    "area_um2": 45.0,
+    "cells": 324.0,
+    "evals": 6,
+    "runtime_s": 16.553548182011582,
+    "name": "skid32__p2",
+    "seed": 2
+   }
+  ]
+ }
+]

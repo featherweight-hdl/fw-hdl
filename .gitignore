@@ -263,3 +263,5 @@ explore/db/
 # Planning notes (local working files, not tracked)
 /exploration.md
 /characterization.md
+# charact tool work dirs (netlists; measurements are kept beside them)
+explore/results/phase3/charact/work_*/

@@ -1,0 +1,3401 @@
+{
+ "techlib": "sky130hd",
+ "corner": "tt",
+ "seeds": null,
+ "rows": {
+  "add:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 2.9898,
+     "clk_to_q": 0.2827,
+     "setup": 0.1182,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 2.5888999999999998,
+   "sink_ok": true,
+   "area": 40.0,
+   "cells": {
+    "cells": 43,
+    "sky130_fd_sc_hd__dfxtp_1": 27,
+    "sky130_fd_sc_hd__fa_1": 6,
+    "sky130_fd_sc_hd__ha_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 6,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "add:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 3.706,
+     "clk_to_q": 0.2827,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 16
+    }
+   ],
+   "op_ns": 3.3024999999999998,
+   "sink_ok": true,
+   "area": 188.0,
+   "cells": {
+    "cells": 153,
+    "sky130_fd_sc_hd__a21oi_1": 2,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__fa_1": 5,
+    "sky130_fd_sc_hd__ha_1": 29,
+    "sky130_fd_sc_hd__inv_1": 25,
+    "sky130_fd_sc_hd__nand2_1": 1,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 7,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 6,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__xnor2_1": 14,
+    "sky130_fd_sc_hd__xor2_1": 7
+   }
+  },
+  "add:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 6.2600999999999996,
+     "clk_to_q": 0.3081,
+     "setup": 0.121,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 39
+    }
+   ],
+   "op_ns": 5.8309999999999995,
+   "sink_ok": true,
+   "area": 449.0,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 3,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__fa_1": 6,
+    "sky130_fd_sc_hd__ha_1": 76,
+    "sky130_fd_sc_hd__inv_1": 63,
+    "sky130_fd_sc_hd__nand2_1": 4,
+    "sky130_fd_sc_hd__nor2_1": 17,
+    "sky130_fd_sc_hd__nor2b_1": 3,
+    "sky130_fd_sc_hd__nor3_1": 19,
+    "sky130_fd_sc_hd__nor3_2": 2,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__o21ai_2": 1,
+    "sky130_fd_sc_hd__o31ai_1": 1,
+    "sky130_fd_sc_hd__or2_2": 2,
+    "sky130_fd_sc_hd__xnor2_1": 26,
+    "sky130_fd_sc_hd__xor2_1": 16
+   }
+  },
+  "add:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[61]$_DFF_P_",
+     "sink_ok": true,
+     "total": 8.755,
+     "clk_to_q": 0.2917,
+     "setup": 0.1249,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 55
+    }
+   ],
+   "op_ns": 8.3384,
+   "sink_ok": true,
+   "area": 1030.667,
+   "cells": {
+    "sky130_fd_sc_hd__a21boi_0": 2,
+    "sky130_fd_sc_hd__a21oi_1": 22,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a22oi_4": 1,
+    "sky130_fd_sc_hd__a311o_1": 2,
+    "sky130_fd_sc_hd__a311oi_1": 6,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__a31oi_4": 1,
+    "sky130_fd_sc_hd__and2_1": 3,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__and3_4": 2,
+    "sky130_fd_sc_hd__dfxtp_1": 213,
+    "sky130_fd_sc_hd__fa_1": 6,
+    "sky130_fd_sc_hd__inv_1": 149,
+    "sky130_fd_sc_hd__nand2_1": 27,
+    "sky130_fd_sc_hd__nand2_2": 1,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 5,
+    "sky130_fd_sc_hd__nand3_2": 3,
+    "sky130_fd_sc_hd__nand4_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 39,
+    "sky130_fd_sc_hd__nor2_2": 1,
+    "sky130_fd_sc_hd__nor2b_1": 13,
+    "sky130_fd_sc_hd__nor3_1": 17,
+    "sky130_fd_sc_hd__nor3_2": 4,
+    "sky130_fd_sc_hd__nor4_2": 1,
+    "sky130_fd_sc_hd__o21a_1": 2,
+    "sky130_fd_sc_hd__o21ai_0": 16,
+    "sky130_fd_sc_hd__o21ai_1": 2,
+    "sky130_fd_sc_hd__o21ai_2": 2,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 3,
+    "sky130_fd_sc_hd__o22ai_2": 1,
+    "sky130_fd_sc_hd__o31ai_2": 1,
+    "sky130_fd_sc_hd__or2_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 62,
+    "sky130_fd_sc_hd__xor2_1": 43
+   }
+  },
+  "sub:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 2.9793,
+     "clk_to_q": 0.2919,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 11
+    }
+   ],
+   "op_ns": 2.6151999999999997,
+   "sink_ok": true,
+   "area": 54.0,
+   "cells": {
+    "cells": 57,
+    "sky130_fd_sc_hd__dfxtp_1": 27,
+    "sky130_fd_sc_hd__fa_1": 6,
+    "sky130_fd_sc_hd__ha_1": 1,
+    "sky130_fd_sc_hd__inv_1": 14,
+    "sky130_fd_sc_hd__xnor2_1": 5,
+    "sky130_fd_sc_hd__xor2_1": 4
+   }
+  },
+  "sub:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[14]$_DFF_P_",
+     "sink_ok": true,
+     "total": 3.0903,
+     "clk_to_q": 0.3123,
+     "setup": 0.121,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 20
+    }
+   ],
+   "op_ns": 2.657,
+   "sink_ok": true,
+   "area": 213.667,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 2,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__fa_1": 2,
+    "sky130_fd_sc_hd__ha_1": 35,
+    "sky130_fd_sc_hd__inv_1": 34,
+    "sky130_fd_sc_hd__nand2_1": 3,
+    "sky130_fd_sc_hd__nor2_1": 8,
+    "sky130_fd_sc_hd__nor2b_1": 2,
+    "sky130_fd_sc_hd__nor3_1": 8,
+    "sky130_fd_sc_hd__nor3_2": 2,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 12,
+    "sky130_fd_sc_hd__xor2_1": 9
+   }
+  },
+  "sub:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 6.0725,
+     "clk_to_q": 0.2919,
+     "setup": 0.0716,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 42
+    }
+   ],
+   "op_ns": 5.709,
+   "sink_ok": true,
+   "area": 477.333,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a311oi_2": 2,
+    "sky130_fd_sc_hd__and2b_2": 1,
+    "sky130_fd_sc_hd__fa_1": 9,
+    "sky130_fd_sc_hd__ha_1": 73,
+    "sky130_fd_sc_hd__inv_1": 81,
+    "sky130_fd_sc_hd__inv_2": 1,
+    "sky130_fd_sc_hd__nand2_1": 2,
+    "sky130_fd_sc_hd__nand3_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 13,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 15,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__o21ai_2": 2,
+    "sky130_fd_sc_hd__or2_2": 5,
+    "sky130_fd_sc_hd__xnor2_1": 25,
+    "sky130_fd_sc_hd__xor2_1": 21
+   }
+  },
+  "sub:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[63]$_DFF_P_",
+     "sink_ok": true,
+     "total": 8.8558,
+     "clk_to_q": 0.2919,
+     "setup": 0.1204,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 57
+    }
+   ],
+   "op_ns": 8.4435,
+   "sink_ok": true,
+   "area": 1020.0,
+   "cells": {
+    "sky130_fd_sc_hd__a2111oi_2": 1,
+    "sky130_fd_sc_hd__a2111oi_4": 1,
+    "sky130_fd_sc_hd__a21o_1": 5,
+    "sky130_fd_sc_hd__a21oi_1": 21,
+    "sky130_fd_sc_hd__a311o_1": 3,
+    "sky130_fd_sc_hd__a311oi_1": 6,
+    "sky130_fd_sc_hd__a311oi_2": 2,
+    "sky130_fd_sc_hd__a31oi_1": 8,
+    "sky130_fd_sc_hd__a31oi_2": 1,
+    "sky130_fd_sc_hd__and2_1": 1,
+    "sky130_fd_sc_hd__and3_1": 2,
+    "sky130_fd_sc_hd__dfxtp_1": 213,
+    "sky130_fd_sc_hd__fa_1": 5,
+    "sky130_fd_sc_hd__inv_1": 157,
+    "sky130_fd_sc_hd__nand2_1": 22,
+    "sky130_fd_sc_hd__nand3_1": 6,
+    "sky130_fd_sc_hd__nand3b_2": 1,
+    "sky130_fd_sc_hd__nand4_1": 4,
+    "sky130_fd_sc_hd__nor2_1": 32,
+    "sky130_fd_sc_hd__nor2b_1": 14,
+    "sky130_fd_sc_hd__nor3_1": 18,
+    "sky130_fd_sc_hd__nor3_2": 2,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__nor4_2": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21a_1": 2,
+    "sky130_fd_sc_hd__o21ai_0": 15,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_2": 2,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__o31ai_1": 1,
+    "sky130_fd_sc_hd__or2_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 64,
+    "sky130_fd_sc_hd__xor2_1": 44
+   }
+  },
+  "eq:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.6774,
+     "clk_to_q": 0.2884,
+     "setup": 0.0642,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.32480000000000003,
+   "sink_ok": true,
+   "area": 23.0,
+   "cells": {
+    "cells": 28,
+    "sky130_fd_sc_hd__dfxtp_1": 17,
+    "sky130_fd_sc_hd__nand4_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 8
+   }
+  },
+  "eq:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.851,
+     "clk_to_q": 0.2884,
+     "setup": 0.0919,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.4707,
+   "sink_ok": true,
+   "area": 45.667,
+   "cells": {
+    "cells": 54,
+    "sky130_fd_sc_hd__dfxtp_1": 33,
+    "sky130_fd_sc_hd__nand4_1": 4,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 16
+   }
+  },
+  "eq:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9598,
+     "clk_to_q": 0.2879,
+     "setup": 0.0647,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.6072,
+   "sink_ok": true,
+   "area": 92.333,
+   "cells": {
+    "cells": 108,
+    "sky130_fd_sc_hd__nand4_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 8,
+    "sky130_fd_sc_hd__xor2_1": 32
+   }
+  },
+  "ult:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.567,
+     "clk_to_q": 0.2891,
+     "setup": 0.1219,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 1.156,
+   "sink_ok": true,
+   "area": 34.667,
+   "cells": {
+    "cells": 37,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__a222oi_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 17,
+    "sky130_fd_sc_hd__inv_1": 8,
+    "sky130_fd_sc_hd__maj3_2": 3,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 1,
+    "sky130_fd_sc_hd__nor2b_4": 1,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 2
+   }
+  },
+  "ult:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.4199,
+     "clk_to_q": 0.3123,
+     "setup": 0.1155,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 0.9920999999999999,
+   "sink_ok": true,
+   "area": 96.667,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 33,
+    "sky130_fd_sc_hd__ha_1": 6,
+    "sky130_fd_sc_hd__inv_1": 13,
+    "sky130_fd_sc_hd__maj3_1": 4,
+    "sky130_fd_sc_hd__nand2_1": 3,
+    "sky130_fd_sc_hd__nand2b_1": 3,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nor2b_1": 7,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__nor3b_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 2,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 3,
+    "sky130_fd_sc_hd__o221ai_1": 1,
+    "sky130_fd_sc_hd__o31a_1": 1,
+    "sky130_fd_sc_hd__o31ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 1,
+    "sky130_fd_sc_hd__xor2_1": 2
+   }
+  },
+  "ult:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.6272,
+     "clk_to_q": 0.3123,
+     "setup": 0.1229,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 1.192,
+   "sink_ok": true,
+   "area": 198.667,
+   "cells": {
+    "sky130_fd_sc_hd__a2111oi_4": 1,
+    "sky130_fd_sc_hd__a21oi_1": 4,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a221oi_2": 1,
+    "sky130_fd_sc_hd__a222oi_1": 1,
+    "sky130_fd_sc_hd__a22o_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__a41oi_1": 1,
+    "sky130_fd_sc_hd__clkinv_1": 1,
+    "sky130_fd_sc_hd__ha_1": 11,
+    "sky130_fd_sc_hd__inv_1": 30,
+    "sky130_fd_sc_hd__inv_2": 1,
+    "sky130_fd_sc_hd__maj3_1": 6,
+    "sky130_fd_sc_hd__maj3_2": 1,
+    "sky130_fd_sc_hd__nand2_1": 5,
+    "sky130_fd_sc_hd__nand2b_1": 2,
+    "sky130_fd_sc_hd__nand2b_4": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nand3b_1": 1,
+    "sky130_fd_sc_hd__nand4_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 7,
+    "sky130_fd_sc_hd__nor2_2": 2,
+    "sky130_fd_sc_hd__nor2b_1": 6,
+    "sky130_fd_sc_hd__nor3_1": 2,
+    "sky130_fd_sc_hd__nor3b_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__o2111ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__o221ai_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 4,
+    "sky130_fd_sc_hd__o41ai_2": 1,
+    "sky130_fd_sc_hd__or3_1": 1,
+    "sky130_fd_sc_hd__or4b_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 3,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "slt:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.3955,
+     "clk_to_q": 0.2881,
+     "setup": 0.1219,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 0.9854999999999999,
+   "sink_ok": true,
+   "area": 30.667,
+   "cells": {
+    "cells": 38,
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 17,
+    "sky130_fd_sc_hd__inv_1": 4,
+    "sky130_fd_sc_hd__inv_2": 1,
+    "sky130_fd_sc_hd__maj3_2": 2,
+    "sky130_fd_sc_hd__nand2_1": 2,
+    "sky130_fd_sc_hd__nand2b_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 2,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__o21ai_1": 3,
+    "sky130_fd_sc_hd__o22ai_1": 1
+   }
+  },
+  "slt:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.5497,
+     "clk_to_q": 0.2944,
+     "setup": 0.1184,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 1.1369,
+   "sink_ok": true,
+   "area": 89.333,
+   "cells": {
+    "cells": 85,
+    "sky130_fd_sc_hd__a21o_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 2,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a222oi_1": 1,
+    "sky130_fd_sc_hd__a41oi_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 33,
+    "sky130_fd_sc_hd__ha_1": 4,
+    "sky130_fd_sc_hd__inv_1": 14,
+    "sky130_fd_sc_hd__maj3_1": 4,
+    "sky130_fd_sc_hd__maj3_2": 2,
+    "sky130_fd_sc_hd__nand2_1": 4,
+    "sky130_fd_sc_hd__nand2b_1": 4,
+    "sky130_fd_sc_hd__nor2_1": 4,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__o2111ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 4,
+    "sky130_fd_sc_hd__xnor2_1": 1,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "slt:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.5949,
+     "clk_to_q": 0.3123,
+     "setup": 0.1253,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 1.1573,
+   "sink_ok": true,
+   "area": 217.0,
+   "cells": {
+    "sky130_fd_sc_hd__a211o_1": 2,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a211oi_2": 2,
+    "sky130_fd_sc_hd__a21oi_1": 10,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__a41oi_2": 1,
+    "sky130_fd_sc_hd__and2b_1": 1,
+    "sky130_fd_sc_hd__and2b_2": 2,
+    "sky130_fd_sc_hd__ha_1": 15,
+    "sky130_fd_sc_hd__inv_1": 30,
+    "sky130_fd_sc_hd__maj3_1": 3,
+    "sky130_fd_sc_hd__maj3_2": 2,
+    "sky130_fd_sc_hd__nand2_1": 4,
+    "sky130_fd_sc_hd__nand2b_2": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nand4_1": 3,
+    "sky130_fd_sc_hd__nand4b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 6,
+    "sky130_fd_sc_hd__nor2b_1": 3,
+    "sky130_fd_sc_hd__nor2b_4": 2,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__nor4b_1": 2,
+    "sky130_fd_sc_hd__o2111ai_1": 1,
+    "sky130_fd_sc_hd__o2111ai_2": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__o221ai_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 3,
+    "sky130_fd_sc_hd__o31ai_1": 1,
+    "sky130_fd_sc_hd__or2b_1": 2,
+    "sky130_fd_sc_hd__or2b_2": 2,
+    "sky130_fd_sc_hd__xnor2_1": 2,
+    "sky130_fd_sc_hd__xor2_1": 2
+   }
+  },
+  "and:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5275000000000001,
+     "clk_to_q": 0.2762,
+     "setup": 0.1149,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.13640000000000008,
+   "sink_ok": true,
+   "area": 13.333,
+   "cells": {
+    "cells": 42,
+    "sky130_fd_sc_hd__and2_1": 8,
+    "sky130_fd_sc_hd__dfxtp_1": 27,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "and:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5695,
+     "clk_to_q": 0.2766,
+     "setup": 0.1162,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.1767,
+   "sink_ok": true,
+   "area": 18.667,
+   "cells": {
+    "cells": 58,
+    "sky130_fd_sc_hd__and4_1": 8,
+    "sky130_fd_sc_hd__dfxtp_1": 43,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "and:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5294,
+     "clk_to_q": 0.292,
+     "setup": 0.0639,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.1735,
+   "sink_ok": true,
+   "area": 34.667,
+   "cells": {
+    "sky130_fd_sc_hd__dfxtp_1": 75,
+    "sky130_fd_sc_hd__nand4_1": 16,
+    "sky130_fd_sc_hd__nor2_1": 8,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "or:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.6729999999999999,
+     "clk_to_q": 0.2761,
+     "setup": 0.1232,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.27369999999999994,
+   "sink_ok": true,
+   "area": 13.333,
+   "cells": {
+    "cells": 42,
+    "sky130_fd_sc_hd__dfxtp_1": 27,
+    "sky130_fd_sc_hd__or2_2": 8,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "or:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9027,
+     "clk_to_q": 0.2758,
+     "setup": 0.1343,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.49260000000000004,
+   "sink_ok": true,
+   "area": 16.0,
+   "cells": {
+    "cells": 58,
+    "sky130_fd_sc_hd__dfxtp_1": 43,
+    "sky130_fd_sc_hd__or4_1": 8,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "or:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.7193999999999999,
+     "clk_to_q": 0.2798,
+     "setup": 0.1242,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.3153999999999999,
+   "sink_ok": true,
+   "area": 34.667,
+   "cells": {
+    "sky130_fd_sc_hd__dfxtp_1": 75,
+    "sky130_fd_sc_hd__nand2_1": 8,
+    "sky130_fd_sc_hd__nor4_1": 16,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "xor:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5512,
+     "clk_to_q": 0.2879,
+     "setup": 0.1182,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.14510000000000003,
+   "sink_ok": true,
+   "area": 18.667,
+   "cells": {
+    "cells": 42,
+    "sky130_fd_sc_hd__dfxtp_1": 27,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "xor:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.6827,
+     "clk_to_q": 0.2879,
+     "setup": 0.1204,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.2744,
+   "sink_ok": true,
+   "area": 56.0,
+   "cells": {
+    "sky130_fd_sc_hd__dfxtp_1": 43,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "xor:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.8266,
+     "clk_to_q": 0.2879,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.41789999999999994,
+   "sink_ok": true,
+   "area": 130.667,
+   "cells": {
+    "sky130_fd_sc_hd__dfxtp_1": 75,
+    "sky130_fd_sc_hd__xnor2_1": 52,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "xor:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9662000000000001,
+     "clk_to_q": 0.2879,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.6061000000000001,
+   "sink_ok": true,
+   "area": 280.0,
+   "cells": {
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "xor:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[0]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.1217,
+     "clk_to_q": 0.2879,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 0.7129999999999999,
+   "sink_ok": true,
+   "area": 578.667,
+   "cells": {
+    "sky130_fd_sc_hd__xor2_1": 27
+   }
+  },
+  "mux:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[10]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.1285,
+     "clk_to_q": 0.2787,
+     "setup": 0.1207,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.7291000000000001,
+   "sink_ok": true,
+   "area": 101.0,
+   "cells": {
+    "sky130_fd_sc_hd__buf_2": 3,
+    "sky130_fd_sc_hd__clkbuf_1": 1,
+    "sky130_fd_sc_hd__mux2_1": 2,
+    "sky130_fd_sc_hd__mux2_2": 30,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "mux:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[10]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.3826,
+     "clk_to_q": 0.288,
+     "setup": 0.1341,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.9605,
+   "sink_ok": true,
+   "area": 200.333,
+   "cells": {
+    "sky130_fd_sc_hd__buf_1": 3,
+    "sky130_fd_sc_hd__buf_2": 4,
+    "sky130_fd_sc_hd__mux4_2": 32,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "mux:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[11]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.5228,
+     "clk_to_q": 0.2971,
+     "setup": 0.1207,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 1.105,
+   "sink_ok": true,
+   "area": 552.333,
+   "cells": {
+    "sky130_fd_sc_hd__buf_1": 7,
+    "sky130_fd_sc_hd__buf_2": 1,
+    "sky130_fd_sc_hd__buf_6": 7,
+    "sky130_fd_sc_hd__clkbuf_1": 3,
+    "sky130_fd_sc_hd__mux2_2": 32,
+    "sky130_fd_sc_hd__mux4_2": 24,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "mux:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[27]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.5492,
+     "clk_to_q": 0.32,
+     "setup": 0.1199,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 1.1092999999999997,
+   "sink_ok": true,
+   "area": 1001.0,
+   "cells": {
+    "sky130_fd_sc_hd__a22oi_1": 64,
+    "sky130_fd_sc_hd__and2_1": 1,
+    "sky130_fd_sc_hd__buf_2": 15,
+    "sky130_fd_sc_hd__buf_4": 7,
+    "sky130_fd_sc_hd__buf_6": 6,
+    "sky130_fd_sc_hd__clkbuf_1": 15,
+    "sky130_fd_sc_hd__nand2_1": 32,
+    "sky130_fd_sc_hd__nor2_1": 1,
+    "sky130_fd_sc_hd__nor2b_1": 2,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "mux:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[18]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.7481,
+     "clk_to_q": 0.3492,
+     "setup": 0.1302,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 1.2687,
+   "sink_ok": true,
+   "area": 2160.667,
+   "cells": {
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 12,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a221oi_2": 1,
+    "sky130_fd_sc_hd__a22o_1": 12,
+    "sky130_fd_sc_hd__a22oi_1": 25,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__a32oi_1": 4,
+    "sky130_fd_sc_hd__and2_1": 4,
+    "sky130_fd_sc_hd__and2_4": 1,
+    "sky130_fd_sc_hd__and2b_1": 1,
+    "sky130_fd_sc_hd__and3_1": 2,
+    "sky130_fd_sc_hd__buf_1": 2,
+    "sky130_fd_sc_hd__buf_12": 3,
+    "sky130_fd_sc_hd__buf_2": 29,
+    "sky130_fd_sc_hd__buf_4": 23,
+    "sky130_fd_sc_hd__buf_6": 17,
+    "sky130_fd_sc_hd__buf_8": 2,
+    "sky130_fd_sc_hd__clkbuf_1": 10,
+    "sky130_fd_sc_hd__clkbuf_4": 3,
+    "sky130_fd_sc_hd__mux2_2": 66,
+    "sky130_fd_sc_hd__mux2i_1": 69,
+    "sky130_fd_sc_hd__nand2_1": 13,
+    "sky130_fd_sc_hd__nand2_2": 1,
+    "sky130_fd_sc_hd__nand2b_1": 4,
+    "sky130_fd_sc_hd__nand3_1": 8,
+    "sky130_fd_sc_hd__nand4_1": 4,
+    "sky130_fd_sc_hd__nor2_1": 3,
+    "sky130_fd_sc_hd__nor2_2": 1,
+    "sky130_fd_sc_hd__nor2b_1": 4,
+    "sky130_fd_sc_hd__nor3_1": 10,
+    "sky130_fd_sc_hd__nor3_2": 1,
+    "sky130_fd_sc_hd__nor4_1": 5,
+    "sky130_fd_sc_hd__nor4_2": 11,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__o221a_1": 3,
+    "sky130_fd_sc_hd__o221ai_1": 17,
+    "sky130_fd_sc_hd__o22a_1": 6,
+    "sky130_fd_sc_hd__o22ai_1": 75,
+    "sky130_fd_sc_hd__or3_1": 2,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "table:3": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[6]$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.8971,
+     "clk_to_q": 0.2905,
+     "setup": 0.137,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.4696,
+   "sink_ok": true,
+   "area": 23.667,
+   "cells": {
+    "cells": 37,
+    "sky130_fd_sc_hd__a21o_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__and2_0": 1,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 2,
+    "sky130_fd_sc_hd__dfxtp_1": 14,
+    "sky130_fd_sc_hd__inv_1": 1,
+    "sky130_fd_sc_hd__mux2i_1": 2,
+    "sky130_fd_sc_hd__nand2_1": 1,
+    "sky130_fd_sc_hd__nand3b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 3,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "table:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[6]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.1942,
+     "clk_to_q": 0.359,
+     "setup": 0.0743,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 0.7608999999999999,
+   "sink_ok": true,
+   "area": 54.333,
+   "cells": {
+    "cells": 57,
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 2,
+    "sky130_fd_sc_hd__dfxtp_1": 15,
+    "sky130_fd_sc_hd__ha_1": 4,
+    "sky130_fd_sc_hd__inv_1": 2,
+    "sky130_fd_sc_hd__nand2_1": 6,
+    "sky130_fd_sc_hd__nand2b_1": 3,
+    "sky130_fd_sc_hd__nand3_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 2,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 8,
+    "sky130_fd_sc_hd__o22ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 5,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "table:5": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[5]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.5884,
+     "clk_to_q": 0.3229,
+     "setup": 0.1279,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 1.1376,
+   "sink_ok": true,
+   "area": 131.0,
+   "cells": {
+    "cells": 110,
+    "sky130_fd_sc_hd__a2111oi_0": 1,
+    "sky130_fd_sc_hd__a211oi_1": 2,
+    "sky130_fd_sc_hd__a21o_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 8,
+    "sky130_fd_sc_hd__a221o_1": 1,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__and2_1": 1,
+    "sky130_fd_sc_hd__buf_2": 5,
+    "sky130_fd_sc_hd__buf_4": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 3,
+    "sky130_fd_sc_hd__dfxtp_1": 16,
+    "sky130_fd_sc_hd__ha_1": 3,
+    "sky130_fd_sc_hd__inv_1": 1,
+    "sky130_fd_sc_hd__inv_2": 2,
+    "sky130_fd_sc_hd__mux2_2": 1,
+    "sky130_fd_sc_hd__nand2_1": 12,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 8,
+    "sky130_fd_sc_hd__nor2_2": 1,
+    "sky130_fd_sc_hd__nor2b_1": 6,
+    "sky130_fd_sc_hd__nor3_1": 5,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 11,
+    "sky130_fd_sc_hd__o22ai_1": 2,
+    "sky130_fd_sc_hd__o311ai_0": 1,
+    "sky130_fd_sc_hd__o31ai_1": 3,
+    "sky130_fd_sc_hd__or3_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 4
+   }
+  },
+  "table:6": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[2]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.8962999999999999,
+     "clk_to_q": 0.378,
+     "setup": 0.1215,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 9
+    }
+   ],
+   "op_ns": 1.3968,
+   "sink_ok": true,
+   "area": 222.0,
+   "cells": {
+    "sky130_fd_sc_hd__a2111oi_0": 3,
+    "sky130_fd_sc_hd__a211o_1": 1,
+    "sky130_fd_sc_hd__a211oi_1": 4,
+    "sky130_fd_sc_hd__a21boi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 15,
+    "sky130_fd_sc_hd__a221oi_2": 1,
+    "sky130_fd_sc_hd__a22o_1": 1,
+    "sky130_fd_sc_hd__a2bb2oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__a32o_1": 1,
+    "sky130_fd_sc_hd__and2_1": 1,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__buf_2": 4,
+    "sky130_fd_sc_hd__buf_4": 2,
+    "sky130_fd_sc_hd__buf_6": 2,
+    "sky130_fd_sc_hd__clkbuf_1": 3,
+    "sky130_fd_sc_hd__dfxtp_1": 17,
+    "sky130_fd_sc_hd__ha_1": 10,
+    "sky130_fd_sc_hd__inv_1": 5,
+    "sky130_fd_sc_hd__inv_2": 1,
+    "sky130_fd_sc_hd__mux2_2": 1,
+    "sky130_fd_sc_hd__mux2i_1": 1,
+    "sky130_fd_sc_hd__nand2_1": 13,
+    "sky130_fd_sc_hd__nand2b_1": 7,
+    "sky130_fd_sc_hd__nand3_1": 2,
+    "sky130_fd_sc_hd__nand3b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 14,
+    "sky130_fd_sc_hd__nor3_1": 5,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__o2111ai_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 4,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 16,
+    "sky130_fd_sc_hd__o221ai_1": 1,
+    "sky130_fd_sc_hd__o311ai_0": 3,
+    "sky130_fd_sc_hd__o311ai_1": 1,
+    "sky130_fd_sc_hd__o31ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 5,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "shl:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.212,
+     "clk_to_q": 0.3101,
+     "setup": 0.1313,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.7706,
+   "sink_ok": true,
+   "area": 57.333,
+   "cells": {
+    "cells": 65,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 4,
+    "sky130_fd_sc_hd__buf_2": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 2,
+    "sky130_fd_sc_hd__dfxtp_1": 22,
+    "sky130_fd_sc_hd__inv_1": 1,
+    "sky130_fd_sc_hd__mux2_2": 3,
+    "sky130_fd_sc_hd__mux2i_1": 4,
+    "sky130_fd_sc_hd__nand2_1": 3,
+    "sky130_fd_sc_hd__nand3b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 7,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 5,
+    "sky130_fd_sc_hd__o22a_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "shl:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[13]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.3599,
+     "clk_to_q": 0.3081,
+     "setup": 0.123,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 0.9288000000000001,
+   "sink_ok": true,
+   "area": 173.0,
+   "cells": {
+    "sky130_fd_sc_hd__a2111oi_2": 1,
+    "sky130_fd_sc_hd__a211o_1": 1,
+    "sky130_fd_sc_hd__a211oi_1": 5,
+    "sky130_fd_sc_hd__a21oi_1": 12,
+    "sky130_fd_sc_hd__a221o_1": 1,
+    "sky130_fd_sc_hd__a22oi_1": 3,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__and2_1": 3,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__buf_1": 1,
+    "sky130_fd_sc_hd__buf_12": 1,
+    "sky130_fd_sc_hd__buf_2": 3,
+    "sky130_fd_sc_hd__buf_6": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 41,
+    "sky130_fd_sc_hd__inv_1": 2,
+    "sky130_fd_sc_hd__mux2_2": 3,
+    "sky130_fd_sc_hd__mux2i_1": 9,
+    "sky130_fd_sc_hd__mux2i_2": 1,
+    "sky130_fd_sc_hd__mux2i_4": 1,
+    "sky130_fd_sc_hd__mux4_2": 2,
+    "sky130_fd_sc_hd__nand2_1": 12,
+    "sky130_fd_sc_hd__nor2_1": 16,
+    "sky130_fd_sc_hd__nor2b_1": 4,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 3,
+    "sky130_fd_sc_hd__o21ai_1": 4,
+    "sky130_fd_sc_hd__o22ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 10,
+    "sky130_fd_sc_hd__xor2_1": 5
+   }
+  },
+  "shl:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[25]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.6191,
+     "clk_to_q": 0.3081,
+     "setup": 0.136,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 1.1749999999999998,
+   "sink_ok": true,
+   "area": 401.333,
+   "cells": {
+    "sky130_fd_sc_hd__a211o_1": 1,
+    "sky130_fd_sc_hd__a211oi_1": 6,
+    "sky130_fd_sc_hd__a211oi_2": 3,
+    "sky130_fd_sc_hd__a21oi_1": 19,
+    "sky130_fd_sc_hd__a221o_1": 5,
+    "sky130_fd_sc_hd__a221oi_1": 6,
+    "sky130_fd_sc_hd__a22o_1": 3,
+    "sky130_fd_sc_hd__a22oi_1": 3,
+    "sky130_fd_sc_hd__and2_1": 6,
+    "sky130_fd_sc_hd__and2b_2": 1,
+    "sky130_fd_sc_hd__buf_12": 2,
+    "sky130_fd_sc_hd__buf_2": 7,
+    "sky130_fd_sc_hd__buf_4": 2,
+    "sky130_fd_sc_hd__buf_6": 2,
+    "sky130_fd_sc_hd__clkbuf_1": 5,
+    "sky130_fd_sc_hd__inv_1": 3,
+    "sky130_fd_sc_hd__inv_2": 1,
+    "sky130_fd_sc_hd__mux2_2": 8,
+    "sky130_fd_sc_hd__mux2_4": 2,
+    "sky130_fd_sc_hd__mux2i_1": 20,
+    "sky130_fd_sc_hd__mux2i_2": 1,
+    "sky130_fd_sc_hd__mux4_2": 2,
+    "sky130_fd_sc_hd__nand2_1": 42,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 2,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 38,
+    "sky130_fd_sc_hd__nor2_2": 2,
+    "sky130_fd_sc_hd__nor2b_1": 4,
+    "sky130_fd_sc_hd__nor3_1": 5,
+    "sky130_fd_sc_hd__o211ai_1": 8,
+    "sky130_fd_sc_hd__o21ai_0": 8,
+    "sky130_fd_sc_hd__o21ai_1": 5,
+    "sky130_fd_sc_hd__o221ai_1": 3,
+    "sky130_fd_sc_hd__o22ai_1": 6,
+    "sky130_fd_sc_hd__o31ai_1": 3,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "lshr:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[3]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.2901,
+     "clk_to_q": 0.3101,
+     "setup": 0.1322,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.8478,
+   "sink_ok": true,
+   "area": 57.667,
+   "cells": {
+    "cells": 65,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 5,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__buf_2": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 2,
+    "sky130_fd_sc_hd__dfxtp_1": 22,
+    "sky130_fd_sc_hd__inv_1": 2,
+    "sky130_fd_sc_hd__mux2_2": 3,
+    "sky130_fd_sc_hd__mux2i_1": 4,
+    "sky130_fd_sc_hd__nand2_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 8,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__nor4b_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__or3_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "lshr:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[1]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.4035,
+     "clk_to_q": 0.3081,
+     "setup": 0.1224,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 0.973,
+   "sink_ok": true,
+   "area": 164.333,
+   "cells": {
+    "sky130_fd_sc_hd__a211oi_1": 4,
+    "sky130_fd_sc_hd__a21oi_1": 11,
+    "sky130_fd_sc_hd__a221o_1": 1,
+    "sky130_fd_sc_hd__a22oi_1": 3,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__and2_1": 2,
+    "sky130_fd_sc_hd__buf_2": 1,
+    "sky130_fd_sc_hd__buf_6": 1,
+    "sky130_fd_sc_hd__buf_8": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 4,
+    "sky130_fd_sc_hd__clkinv_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 41,
+    "sky130_fd_sc_hd__inv_1": 1,
+    "sky130_fd_sc_hd__mux2_2": 6,
+    "sky130_fd_sc_hd__mux2i_1": 11,
+    "sky130_fd_sc_hd__mux2i_2": 1,
+    "sky130_fd_sc_hd__mux4_2": 2,
+    "sky130_fd_sc_hd__nand2_1": 7,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 16,
+    "sky130_fd_sc_hd__nor2b_1": 3,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 2,
+    "sky130_fd_sc_hd__o211ai_1": 3,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__o21ai_1": 3,
+    "sky130_fd_sc_hd__o22ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 10,
+    "sky130_fd_sc_hd__xor2_1": 5
+   }
+  },
+  "lshr:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.6262999999999999,
+     "clk_to_q": 0.3081,
+     "setup": 0.1217,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 7
+    }
+   ],
+   "op_ns": 1.1965,
+   "sink_ok": true,
+   "area": 407.0,
+   "cells": {
+    "sky130_fd_sc_hd__a211o_1": 1,
+    "sky130_fd_sc_hd__a211oi_1": 5,
+    "sky130_fd_sc_hd__a211oi_2": 4,
+    "sky130_fd_sc_hd__a21oi_1": 18,
+    "sky130_fd_sc_hd__a21oi_2": 3,
+    "sky130_fd_sc_hd__a221o_1": 5,
+    "sky130_fd_sc_hd__a221oi_1": 3,
+    "sky130_fd_sc_hd__a22oi_1": 6,
+    "sky130_fd_sc_hd__and2_1": 7,
+    "sky130_fd_sc_hd__buf_1": 4,
+    "sky130_fd_sc_hd__buf_12": 1,
+    "sky130_fd_sc_hd__buf_2": 7,
+    "sky130_fd_sc_hd__buf_6": 3,
+    "sky130_fd_sc_hd__clkbuf_1": 3,
+    "sky130_fd_sc_hd__inv_1": 1,
+    "sky130_fd_sc_hd__inv_2": 1,
+    "sky130_fd_sc_hd__mux2_2": 8,
+    "sky130_fd_sc_hd__mux2_4": 5,
+    "sky130_fd_sc_hd__mux2i_1": 22,
+    "sky130_fd_sc_hd__mux4_2": 2,
+    "sky130_fd_sc_hd__nand2_1": 40,
+    "sky130_fd_sc_hd__nand2b_1": 6,
+    "sky130_fd_sc_hd__nand3_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 37,
+    "sky130_fd_sc_hd__nor2_2": 3,
+    "sky130_fd_sc_hd__nor2b_1": 4,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__nor3b_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 6,
+    "sky130_fd_sc_hd__o21ai_0": 14,
+    "sky130_fd_sc_hd__o21ai_1": 4,
+    "sky130_fd_sc_hd__o22ai_1": 9,
+    "sky130_fd_sc_hd__or2_2": 1,
+    "sky130_fd_sc_hd__or3_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "ashr:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[2]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.2558,
+     "clk_to_q": 0.2773,
+     "setup": 0.1207,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.8578,
+   "sink_ok": true,
+   "area": 70.333,
+   "cells": {
+    "cells": 60,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__a22o_1": 1,
+    "sky130_fd_sc_hd__buf_2": 2,
+    "sky130_fd_sc_hd__clkbuf_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 21,
+    "sky130_fd_sc_hd__inv_1": 2,
+    "sky130_fd_sc_hd__mux2_2": 7,
+    "sky130_fd_sc_hd__mux2i_1": 1,
+    "sky130_fd_sc_hd__mux4_2": 3,
+    "sky130_fd_sc_hd__nand2_1": 4,
+    "sky130_fd_sc_hd__nor2_1": 3,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__o22ai_1": 1,
+    "sky130_fd_sc_hd__o311ai_0": 1,
+    "sky130_fd_sc_hd__xnor2_1": 4,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "ashr:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[4]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.4698,
+     "clk_to_q": 0.3081,
+     "setup": 0.1335,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 1.0282,
+   "sink_ok": true,
+   "area": 221.667,
+   "cells": {
+    "sky130_fd_sc_hd__a2111oi_0": 1,
+    "sky130_fd_sc_hd__a211oi_1": 6,
+    "sky130_fd_sc_hd__a211oi_2": 1,
+    "sky130_fd_sc_hd__a21bo_2": 1,
+    "sky130_fd_sc_hd__a21oi_1": 14,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__buf_1": 1,
+    "sky130_fd_sc_hd__buf_12": 1,
+    "sky130_fd_sc_hd__buf_2": 5,
+    "sky130_fd_sc_hd__buf_6": 3,
+    "sky130_fd_sc_hd__clkbuf_1": 3,
+    "sky130_fd_sc_hd__dfxtp_1": 40,
+    "sky130_fd_sc_hd__mux2_1": 1,
+    "sky130_fd_sc_hd__mux2_2": 6,
+    "sky130_fd_sc_hd__mux2i_1": 9,
+    "sky130_fd_sc_hd__mux4_2": 8,
+    "sky130_fd_sc_hd__nand2_1": 5,
+    "sky130_fd_sc_hd__nand2b_1": 4,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 11,
+    "sky130_fd_sc_hd__nor2b_1": 6,
+    "sky130_fd_sc_hd__nor3_1": 2,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 3,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 4,
+    "sky130_fd_sc_hd__o21ai_1": 5,
+    "sky130_fd_sc_hd__or3_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 10,
+    "sky130_fd_sc_hd__xor2_1": 5
+   }
+  },
+  "ashr:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[3]$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.7326000000000001,
+     "clk_to_q": 0.3081,
+     "setup": 0.1321,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 1.2924000000000002,
+   "sink_ok": true,
+   "area": 509.0,
+   "cells": {
+    "cells": 394,
+    "sky130_fd_sc_hd__a211o_1": 1,
+    "sky130_fd_sc_hd__a211oi_1": 6,
+    "sky130_fd_sc_hd__a21oi_1": 12,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a221o_1": 3,
+    "sky130_fd_sc_hd__a221oi_1": 4,
+    "sky130_fd_sc_hd__a22o_1": 3,
+    "sky130_fd_sc_hd__a22oi_1": 3,
+    "sky130_fd_sc_hd__a2bb2oi_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__a32oi_1": 2,
+    "sky130_fd_sc_hd__and2_1": 2,
+    "sky130_fd_sc_hd__buf_1": 2,
+    "sky130_fd_sc_hd__buf_2": 8,
+    "sky130_fd_sc_hd__buf_4": 4,
+    "sky130_fd_sc_hd__buf_6": 4,
+    "sky130_fd_sc_hd__clkbuf_1": 8,
+    "sky130_fd_sc_hd__clkinv_1": 2,
+    "sky130_fd_sc_hd__inv_1": 1,
+    "sky130_fd_sc_hd__inv_2": 1,
+    "sky130_fd_sc_hd__mux2_1": 4,
+    "sky130_fd_sc_hd__mux2_2": 17,
+    "sky130_fd_sc_hd__mux2_4": 3,
+    "sky130_fd_sc_hd__mux2i_1": 24,
+    "sky130_fd_sc_hd__mux4_2": 5,
+    "sky130_fd_sc_hd__nand2_1": 35,
+    "sky130_fd_sc_hd__nand2b_1": 5,
+    "sky130_fd_sc_hd__nand3_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 39,
+    "sky130_fd_sc_hd__nor2_2": 1,
+    "sky130_fd_sc_hd__nor2b_1": 2,
+    "sky130_fd_sc_hd__nor3_1": 8,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 8,
+    "sky130_fd_sc_hd__o21ai_0": 19,
+    "sky130_fd_sc_hd__o21ai_1": 15,
+    "sky130_fd_sc_hd__o221a_1": 2,
+    "sky130_fd_sc_hd__o221a_2": 1,
+    "sky130_fd_sc_hd__o221ai_1": 4,
+    "sky130_fd_sc_hd__o22ai_1": 8,
+    "sky130_fd_sc_hd__o311a_1": 1,
+    "sky130_fd_sc_hd__o311ai_0": 1,
+    "sky130_fd_sc_hd__o311ai_1": 2,
+    "sky130_fd_sc_hd__o31ai_1": 1,
+    "sky130_fd_sc_hd__o32a_1": 1,
+    "sky130_fd_sc_hd__or2_1": 1,
+    "sky130_fd_sc_hd__or3_1": 3,
+    "sky130_fd_sc_hd__xnor2_1": 20,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "redor:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.7193999999999999,
+     "clk_to_q": 0.2798,
+     "setup": 0.1242,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.3153999999999999,
+   "sink_ok": true,
+   "area": 4.333,
+   "cells": {
+    "cells": 12,
+    "sky130_fd_sc_hd__dfxtp_1": 9,
+    "sky130_fd_sc_hd__nand2_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 2
+   }
+  },
+  "redor:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.7683,
+     "clk_to_q": 0.2798,
+     "setup": 0.135,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.3535,
+   "sink_ok": true,
+   "area": 8.333,
+   "cells": {
+    "cells": 22,
+    "sky130_fd_sc_hd__dfxtp_1": 17,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nor4_1": 4
+   }
+  },
+  "redor:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.0439,
+     "clk_to_q": 0.2798,
+     "setup": 0.1234,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.6407,
+   "sink_ok": true,
+   "area": 18.333,
+   "cells": {
+    "cells": 44,
+    "sky130_fd_sc_hd__dfxtp_1": 33,
+    "sky130_fd_sc_hd__nand4_1": 2,
+    "sky130_fd_sc_hd__nor4_1": 8,
+    "sky130_fd_sc_hd__or2_2": 1
+   }
+  },
+  "redor:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.2688000000000001,
+     "clk_to_q": 0.2798,
+     "setup": 0.1341,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.8549000000000001,
+   "sink_ok": true,
+   "area": 35.333,
+   "cells": {
+    "sky130_fd_sc_hd__nand4_1": 4,
+    "sky130_fd_sc_hd__nor4_1": 16,
+    "sky130_fd_sc_hd__or4_1": 1
+   }
+  },
+  "redand:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.5259,
+     "clk_to_q": 0.2921,
+     "setup": 0.0639,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.1699,
+   "sink_ok": true,
+   "area": 4.333,
+   "cells": {
+    "cells": 12,
+    "sky130_fd_sc_hd__dfxtp_1": 9,
+    "sky130_fd_sc_hd__nand4_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 1
+   }
+  },
+  "redand:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.6999,
+     "clk_to_q": 0.2921,
+     "setup": 0.0919,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.31589999999999996,
+   "sink_ok": true,
+   "area": 8.333,
+   "cells": {
+    "cells": 22,
+    "sky130_fd_sc_hd__dfxtp_1": 17,
+    "sky130_fd_sc_hd__nand4_1": 4,
+    "sky130_fd_sc_hd__nor4_1": 1
+   }
+  },
+  "redand:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.0344,
+     "clk_to_q": 0.292,
+     "setup": 0.0646,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.6778,
+   "sink_ok": true,
+   "area": 18.333,
+   "cells": {
+    "cells": 44,
+    "sky130_fd_sc_hd__dfxtp_1": 33,
+    "sky130_fd_sc_hd__nand4_1": 8,
+    "sky130_fd_sc_hd__nor2_1": 1,
+    "sky130_fd_sc_hd__or4_1": 2
+   }
+  },
+  "redand:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.8681,
+     "clk_to_q": 0.292,
+     "setup": 0.0609,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.5152000000000001,
+   "sink_ok": true,
+   "area": 35.667,
+   "cells": {
+    "sky130_fd_sc_hd__and4_1": 1,
+    "sky130_fd_sc_hd__nand4_1": 16,
+    "sky130_fd_sc_hd__nor4_1": 4
+   }
+  },
+  "redxor:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.8262,
+     "clk_to_q": 0.2879,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 3
+    }
+   ],
+   "op_ns": 0.4175,
+   "sink_ok": true,
+   "area": 16.333,
+   "cells": {
+    "cells": 16,
+    "sky130_fd_sc_hd__dfxtp_1": 9,
+    "sky130_fd_sc_hd__xnor2_1": 6,
+    "sky130_fd_sc_hd__xor2_1": 1
+   }
+  },
+  "redxor:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9658,
+     "clk_to_q": 0.2879,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.6056999999999999,
+   "sink_ok": true,
+   "area": 35.0,
+   "cells": {
+    "cells": 32,
+    "sky130_fd_sc_hd__dfxtp_1": 17,
+    "sky130_fd_sc_hd__xnor2_1": 14,
+    "sky130_fd_sc_hd__xor2_1": 1
+   }
+  },
+  "redxor:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.1217,
+     "clk_to_q": 0.2879,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 5
+    }
+   ],
+   "op_ns": 0.7129999999999999,
+   "sink_ok": true,
+   "area": 72.333,
+   "cells": {
+    "cells": 64,
+    "sky130_fd_sc_hd__dfxtp_1": 33,
+    "sky130_fd_sc_hd__xnor2_1": 28,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "redxor:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.2695,
+     "clk_to_q": 0.2879,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 6
+    }
+   ],
+   "op_ns": 0.8608,
+   "sink_ok": true,
+   "area": 147.0,
+   "cells": {
+    "sky130_fd_sc_hd__xnor2_1": 56,
+    "sky130_fd_sc_hd__xor2_1": 7
+   }
+  },
+  "mul:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 3.7759,
+     "clk_to_q": 0.3316,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 12
+    }
+   ],
+   "op_ns": 3.3721,
+   "sink_ok": true,
+   "area": 202.0,
+   "cells": {
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__a41oi_1": 1,
+    "sky130_fd_sc_hd__and2_1": 19,
+    "sky130_fd_sc_hd__and2_4": 1,
+    "sky130_fd_sc_hd__and4_1": 2,
+    "sky130_fd_sc_hd__dfxtp_1": 27,
+    "sky130_fd_sc_hd__fa_1": 12,
+    "sky130_fd_sc_hd__ha_1": 10,
+    "sky130_fd_sc_hd__inv_1": 4,
+    "sky130_fd_sc_hd__nand2_1": 16,
+    "sky130_fd_sc_hd__xnor2_1": 15,
+    "sky130_fd_sc_hd__xor2_1": 10
+   }
+  },
+  "mul:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 7.3308,
+     "clk_to_q": 0.3812,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 23
+    }
+   ],
+   "op_ns": 6.877400000000001,
+   "sink_ok": true,
+   "area": 921.333,
+   "cells": {
+    "cells": 408,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__a41oi_1": 3,
+    "sky130_fd_sc_hd__and2_1": 95,
+    "sky130_fd_sc_hd__and2_2": 4,
+    "sky130_fd_sc_hd__and2_4": 2,
+    "sky130_fd_sc_hd__and3_1": 4,
+    "sky130_fd_sc_hd__and3_2": 1,
+    "sky130_fd_sc_hd__buf_2": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 13,
+    "sky130_fd_sc_hd__ha_1": 33,
+    "sky130_fd_sc_hd__inv_1": 21,
+    "sky130_fd_sc_hd__nand2_1": 34,
+    "sky130_fd_sc_hd__nand2_2": 2,
+    "sky130_fd_sc_hd__xnor2_1": 35,
+    "sky130_fd_sc_hd__xnor2_2": 1,
+    "sky130_fd_sc_hd__xor2_1": 19
+   }
+  },
+  "mul:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[31]$_DFF_P_",
+     "sink_ok": true,
+     "total": 9.276100000000001,
+     "clk_to_q": 0.323,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 41
+    }
+   ],
+   "op_ns": 8.8809,
+   "sink_ok": true,
+   "area": 3931.333,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 8,
+    "sky130_fd_sc_hd__a221o_1": 3,
+    "sky130_fd_sc_hd__a22o_1": 1,
+    "sky130_fd_sc_hd__a22oi_1": 1,
+    "sky130_fd_sc_hd__a311o_1": 2,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__a31oi_1": 3,
+    "sky130_fd_sc_hd__a41o_1": 1,
+    "sky130_fd_sc_hd__a41oi_1": 8,
+    "sky130_fd_sc_hd__and3_1": 9,
+    "sky130_fd_sc_hd__buf_1": 2,
+    "sky130_fd_sc_hd__clkbuf_1": 86,
+    "sky130_fd_sc_hd__inv_1": 88,
+    "sky130_fd_sc_hd__nand2_1": 110,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 9,
+    "sky130_fd_sc_hd__nor2b_1": 3,
+    "sky130_fd_sc_hd__nor3_1": 4,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__or2_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 78,
+    "sky130_fd_sc_hd__xor2_1": 47
+   }
+  },
+  "mux1:2": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.7204,
+     "clk_to_q": 0.2871,
+     "setup": 0.1207,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.3126,
+   "sink_ok": true,
+   "area": 3.0,
+   "cells": {
+    "cells": 5,
+    "sky130_fd_sc_hd__dfxtp_1": 4,
+    "sky130_fd_sc_hd__mux2_2": 1
+   }
+  },
+  "mux1:4": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 0.9281,
+     "clk_to_q": 0.3141,
+     "setup": 0.1341,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 1
+    }
+   ],
+   "op_ns": 0.4799000000000001,
+   "sink_ok": true,
+   "area": 6.0,
+   "cells": {
+    "cells": 8,
+    "sky130_fd_sc_hd__dfxtp_1": 7,
+    "sky130_fd_sc_hd__mux4_2": 1
+   }
+  },
+  "mux1:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.2126000000000001,
+     "clk_to_q": 0.3407,
+     "setup": 0.1207,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 2
+    }
+   ],
+   "op_ns": 0.7512000000000001,
+   "sink_ok": true,
+   "area": 15.0,
+   "cells": {
+    "cells": 15,
+    "sky130_fd_sc_hd__dfxtp_1": 12,
+    "sky130_fd_sc_hd__mux2_2": 1,
+    "sky130_fd_sc_hd__mux4_2": 2
+   }
+  },
+  "mux1:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.4074,
+     "clk_to_q": 0.3988,
+     "setup": 0.1232,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 4
+    }
+   ],
+   "op_ns": 0.8854,
+   "sink_ok": true,
+   "area": 32.667,
+   "cells": {
+    "cells": 29,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 21,
+    "sky130_fd_sc_hd__mux2i_1": 1,
+    "sky130_fd_sc_hd__mux4_1": 1,
+    "sky130_fd_sc_hd__mux4_2": 3,
+    "sky130_fd_sc_hd__nor2b_1": 1
+   }
+  },
+  "mux1:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 1.3189,
+     "clk_to_q": 0.2927,
+     "setup": 0.1215,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 8
+    }
+   ],
+   "op_ns": 0.9047000000000001,
+   "sink_ok": true,
+   "area": 81.667,
+   "cells": {
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 3,
+    "sky130_fd_sc_hd__a22o_1": 2,
+    "sky130_fd_sc_hd__a22oi_1": 2,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__and2_1": 1,
+    "sky130_fd_sc_hd__buf_4": 1,
+    "sky130_fd_sc_hd__buf_6": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 38,
+    "sky130_fd_sc_hd__mux2i_1": 16,
+    "sky130_fd_sc_hd__nand2_1": 4,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nand4b_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 1,
+    "sky130_fd_sc_hd__nor2b_1": 2
+   }
+  },
+  "mul4:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[19]$_DFF_P_",
+     "sink_ok": true,
+     "total": 5.6876999999999995,
+     "clk_to_q": 0.2905,
+     "setup": 0.1167,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 25
+    }
+   ],
+   "op_ns": 5.2805,
+   "sink_ok": true,
+   "area": 490.333,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__a41oi_1": 1,
+    "sky130_fd_sc_hd__and2_1": 46,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 5,
+    "sky130_fd_sc_hd__dfxtp_1": 48,
+    "sky130_fd_sc_hd__fa_1": 29,
+    "sky130_fd_sc_hd__ha_1": 42,
+    "sky130_fd_sc_hd__inv_1": 44,
+    "sky130_fd_sc_hd__nand2_1": 18,
+    "sky130_fd_sc_hd__nor2_1": 10,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 10,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 13,
+    "sky130_fd_sc_hd__xor2_1": 12
+   }
+  },
+  "mul4:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[34]$_DFF_P_",
+     "sink_ok": true,
+     "total": 7.5402,
+     "clk_to_q": 0.3599,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 40
+    }
+   ],
+   "op_ns": 7.1081,
+   "sink_ok": true,
+   "area": 1029.0,
+   "cells": {
+    "cells": 562,
+    "sky130_fd_sc_hd__a21oi_1": 3,
+    "sky130_fd_sc_hd__a221oi_1": 2,
+    "sky130_fd_sc_hd__a311o_1": 2,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__a31o_2": 1,
+    "sky130_fd_sc_hd__and2_1": 108,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 12,
+    "sky130_fd_sc_hd__ha_1": 79,
+    "sky130_fd_sc_hd__inv_1": 86,
+    "sky130_fd_sc_hd__nand2_1": 23,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 14,
+    "sky130_fd_sc_hd__nor2b_1": 5,
+    "sky130_fd_sc_hd__nor3_1": 14,
+    "sky130_fd_sc_hd__nor3_2": 2,
+    "sky130_fd_sc_hd__nor3b_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__o21bai_1": 3,
+    "sky130_fd_sc_hd__xnor2_1": 29,
+    "sky130_fd_sc_hd__xor2_1": 22
+   }
+  },
+  "mul8:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[23]$_DFF_P_",
+     "sink_ok": true,
+     "total": 6.0917,
+     "clk_to_q": 0.2905,
+     "setup": 0.1261,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 25
+    }
+   ],
+   "op_ns": 5.6751000000000005,
+   "sink_ok": true,
+   "area": 1006.0,
+   "cells": {
+    "sky130_fd_sc_hd__a21boi_0": 1,
+    "sky130_fd_sc_hd__a21o_1": 4,
+    "sky130_fd_sc_hd__a21oi_1": 10,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__a31o_2": 2,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__a41o_1": 1,
+    "sky130_fd_sc_hd__and2_1": 104,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 13,
+    "sky130_fd_sc_hd__ha_1": 50,
+    "sky130_fd_sc_hd__inv_1": 42,
+    "sky130_fd_sc_hd__nand2_1": 35,
+    "sky130_fd_sc_hd__nand3_1": 5,
+    "sky130_fd_sc_hd__nor2_1": 3,
+    "sky130_fd_sc_hd__nor2b_1": 4,
+    "sky130_fd_sc_hd__nor3_2": 2,
+    "sky130_fd_sc_hd__o211ai_1": 2,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__o21ai_1": 3,
+    "sky130_fd_sc_hd__o21bai_1": 3,
+    "sky130_fd_sc_hd__o311ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 19,
+    "sky130_fd_sc_hd__xor2_1": 26
+   }
+  },
+  "mul8:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[37]$_DFF_P_",
+     "sink_ok": true,
+     "total": 8.9772,
+     "clk_to_q": 0.3969,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 46
+    }
+   ],
+   "op_ns": 8.508099999999999,
+   "sink_ok": true,
+   "area": 2039.667,
+   "cells": {
+    "sky130_fd_sc_hd__a21bo_2": 1,
+    "sky130_fd_sc_hd__a21boi_0": 1,
+    "sky130_fd_sc_hd__a21o_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 22,
+    "sky130_fd_sc_hd__a21oi_2": 2,
+    "sky130_fd_sc_hd__a21oi_4": 1,
+    "sky130_fd_sc_hd__a221oi_2": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 3,
+    "sky130_fd_sc_hd__a31o_2": 2,
+    "sky130_fd_sc_hd__a31oi_1": 4,
+    "sky130_fd_sc_hd__a41o_1": 1,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__and4_1": 3,
+    "sky130_fd_sc_hd__clkbuf_1": 25,
+    "sky130_fd_sc_hd__inv_1": 93,
+    "sky130_fd_sc_hd__nand2_1": 39,
+    "sky130_fd_sc_hd__nand2b_1": 3,
+    "sky130_fd_sc_hd__nand3_1": 4,
+    "sky130_fd_sc_hd__nand4_1": 5,
+    "sky130_fd_sc_hd__nor2_1": 5,
+    "sky130_fd_sc_hd__nor2b_1": 5,
+    "sky130_fd_sc_hd__nor3_1": 3,
+    "sky130_fd_sc_hd__nor4_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 2,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 16,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__o221ai_1": 2,
+    "sky130_fd_sc_hd__o31ai_1": 1,
+    "sky130_fd_sc_hd__or2_2": 1,
+    "sky130_fd_sc_hd__or3b_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 39,
+    "sky130_fd_sc_hd__xor2_1": 31
+   }
+  },
+  "mul16:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[46]$_DFF_P_",
+     "sink_ok": true,
+     "total": 8.6393,
+     "clk_to_q": 0.2905,
+     "setup": 0.1266,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 42
+    }
+   ],
+   "op_ns": 8.2222,
+   "sink_ok": true,
+   "area": 4018.333,
+   "cells": {
+    "sky130_fd_sc_hd__a2111oi_4": 1,
+    "sky130_fd_sc_hd__a21oi_1": 15,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a22oi_1": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__a41o_1": 7,
+    "sky130_fd_sc_hd__and3_1": 2,
+    "sky130_fd_sc_hd__clkbuf_1": 89,
+    "sky130_fd_sc_hd__dfxtp_1": 112,
+    "sky130_fd_sc_hd__ha_1": 140,
+    "sky130_fd_sc_hd__inv_1": 125,
+    "sky130_fd_sc_hd__nand2_1": 62,
+    "sky130_fd_sc_hd__nand3_1": 5,
+    "sky130_fd_sc_hd__nand3_2": 1,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 23,
+    "sky130_fd_sc_hd__nor2_2": 1,
+    "sky130_fd_sc_hd__nor2b_1": 7,
+    "sky130_fd_sc_hd__nor3_1": 11,
+    "sky130_fd_sc_hd__nor3_2": 2,
+    "sky130_fd_sc_hd__nor3b_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 12,
+    "sky130_fd_sc_hd__o21ai_1": 2,
+    "sky130_fd_sc_hd__o21bai_1": 6,
+    "sky130_fd_sc_hd__o221ai_1": 1,
+    "sky130_fd_sc_hd__o22ai_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 41,
+    "sky130_fd_sc_hd__xor2_1": 47
+   }
+  },
+  "addc:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 3.3756999999999997,
+     "clk_to_q": 0.2974,
+     "setup": 0.1182,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 9
+    }
+   ],
+   "op_ns": 2.9600999999999997,
+   "sink_ok": true,
+   "area": 42.0,
+   "cells": {
+    "cells": 44,
+    "sky130_fd_sc_hd__dfxtp_1": 28,
+    "sky130_fd_sc_hd__fa_1": 7,
+    "sky130_fd_sc_hd__xnor2_1": 6,
+    "sky130_fd_sc_hd__xor2_1": 3
+   }
+  },
+  "addc:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[14]$_DFF_P_",
+     "sink_ok": true,
+     "total": 3.6146,
+     "clk_to_q": 0.2974,
+     "setup": 0.121,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 19
+    }
+   ],
+   "op_ns": 3.1961999999999997,
+   "sink_ok": true,
+   "area": 212.333,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 2,
+    "sky130_fd_sc_hd__a221oi_2": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__fa_1": 3,
+    "sky130_fd_sc_hd__ha_1": 34,
+    "sky130_fd_sc_hd__inv_1": 28,
+    "sky130_fd_sc_hd__nand2_1": 3,
+    "sky130_fd_sc_hd__nor2_1": 8,
+    "sky130_fd_sc_hd__nor2b_1": 2,
+    "sky130_fd_sc_hd__nor3_1": 7,
+    "sky130_fd_sc_hd__nor3_2": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__xnor2_1": 12,
+    "sky130_fd_sc_hd__xor2_1": 9
+   }
+  },
+  "addc:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 6.6982,
+     "clk_to_q": 0.2974,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 42
+    }
+   ],
+   "op_ns": 6.328600000000001,
+   "sink_ok": true,
+   "area": 445.667,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 2,
+    "sky130_fd_sc_hd__a311oi_1": 2,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__fa_1": 7,
+    "sky130_fd_sc_hd__ha_1": 74,
+    "sky130_fd_sc_hd__inv_1": 57,
+    "sky130_fd_sc_hd__nand2_1": 3,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 22,
+    "sky130_fd_sc_hd__nor2b_1": 2,
+    "sky130_fd_sc_hd__nor3_1": 17,
+    "sky130_fd_sc_hd__o21ai_2": 3,
+    "sky130_fd_sc_hd__o32a_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 25,
+    "sky130_fd_sc_hd__xor2_1": 19
+   }
+  },
+  "addc:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[63]$_DFF_P_",
+     "sink_ok": true,
+     "total": 9.8196,
+     "clk_to_q": 0.2974,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 63
+    }
+   ],
+   "op_ns": 9.4014,
+   "sink_ok": true,
+   "area": 988.0,
+   "cells": {
+    "sky130_fd_sc_hd__a211o_1": 1,
+    "sky130_fd_sc_hd__a211oi_1": 2,
+    "sky130_fd_sc_hd__a21boi_1": 1,
+    "sky130_fd_sc_hd__a21o_1": 2,
+    "sky130_fd_sc_hd__a21oi_1": 20,
+    "sky130_fd_sc_hd__a311o_1": 3,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__a311oi_2": 2,
+    "sky130_fd_sc_hd__a31o_2": 1,
+    "sky130_fd_sc_hd__a31oi_1": 5,
+    "sky130_fd_sc_hd__and2_1": 1,
+    "sky130_fd_sc_hd__and3_1": 1,
+    "sky130_fd_sc_hd__fa_1": 6,
+    "sky130_fd_sc_hd__inv_1": 142,
+    "sky130_fd_sc_hd__nand2_1": 25,
+    "sky130_fd_sc_hd__nand2_2": 1,
+    "sky130_fd_sc_hd__nand3_1": 9,
+    "sky130_fd_sc_hd__nand3_2": 4,
+    "sky130_fd_sc_hd__nand3b_1": 1,
+    "sky130_fd_sc_hd__nand4_1": 3,
+    "sky130_fd_sc_hd__nor2_1": 33,
+    "sky130_fd_sc_hd__nor2b_1": 12,
+    "sky130_fd_sc_hd__nor3_1": 19,
+    "sky130_fd_sc_hd__nor3_2": 4,
+    "sky130_fd_sc_hd__nor4b_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21a_1": 2,
+    "sky130_fd_sc_hd__o21ai_0": 4,
+    "sky130_fd_sc_hd__o21ai_1": 9,
+    "sky130_fd_sc_hd__o21ai_2": 1,
+    "sky130_fd_sc_hd__o21bai_1": 2,
+    "sky130_fd_sc_hd__o22a_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 3,
+    "sky130_fd_sc_hd__o31a_1": 1,
+    "sky130_fd_sc_hd__o31ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 62,
+    "sky130_fd_sc_hd__xor2_1": 44
+   }
+  },
+  "subc:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 2.7684,
+     "clk_to_q": 0.2919,
+     "setup": 0.1204,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 13
+    }
+   ],
+   "op_ns": 2.3561,
+   "sink_ok": true,
+   "area": 87.0,
+   "cells": {
+    "cells": 75,
+    "sky130_fd_sc_hd__dfxtp_1": 28,
+    "sky130_fd_sc_hd__fa_1": 4,
+    "sky130_fd_sc_hd__ha_1": 10,
+    "sky130_fd_sc_hd__inv_1": 19,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__xnor2_1": 7,
+    "sky130_fd_sc_hd__xor2_1": 4
+   }
+  },
+  "subc:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[14]$_DFF_P_",
+     "sink_ok": true,
+     "total": 3.9034,
+     "clk_to_q": 0.2919,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 21
+    }
+   ],
+   "op_ns": 3.5393,
+   "sink_ok": true,
+   "area": 275.0,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 4,
+    "sky130_fd_sc_hd__a221o_1": 1,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__fa_1": 4,
+    "sky130_fd_sc_hd__ha_1": 46,
+    "sky130_fd_sc_hd__inv_1": 52,
+    "sky130_fd_sc_hd__nand2_1": 1,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 2,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__o2111ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 4,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__or3_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 15,
+    "sky130_fd_sc_hd__xor2_1": 7
+   }
+  },
+  "subc:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[29]$_DFF_P_",
+     "sink_ok": true,
+     "total": 5.4321,
+     "clk_to_q": 0.2919,
+     "setup": 0.0574,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 30
+    }
+   ],
+   "op_ns": 5.0828,
+   "sink_ok": true,
+   "area": 558.0,
+   "cells": {
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21o_1": 5,
+    "sky130_fd_sc_hd__a21oi_1": 7,
+    "sky130_fd_sc_hd__a221o_1": 2,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__and4_2": 1,
+    "sky130_fd_sc_hd__fa_1": 12,
+    "sky130_fd_sc_hd__ha_1": 80,
+    "sky130_fd_sc_hd__inv_1": 109,
+    "sky130_fd_sc_hd__nand2_1": 7,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 7,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 3,
+    "sky130_fd_sc_hd__nor3_2": 1,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 3,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__o21ba_2": 1,
+    "sky130_fd_sc_hd__o31ai_2": 2,
+    "sky130_fd_sc_hd__or2_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 32,
+    "sky130_fd_sc_hd__xor2_1": 16
+   }
+  },
+  "subc:64": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[63]$_DFF_P_",
+     "sink_ok": true,
+     "total": 8.341999999999999,
+     "clk_to_q": 0.2919,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 54
+    }
+   ],
+   "op_ns": 7.929299999999999,
+   "sink_ok": true,
+   "area": 1097.333,
+   "cells": {
+    "sky130_fd_sc_hd__a211oi_1": 2,
+    "sky130_fd_sc_hd__a21o_1": 13,
+    "sky130_fd_sc_hd__a21oi_1": 26,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a221oi_1": 2,
+    "sky130_fd_sc_hd__a22o_1": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 3,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__a31oi_2": 1,
+    "sky130_fd_sc_hd__and2_4": 1,
+    "sky130_fd_sc_hd__fa_1": 15,
+    "sky130_fd_sc_hd__inv_1": 214,
+    "sky130_fd_sc_hd__nand2_1": 9,
+    "sky130_fd_sc_hd__nand2b_1": 3,
+    "sky130_fd_sc_hd__nand3_1": 3,
+    "sky130_fd_sc_hd__nand3_2": 1,
+    "sky130_fd_sc_hd__nand3b_1": 1,
+    "sky130_fd_sc_hd__nand3b_4": 1,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 22,
+    "sky130_fd_sc_hd__nor2b_1": 9,
+    "sky130_fd_sc_hd__nor3_1": 4,
+    "sky130_fd_sc_hd__nor3_2": 1,
+    "sky130_fd_sc_hd__o21a_1": 4,
+    "sky130_fd_sc_hd__o21ai_0": 10,
+    "sky130_fd_sc_hd__o21ai_1": 8,
+    "sky130_fd_sc_hd__o21ai_4": 1,
+    "sky130_fd_sc_hd__o21bai_1": 10,
+    "sky130_fd_sc_hd__o31a_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 80,
+    "sky130_fd_sc_hd__xor2_1": 29
+   }
+  },
+  "addw:20": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[19]$_DFF_P_",
+     "sink_ok": true,
+     "total": 4.22,
+     "clk_to_q": 0.2827,
+     "setup": 0.1208,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 23
+    }
+   ],
+   "op_ns": 3.8164999999999996,
+   "sink_ok": true,
+   "area": 245.667,
+   "cells": {
+    "cells": 199,
+    "sky130_fd_sc_hd__a21oi_1": 2,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__fa_1": 5,
+    "sky130_fd_sc_hd__ha_1": 41,
+    "sky130_fd_sc_hd__inv_1": 31,
+    "sky130_fd_sc_hd__nand2_1": 1,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 11,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 10,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__xnor2_1": 16,
+    "sky130_fd_sc_hd__xor2_1": 10
+   }
+  },
+  "addw:24": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[22]$_DFF_P_",
+     "sink_ok": true,
+     "total": 5.489800000000001,
+     "clk_to_q": 0.2827,
+     "setup": 0.121,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 32
+    }
+   ],
+   "op_ns": 5.0861,
+   "sink_ok": true,
+   "area": 303.333,
+   "cells": {
+    "cells": 242,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__fa_1": 6,
+    "sky130_fd_sc_hd__ha_1": 52,
+    "sky130_fd_sc_hd__inv_1": 41,
+    "sky130_fd_sc_hd__nor2_1": 14,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__nor3_1": 14,
+    "sky130_fd_sc_hd__or2_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 18,
+    "sky130_fd_sc_hd__xor2_1": 12
+   }
+  },
+  "addw:40": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[38]$_DFF_P_",
+     "sink_ok": true,
+     "total": 7.2012,
+     "clk_to_q": 0.3081,
+     "setup": 0.1266,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 40
+    }
+   ],
+   "op_ns": 6.766500000000001,
+   "sink_ok": true,
+   "area": 599.333,
+   "cells": {
+    "sky130_fd_sc_hd__a2111oi_4": 1,
+    "sky130_fd_sc_hd__a21oi_1": 11,
+    "sky130_fd_sc_hd__a21oi_2": 1,
+    "sky130_fd_sc_hd__a311o_1": 4,
+    "sky130_fd_sc_hd__a311o_2": 1,
+    "sky130_fd_sc_hd__a311oi_1": 3,
+    "sky130_fd_sc_hd__a311oi_4": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__and2_4": 1,
+    "sky130_fd_sc_hd__fa_1": 3,
+    "sky130_fd_sc_hd__inv_1": 81,
+    "sky130_fd_sc_hd__nand2_1": 14,
+    "sky130_fd_sc_hd__nand2b_1": 2,
+    "sky130_fd_sc_hd__nand3_1": 3,
+    "sky130_fd_sc_hd__nand3_2": 1,
+    "sky130_fd_sc_hd__nor2_1": 22,
+    "sky130_fd_sc_hd__nor2_2": 1,
+    "sky130_fd_sc_hd__nor2b_1": 9,
+    "sky130_fd_sc_hd__nor2b_4": 1,
+    "sky130_fd_sc_hd__nor3_1": 9,
+    "sky130_fd_sc_hd__nor3_2": 1,
+    "sky130_fd_sc_hd__o21ai_0": 11,
+    "sky130_fd_sc_hd__o21ai_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 34,
+    "sky130_fd_sc_hd__xor2_1": 30
+   }
+  },
+  "addw:48": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[47]$_DFF_P_",
+     "sink_ok": true,
+     "total": 5.2462,
+     "clk_to_q": 0.2827,
+     "setup": 0.0953,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 23
+    }
+   ],
+   "op_ns": 4.8682,
+   "sink_ok": true,
+   "area": 777.333,
+   "cells": {
+    "sky130_fd_sc_hd__a2111oi_4": 1,
+    "sky130_fd_sc_hd__a21o_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 23,
+    "sky130_fd_sc_hd__a311oi_1": 5,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__a31oi_1": 8,
+    "sky130_fd_sc_hd__a31oi_4": 1,
+    "sky130_fd_sc_hd__a41oi_1": 2,
+    "sky130_fd_sc_hd__and2b_1": 1,
+    "sky130_fd_sc_hd__and3_1": 3,
+    "sky130_fd_sc_hd__and4_1": 1,
+    "sky130_fd_sc_hd__fa_1": 5,
+    "sky130_fd_sc_hd__inv_1": 115,
+    "sky130_fd_sc_hd__nand2_1": 37,
+    "sky130_fd_sc_hd__nand3_1": 6,
+    "sky130_fd_sc_hd__nor2_1": 14,
+    "sky130_fd_sc_hd__nor2_2": 1,
+    "sky130_fd_sc_hd__nor2b_1": 9,
+    "sky130_fd_sc_hd__nor2b_2": 1,
+    "sky130_fd_sc_hd__nor3_1": 11,
+    "sky130_fd_sc_hd__nor3_2": 2,
+    "sky130_fd_sc_hd__nor4b_1": 1,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 22,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 1,
+    "sky130_fd_sc_hd__o311ai_1": 1,
+    "sky130_fd_sc_hd__o31a_2": 1,
+    "sky130_fd_sc_hd__o41a_1": 1,
+    "sky130_fd_sc_hd__or3b_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 51,
+    "sky130_fd_sc_hd__xor2_1": 34
+   }
+  },
+  "mac:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[7]$_DFF_P_",
+     "sink_ok": true,
+     "total": 3.8066,
+     "clk_to_q": 0.3785,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 13
+    }
+   ],
+   "op_ns": 3.3559,
+   "sink_ok": true,
+   "area": 251.333,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__and2_1": 13,
+    "sky130_fd_sc_hd__and2_2": 3,
+    "sky130_fd_sc_hd__and2_4": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 35,
+    "sky130_fd_sc_hd__fa_1": 19,
+    "sky130_fd_sc_hd__ha_1": 11,
+    "sky130_fd_sc_hd__inv_1": 16,
+    "sky130_fd_sc_hd__nand2_1": 20,
+    "sky130_fd_sc_hd__nand3_2": 1,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 15,
+    "sky130_fd_sc_hd__xor2_1": 10
+   }
+  },
+  "mac:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 8.083400000000001,
+     "clk_to_q": 0.3454,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 24
+    }
+   ],
+   "op_ns": 7.665800000000002,
+   "sink_ok": true,
+   "area": 1009.667,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__a41oi_1": 2,
+    "sky130_fd_sc_hd__and2_1": 84,
+    "sky130_fd_sc_hd__and2_2": 4,
+    "sky130_fd_sc_hd__and2_4": 1,
+    "sky130_fd_sc_hd__and3_1": 3,
+    "sky130_fd_sc_hd__and3_2": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 13,
+    "sky130_fd_sc_hd__clkbuf_2": 2,
+    "sky130_fd_sc_hd__fa_1": 100,
+    "sky130_fd_sc_hd__ha_1": 35,
+    "sky130_fd_sc_hd__inv_1": 36,
+    "sky130_fd_sc_hd__nand2_1": 47,
+    "sky130_fd_sc_hd__nand2_2": 1,
+    "sky130_fd_sc_hd__nor3_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 33,
+    "sky130_fd_sc_hd__xnor2_2": 1,
+    "sky130_fd_sc_hd__xor2_1": 20
+   }
+  },
+  "mac:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[31]$_DFF_P_",
+     "sink_ok": true,
+     "total": 9.632100000000001,
+     "clk_to_q": 0.3216,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 41
+    }
+   ],
+   "op_ns": 9.2383,
+   "sink_ok": true,
+   "area": 4156.0,
+   "cells": {
+    "sky130_fd_sc_hd__a21o_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 9,
+    "sky130_fd_sc_hd__a221o_1": 2,
+    "sky130_fd_sc_hd__a221oi_2": 1,
+    "sky130_fd_sc_hd__a22o_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__a31o_2": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_2": 2,
+    "sky130_fd_sc_hd__a41o_1": 1,
+    "sky130_fd_sc_hd__a41oi_1": 7,
+    "sky130_fd_sc_hd__and2_2": 3,
+    "sky130_fd_sc_hd__and2_4": 2,
+    "sky130_fd_sc_hd__and3_1": 6,
+    "sky130_fd_sc_hd__and3_2": 1,
+    "sky130_fd_sc_hd__and4_1": 1,
+    "sky130_fd_sc_hd__buf_1": 2,
+    "sky130_fd_sc_hd__buf_2": 4,
+    "sky130_fd_sc_hd__buf_6": 2,
+    "sky130_fd_sc_hd__clkbuf_1": 79,
+    "sky130_fd_sc_hd__clkbuf_2": 1,
+    "sky130_fd_sc_hd__inv_1": 154,
+    "sky130_fd_sc_hd__nand2_1": 138,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 5,
+    "sky130_fd_sc_hd__nor2b_1": 3,
+    "sky130_fd_sc_hd__nor3_1": 4,
+    "sky130_fd_sc_hd__o21ai_0": 3,
+    "sky130_fd_sc_hd__o21ai_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 81,
+    "sky130_fd_sc_hd__xor2_1": 44
+   }
+  },
+  "addult:8": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 3.1367,
+     "clk_to_q": 0.2966,
+     "setup": 0.0742,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 12
+    }
+   ],
+   "op_ns": 2.7659,
+   "sink_ok": true,
+   "area": 73.333,
+   "cells": {
+    "cells": 58,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a22oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 25,
+    "sky130_fd_sc_hd__fa_1": 6,
+    "sky130_fd_sc_hd__ha_1": 1,
+    "sky130_fd_sc_hd__inv_1": 13,
+    "sky130_fd_sc_hd__maj3_1": 1,
+    "sky130_fd_sc_hd__nand2_1": 1,
+    "sky130_fd_sc_hd__nor2b_1": 1,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__o221ai_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 2,
+    "sky130_fd_sc_hd__xnor2_1": 1,
+    "sky130_fd_sc_hd__xor2_1": 1
+   }
+  },
+  "addult:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 4.6625,
+     "clk_to_q": 0.2966,
+     "setup": 0.1267,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 27
+    }
+   ],
+   "op_ns": 4.2392,
+   "sink_ok": true,
+   "area": 254.0,
+   "cells": {
+    "sky130_fd_sc_hd__a211o_1": 1,
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21oi_1": 3,
+    "sky130_fd_sc_hd__a221oi_2": 1,
+    "sky130_fd_sc_hd__a22oi_1": 2,
+    "sky130_fd_sc_hd__a41oi_2": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 49,
+    "sky130_fd_sc_hd__fa_1": 6,
+    "sky130_fd_sc_hd__ha_1": 29,
+    "sky130_fd_sc_hd__inv_1": 35,
+    "sky130_fd_sc_hd__inv_2": 3,
+    "sky130_fd_sc_hd__maj3_1": 2,
+    "sky130_fd_sc_hd__maj3_2": 1,
+    "sky130_fd_sc_hd__nand2_1": 6,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 9,
+    "sky130_fd_sc_hd__nor3_1": 8,
+    "sky130_fd_sc_hd__o211ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__o21ai_1": 2,
+    "sky130_fd_sc_hd__o221ai_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 3,
+    "sky130_fd_sc_hd__o2bb2ai_1": 1,
+    "sky130_fd_sc_hd__or2_2": 1,
+    "sky130_fd_sc_hd__xnor2_1": 2,
+    "sky130_fd_sc_hd__xor2_1": 2
+   }
+  },
+  "addult:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q$_DFF_P_",
+     "sink_ok": true,
+     "total": 5.8381,
+     "clk_to_q": 0.2827,
+     "setup": 0.1219,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 29
+    }
+   ],
+   "op_ns": 5.4334999999999996,
+   "sink_ok": true,
+   "area": 629.667,
+   "cells": {
+    "sky130_fd_sc_hd__a211oi_1": 1,
+    "sky130_fd_sc_hd__a21o_1": 1,
+    "sky130_fd_sc_hd__a21o_4": 1,
+    "sky130_fd_sc_hd__a21oi_1": 15,
+    "sky130_fd_sc_hd__a221o_1": 1,
+    "sky130_fd_sc_hd__a221oi_1": 1,
+    "sky130_fd_sc_hd__a222oi_1": 2,
+    "sky130_fd_sc_hd__a22oi_1": 1,
+    "sky130_fd_sc_hd__a311o_1": 2,
+    "sky130_fd_sc_hd__a311oi_1": 4,
+    "sky130_fd_sc_hd__a31oi_1": 5,
+    "sky130_fd_sc_hd__and2_1": 2,
+    "sky130_fd_sc_hd__and3_1": 2,
+    "sky130_fd_sc_hd__fa_1": 1,
+    "sky130_fd_sc_hd__ha_1": 69,
+    "sky130_fd_sc_hd__inv_1": 82,
+    "sky130_fd_sc_hd__maj3_1": 6,
+    "sky130_fd_sc_hd__maj3_2": 6,
+    "sky130_fd_sc_hd__nand2_1": 19,
+    "sky130_fd_sc_hd__nand2b_1": 4,
+    "sky130_fd_sc_hd__nand3_1": 6,
+    "sky130_fd_sc_hd__nand4_1": 2,
+    "sky130_fd_sc_hd__nor2_1": 25,
+    "sky130_fd_sc_hd__nor2_2": 1,
+    "sky130_fd_sc_hd__nor2b_1": 11,
+    "sky130_fd_sc_hd__nor3_1": 6,
+    "sky130_fd_sc_hd__nor3_2": 1,
+    "sky130_fd_sc_hd__o2111ai_1": 1,
+    "sky130_fd_sc_hd__o21a_1": 1,
+    "sky130_fd_sc_hd__o21ai_0": 6,
+    "sky130_fd_sc_hd__o21ai_1": 5,
+    "sky130_fd_sc_hd__o21ai_2": 2,
+    "sky130_fd_sc_hd__o221a_2": 1,
+    "sky130_fd_sc_hd__o22a_1": 1,
+    "sky130_fd_sc_hd__o22ai_1": 4,
+    "sky130_fd_sc_hd__o22ai_2": 1,
+    "sky130_fd_sc_hd__o311ai_0": 1,
+    "sky130_fd_sc_hd__o31ai_1": 2,
+    "sky130_fd_sc_hd__o41ai_4": 1,
+    "sky130_fd_sc_hd__xnor2_1": 16,
+    "sky130_fd_sc_hd__xor2_1": 11
+   }
+  },
+  "pp4:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[14]$_DFF_P_",
+     "sink_ok": true,
+     "total": 6.2203,
+     "clk_to_q": 0.345,
+     "setup": 0.121,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 20
+    }
+   ],
+   "op_ns": 5.754300000000001,
+   "sink_ok": true,
+   "area": 479.333,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 1,
+    "sky130_fd_sc_hd__and2_1": 27,
+    "sky130_fd_sc_hd__clkbuf_1": 4,
+    "sky130_fd_sc_hd__fa_1": 45,
+    "sky130_fd_sc_hd__ha_1": 19,
+    "sky130_fd_sc_hd__inv_1": 58,
+    "sky130_fd_sc_hd__nand2_1": 31,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 5,
+    "sky130_fd_sc_hd__nor3_1": 3,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__xnor2_1": 16,
+    "sky130_fd_sc_hd__xor2_1": 9
+   }
+  },
+  "pp4:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 7.6334,
+     "clk_to_q": 0.3448,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 32
+    }
+   ],
+   "op_ns": 7.2164,
+   "sink_ok": true,
+   "area": 1166.0,
+   "cells": {
+    "sky130_fd_sc_hd__a311o_1": 3,
+    "sky130_fd_sc_hd__a311oi_1": 2,
+    "sky130_fd_sc_hd__a311oi_2": 1,
+    "sky130_fd_sc_hd__and2_1": 50,
+    "sky130_fd_sc_hd__clkbuf_1": 12,
+    "sky130_fd_sc_hd__ha_1": 67,
+    "sky130_fd_sc_hd__inv_1": 163,
+    "sky130_fd_sc_hd__nand2_1": 75,
+    "sky130_fd_sc_hd__nand4_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 15,
+    "sky130_fd_sc_hd__nor2b_1": 6,
+    "sky130_fd_sc_hd__nor3_1": 10,
+    "sky130_fd_sc_hd__nor3_2": 1,
+    "sky130_fd_sc_hd__o21ai_0": 2,
+    "sky130_fd_sc_hd__o22ai_1": 1,
+    "sky130_fd_sc_hd__o32ai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 30,
+    "sky130_fd_sc_hd__xor2_1": 19
+   }
+  },
+  "pp8:16": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[15]$_DFF_P_",
+     "sink_ok": true,
+     "total": 6.211099999999999,
+     "clk_to_q": 0.3519,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 24
+    }
+   ],
+   "op_ns": 5.787,
+   "sink_ok": true,
+   "area": 801.0,
+   "cells": {
+    "sky130_fd_sc_hd__a21oi_1": 4,
+    "sky130_fd_sc_hd__a41oi_1": 1,
+    "sky130_fd_sc_hd__and2_1": 62,
+    "sky130_fd_sc_hd__and4_1": 2,
+    "sky130_fd_sc_hd__clkbuf_1": 9,
+    "sky130_fd_sc_hd__ha_1": 26,
+    "sky130_fd_sc_hd__inv_1": 68,
+    "sky130_fd_sc_hd__nand2_1": 34,
+    "sky130_fd_sc_hd__nand2_2": 3,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 4,
+    "sky130_fd_sc_hd__nor3_1": 4,
+    "sky130_fd_sc_hd__o21ai_0": 1,
+    "sky130_fd_sc_hd__xnor2_1": 22,
+    "sky130_fd_sc_hd__xnor2_2": 2,
+    "sky130_fd_sc_hd__xor2_1": 12
+   }
+  },
+  "pp8:32": {
+   "runs": [
+    {
+     "seed": 1,
+     "sink": "y_q[30]$_DFF_P_",
+     "sink_ok": true,
+     "total": 8.7064,
+     "clk_to_q": 0.3371,
+     "setup": 0.0722,
+     "wire_in": 0.0,
+     "wire_out": 0.0,
+     "cells": 37
+    }
+   ],
+   "op_ns": 8.2971,
+   "sink_ok": true,
+   "area": 1889.333,
+   "cells": {
+    "cells": 878,
+    "sky130_fd_sc_hd__a21oi_1": 9,
+    "sky130_fd_sc_hd__a21oi_2": 2,
+    "sky130_fd_sc_hd__a221o_1": 1,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 1,
+    "sky130_fd_sc_hd__a31oi_1": 2,
+    "sky130_fd_sc_hd__and2_4": 1,
+    "sky130_fd_sc_hd__and4_1": 2,
+    "sky130_fd_sc_hd__buf_2": 2,
+    "sky130_fd_sc_hd__buf_4": 1,
+    "sky130_fd_sc_hd__clkbuf_1": 19,
+    "sky130_fd_sc_hd__ha_1": 65,
+    "sky130_fd_sc_hd__inv_1": 146,
+    "sky130_fd_sc_hd__nand2_1": 69,
+    "sky130_fd_sc_hd__nand2_2": 1,
+    "sky130_fd_sc_hd__nand2b_1": 1,
+    "sky130_fd_sc_hd__nand3_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 7,
+    "sky130_fd_sc_hd__nor2b_1": 4,
+    "sky130_fd_sc_hd__nor3_1": 2,
+    "sky130_fd_sc_hd__nor3_2": 1,
+    "sky130_fd_sc_hd__o21ai_0": 10,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__o21bai_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 38,
+    "sky130_fd_sc_hd__xnor2_2": 1,
+    "sky130_fd_sc_hd__xor2_1": 22
+   }
+  }
+ }
+}

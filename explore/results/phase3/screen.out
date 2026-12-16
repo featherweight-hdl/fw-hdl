@@ -1,0 +1,15 @@
+sky130hd period ~ -195 + 102.0*depth  median err 11.0 %  max 100.4 %
+asap7 period ~ 46 + 9.0*depth  median err 9.1 %  max 73.8 %
+
+| case | best | margin 0 % | 10 % | 25 % | local+shortcut (2b, median) |
+|---|---|---|---|---|---|
+| asap7 200 | none | 3 evals, empty | 4 evals, empty | 11 evals, empty |
+| asap7 315 | yes | 2 | 4 | 6 |
+| asap7 500 | yes | miss (59) | 2 | 2 |
+| asap7 800 | yes | miss (103) | 2 | 7 |
+| asap7 1250 | yes | 3 | 4 | 4 |
+| sky130hd 1600 | none | 3 evals, empty | 4 evals, empty | 11 evals, empty |
+| sky130hd 2500 | yes | miss (19) | 8 | 12 |
+| sky130hd 4000 | yes | 2 | 2 | 2 |
+| sky130hd 6300 | yes | miss (78) | 1 | 1 |
+| sky130hd 10000 | yes | 2 | 7 | 11 |
