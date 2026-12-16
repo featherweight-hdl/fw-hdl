@@ -1,0 +1,4 @@
+start sky130hd 4000 00:15
+sky130hd 4000 exit 0 00:16
+start asap7 500 00:16
+asap7 500 exit 0 00:18

@@ -1,0 +1,23 @@
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/python/python/export.envrc
+== sky130hd @ 2500: area fit on mulN2b (144 pts): wf 0.78 wl -0.05 c 8775
+  raw: rho 0.951 mean |err| 85.4%;  fitted: rho 0.964 mean |err| 5.6%
+  replay 259 candidates: area rho fitted 0.953
+  front 29 pts; random mean to full front 250
+  period only (phase 3)         : full front 259, 90% 253, 50% 156
+  Pareto layers (period, area)  : full front 225, 90% 190, 50% 74
+  area only                     : full front 234, 90% 217, 50% 48
+== asap7 @ 315: area fit on mulN2b (144 pts): wf 0.98 wl 0.02 c 106
+  raw: rho 0.954 mean |err| 82.9%;  fitted: rho 0.969 mean |err| 6.3%
+  replay 248 candidates: area rho fitted 0.960
+  front 23 pts; random mean to full front 239
+  period only (phase 3)         : full front 241, 90% 239, 50% 197
+  Pareto layers (period, area)  : full front 212, 90% 172, 50% 75
+  area only                     : full front 228, 90% 204, 50% 43

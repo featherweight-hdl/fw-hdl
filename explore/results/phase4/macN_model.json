@@ -1,0 +1,758 @@
+{
+ "sky130hd": {
+  "rows": [
+   {
+    "FOLD": 1,
+    "STAGES": 0,
+    "achieved_ps": 13673.5,
+    "pred_old": 6910.01556224747,
+    "pred_new": 15158.458440570997,
+    "fixed_cuts": [],
+    "model_cuts": [],
+    "pred_model": 15158.458440570997,
+    "CUTA_CUTB": [
+     0,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 1,
+    "achieved_ps": 10337.9,
+    "pred_old": 4122.865532921387,
+    "pred_new": 12371.308411244914,
+    "fixed_cuts": [
+     6
+    ],
+    "model_cuts": [
+     14
+    ],
+    "pred_model": 9118.28208553113,
+    "CUTA_CUTB": [
+     16384,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 2,
+    "achieved_ps": 12483.5,
+    "pred_old": 3507.5979796485626,
+    "pred_new": 11756.040857972088,
+    "fixed_cuts": [
+     4,
+     8
+    ],
+    "model_cuts": [
+     0,
+     14
+    ],
+    "pred_model": 9118.28208553113,
+    "CUTA_CUTB": [
+     16385,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 3,
+    "achieved_ps": 10807.4,
+    "pred_old": 2993.3405828446744,
+    "pred_new": 11241.783461168201,
+    "fixed_cuts": [
+     3,
+     6,
+     9
+    ],
+    "model_cuts": [
+     0,
+     1,
+     14
+    ],
+    "pred_model": 9118.28208553113,
+    "CUTA_CUTB": [
+     16387,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 4,
+    "achieved_ps": 10937.6,
+    "pred_old": 2644.5307849479764,
+    "pred_new": 10817.083186040785,
+    "fixed_cuts": [
+     3,
+     5,
+     7,
+     10
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     14
+    ],
+    "pred_model": 9118.28208553113,
+    "CUTA_CUTB": [
+     16391,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 5,
+    "achieved_ps": 11047.4,
+    "pred_old": 2336.897008311564,
+    "pred_new": 10392.382910913373,
+    "fixed_cuts": [
+     2,
+     4,
+     6,
+     8,
+     11
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     3,
+     14
+    ],
+    "pred_model": 9118.28208553113,
+    "CUTA_CUTB": [
+     16399,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 0,
+    "achieved_ps": 16148.6,
+    "pred_old": 6294.748008974646,
+    "pred_new": 14967.891162425585,
+    "fixed_cuts": [],
+    "model_cuts": [],
+    "pred_model": 14967.891162425585,
+    "CUTA_CUTB": [
+     0,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 1,
+    "achieved_ps": 9451.5,
+    "pred_old": 3567.4321148572135,
+    "pred_new": 12180.741133099502,
+    "fixed_cuts": [
+     6
+    ],
+    "model_cuts": [
+     14
+    ],
+    "pred_model": 9542.982360658545,
+    "CUTA_CUTB": [
+     16384,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 2,
+    "achieved_ps": 13931.5,
+    "pred_old": 3507.5979796485626,
+    "pred_new": 12180.741133099502,
+    "fixed_cuts": [
+     4,
+     8
+    ],
+    "model_cuts": [
+     0,
+     14
+    ],
+    "pred_model": 9542.982360658545,
+    "CUTA_CUTB": [
+     16385,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 3,
+    "achieved_ps": 7816.3,
+    "pred_old": 2993.3405828446744,
+    "pred_new": 11666.483736295613,
+    "fixed_cuts": [
+     3,
+     6,
+     9
+    ],
+    "model_cuts": [
+     0,
+     1,
+     14
+    ],
+    "pred_model": 9542.982360658545,
+    "CUTA_CUTB": [
+     16387,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 4,
+    "achieved_ps": 7476.6,
+    "pred_old": 2644.5307849479764,
+    "pred_new": 11241.783461168201,
+    "fixed_cuts": [
+     3,
+     5,
+     7,
+     10
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     14
+    ],
+    "pred_model": 9542.982360658545,
+    "CUTA_CUTB": [
+     16391,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 5,
+    "achieved_ps": 7669.5,
+    "pred_old": 2336.897008311564,
+    "pred_new": 10817.083186040785,
+    "fixed_cuts": [
+     2,
+     4,
+     6,
+     8,
+     11
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     3,
+     14
+    ],
+    "pred_model": 9542.982360658545,
+    "CUTA_CUTB": [
+     16399,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 0,
+    "achieved_ps": 15796.9,
+    "pred_old": 5679.4804557018215,
+    "pred_new": 14777.323884280175,
+    "fixed_cuts": [],
+    "model_cuts": [],
+    "pred_model": 14777.323884280175,
+    "CUTA_CUTB": [
+     0,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 1,
+    "achieved_ps": 10227.6,
+    "pred_old": 3507.5979796485626,
+    "pred_new": 12605.441408226918,
+    "fixed_cuts": [
+     6
+    ],
+    "model_cuts": [
+     14
+    ],
+    "pred_model": 9967.682635785957,
+    "CUTA_CUTB": [
+     16384,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 2,
+    "achieved_ps": 14452.3,
+    "pred_old": 3507.5979796485626,
+    "pred_new": 12605.441408226918,
+    "fixed_cuts": [
+     4,
+     8
+    ],
+    "model_cuts": [
+     0,
+     14
+    ],
+    "pred_model": 9967.682635785957,
+    "CUTA_CUTB": [
+     16385,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 3,
+    "achieved_ps": 6821.0,
+    "pred_old": 2993.3405828446744,
+    "pred_new": 12091.184011423029,
+    "fixed_cuts": [
+     3,
+     6,
+     9
+    ],
+    "model_cuts": [
+     0,
+     1,
+     14
+    ],
+    "pred_model": 9967.682635785957,
+    "CUTA_CUTB": [
+     16387,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 4,
+    "achieved_ps": 7081.0,
+    "pred_old": 2644.5307849479764,
+    "pred_new": 11666.483736295613,
+    "fixed_cuts": [
+     3,
+     5,
+     7,
+     10
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     14
+    ],
+    "pred_model": 9967.682635785957,
+    "CUTA_CUTB": [
+     16391,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 5,
+    "achieved_ps": 10275.0,
+    "pred_old": 2336.897008311564,
+    "pred_new": 11241.783461168201,
+    "fixed_cuts": [
+     2,
+     4,
+     6,
+     8,
+     11
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     3,
+     14
+    ],
+    "pred_model": 9967.682635785957,
+    "CUTA_CUTB": [
+     16399,
+     0
+    ]
+   }
+  ],
+  "err_old_pct": 66.8846648168437,
+  "err_new_pct": 23.929638110015304
+ },
+ "asap7": {
+  "rows": [
+   {
+    "FOLD": 1,
+    "STAGES": 0,
+    "achieved_ps": 1815.6,
+    "pred_old": 786.9461457489983,
+    "pred_new": 2110.0485846053098,
+    "fixed_cuts": [],
+    "model_cuts": [],
+    "pred_model": 2110.0485846053098,
+    "CUTA_CUTB": [
+     0,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 1,
+    "achieved_ps": 1439.3,
+    "pred_old": 479.5151785183375,
+    "pred_new": 1802.617617374649,
+    "fixed_cuts": [
+     6
+    ],
+    "model_cuts": [
+     14
+    ],
+    "pred_model": 1491.9608665458386,
+    "CUTA_CUTB": [
+     16384,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 2,
+    "achieved_ps": 1468.8,
+    "pred_old": 393.4785288602096,
+    "pred_new": 1716.5809677165212,
+    "fixed_cuts": [
+     4,
+     8
+    ],
+    "model_cuts": [
+     0,
+     14
+    ],
+    "pred_model": 1491.9608665458386,
+    "CUTA_CUTB": [
+     16385,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 3,
+    "achieved_ps": 1341.1,
+    "pred_old": 336.9605443786887,
+    "pred_new": 1660.062983235,
+    "fixed_cuts": [
+     3,
+     6,
+     9
+    ],
+    "model_cuts": [
+     0,
+     1,
+     14
+    ],
+    "pred_model": 1491.9608665458386,
+    "CUTA_CUTB": [
+     16387,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 4,
+    "achieved_ps": 1352.2,
+    "pred_old": 324.33685928930765,
+    "pred_new": 1626.442559897168,
+    "fixed_cuts": [
+     3,
+     5,
+     7,
+     10
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     14
+    ],
+    "pred_model": 1491.9608665458386,
+    "CUTA_CUTB": [
+     16391,
+     0
+    ]
+   },
+   {
+    "FOLD": 1,
+    "STAGES": 5,
+    "achieved_ps": 1282.3,
+    "pred_old": 281.3185344602437,
+    "pred_new": 1592.8221365593356,
+    "fixed_cuts": [
+     2,
+     4,
+     6,
+     8,
+     11
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     3,
+     14
+    ],
+    "pred_model": 1491.9608665458386,
+    "CUTA_CUTB": [
+     16399,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 0,
+    "achieved_ps": 2001.2,
+    "pred_old": 700.9094960908706,
+    "pred_new": 2057.632358285014,
+    "fixed_cuts": [],
+    "model_cuts": [],
+    "pred_model": 2057.632358285014,
+    "CUTA_CUTB": [
+     0,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 1,
+    "achieved_ps": 1459.9,
+    "pred_old": 453.39183377649965,
+    "pred_new": 1750.2013910543533,
+    "fixed_cuts": [
+     6
+    ],
+    "model_cuts": [
+     14
+    ],
+    "pred_model": 1525.581289883671,
+    "CUTA_CUTB": [
+     16384,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 2,
+    "achieved_ps": 1796.4,
+    "pred_old": 393.4785288602096,
+    "pred_new": 1750.2013910543533,
+    "fixed_cuts": [
+     4,
+     8
+    ],
+    "model_cuts": [
+     0,
+     14
+    ],
+    "pred_model": 1525.581289883671,
+    "CUTA_CUTB": [
+     16385,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 3,
+    "achieved_ps": 1107.0,
+    "pred_old": 336.9605443786887,
+    "pred_new": 1693.6834065728326,
+    "fixed_cuts": [
+     3,
+     6,
+     9
+    ],
+    "model_cuts": [
+     0,
+     1,
+     14
+    ],
+    "pred_model": 1525.581289883671,
+    "CUTA_CUTB": [
+     16387,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 4,
+    "achieved_ps": 1070.2,
+    "pred_old": 324.33685928930765,
+    "pred_new": 1660.062983235,
+    "fixed_cuts": [
+     3,
+     5,
+     7,
+     10
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     14
+    ],
+    "pred_model": 1525.581289883671,
+    "CUTA_CUTB": [
+     16391,
+     0
+    ]
+   },
+   {
+    "FOLD": 2,
+    "STAGES": 5,
+    "achieved_ps": 1139.9,
+    "pred_old": 281.3185344602437,
+    "pred_new": 1626.442559897168,
+    "fixed_cuts": [
+     2,
+     4,
+     6,
+     8,
+     11
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     3,
+     14
+    ],
+    "pred_model": 1525.581289883671,
+    "CUTA_CUTB": [
+     16399,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 0,
+    "achieved_ps": 2102.3,
+    "pred_old": 614.8728464327426,
+    "pred_new": 2005.2161319647184,
+    "fixed_cuts": [],
+    "model_cuts": [],
+    "pred_model": 2005.2161319647184,
+    "CUTA_CUTB": [
+     0,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 1,
+    "achieved_ps": 1418.2,
+    "pred_old": 393.4785288602096,
+    "pred_new": 1783.8218143921856,
+    "fixed_cuts": [
+     6
+    ],
+    "model_cuts": [
+     14
+    ],
+    "pred_model": 1559.2017132215033,
+    "CUTA_CUTB": [
+     16384,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 2,
+    "achieved_ps": 1415.2,
+    "pred_old": 393.4785288602096,
+    "pred_new": 1783.8218143921856,
+    "fixed_cuts": [
+     4,
+     8
+    ],
+    "model_cuts": [
+     0,
+     14
+    ],
+    "pred_model": 1559.2017132215033,
+    "CUTA_CUTB": [
+     16385,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 3,
+    "achieved_ps": 1077.9,
+    "pred_old": 336.9605443786887,
+    "pred_new": 1727.3038299106647,
+    "fixed_cuts": [
+     3,
+     6,
+     9
+    ],
+    "model_cuts": [
+     0,
+     1,
+     14
+    ],
+    "pred_model": 1559.2017132215033,
+    "CUTA_CUTB": [
+     16387,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 4,
+    "achieved_ps": 869.7,
+    "pred_old": 324.33685928930765,
+    "pred_new": 1693.6834065728326,
+    "fixed_cuts": [
+     3,
+     5,
+     7,
+     10
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     14
+    ],
+    "pred_model": 1559.2017132215033,
+    "CUTA_CUTB": [
+     16391,
+     0
+    ]
+   },
+   {
+    "FOLD": 4,
+    "STAGES": 5,
+    "achieved_ps": 1134.9,
+    "pred_old": 281.3185344602437,
+    "pred_new": 1660.062983235,
+    "fixed_cuts": [
+     2,
+     4,
+     6,
+     8,
+     11
+    ],
+    "model_cuts": [
+     0,
+     1,
+     2,
+     3,
+     14
+    ],
+    "pred_model": 1559.2017132215033,
+    "CUTA_CUTB": [
+     16399,
+     0
+    ]
+   }
+  ],
+  "err_old_pct": 70.77523416275776,
+  "err_new_pct": 31.133092628212715
+ }
+}

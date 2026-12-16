@@ -1,0 +1,24 @@
+{
+ "params": {
+  "FOLD": {
+   "domain": [1, 2, 4],
+   "kind": "implementation",
+   "latency": true
+  },
+  "STAGES": {
+   "domain": [0, 1, 2, 3, 4, 5],
+   "kind": "implementation",
+   "latency": true
+  },
+  "WIDTH": {
+   "domain": [32],
+   "kind": "functional"
+  }
+ },
+ "legal": [],
+ "derived": {
+  "latency_cycles": "FOLD + STAGES + 1",
+  "throughput": "1 / FOLD",
+  "bits_per_cycle": "2 * WIDTH / FOLD"
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "design": "macNt",
+ "pdk": "asap7",
+ "period_ps": 500,
+ "k2": 1,
+ "k3": 5,
+ "space_sha256": "4464cac8c4882fbc2edde1d26f18cd172b2d2da33a4125c37b5370bcfdac35f0",
+ "points_total": 6,
+ "illegal": 0,
+ "evaluated": 6,
+ "mode": "at_period",
+ "skipped": [],
+ "sampled": false,
+ "tool_time_s": 29.819846685160883,
+ "band_F2_pct": {
+  "time": 1.0,
+  "area": 1.0
+ },
+ "band_F3_pct": null,
+ "points": [
+  {
+   "name": "macNt__v03a5a285",
+   "choices": {
+    "FOLD": 2,
+    "STAGES": 1,
+    "WIDTH": 32
+   },
+   "group": "{\"WIDTH\":32}",
+   "bits_per_cycle": 32.0,
+   "F2": {
+    "k": 1,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 500,
+    "wns": -1133.2,
+    "area": 391.0,
+    "area_spread_pct": null,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "macNt__v03a5a285",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -1133.2,
+     "area_um2": 391.0,
+     "cells": 3348.0,
+     "runtime_s": 4.770042327931151
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  },
+  {
+   "name": "macNt__v70bef5d0",
+   "choices": {
+    "FOLD": 2,
+    "STAGES": 2,
+    "WIDTH": 32
+   },
+   "group": "{\"WIDTH\":32}",
+   "bits_per_cycle": 32.0,
+   "F2": {
+    "k": 1,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 500,
+    "wns": -1084.0,
+    "area": 585.0,
+    "area_spread_pct": null,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "macNt__v70bef5d0",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -1084.0,
+     "area_um2": 585.0,
+     "cells": 4061.0,
+     "runtime_s": 4.819297515088692
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  },
+  {
+   "name": "macNt__v0169ff6b",
+   "choices": {
+    "FOLD": 4,
+    "STAGES": 2,
+    "WIDTH": 32
+   },
+   "group": "{\"WIDTH\":32}",
+   "bits_per_cycle": 16.0,
+   "F2": {
+    "k": 1,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 500,
+    "wns": -864.8,
+    "area": 394.0,
+    "area_spread_pct": null,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "macNt__v0169ff6b",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -864.8,
+     "area_um2": 394.0,
+     "cells": 2840.0,
+     "runtime_s": 4.419304440030828
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  },
+  {
+   "name": "macNt__v245ddb63",
+   "choices": {
+    "FOLD": 1,
+    "STAGES": 1,
+    "WIDTH": 32
+   },
+   "group": "{\"WIDTH\":32}",
+   "bits_per_cycle": 64.0,
+   "F2": {
+    "k": 1,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 500,
+    "wns": -728.5,
+    "area": 580.0,
+    "area_spread_pct": null,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "macNt__v245ddb63",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -728.5,
+     "area_um2": 580.0,
+     "cells": 5072.0,
+     "runtime_s": 5.721487061004154
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  },
+  {
+   "name": "macNt__v86a54afe",
+   "choices": {
+    "FOLD": 4,
+    "STAGES": 1,
+    "WIDTH": 32
+   },
+   "group": "{\"WIDTH\":32}",
+   "bits_per_cycle": 16.0,
+   "F2": {
+    "k": 1,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 500,
+    "wns": -789.2,
+    "area": 302.0,
+    "area_spread_pct": null,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "macNt__v86a54afe",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -789.2,
+     "area_um2": 302.0,
+     "cells": 2555.0,
+     "runtime_s": 4.41890879208222
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  },
+  {
+   "name": "macNt__v0cfe3e74",
+   "choices": {
+    "FOLD": 1,
+    "STAGES": 2,
+    "WIDTH": 32
+   },
+   "group": "{\"WIDTH\":32}",
+   "bits_per_cycle": 64.0,
+   "F2": {
+    "k": 1,
+    "met": 0,
+    "feasible": false,
+    "timeouts": 0,
+    "period": 500,
+    "wns": -811.9,
+    "area": 970.0,
+    "area_spread_pct": null,
+    "period_spread_pct": 0.0,
+    "time_spread_pct": 0.0,
+    "time": null
+   },
+   "F2_rows": [
+    {
+     "name": "macNt__v0cfe3e74",
+     "seed": 0,
+     "status": "ok",
+     "met": false,
+     "wns_ps": -811.9,
+     "area_um2": 970.0,
+     "cells": 6540.0,
+     "runtime_s": 5.670806549023837
+    }
+   ],
+   "near_front_F2": false,
+   "front_F2": false
+  }
+ ],
+ "util": 40,
+ "timeout_s": 900.0
+}
