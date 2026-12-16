@@ -65,8 +65,11 @@ class Runner(rm.Runner):
 
 
 def main():
-    pdk = sys.argv[1]
-    keys = sys.argv[2:]
+    v1 = '--v1' in sys.argv            # 10.3 loop v1: cut_noise 0.005, lookahead 2
+    av = [a for a in sys.argv[1:] if a != '--v1']
+    pdk = av[0]
+    keys = av[1:]
+    opts = dict(cut_noise=0.005, lookahead=2) if v1 else {}
     mc = json.load(open('explore/results/phase3/mulN_cuts.json'))[pdk]
     out_p = 'explore/results/phase4/refine_mulNc.json'
     out = json.load(open(out_p)) if os.path.isfile(out_p) else {}
@@ -82,12 +85,12 @@ def main():
             for start, c0 in (('model', e['cuts']), ('fixed', e['fixed_cuts'])):
                 print(f'\n### mulNc {pdk} @{PER[pdk]} {k} T {T} NL {NL}: start {start} {list(c0)}', flush=True)
                 res = rf.refine(run.evaluate, boundary_of(NL, T), c0, T, check=run.check,
-                                noise=0.03, max_iter=6, log=lambda s: print('  ' + s, flush=True))
+                                noise=0.03, max_iter=8 if v1 else 6, **opts, log=lambda s: print('  ' + s, flush=True))
                 print(res.table(), flush=True)
                 rec['runs'][start] = {'best': res.best, 'best_period': res.best_period,
                                       'evals': sum(1 for s in res.history if s.period is not None),
                                       'table': res.table()}
-            out[f'mulNc/{pdk}/{k}'] = rec
+            out[f'mulNc/{pdk}/{k}' + ('/v1' if v1 else '')] = rec
             json.dump(out, open(out_p, 'w'), indent=1)
 
 

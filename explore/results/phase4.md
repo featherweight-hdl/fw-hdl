@@ -534,3 +534,238 @@ do not apply (9.4).
 dropping pass-through stages) and datapath moves; (2) sub-over-select on issue_aw (move (c)) as the next period move;
 (3) loop v1: two-cut moves, lowering options as moves; (4) zuspec-synth: unwrap the front end's timed get/put regions
 in `pipeline_loops` so fw-des pipelines without the `ctl_des.py` hook.
+
+# Batch 10
+
+## 10.0 Area attribution (G-form 9.1c `fix 9a` vs glib4 vs fmax_sk, sky130hd, yosys netlist `sta/axi_dma.v`)
+
+Tool: zuspec-synth `explore/gnames.py` `liberty_areas`, `area_by_register` (new, stable entry points; unit test
+`tests/test_explore_garea.py`); scripts `explore/results/phase4/garea.py <run dir> [g]` (per instance / kind /
+register, G-form names via `gname`) and `garea_tot.py` (totals check). Full tables: /tmp/b10/{ga,gl,fsk}.md.
+**Rule**: a flop's area goes to its register (Q net, bit select dropped); a combinational cell is split equally
+among the endpoint registers / primary outputs in its forward cone (`assign` aliases followed). Totals match yosys
+chip area within 0.3 % (35479 vs 35553, 35707 vs 35879, 23973 vs 24087).
+
+| instance (role) | G-form 9a | glib4 | fmax_sk | G - fmax_sk |
+|---|---|---|---|---|
+| wr.e (write engine) | 11894 | 5942 (+ent_e 3585, axis 1745, desc 1363, aw 932 ...) | 11962 | -68 |
+| rd.a (read address) | 6914 | 2265 (+cmd_a 3192, desc 1915, ar 963) | 6631 | +283 |
+| rd.d (read data) | 6990 | 3462 (+cmd_d 2945, r 1140, axis 785 ...) | 3752 | +3238 |
+| wr.s (write status) | 3399 | 83 (+ent_s 2946, sts 1525 ...) | 1524 | +1875 |
+| rd.c + wr.c (pass-through cmd/sts stages) | 6252 | — | — | +6252 |
+| total (seq / comb) | 35479 (18898 / 16581) | 35707 (28758 / 6949) | 23973 (16886 / 7087) | +11506 |
+
+G-form by kind: FIFO slots 23273 (66 %: 13673 seq + 9600 comb), state vars 10863, FIFO pointers 1292, loop state 20.
+Every port is a depth-1 FIFO (`m0`) on **both** ends of a channel: cmd (46 b, 921 um2 seq + ~590 comb per copy) is
+held 4 times on rd (a.cmd, c.i, c.o, d.cmd), ent 4 times on wr (e.ent, c.i, c.o, s.ent).
+
+**The ~11.5k um2 gap vs fmax_sk, by cause:**
+1. Pass-through stages rd_cmd_chan / wr_sts_chan (two 46-b slots each): **6252 (54 %)**.
+2. Registered data slots at the read-data / status ends that fmax_sk keeps once or not at all: d.cmd 1511 vs
+   fmax_sk k_* ~720; d.r m0 1117, d.axis m0 728, s.sts m0 1550, s.ent m0 1518 vs fmax_sk s_* ~1350: **~5100
+   (rd.d +3238, wr.s +1875; 44 %)**.
+3. Address/write engines (rd.a, wr.e): within 1 % of fmax_sk (**+215, 2 %**). State widths and datapath are not
+   the problem.
+Cross-cutting: fmax_sk maps 513 enable flops (edfxtp, 30 um2/bit, load mux absorbed); the G-form maps **none**
+(dfxtp 20 um2 + ~12.8 um2/bit of nand2/a21oi load mux; G-form comb is 2.3x fmax_sk's). The emit gives every slot a
+sync reset (`if (rst) run_cmd_m0 <= 0`) and writes it as per-bit ternaries; guess (unchecked): the reset on data
+slots stops yosys from inferring enables. glib4 has the same total for another reason: 3-deep cmd/ent FIFOs (4 x
+~2900 seq), little logic.
+
+**Decides 10.1** (in order of share): (a) drop the pass-through stages (join option: connect a.cmd -> d.cmd
+directly), ~-6.2k; (b) `port_depth`/single-ended buffering: one slot per channel, not one at each end (receiver
+reads the sender's slot), ~-3k; (c) no reset on data slots (only valid/pointers) so enables map, measure; then
+re-score. Datapath sharing / state narrowing: not worth a move (2 %).
+
+## 10.1 Area moves (sky130hd @4.0, AX score.sh into /tmp/b9/t1; emits /tmp/b10/g/<tag>)
+
+| tag | moves (gform_emit.py flags on top of `--fix 9a`) | gate | cyc_p70 | period | area | held-out (12 + LI 64) |
+|---|---|---|---|---|---|---|
+| ga (9.1c) | — | 12/12 | 1.679 | 5.58 | 36081 | — |
+| g10a | (a) `--bypass c` | 12/12 | 1.684 | 6.54 | 29731 | pass |
+| g10ac | (a)+(c) `--fix 10c` | 12/12 | 1.682 | 6.69 | 29414 | pass |
+| g10abc | (a)+(c)+(b, wr only) `--depth wr_sts.ent=0` | 12/12 | 1.685 | 6.64 | 27817 | pass |
+
+- (a) fw-hdl-fe-sv `modtop.bypass_joins` / `write_join(.., bypass=)` / `emit_module_top(bypass=)` (new, default none):
+  the pass-through instance is cut out of its two joins, inputs tied off, synthesis drops it (garea: rd.c/wr.c gone,
+  -6350). Period moved 5.58 -> 6.54 on the unchanged wr_eng issue_aw `left` path (gpaths: slack -1.58 -> -2.54);
+  logic there is the same, so placement/synthesis variance; 10.2 targets that path.
+- (c) zuspec-synth fix `10c` = `LowerOptions.noreset_slots` (`_slot_noreset` in proc/lower.py; B10_FIXES in from_core):
+  FIFO data slots get Reg.noreset, emitted in a reset-free always_ff. Guess checked: yosys on rd_data alone, r_m0 reset
+  removed -> 34 edfxtp (0 before), -164 um2. Whole design: 504 edfxtp, but only -317 um2 (slots seq +5145, comb -5517:
+  edfxtp ~= dfxtp + load mux on sky130hd). Kept as an option, small.
+- (b) fw-hdl-fe-sv `emit_sv(run_port_depth=)` -> RunLowerOptions.port_depth (new). Depth 0 on a get port reads the
+  producer's slot. `wr_sts.ent=0` works (-1597). `rd_data.cmd=0` is refused by from_core: "FW-E-NB-PORT: 'cmd.pop()'
+  (depth 0) under a condition on a value computed in the cycle (run_bub, run_in_act, ...)". External-pin ports
+  (d.r, d.axis, s.sts) not tried.
+- rd_data.cmd=0 not done: the ready would be a function of five run-lowering locals (run_bub, run_in_act, run_last,
+  run_out_left, run_run), which exist only as blocking values inside the process. Allowing it means exporting their
+  cones as nets for the pin logic (`_pop0_ready` in from_core.py) — a lowering change, not an option. Worth ~1.5k
+  (d.cmd m0 1381+11). Left for later.
+- g10abc garea: wr.s has no ent slots now (wr.s total 2024); producer-side wr.e ent m0 (2009) stays. Kinds: FIFO slots
+  15410, state 10880, ptrs 996. Tests: zuspec-synth test_proc_reset_prefix.py (+ test_noreset_slots_only_with_option),
+  test_explore_garea.py, fw-hdl-fe-sv tests/e2e/test_modtop.py all pass.
+- Left of the gap: g10abc 27817 vs fmax_sk 24.0k (+3.8k) and glib4 35.7k (-7.9k). Remaining extras: double-ended
+  slots on rd_data.cmd (~1.4k) and engine state; period 6.6 on issue_aw (10.2).
+
+## 10.2 Sub-over-select on issue_aw / issue_ar (kept)
+
+zuspec-synth fix `10s` = `LowerOptions.sub_select` (new module `proc/subsel.py`, `sub_over_select` called at the end
+of `lower()`; B10_FIXES in from_core; run_lower passes `"10s" in q3_fix`). A `sub(a, b)` whose b is an `ite` tree
+(also a `concat` of `ite` trees over slices, the builder's split) with at most 3 conditions, at most 4 arms, and `a`
+among the arms becomes the same tree over `a - arm` (`a - a = 0`). Conditions are not cofactored (no extra compares);
+arms are picked structurally and slice-split arms merge back through `concat`. Fires on both rd_addr and wr_eng
+(`left <= left - burst_of(addr, left)`). Unit test `tests/test_proc_subsel.py` (term cases + rd_addr-shaped design,
+`seqequiv.prove` equal).
+
+Emit `gform_emit.py /tmp/b10/g/s --fix 9a --fix 10c --fix 10s --bypass c --depth wr_sts.ent=0`; run /tmp/b9/t1/g10s.
+
+| tag | change | gate | cyc_p70 | period ns | area um2 | held-out |
+|---|---|---|---|---|---|---|
+| g10abc | baseline | 12/12 | 1.685 | 6.64 | 27817 | pass |
+| g10s | + `--fix 10s` | 12/12 | 1.685 | 4.74 | 28582 | pass 12/12, 64/64 |
+
+- Kept: -1.90 ns (-29%) for +765 um2 (+2.8%; garea: rd.a +340, wr.e +355, all in "state" comb: the extra subtractors).
+- New worst path (gpaths 6): wr_eng issue_aw `addr[0] -> addr[15]` slack -0.74 (4.62 ns), then rd_addr
+  `left[6] -> addr[15]` (-0.65): `addr <= addr + b` with the same selected b. Not covered by 10s (addr is not an
+  arm of b); an add-over-select variant (select of `addr + arm`, 3 adders) is the next candidate for the loop (10.3).
+- Tests: zuspec-synth test_proc_subsel.py, test_proc_reset_prefix.py, test_explore_garea.py (9 pass);
+  fw-hdl-fe-sv tests/e2e/test_modtop.py (5 pass).
+
+## 10.3 Loop v1
+
+### 10.3a Tail-aware noise rule and restart from dropped placements (mulNc)
+- zuspec-synth `explore/refine.py`: `refine(..., cut_noise=, lookahead=)` (defaults off = loop v0; stable entry point)
+  and `is_tail(cuts, stage, T)`. (c) noise rule: the `noise` band (tail noise ~10 %) applies only when the worst
+  paths of both the best and the candidate are in an uncuttable tail (unmapped, or no cut move); otherwise
+  `cut_noise`. (a) when no move of the best is kept, restart from up to `lookahead` dropped placements (best period
+  first) and try their moves (= two-cut moves); kept only if it beats the best.
+- Why v0 missed it: from the model start v0 *evaluated* [8,15] = 514 ps but dropped it (514 vs 528 is 2.7 %, inside
+  the 3 % band) although neither worst path was in a tail.
+- Run: `timeout 580 direnv exec . python3 explore/results/phase4/refine_mulNc.py --v1 asap7 and_array_bk_2`
+  (cut_noise 0.005, lookahead 2, max_iter 8; json key `mulNc/asap7/and_array_bk_2/v1`; log /tmp/b10/r103_bk.log).
+
+| start | it | move | cuts | period ps | worst stage | kept |
+|---|---|---|---|---|---|---|
+| model | 0 | start | [7,14] | 572 | 14..24 (-> p) | yes |
+| model | 1 | start 14->20 | [7,20] | 571 | 7..20 | no |
+| model | 2 | start 14->15 | [7,15] | 528 | 7..15 | yes |
+| model | 3 | end 15->11 | [7,11] | 727 | 11..24 | no |
+| model | 4 | start 7->12 | [12,15] | 693 | -1..12 | no |
+| model | 5 | start 7->8 | [8,15] | **514** | -1..8 | **yes** (v0: no) |
+| model | 6 | end 8->3 | [3,15] | 728 | 3..15 | no |
+| model | 7-8 | via [7,20] (restart): end 20->13 / 20->19 | [7,13] / [7,19] | 612 / 560 | | no |
+| fixed | 0-5 | as v0 | [7,13] -> [7,19] -> [8,19] | 612 -> 560 -> **514** | | |
+| fixed | 6-8 | via [7,18] (restart) | [7,12] / [7,17] / [13,18] | 681 / 545 / 733 | | no |
+
+- Result: model start reaches 514 ps (target <= 514) in 5 evaluations, = the fixed-start optimum; restarts found
+  nothing better (both runs settle at 514, area 191/192 um2). All evaluations but [3,15], [7,12], [7,17], [13,18]
+  were DB hits.
+- Tests: `pytest packages/zuspec-synth/tests/test_explore_refine.py` (13 pass; 3 new v1 tests on a table fake shaped
+  like this run).
+- Open (10.3b): lowering options as moves on the G-form axi_dma.
+
+### 10.3b Lowering options as loop moves (G-form axi_dma, sky130hd @4.0)
+
+- zuspec-synth `explore/refine.py` (stable entry points, defaults unchanged): `OptionMove(name, fires, why)`,
+  `option_moves(opts, feats, table)`, `keep_option(b, c, noise, area_noise, area_band)`,
+  `refine_options(evaluate, opts0, table, ...)` -> `OptResult.table()`. A configuration is a set of option tokens;
+  first-improvement greedy in table order; triggers re-read from the best after each kept move.
+- **Keep rule** (decided here): period move if period < best x (1 - 3 %) and area <= best x (1 + 5 %); area move if
+  area < best x (1 - 0.5 %) and (period <= best x (1 + 3 %) **or** the worst path's G-form start/end registers are
+  unchanged, bits dropped). The last clause is the 10.1 lesson: bypass c moved 5.58 -> 6.54 ns on the unchanged
+  issue_aw `left` path (placement variance), and without it the loop would drop the biggest area move. Failing
+  check (gate 12/12, held-out if run, or emit refused) = drop.
+- Driver `explore/results/phase4/refine_axi.py [opts..]` (evaluate = AX score row + `gpaths.py` + `garea.py g`,
+  ~1 min replay); fresh evals print `NEED <tag> <flags>` -> `nohup bash refine_axi_eval.sh <tag> <flags>` (emit +
+  score.sh + heldout.sh, ~10 min) then rerun. Move table (try order) and triggers:
+
+| move | trigger (on the best's gpaths / garea) |
+|---|---|
+| fix:9a | worst path starts/ends at a `loop state` register (reset-prefix `run__state`) |
+| bypass:c | pass-through instances rd.c + wr.c > 5 % of area |
+| fix:10c | FIFO-slot comb > 0.5 x FIFO-slot seq (load muxes, no enable flops) |
+| depth:wr_sts.ent=0 / depth:rd_data.cmd=0 | port slot `ent` / `cmd` present at both channel ends |
+| fix:10s | worst path start and end are the same `state` variable (`x <= x - sel(..)`) |
+
+Run from plain `gform_emit.py <P>` (it 0 = batch-8 g_all: today's plain emit is the same SV, `diff -r` only
+files.f paths). All evaluations were existing runs (ga, g10a, g10ac, g10abc, g10s in /tmp/b9/t1); the
+`rd_data.cmd=0` refusal was rechecked (`gform_emit.py .. --depth 'rd_data.cmd=0;wr_sts.ent=0' eng` -> FW-E-NB-PORT).
+
+| it | move | period ns | area um2 | worst path (G-form, bits dropped) | kept |
+|---|---|---|---|---|---|
+| 0 | start (no options) | 6.46 | 36539 | rd_data loop state -> wr_eng ent slot .len {beat} | start |
+| 1 | +fix:9a | 5.58 | 36081 | wr_eng left -> left {issue_aw} | yes (period) |
+| 2 | +bypass:c | 6.54 | 29731 | wr_eng left -> left {issue_aw} | yes (area, same worst path) |
+| 3 | +fix:10c | 6.69 | 29414 | rd_addr left -> left {issue_ar} | yes (area) |
+| 4 | +depth:wr_sts.ent=0 | 6.64 | 27817 | rd_addr left -> left {issue_ar} | yes (area) |
+| 5 | +depth:rd_data.cmd=0 | - | - | emit refused FW-E-NB-PORT | no (check) |
+| 6 | +fix:10s | **4.74** | **28582** | wr_eng addr -> addr {issue_aw} | yes (period) |
+| 7 | +depth:rd_data.cmd=0 | - | - | emit refused | no (check) |
+
+- Ends at g10s's numbers with the five options of 10.1/10.2, chosen by the triggers. Stops: no trigger left but
+  the refused depth (an add-over-select move for `addr <= addr + b` is not in the table yet).
+- Caveats: the try order is the hand order of 10.1/10.2 (cleanup, then area by share, then the rewrite that adds
+  area); trying 10s before the area moves would need 3 fresh evals ({9a,10s}, +c, +10c) and is not run. Triggers
+  are written for this design's names (rd.c/wr.c, ent/cmd channel ends); a generic version would read channel
+  ends from `gnames.gform_channels`. ga has no held-out run (gate 12/12 only).
+- Tests: `pytest packages/zuspec-synth/tests/test_explore_refine.py` (16 pass; 3 new: keep rule, trigger order,
+  table-fake run).
+
+## 10.4 Timed-region unwrap in the pipeliner (fw-des without the ctl_des.py hook)
+
+- zuspec-synth `proc/pipeline.py`: new `_unwrap_timed(proc)`, called by `pipeline_loops` on every proc before it
+  looks for `fw_ii` loops. In a timed proc it replaces timed `P.Region`s (at the top of the body and inside loops,
+  not inside ifs or untimed regions) by their bodies, and keeps the result only if a `fw_ii` loop is then at the top
+  of the body; otherwise the proc is returned unchanged. Untimed procs and untimed regions are never touched.
+  Stable entry point for Track B: `pipeline_loops(d, model, period, report)` unchanged in signature.
+- First version skipped the unwrap when the `fw_ii` loop was already at the top; fw-des has exactly that shape
+  (loop at the top, get/put wait loops wrapped inside it), so it still failed "the body must start with a get's
+  wait". Fixed; the test covers both shapes.
+- `explore/results/phase4/ctl_des.py`: hook removed. Re-emit all four controllers @4 ns (/tmp/b10/ctl):
+  **SV byte-identical** to the 9.3d emit (/tmp/b9/ctl) for fw_des.sv, fw_des_lowered.sv, types pkg, x4.
+  `ctl_des_mk.sh /tmp/b10/ctl p4` + `ctl_des_tb.sh`: global/valid/none/credit **PASS** 200/200, errs 0.
+  F2 not rerun (same RTL as 9.3d).
+- Tests: `test_proc_pipeline.py` +4 (timed regions unwrapped, outer and inner-only; untimed kept; cosim of the
+  wrapped design vs as-written). `pytest packages/zuspec-synth/tests -k "pipeline or explore"
+  --ignore=.../test_synth_command.py`: 585 pass, 2 fail = baseline `test_rationale_docs` (missing pipeline-ir.md,
+  pass-pipeline.md; pre-existing). Other fw_ii users (test_proc_ir_attrs, test_run_goal, test_proc_from_core): 53 pass.
+
+## 10.5 Verdict (batch 10)
+
+**axi_dma (G-form, sky130hd, target 4.0 ns; AX bench gate 12/12 for every row, held-out 12 + LI 64 for g10s):**
+
+| design | period_min ns | area um2 | vs G-form g10s | how |
+|---|---|---|---|---|
+| G-form as written (batch 8) | 6.46 | 36539 | +36 % / +28 % | lowered as written |
+| G-form after loop v0 (9.1c, fix 9a) | 5.58 | 36081 | +18 % / +26 % | 1 option |
+| **G-form after loop v1 (g10s)** | **4.74** | **28582** | — | 5 lowering options, chosen by the loop (10.3b) |
+| glib4 (hand SV of the same G-form) | 5.60 | 36544 | +18 % / +28 % | hand |
+| fmax_sk (upstream, hand-tuned) | 5.34 | 23978 | +13 % / -16 % | hand |
+| A2gr (LLM rewrite) | 4.00 | 19123 | -16 % / -33 % | rewrite of the architecture |
+
+- **vs glib4**: better on both, -15 % period, -22 % area. **vs fmax_sk**: -11 % period, +19 % area (+4.6k um2).
+  **vs A2gr**: +19 % period, +49 % area. The G-form is now the fastest of the three non-rewritten designs.
+- **All of it was lowering/buffering, none architecture.** Same G-form source throughout; plain -> g10s is
+  -27 % period, -22 % area from five opt-in options: reset-prefix (9a), sub-over-select (10s) for period; pass-through
+  bypass (c, -6.4k), unreset FIFO data slots (10c, -0.3k), single-ended wr_sts.ent slot (depth 0, -1.6k) for area.
+  10.0 attribution decided the area moves (pass-through stages 54 % of the gap, double-ended port slots 44 %, engines
+  2 %); 10.3b showed the loop picks the same five options from worst path + garea triggers without hand choice.
+- **Left vs fmax_sk (+4.6k um2)**: double-ended rd_data.cmd slot (~1.4k; depth 0 refused, FW-E-NB-PORT: the ready
+  would depend on five in-cycle run-lowering locals, needs their cones exported as nets in from_core `_pop0_ready`),
+  10s's extra subtractors (+0.8k), remaining slot/engine state (~2.4k, not split further). External-pin port slots
+  (d.r, d.axis, s.sts) not tried at depth 0.
+- **Left on period**: worst path is now wr_eng issue_aw `addr -> addr` (`addr <= addr + b`, same selected b), then
+  rd_addr `left -> addr`. Next period move: add-over-select (select of `addr + arm`), not in the loop's table yet.
+- **What the A2gr gap needs** (not measured here): A2gr rewrites the architecture; closing it needs the planned
+  front-end/architecture work (G4/G5 three-address split, buffered P-form get/put, phase 5), not more lowering options.
+- **Caveats**: single score run per config; period moves ~1 ns on unchanged logic (bypass c: 5.58 -> 6.54 on the same
+  issue_aw path), so period differences under ~15 % between single runs are within placement variance. 10s-first
+  order not run (3 fresh evals). Loop triggers name this design's channels (rd.c/wr.c, ent/cmd); generic version
+  should read channel ends from `gnames.gform_channels`. ga has no held-out run.
+- **Other batch-10 results**: loop v1 noise rule + restart reaches mulNc asap7 array_bk 514 ps from the model start
+  (v0: 528); fw-des pipelines without the ctl_des.py hook (zuspec-synth `_unwrap_timed`, SV byte-identical, cosim x4).
+
+**Next action**: (1) add-over-select move (period); (2) depth 0 on rd_data.cmd by exporting the ready's cones in
+from_core (area ~1.4k); (3) generic loop triggers from `gform_channels`, then run loop v1 on a second control block;
+(4) A2gr gap: architecture work (G4/G5 three-address split, buffered P-form get/put).

@@ -16,6 +16,12 @@ if "--src" in args:
 fix_on = []
 while "--fix" in args:                      # batch 9.1c: extra from_core fixes/moves (e.g. 9a)
     i = args.index("--fix"); fix_on.append(args[i + 1]); del args[i:i + 2]
+bypass = []
+if "--bypass" in args:                      # batch 10.1a: cut the pass-through stage c out of its channel
+    i = args.index("--bypass"); bypass = args[i + 1].split(","); del args[i:i + 2]
+pdepth = None
+if "--depth" in args:                       # batch 10.1b: RunLowerOptions.port_depth, e.g. rd_data.cmd=0;wr_sts.ent=0
+    i = args.index("--depth"); pdepth = args[i + 1]; del args[i:i + 2]
 SPEC = AX / f"mod/{src}/src"
 P = args[0]; sel = args[1:] or list(CFGS)
 for cfg in sel:
@@ -25,7 +31,8 @@ for cfg in sel:
     types = Path(f"{BASE}.{cfg}-emit/{TOP}_types_pkg.sv")
     srcs = [RV, types] + [SPEC / f"{m}.sv" for m in MODS] + [SPEC / f"{TOP}.sv"]
     r = emit_module_top(srcs, TOP, d, defines={"HAND_UNAL": CFGS[cfg]}, imports=[f"{TOP}_types_pkg"],
-                        work_dir=w, run_q3_fix_on=fix_on)
+                        work_dir=w, bypass=bypass, run_q3_fix_on=fix_on,
+                        run_port_depth=pdepth)
     print(cfg, "->", d, "joins", [j[0] for j in r["joins"]], r["files"], flush=True)
 for cfg in [c for c in CFGS if c not in sel]:
     d = Path(f"{P}.{cfg}-emit"); shutil.rmtree(d, ignore_errors=True)

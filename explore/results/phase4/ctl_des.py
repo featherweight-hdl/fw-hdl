@@ -7,26 +7,7 @@ import sys, time
 from pathlib import Path
 from fw.hdl.fe.sv import elaborate
 from fw.hdl.fe.sv.emit import emit_sv
-import dataclasses as dc
-import zuspec.synth.proc.ir as P
-import zuspec.synth.proc.pipeline as PL
-# The front end wraps req.get / rsp.put in timed regions (P.Region); the pipeliner wants the bare wait loops
-# (the ddesign shape of test_proc_pipeline.py). Inside a timed proc a timed region adds nothing: unwrap it.
-def _flat(body):
-    out = []
-    for s in body:
-        if isinstance(s, P.Region) and s.timed:
-            out += _flat(s.body)
-        elif isinstance(s, P.Loop):
-            out.append(dc.replace(s, body=_flat(s.body)))
-        else:
-            out.append(s)
-    return out
-_pl = PL.pipeline_loops
-def _hook(d, *a, **k):
-    d = dc.replace(d, procs=[dc.replace(p, body=_flat(p.body)) for p in d.procs])
-    return _pl(d, *a, **k)
-PL.pipeline_loops = _hook
+# (10.4: the timed get/put regions are unwrapped by zuspec-synth proc.pipeline.pipeline_loops; no hook here)
 DES = Path("/packets/featherweight-ip/fw-des/src")
 SRCS = [DES / "ref/des_rv_pkg.sv", DES / "spl/fw_des_spl_pkg.sv", DES / "rtl/fw_des_rtl_pkg.sv"]
 W = Path(sys.argv[1]); PER = float(sys.argv[2]); sel = sys.argv[3:] or ["global", "valid", "none", "credit"]

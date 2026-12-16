@@ -195,6 +195,15 @@ sub-over-select), not only cuts. Handshake controller changes (`none`,
 classifier labels static; on axi_dma no channel is, and its handshake nets have
 ~2.3 ns of slack. Results: `explore/results/phase4.md` 9.1-9.5.
 
+Batch 10 (2026-12-16) added the other half: area attribution by G-form name
+(per register, combinational cells split over their forward cone) names the
+area moves, and loop v1 treats lowering options as moves with triggers read
+from the worst path and that attribution (`refine_options`). Its keep rule
+lets an area move through when the worst path is the same registers even if
+the period moved (placement variance ~1 ns seen). On axi_dma it chose five
+options by itself, 6.46 ns/36.5k um2 -> 4.74/28.6k, past the hand SV of the
+same G-form, without changing the architecture. Results: phase4.md 10.0-10.5.
+
 ### 4.3 Order of work
 
 | When | What | Why then |
