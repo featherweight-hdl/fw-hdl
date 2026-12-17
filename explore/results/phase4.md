@@ -517,7 +517,7 @@ Two-cut moves are missing (local optimum on mulNc array_bk asap7).
 | G-form as written (batch 8) | 6.46 | 36539 | +16 % / +1 % | lowered as written |
 | **G-form after loop (9.1c, fix 9a)** | **5.58** | **36081** | — | 1 automatic move, equivalence-checked (2 score runs) |
 | glib4 (hand SV of the same G-form) | 5.60 | 36544 | +0 % / +1 % | hand |
-| fmax_sk (upstream, hand-tuned) | 5.34 | 23978 | -4 % / -34 % | hand |
+| fmax_sk (upstream, hand-tuned) | 3.75 (11.0: 5.34 was its T70) | 23978 | -33 % / -34 % | hand |
 | A2gr (LLM rewrite) | 4.00 | 19123 | -28 % / -47 % | rewrite of the architecture |
 
 The loop closes the gap to the hand SV of the same G-form (glib4) and gets within 4 % of fmax_sk's period, but not
@@ -741,11 +741,11 @@ files.f paths). All evaluations were existing runs (ga, g10a, g10ac, g10abc, g10
 | G-form after loop v0 (9.1c, fix 9a) | 5.58 | 36081 | +18 % / +26 % | 1 option |
 | **G-form after loop v1 (g10s)** | **4.74** | **28582** | — | 5 lowering options, chosen by the loop (10.3b) |
 | glib4 (hand SV of the same G-form) | 5.60 | 36544 | +18 % / +28 % | hand |
-| fmax_sk (upstream, hand-tuned) | 5.34 | 23978 | +13 % / -16 % | hand |
+| fmax_sk (upstream, hand-tuned) | 3.75 | 23978 | -21 % / -16 % | hand (11.0 correction: 5.34 was its T70, not period) |
 | A2gr (LLM rewrite) | 4.00 | 19123 | -16 % / -33 % | rewrite of the architecture |
 
-- **vs glib4**: better on both, -15 % period, -22 % area. **vs fmax_sk**: -11 % period, +19 % area (+4.6k um2).
-  **vs A2gr**: +19 % period, +49 % area. The G-form is now the fastest of the three non-rewritten designs.
+- **vs glib4**: better on both, -15 % period, -22 % area. **vs fmax_sk** (corrected in 11.0): g10s is +26 % slower (4.74 vs 3.75) and +19 % area (+4.6k um2).
+  **vs A2gr**: +19 % period, +49 % area. (Batch 10 said "the G-form is now the fastest of the three non-rewritten designs": wrong, fmax_sk's 5.34 was its T70; see 11.0.)
 - **All of it was lowering/buffering, none architecture.** Same G-form source throughout; plain -> g10s is
   -27 % period, -22 % area from five opt-in options: reset-prefix (9a), sub-over-select (10s) for period; pass-through
   bypass (c, -6.4k), unreset FIFO data slots (10c, -0.3k), single-ended wr_sts.ent slot (depth 0, -1.6k) for area.
@@ -769,3 +769,270 @@ files.f paths). All evaluations were existing runs (ga, g10a, g10ac, g10abc, g10
 **Next action**: (1) add-over-select move (period); (2) depth 0 on rd_data.cmd by exporting the ready's cones in
 from_core (area ~1.4k); (3) generic loop triggers from `gform_channels`, then run loop v1 on a second control block;
 (4) A2gr gap: architecture work (G4/G5 three-address split, buffered P-form get/put).
+
+# Batch 11
+
+## 11.0 Noise floor of the score, and the loop under a 1 % keep rule
+
+Detail: `explore/results/phase4/seeds_axi.md` (+ `.json`, `seeds_axi.sh`, `seeds_sum.py`).
+
+- **The AX score flow is deterministic.** sta.sh = yosys synth + abc -D + OpenROAD repair_design/repair_timing,
+  no placement, no seed; a 4.0 repeat is identical for g10s, fmax_sk, glib4, g10abc. Only perturbation: the
+  target. Over 3.8-4.2 ns the period moves <= 0.2 % and the area <= 0.6 % (fmax_sk: one 4.04 outlier at 4.2).
+- **Correction to batches 9-10: fmax_sk @4.0 is 3.75 ns / 23978 um2.** The 5.34 quoted since batch 9 is its
+  T70 (fw-verilog-axi logs/t1/README.md), not period_min. g10s (4.74 / 28582) is **+26 % slower and +19 %
+  larger** than fmax_sk (fmax_sk's best, at a 3.0 target, is 2.99 ns). 9.5 and 10.5 tables are fixed. Holds:
+  g10s vs glib4 -15 % period / -22 % area; bypass c's period change (5.58 -> 6.54) is a logic change, not noise
+  (g10abc is flat at 6.63-6.64 over all targets).
+- **Keep rule**: `refine_axi.py` calls `refine_options(noise=0.01)` (was 0.03; area_noise 0.005 kept). The
+  zuspec-synth default is unchanged (rung flow has placement, ~10 % tail noise).
+- **Replay with 1 %** (`explore/results/phase4/loop11.{json,md}`; two fresh evals, both 12/12 gate + held-out
+  12/12 + LI 64/64; gr095e82's earlier held-out FAIL was the full disk, rerun passes):
+
+| it | move | period ns | area um2 | kept |
+|---|---|---|---|---|
+| 0 | start | 6.46 | 36539 | start |
+| 1 | +fix:9a | 5.58 | 36081 | yes (period) |
+| 2 | +bypass:c | 6.54 | 29731 | yes (area, same worst path) |
+| 3 | +fix:10c | 6.69 | 29414 | **no** (period +2.3 %, path changed; 3 % kept it as area) |
+| 4 | +depth:wr_sts.ent=0 | 5.79 | 28218 | yes (period) |
+| 5 | +fix:10c | 6.64 | 27817 | no (period worse) |
+| 6 | +depth:rd_data.cmd=0 | - | - | no (emit refused FW-E-NB-PORT) |
+| 7 | +fix:10s | 5.30 | 28967 | yes (period) |
+| 8 | +fix:10c | **4.74** | **28582** | yes (period) |
+| 9 | +depth:rd_data.cmd=0 | - | - | no (refused) |
+
+- **Same end point as 10.3b (= g10s 4.74 / 28582), same five options**, 9 iterations instead of 7. Did 3 % hide
+  regressions? Yes, one: 10.3b it 3 kept 10c as an area move with a +2.3 % period loss on a different worst
+  path; under 1 % it is refused there and only kept once 10s has moved the worst path (it 8, where it is a
+  -10.6 % period move). It made no difference to the end point. Interesting by-product: wr_sts.ent=0 without
+  10c is a period move (6.54 -> 5.79), and {9a,c,ent=0,10s} without 10c is 5.30 / 28967.
+
+
+## 11.1 Add-over-select (fix 11a, kept)
+
+- zuspec-synth `proc/subsel.py` `add_select(a, b)`: `a + sel(x, y, ..)` (either order; `a` not a selection or
+  constant; selection <= 3 conds / 4 whole arms, as 10s) -> `sel(a + x, a + y, ..)`. `a` need not be an arm.
+  `LowerOptions.add_select` (default off), from_core `B11_FIXES = {"11a"}`, run_lower `"11a" in q3_fix`; shares
+  the 10s walk (`sub_over_select(nl, report, sub=, add=)`, report line "add over select: N adds ...").
+- Tests: `pytest packages/zuspec-synth/tests/test_proc_subsel.py` (5 pass; 2 new: term shape both orders, and
+  seqequiv `prove` equal on the rd_addr model with 11a alone and with 10s+11a). zuspec-synth suite = baseline
+  (55 failed / 96 errors, same pre-existing files).
+- axi_dma on top of g10s (`gform_emit.py .. --fix 9a --fix 10c --fix 10s --fix 11a --bypass c --depth
+  wr_sts.ent=0`, tag g11a, `refine_axi_eval.sh`): gate 12/12, held-out 12/12 + LI 64/64.
+
+| design | period ns | area um2 | worst path (G-form) |
+|---|---|---|---|
+| g10s | 4.74 | 28582 | wr_eng addr -> addr {issue_aw} |
+| **g11a** | **4.51** (-4.9 %) | **28660** (+0.3 %) | wr_eng left[1] -> addr[15] {issue_aw} (compare -> mux; no adder after it) |
+
+- Over the 1 % rule, so kept. Next paths: wr_eng desc slot .len -> ent_e slot .len {beat} (4.20 ns arrival),
+  left -> addr[14]. vs fmax_sk (3.75 / 23978): +20 % period, +20 % area. Not yet in refine_axi.py's table (11.2).
+
+## 11.2 Generic loop triggers (refine_axi.py `make_table`)
+
+- The move table is now built from the plain run's emit, not from axi_dma names. The only design binding left is
+  `EMITS = {"p.eng-emit": "rd", "p.wr-emit": "wr"}` (emit dir -> garea instance prefix).
+  - `topo(d)`: parses the emit with gnames `parse_modules` + `gform_channels`, resolves each leaf data port's net
+    up the hierarchy, and groups ends on one net into a channel. A leaf with two data ports of one type, one in
+    and one out, is a pass-through: it joins the channels on its two sides and is listed in `thru`.
+  - Depth moves: one `depth:<consumer module>.<port>=0` per channel with two ends (one producer, one consumer),
+    fired when both ends hold a FIFO slot in garea. Bypass moves: one `bypass:<inst>` per pass-through instance
+    name, fired when those instances hold > 5 % of the area. On axi_dma this gives exactly the old table
+    (bypass:c, depth:wr_sts.ent=0, depth:rd_data.cmd=0).
+  - New `fix:11a` move: one of the 3 worst paths runs `state y -> state x` in one process with y != x (bits
+    stripped). It fires on g10s (path 3 rd_addr left -> addr) and on g11a; it does not fire on plain.
+  - `--speed-first` puts fix:10s/fix:11a just after fix:9a, before the area moves (default: after them).
+  - Track B entry points unchanged (`refine_options`, `keep_option`, `OptionMove` in zuspec-synth).
+    Unit tests: test_explore_refine.py + test_proc_subsel.py 21 pass.
+- Default order, replay from plain (1 % rule; all runs cached, g11a added to KNOWN): ends at **g11a 4.51 / 28660**
+  in 11 iterations (it 10 `+fix:11a` kept on period). Its 11a fired at it 7 already (left -> addr), but 10c is
+  earlier in the try order. Iterations 6, 9, 11 are depth:rd_data.cmd=0, still refused by the emit
+  (FW-E-NB-PORT; that is item 11.4).
+
+| it | move | period | area | kept |
+|---|---|---|---|---|
+| 0 | start (plain) | 6.46 | 36539 | start |
+| 1 | +fix:9a | 5.58 | 36081 | yes (period) |
+| 2 | +bypass:c | 6.54 | 29731 | yes (area, same worst path) |
+| 3 | +fix:10c | 6.69 | 29414 | no (period worse) |
+| 4 | +depth:wr_sts.ent=0 | 5.79 | 28218 | yes (period) |
+| 5 | +fix:10c | 6.64 | 27817 | no (period worse) |
+| 6 | +depth:rd_data.cmd=0 | - | - | no (refused) |
+| 7 | +fix:10s | 5.30 | 28967 | yes (period) |
+| 8 | +fix:10c | 4.74 | 28582 | yes (period) |
+| 9 | +depth:rd_data.cmd=0 | - | - | no (refused) |
+| 10 | +fix:11a | **4.51** | **28660** | yes (period) |
+| 11 | +depth:rd_data.cmd=0 | - | - | no (refused) |
+
+- Speed-first order (`refine_axi.py --speed-first`): 4 fresh evals (gr7b4ddf, gr5452ca, grb1e8e5, gr5a6e5d; each
+  gate 12/12 + held-out 12/12 + LI 64/64, ~3 min each). Ends at the **same g11a 4.51 / 28660, in 8 iterations**.
+
+| it | move | period | area | kept |
+|---|---|---|---|---|
+| 0 | start (plain) | 6.46 | 36539 | start |
+| 1 | +fix:9a | 5.58 | 36081 | yes (period) |
+| 2 | +fix:10s | 4.69 | 36928 | yes (period) |
+| 3 | +bypass:c | 5.04 | 30601 | no (period worse) |
+| 4 | +fix:10c | 4.94 | 35710 | yes (area, same worst path) |
+| 5 | +bypass:c | 4.74 | 30091 | yes (period) |
+| 6 | +depth:wr_sts.ent=0 | 4.74 | 28582 | yes (area) |
+| 7 | +fix:11a | **4.51** | **28660** | yes (period) |
+| 8 | +depth:rd_data.cmd=0 | - | - | no (refused) |
+
+- Findings. (1) The end point does not depend on the order here; speed-first is 3 iterations shorter. (2) 9a+10s
+  alone (no area moves) is already 4.69 ns, so the speed fixes carry the period and the area moves mainly carry
+  the area (36928 -> 28660, -22 %). (3) keep_option's "area, same worst path" clause still keeps period losses
+  far above the 1 % noise: +5.3 % at speed-first it 4 (10c) and +17 % at default it 2 (bypass:c). Both later pay
+  off, so the end point is fine, but under the 11.0 noise numbers this clause is not "noise". Not changed here
+  (Track B uses keep_option); left for the 11.5 verdict.
+- Files: refine_axi.py (`topo`, `make_table`, `--speed-first`), tables loop11_2.md / loop11_2_sf.md, logs
+  replay11_2{,_sf}.log (all in explore/results/phase4/).
+
+## 11.3 Second design: the loop on the P-form axi_dma (batch-8 `mod/spec`)
+
+Run: `refine_axi.py --design pform` (same bench, refs, gate, held-out, sky130hd @4.0). The design binding is one
+`DESIGNS` entry (base emit flags `--src spec`, plain run `pfplain`, tag prefix `pf`, source dir for gpaths);
+`gform_emit.py --src spec` falls back to `mod/spec` (no `src/` subdir); gpaths.py takes the source dir as arg 3.
+Driver: /tmp/b11/pf_drive.sh (= sf_drive.sh with `--design pform`). Table: loop11_3_pf.md.
+
+| it | move | check | period ns | area um2 | worst path | kept |
+|---|---|---|---|---|---|---|
+| 0 | plain P-form | pass (12/12, held-out 12/12 + LI 64/64) | 6.95 | 39508 | m_axi_arready -> rd_addr state addr | start |
+| 1 | +bypass:c | emit refused (modtop: no joined nets in the P-form top) | - | - | - | no |
+| 2 | +depth:rd_addr.ar=1 (new pin trigger) | pass | 6.28 | 39562 | rd_addr state burst -> state a | yes (-9.6 %) |
+| 3 | +bypass:c | emit refused | - | - | - | no |
+| 4 | +fix:11a | pass, RTL identical | 6.28 | 39562 | same | no gain |
+
+Compare: P-form loop best 6.28 / 39562; plain G-form 6.46 / 36539; g11a 4.51 / 28660; fmax_sk 3.75 / 23978.
+(Batch-8 pf_all scored 7.15 / 39776 with the older mk.py emit; today's plain emit differs only in the top wrapper.)
+
+Findings:
+1. Triggers that fired on the P-form: bypass:c (rd.c + wr.c = 8.6 % area, pass-through by topo), fix:11a (worst
+   path state y -> state x in rd_addr), and the new pin trigger. Never fired: fix:9a (loop state is 447 um2, not on
+   the worst path), fix:10s, fix:10c and the depth=0 moves (garea finds **no FIFO slots**: P-form buffers are
+   hand-written state, e.g. `wr.s state ent__outs_qd`, not lowering-made slots).
+2. G-form-only options: bypass (needs modtop engine-engine joins; the P-form top wires engines itself -> emit
+   refuses), fix:10c / depth=0 (need lowering-made FIFO slots), fix:11a in practice (its add_select pattern does not
+   match the P-form's `burst` min chain; emit unchanged). 9a/10s did not fire, so untested here.
+3. New move the P-form asked for, added generically to `make_table`: **pin-port buffer** `depth:<module>.<port>=1`
+   when one of the 3 worst paths starts/ends at a top pin of a one-ended (pin) channel; pin -> port by name (longest
+   port q with pin ending q+valid/ready; guess-level, AXI-style names). P-form pin ports are depth 0 as written;
+   the knob reaches them (rd_addr gets `run_ar_qd`). +54 um2 for -0.67 ns. On the G-form it does not fire (replay
+   still ends 4.51 / 28660).
+4. Next move the P-form would need (not built): rd_addr `burst = min(MAXB-off, left, to_4k)` then
+   `a.len = (burst+off-1)>>BS` in one cycle (burst -> a): a precompute/retime of the burst min chain, i.e. the
+   P-form analogue of 10s/11a. The P-form/G-form gap (6.28 vs 4.51) is mostly this and the hand-written buffers,
+   which the loop's options cannot touch.
+5. Loop fix: a failed emit (refine_axi_eval.sh "EMIT FAILED") is now a refusal with the error line; before, the
+   driver re-asked the same NEED forever.
+
+### 11.3b Third design: the loop on fw-des (no fw-hdl-model example ready)
+
+fw-hdl-model `docs/design/examples-plan.md` Status (2026-12-16): E0 (= this axi_dma) done, E1 wb-dma planned (needs
+Wishbone roles in its refine checker), E2-E6 not started. So the third design is fw-des: ctl_des.py's config (DES_RPC 0,
+ii 1, stall global, 16 rounds unrolled, stages cut for 4 ns under sky130hd-tt-f2), rung F2 sky130hd @4000 ps, bench
+ctl_des_tb.v vs the unpipelined emit (200 requests).
+
+Scripts (phase4/): `refine_des_emit.py <out> [--fix X] [--depth m.p=N]` (emit_sv with run_q3_fix_on/run_port_depth);
+`refine_des_eval.sh <tag> [flags]` (emit -> sv2v -> rung design `cdes_loop` -> bench -> F2; /tmp/b11/des/<tag>/,
+~3 min); `refine_des.py [--speed-first]` imports refine_axi's `topo`/`make_table` unchanged and binds only
+`EMITS = {"emit": "des"}`, `evaluate` (qor.json min_period/area, bench PASS) and `feats` (F2 1_report.log worst
+Startpoint/Endpoint -> `des.u_des state <reg>`, `loop state` for run__state, pins plain). refine_axi.py: TABLE is now
+built under `__main__` (importable); pin match allows `q_valid` as well as `qvalid`. Both axi_dma replays unchanged
+(G-form 4.51 / 28660; P-form best 6.28 / 39562).
+
+| it | move | check | period | area | worst path | kept |
+|---|---|---|---|---|---|---|
+| 0 | start (plain) | pass (200/200) | 5.47 | 113971 | pin u_des_req_valid -> state run_pl1_run_pl_w_run_lr | start |
+| 1 | +depth:fw_des.req=1 | emit refused: PipelineError "fw_ii loop: the get's wait must be 'while (no item)'" | - | - | - | no |
+
+Plain equals 9.3d `global` exactly (5470 ps / 113971 um2), so the flow is reproducible. Findings:
+1. Table from topo: 6 moves (fix 9a/10c/10s/11a, pin buffers fw_des.req/rsp); no bypass or depth=0 moves (one
+   instance, no internal channels). Only the pin buffer fired: its trigger is generic, but only after widening the
+   pin-name match (`req_valid`; AXI pins have no `_`).
+2. The pin buffer is refused by the pipeliner: a depth-1 get port changes the get's wait form, which
+   `pipeline_loops` (fw_ii) does not accept. Options and pipelining do not compose here yet.
+3. The worst path is 0.8 ns input delay + ~5 ns from req_valid through the global stall enable into ~1000 stage
+   flops. The levers that move it are loop attributes, not channel options: stall controller (9.3d: `none` 5.31 /
+   111531, `credit` 5.33 / 137208) or a registered input stage. Next moves fw-des asks for: (a) a stall-controller
+   move (`stall:credit|none` when a worst path runs pin -> stage register through the stall enable), (b) port depth
+   accepted by the pipeliner (buffer before the fw_ii loop). Stage cuts (`run_timing_period_ns`) would not help: the
+   worst path is not stage-internal.
+
+## 11.4 rd_data.cmd FIFO slot at depth 0 (kept: g11d)
+
+- **Why it was refused.** With `depth:rd_data.cmd=0` the cmd port has no buffer and its `ready` is a net: the
+  pop's path condition at the start of the cycle. After run lowering the pop sits under `if (run_beat_f) ...
+  if (run_last)`, locals computed in the cycle (`run_last = run_out_left == 0`, `run_beat_f = f(run_run,
+  run_bub, run_in_act, ...)`). `_pop0_ready` only folded the blocking assigns at the very top of the loop body,
+  so it refused with FW-E-NB-PORT naming run_bub, run_in_act, run_last, run_out_left, run_run.
+- **Change (zuspec-synth `proc/from_core.py`, uncommitted).** `_nb_move` leaves a marker assign
+  (`__fw_pop0__<port>.<k>`) where each depth-0 pop is; `_pop0_ready` walks the loop body to each marker
+  (`_pop0_walk`: blocking assigns as terms, ifs merged as `ite`, a marker after an await is refused), so
+  `run_last`/`run_beat_f` become their cones. What remains may read a local only as the loop carries it
+  (read before any write in the iteration = the register) and only if the code before the loop gives it a
+  constant equal to its reset value (`_pop0_init`); anything else is still FW-E-NB-PORT. `_pop0_strip` removes
+  the markers before the design is built. Only depth-0 ports see a change (it only lifts an error, so it is
+  opt-in through the existing `--depth`/`RunLowerOptions.port_depth`). Test:
+  `pytest packages/zuspec-synth/tests/test_guarded_from_core.py` (new `test_depth0_ready_through_in_cycle_locals`;
+  with test_proc_handshake/test_proc_from_core 65 pass). fw-hdl-fe-sv full suite not rerun (no test there
+  uses depth 0).
+- **Result** (sky130hd @4.0, all 12/12 gate + LI 64/64 + held-out 12/12):
+
+| tag | flags (on g11a) | period ns | area um2 | note |
+|---|---|---|---|---|
+| g11a | - | 4.51 | 28660 | start |
+| **g11d** | `--depth 'wr_sts.ent=0;rd_data.cmd=0'` | **4.50** | **27329** | -1331 um2 (rd.d flops 4975 -> 3573, the 68-bit cmd slot); period flat (deterministic flow, 11.0) |
+| g11e | + `rd_data.r=0` | 5.03 | 26309 | -1020 more, +12 % period: the r pins now reach the ready cone |
+
+  `rd_data.axis=0` / `rd_data.sts=0` (put ports) stay refused, FW-E-EMIT-DEPTH "only a get std pin port has no
+  buffer": a put at depth 0 would need valid/data as in-cycle cones too (not tried). g11e is not kept (period).
+- **Loop rerun** (`refine_axi.py`: `REFUSED` emptied, g11d in `KNOWN`; four fresh evals gr857bd2, gr0aa9a5,
+  gr02e8e4, grdf5917, all pass): default order now takes cmd=0 at it 6 (5.93 / 26584, area, same worst path) and
+  ends at it 10 = g11d **4.50 / 27329**; `--speed-first` ends at it 8 (+depth:rd_data.cmd=0, area) = g11d too.
+  Logs /tmp/b11/d4/replay_{def,sf}.log; driver /tmp/b11/d4/drive.sh. The loop has no trigger for
+  `rd_data.r=0` (r is a pin port the topo sees as unbuffered; its `=1` speed move is listed instead).
+
+## 11.5 Verdict (batch 11)
+
+**axi_dma (sky130hd, target 4.0 ns; every row 12/12 gate, G-form rows also LI 64/64 + held-out 12/12):**
+
+| design | period_min ns | area um2 | vs g11d | how |
+|---|---|---|---|---|
+| G-form as written (plain) | 6.46 | 36539 | +44 % / +34 % | lowered as written |
+| G-form g10s (batch 10 end) | 4.74 | 28582 | +5.3 % / +4.6 % | 5 options, loop v1 |
+| G-form g11a | 4.51 | 28660 | +0.2 % / +4.9 % | + add-over-select (11a) |
+| **G-form g11d** | **4.50** | **27329** | — | + rd_data.cmd depth 0 (11.4); both loop orders reach it |
+| P-form, loop best (11.3) | 6.28 | 39562 | +40 % / +45 % | plain P-form + rd_addr.ar pin buffer |
+| glib4 (hand SV of the G-form) | 5.60 | 36544 | +24 % / +34 % | hand |
+| fmax_sk (upstream, hand-tuned) | 3.75 | 23978 | -17 % / -12 % | hand |
+| A2gr (LLM rewrite) | 4.00 | 19123 | -11 % / -30 % | architecture rewrite |
+
+- **Noise (11.0)**: the AX score flow is deterministic (synth + abc + repair, no placement, no seed); a target sweep
+  3.8-4.2 ns moves period <= 0.2 % and area <= 0.6 %. So every difference in the table above 1 % is logic, not
+  noise; the loop's keep rule is now 1 % period / 0.5 % area. Batch 9-10's fmax_sk 5.34 was its T70 (corrected).
+- **G-form**: g10s -> g11d is -5.1 % period (11a) and -4.4 % area (cmd slot at depth 0); plain -> g11d -30 % /
+  -25 %, all lowering/buffering, same source. vs fmax_sk the gap is now **+20 % period, +14 % area** (+3.4k um2);
+  vs A2gr +12.5 % / +43 %. vs glib4 -20 % / -25 %.
+- **Does the loop generalize?** Partly. Its triggers name no design (11.2: move table from the emit's channels,
+  pass-throughs, FIFO slots and pins; one `EMITS` binding per design), and it reproduces the G-form end point in
+  both orders. On a second design (P-form axi_dma) it runs from the plain emit and finds one move (pin buffer,
+  -9.6 %) but most options are G-form-only (bypass needs modtop joins; 10c/depth 0 need lowering-made slots; 11a
+  does not match the P-form's burst min chain): 6.28 vs G-form 4.50. On fw-des (11.3b) the only fired move is
+  refused by the pipeliner, and the moves fw-des needs are loop attributes (stall controller), not channel
+  options. So: the mechanism is generic, the move set is G-form/channel-specific.
+- **What lowering can't take** (input to the A2gr architecture batch): the P-form gap is hand-written buffers and
+  the burst min chain (`burst = min(..)` then `a.len` in one cycle); the G-form's remaining ~3.4k um2 vs fmax_sk is
+  slot/engine state and the 10s/11a duplicated adders; A2gr's -30 % area is an architecture change (G4/G5
+  three-address split, buffered P-form get/put, phase 5). `estimation-and-refinement.md` not changed (no design
+  change in batch 11: options, triggers and one from_core lift).
+- **Open points**: (1) keep_option's "area, same worst path" clause keeps period losses far above noise (+17 %,
+  +5.3 % in 11.2) — fine for the end point, but it is a policy, not a noise rule; Track B shares it, so not changed.
+  (2) P-form burst min-chain precompute/retime (11.3 finding 4). (3) fw-des: a stall-controller move and port depth
+  accepted by `pipeline_loops` (11.3b findings 2-3). (4) put ports at depth 0 (rd_data.axis/sts, FW-E-EMIT-DEPTH).
+  (5) no topo trigger for `rd_data.r=0` (g11e 5.03 / 26309, a period-for-area trade).
+
+**Next action**: plan the A2gr architecture batch (G4/G5 three-address split, buffered P-form get/put, phase 5),
+using the P-form burst chain and the G-form duplicated adders as its first cases; loop side: stall-controller move
+and pipeliner-accepted port depth for fw-des, then a fw-hdl-model example (E1 wb-dma) once it is ready.

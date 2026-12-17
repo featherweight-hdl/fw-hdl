@@ -23,6 +23,7 @@ pdepth = None
 if "--depth" in args:                       # batch 10.1b: RunLowerOptions.port_depth, e.g. rd_data.cmd=0;wr_sts.ent=0
     i = args.index("--depth"); pdepth = args[i + 1]; del args[i:i + 2]
 SPEC = AX / f"mod/{src}/src"
+if not SPEC.is_dir(): SPEC = AX / f"mod/{src}"   # 11.3: batch-8 P-form sources sit in mod/spec
 P = args[0]; sel = args[1:] or list(CFGS)
 for cfg in sel:
     TOP, MODS = SIDE["wr" if cfg.startswith("wr") else "rd"]

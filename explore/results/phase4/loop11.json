@@ -1,0 +1,155 @@
+{
+ "noise": 0.01,
+ "flow": "AX score.sh sky130hd @4.0, /tmp/b9/t1 + /tmp/b10/r runs",
+ "fresh_evals": [
+  "gr095e82",
+  "gr1c8572"
+ ],
+ "heldout": {
+  "gr095e82": "pass 12/12, LI 64/64 (rerun; earlier FAIL was disk-full)",
+  "gr1c8572": "pass 12/12, LI 64/64"
+ },
+ "rows": [
+  {
+   "it": 0,
+   "move": "start",
+   "options": [],
+   "check": "pass",
+   "period_ns": 6.46,
+   "area_um2": 36539.0,
+   "worst": "rd d(rd_data).run loop state -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat}",
+   "kept": "yes (start)"
+  },
+  {
+   "it": 1,
+   "move": "+fix:9a",
+   "options": [
+    "fix:9a"
+   ],
+   "check": "pass",
+   "period_ns": 5.58,
+   "area_um2": 36081.0,
+   "worst": "wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left {start,issue_aw}",
+   "kept": "yes (period)"
+  },
+  {
+   "it": 2,
+   "move": "+bypass:c",
+   "options": [
+    "bypass:c",
+    "fix:9a"
+   ],
+   "check": "pass",
+   "period_ns": 6.54,
+   "area_um2": 29731.0,
+   "worst": "wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left {start,issue_aw}",
+   "kept": "yes (area, same worst path)"
+  },
+  {
+   "it": 3,
+   "move": "+fix:10c",
+   "options": [
+    "bypass:c",
+    "fix:10c",
+    "fix:9a"
+   ],
+   "check": "pass",
+   "period_ns": 6.69,
+   "area_um2": 29414.0,
+   "worst": "rd a(rd_addr).run state left {start,issue_ar} -> rd a(rd_addr).run state left {start,issue_ar}",
+   "kept": "no (period worse)"
+  },
+  {
+   "it": 4,
+   "move": "+depth:wr_sts.ent=0",
+   "options": [
+    "bypass:c",
+    "depth:wr_sts.ent=0",
+    "fix:9a"
+   ],
+   "check": "pass",
+   "period_ns": 5.79,
+   "area_um2": 28218.0,
+   "worst": "wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left {start,issue_aw}",
+   "kept": "yes (period)"
+  },
+  {
+   "it": 5,
+   "move": "+fix:10c",
+   "options": [
+    "bypass:c",
+    "depth:wr_sts.ent=0",
+    "fix:10c",
+    "fix:9a"
+   ],
+   "check": "pass",
+   "period_ns": 6.64,
+   "area_um2": 27817.0,
+   "worst": "rd a(rd_addr).run state left {start,issue_ar} -> rd a(rd_addr).run state left {start,issue_ar}",
+   "kept": "no (period worse)"
+  },
+  {
+   "it": 6,
+   "move": "+depth:rd_data.cmd=0",
+   "options": [
+    "bypass:c",
+    "depth:rd_data.cmd=0",
+    "depth:wr_sts.ent=0",
+    "fix:9a"
+   ],
+   "check": "emit refused: FW-E-NB-PORT (10.1; rechecked 10.3b, eng cfg)",
+   "period_ns": null,
+   "area_um2": null,
+   "worst": "-",
+   "kept": "no (check)"
+  },
+  {
+   "it": 7,
+   "move": "+fix:10s",
+   "options": [
+    "bypass:c",
+    "depth:wr_sts.ent=0",
+    "fix:10s",
+    "fix:9a"
+   ],
+   "check": "pass",
+   "period_ns": 5.3,
+   "area_um2": 28967.0,
+   "worst": "wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw}",
+   "kept": "yes (period)"
+  },
+  {
+   "it": 8,
+   "move": "+fix:10c",
+   "options": [
+    "bypass:c",
+    "depth:wr_sts.ent=0",
+    "fix:10c",
+    "fix:10s",
+    "fix:9a"
+   ],
+   "check": "pass",
+   "period_ns": 4.74,
+   "area_um2": 28582.0,
+   "worst": "wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw}",
+   "kept": "yes (period)"
+  },
+  {
+   "it": 9,
+   "move": "+depth:rd_data.cmd=0",
+   "options": [
+    "bypass:c",
+    "depth:rd_data.cmd=0",
+    "depth:wr_sts.ent=0",
+    "fix:10c",
+    "fix:10s",
+    "fix:9a"
+   ],
+   "check": "emit refused: FW-E-NB-PORT (10.1; rechecked 10.3b, eng cfg)",
+   "period_ns": null,
+   "area_um2": null,
+   "worst": "-",
+   "kept": "no (check)"
+  }
+ ]
+}

@@ -1,9 +1,10 @@
 """9.1b: worst STA paths of a scored G-form axi_dma run, named in G-form terms.
-usage: python3 gpaths.py <score run dir, e.g. /tmp/b8/t1/g_all> [n]   (writes <dir>/sta/gpaths.txt too)"""
+usage: python3 gpaths.py <score run dir, e.g. /tmp/b8/t1/g_all> [n] [source dir (default glib; 11.3: mod/spec)]   (writes <dir>/sta/gpaths.txt too)"""
 import os, sys
 from zuspec.synth.explore.refine import parse_paths
 from zuspec.synth.explore.gnames import load_emit, flop_q_map, name_paths, no_flop, gform_channels, gform_actions
 AX = "/packets/featherweight-ip/fw-verilog-axi/arch/axi_dma/mod/glib/src"
+if len(sys.argv) > 3: AX = sys.argv[3]
 D = sys.argv[1]; N = int(sys.argv[2]) if len(sys.argv) > 2 else 20
 mods, structs = load_emit(D + "/p.eng-emit", D + "/p.wr-emit")
 roots = {"axi_dma_rd_inst.u_eng": "rd_eng_top", "axi_dma_wr_inst.u_eng": "wr_eng_top"}
