@@ -1,0 +1,9 @@
+FLOW 1 2026-12-17T20:52:11Z A2gr_3p65 gate pass same 12/12 cyc_p70 1.199 cyc_p100 1.002 target 3.650 period_min 3.630 closed 1 area 19148 E70 29.20 T70 4.376
+FLOW 2 2026-12-17T20:52:11Z A2gr_3p30 gate pass same 12/12 cyc_p70 1.199 cyc_p100 1.002 target 3.300 period_min 3.290 closed 1 area 19261 E70 29.25 T70 3.957
+FLOW 3 2026-12-17T20:52:11Z A2gr_4p40 gate pass same 12/12 cyc_p70 1.199 cyc_p100 1.002 target 4.400 period_min 4.000 closed 1 area 19123 E70 29.20 T70 5.276
+FLOW 1 2026-12-17T20:52:11Z A2gr_3p65 gate pass same 12/12 cyc_p70 1.199 cyc_p100 1.002 target 3.650 period_min 3.630 closed 1 area 19148 E70 29.20 T70 4.376
+FLOW 2 2026-12-17T20:52:11Z A2gr_3p30 gate pass same 12/12 cyc_p70 1.199 cyc_p100 1.002 target 3.300 period_min 3.290 closed 1 area 19261 E70 29.25 T70 3.957
+FLOW 3 2026-12-17T20:52:11Z A2gr_4p40 gate pass same 12/12 cyc_p70 1.199 cyc_p100 1.002 target 4.400 period_min 4.000 closed 1 area 19123 E70 29.20 T70 5.276
+fmax_sk 3.95: /tmp/b14/hand/fsk_3p95 default target=3.95 wns 0.000 period_min = 3.750 platform sky130hd area 24086.851200
+fmax_sk 3.60: /tmp/b14/hand/fsk_3p60 default target=3.60 wns 0.000 period_min = 3.460 platform sky130hd area 24086.851200
+fmax_sk 3.30: /tmp/b14/hand/fsk_3p30 default target=3.30 wns 0.000 period_min = 3.250 platform sky130hd area 24086.851200

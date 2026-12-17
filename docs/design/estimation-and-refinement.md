@@ -220,7 +220,7 @@ a *source* rewrite here (a variant of the G-form source the loop can choose),
 not yet a lowering move; as a lowering move it is "retime an action-local
 expression into a state register computed by an earlier action", legal in
 G-form because the action has no declared rate. Result: T70 4.56 ns vs 4.80
-(A2gr, best hand design at this period) and 5.34 (fmax_sk), at +55 % / +24 %
+(A2gr at a 4.0 ns target; at its own fmax A2gr is 3.86, see batch 14) and 5.34 (fmax_sk), at +55 % / +24 %
 area. Results: phase4.md 12.0-12.5.
 
 Batch 13 (2026-12-17) scored at the design's real fmax (target 2.5 ns) and
@@ -238,6 +238,29 @@ short. Result without any source edit: T70 4.56 -> 3.94 ns (period 3.40,
 2.1x the area through 2-slot channels everywhere and a different datapath
 architecture, neither of which is on our critical paths. Results: phase4.md
 13.0-13.6.
+
+Batch 14 (2026-12-17) changed the objective again, to what is usually wanted:
+the **least area that meets a throughput threshold** T* on T70, and the
+area/T70 front across thresholds. While a point misses T* the loop reduces T70;
+once it meets T* only area counts. Each point is synthesized at the period its
+threshold asks for (T* / its own cycles per item), not at the fastest period,
+so synthesis does not spend area on period the threshold does not need; the
+asked period follows each candidate's cycles, or a move that trades a cycle
+for area is wrongly rejected. The loop can now drop options (speed fixes that a
+looser threshold does not need) as well as add them. The area came from **how
+channels are realized**: a 1-slot buffer instead of the shared 2-slot one, a
+put driven straight from registers (guarded by a loan-time check that the
+value holds until accepted), a pin read in place at depth 0. FIFO slots had
+been 44 % of area. Result at A2gr's throughput: 20.1k um2, +5 % on A2gr and
+-37 % on the batch start. Below T70 ~4.3 every such move puts the neighbour's
+logic on the worst path and is rejected, so area jumps +34 %; a realization
+move needs the timing at its port and the option of a compensating cut
+(`research/interface-realization.md`). Scoring the hand designs over the same
+targets showed A2gr dominates the whole automatic front (flat ~19.2k down to
+T70 3.86): the batch-12 and -13 statements above that the loop is faster than
+A2gr compared our fmax with A2gr at a 4.0 ns target and do not hold. Hand
+references are now scored over the same target sweep. Results: phase4.md
+14.0-14.6.
 
 ### 4.3 Order of work
 

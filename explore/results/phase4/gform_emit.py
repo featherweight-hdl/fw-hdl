@@ -25,12 +25,13 @@ if "--depth" in args:                       # batch 10.1b: RunLowerOptions.port_
 shared = []
 if "--shared" in args:                      # batch 12.1: one shared 2-entry buffer per joined channel (all | cons.port,..)
     i = args.index("--shared"); shared = args[i + 1].split(","); del args[i:i + 2]
+mv_kw = {}                                  # 14.0: LowerOptions.precompute / .complement
 if "--precompute" in args:                  # 13.3: precompute move (zuspec-synth passes/precompute.py), e.g. rd_addr.issue_ar
     i = args.index("--precompute")
-    import zuspec.synth.passes.precompute as _pc; _pc.PRECOMPUTE = args[i + 1]; del args[i:i + 2]
+    mv_kw["run_precompute"] = args[i + 1]; del args[i:i + 2]
 if "--compl" in args:                       # 13.3b: complement-counter move, e.g. wr_eng.beat
     i = args.index("--compl")
-    import zuspec.synth.passes.precompute as _pc; _pc.COMPLEMENT = args[i + 1]; del args[i:i + 2]
+    mv_kw["run_compl"] = args[i + 1]; del args[i:i + 2]
 SPEC = AX / f"mod/{src}/src"
 if not SPEC.is_dir(): SPEC = AX / f"mod/{src}"   # 11.3: batch-8 P-form sources sit in mod/spec
 if "/" in src: SPEC = Path(src).resolve()       # 12.4: a source-variant dir (e.g. explore/results/phase4/glib12)
@@ -43,7 +44,7 @@ for cfg in sel:
     srcs = [RV, types] + [SPEC / f"{m}.sv" for m in MODS] + [SPEC / f"{TOP}.sv"]
     r = emit_module_top(srcs, TOP, d, defines={"HAND_UNAL": CFGS[cfg]}, imports=[f"{TOP}_types_pkg"],
                         work_dir=w, bypass=bypass, run_q3_fix_on=fix_on,
-                        shared=shared, run_port_depth=pdepth)
+                        shared=shared, run_port_depth=pdepth, **mv_kw)
     print(cfg, "->", d, "joins", [j[0] for j in r["joins"]], r["files"], flush=True)
 for cfg in [c for c in CFGS if c not in sel]:
     d = Path(f"{P}.{cfg}-emit"); shutil.rmtree(d, ignore_errors=True)

@@ -1476,3 +1476,301 @@ architecture (wider per-beat datapath split across more stages). Remaining limit
 in the precompute action (`addr -> issue_aw_q_len` 3.24) and `issue_aw_q_b -> left_cmp` (3.26).
 zuspec-synth full suite after 13s: 55 failed / 96 errors = baseline (same files). Track B entry points unchanged
 (refine_options, keep_option, OptionMove; guarded_to_task defaults).
+
+# Batch 14: least area that meets a throughput threshold (exploration.md §7 "Threshold steps")
+
+## 14.0 The batch-13 speed moves check their own preconditions and are set per run
+
+**(b) per-run options.** zuspec-synth `proc/lower.py` `LowerOptions.precompute` / `.complement` (spec strings
+`"comp.action,.."`) replace the module globals of `passes/precompute.py`. `guarded_to_task(comp, precompute=None,
+compl=None, opts=None)`: explicit args win, else `opts`. fw-hdl-fe-sv `to_ir(..., lower_opts=)`,
+`ElabResult.to_ir(..., lower_opts=)`, `emit_module_top(..., run_precompute=, run_compl=)`. gform_emit flags unchanged.
+
+**(a) loan-time analysis (owner note; Anvil review "What to adopt" 1).** New zuspec-synth `passes/loans.py`:
+a move declares `Loan(what, value, openers, users)`; `loans.check(blk, loan)` returns None or the refusal reason.
+Write sites of the value: non-blocking writes of any state it reads (blocking local definitions expanded) and
+`ch.pop()` of any channel whose held item it reads. Accepted when a set H of guard literals over state flags is
+inductive for "literal true => no write since the last opener": false after reset; an action that may set it is an
+opener, or fires only under a literal of H and is exclusive with every writer; each write site is exclusive with it
+or clears it on its own path; openers exclusive with writers; every user fires only under a literal of H.
+Exclusivity: enumerate the guards' atoms (`a != b` = `!(a == b)`; >16 atoms = not exclusive).
+- `precompute.complement(comp, blk, actions, refused=None)` declares the loan of `c` (openers: the `s <= c`
+  actions; users: the actions it rewrites) and appends refusal reasons to `refused`; `guarded_to_task` logs them
+  as warnings (`complement refused in <comp>: ...`).
+- Real case accepted: wr_eng `d.len` (desc item) held via run -> bon (start sets run; issue_aw sets bon under run
+  and is exclusive with finish via `left != 0 && !fin` vs `left == 0 || fin`; finish pops and clears run).
+  g133f re-emitted (/tmp/b14/r140b): all 8 cfgs identical to /tmp/b10/r/g/g133f_2p5 (files.f paths aside).
+- The batch-13 unit test case was unsound and is now refused: `start` captured `desc.item.n` and popped desc in
+  the same action. Tests (test_precompute.py, 7 pass): accepted case pops with the last beat; refused: pop in the
+  opener, pop on every beat, `c` reading a register both actions write.
+- **Left for later:** precompute does not yet declare a loan (it is safe by construction: every writer of its
+  inputs clears its valid flag); the 14.3 AR/AW-from-state move must declare "address holds from request to
+  acceptance"; handshake intervals (valid to acceptance) are not derived from the channel protocol, a move must
+  declare them. The equivalence check stays the backstop in the gate.
+- Stable entry points for Track B: `zuspec.synth.passes.loans.Loan`, `.check`; `complement(..., refused=)`.
+
+## 14.1 Threshold objective in the loop
+zuspec-synth `explore/refine.py` (new, opt-in; Track B entry points unchanged): `keep_threshold(t_star, b, c, ...)`
+/ `make_keep_threshold(t_star, infeasible=keep_option_t70)` -- while the best is over T*, a candidate that meets
+T* is kept whatever its area ("meets T*"), otherwise the T70 rule decides; once the best meets T*, only area
+counts (kept iff area drops by > area noise and T70 stays <= T*; "misses T*" / "no gain"). `threshold_best(points,
+t_star)` (least area among feasible, else least T70) and `threshold_target(t_star, cyc_p70)` (T*/cyc_p70 rounded
+down to 0.05, floor 2.5). Tests: tests/test_explore_refine.py (21 pass).
+refine_axi.py `--t70-max <ns>` selects it (infeasible phase = keep_t70_ap) and appends every evaluation to
+`runs14/points.jsonl` (tag, opts, flags, area, T70, period, cyc_p70, scored target, t_star, target_ask). Scoring
+still uses `--target`; target_ask is recorded only (scoring at it = 14.1b).
+Dry run on the cached batch-13 loop (r136.sh start g133a, --target 2.5 --auto --speed-first), no new runs:
+- T* 4.80 (`runs14/dry141_t4.8.txt`): +13s, +pre aw (T70); +compl 4.47 "meets T*"; +pre ar 31737 "area"
+  (smaller and still feasible); norate:rd_data/wr_eng (29140 / 30225 but T70 5.84 / 5.69) "misses T*". Best = g133f.
+- T* 5.30 (`runs14/dry141_t5.3.txt`): +pre aw 5.21 "meets T*" (32017); +compl rejected (bigger, no T70 bonus);
+  norate:* all miss T*. Best 32017 at T70 5.21 -- the loop only adds options, so it cannot get back below the
+  start's area: needs 14.2 drop moves.
+
+## 14.1b Each point scored at the target its threshold asks for
+refine_axi.py with `--t70-max`: the start point is scored once at `--target` (only for its cyc_p70; cycles per
+item do not depend on the target), then every point at ASK = threshold_target(T*, cyc_p70). `keep_rederive`
+re-derives ASK when a kept point's cyc_p70 is > 2 % off, **or when its own ask is tighter** (needed: cyc 1.156 ->
+1.160 left ASK at 4.15, where g133f closes at 4.15 but T70 4.814 misses 4.8), and rescores the kept point at the
+new ASK. Tags `<tag>_<ns p>` in /tmp/b13/t1; when the same SV was emitted at another target the loop prints
+`RESCORE <tag> <score.sh cmd>` (~40 s, held-out result shared by base tag) before NEED. Driver `runs14/cyc141b.sh`.
+Run (r136 start, `--target 2.5 --auto --speed-first --t70-max 4.8`; `runs14/loop141b_t4.8.txt`, 10 points in
+points.jsonl): ASK 4.15 (cyc 1.156), -> 4.10 at it 3.
+| it | move | target | period | T70 | area | kept |
+|---|---|---|---|---|---|---|
+| 0 | start g133a | 4.15 | 5.30 | 6.13 | 30986 | (2.5: 32083) |
+| 1 | +fix:13s | 4.15 | 4.85 | 5.61 | 31201 | T70 |
+| 2 | +pre aw | 4.15 | 4.51 | 5.21 | 30843 | T70 |
+| 3 | +pre ar | 4.10 | 4.38 | 5.08 | 30414 | T70 (ASK -> 4.10) |
+| 5 | +compl wr_eng.beat (= g133f) | 4.10 | 3.94 | 4.57 | 30873 | meets T* |
+| 7 | +norate:rd_addr | 4.10 | 4.10 | 4.75 | 31668 | no gain |
+| 8/9 | +norate:rd_data / wr_eng | 4.10 | 4.05 / 4.09 | 6.29 / 6.89 | 28291 / 29413 | misses T* (cyc 1.55 / 1.68) |
+Best for T* 4.8: g133f at 4.10 ns, **30873 um2** (T70 4.57) vs 31737 scored at 2.5 (dry run 14.1): -2.7 %. The
+period target buys little area here; abc lands at 3.94 for a 4.10 ask. The big area moves (norate, -8 %) miss on
+cycles, not period -- the target cannot rescue them. Note the flow's own T70 column (target x cyc when closed) is
+4.756 for g133f_4p1; the loop's T70 is period_min x cyc_p70 (4.57).
+
+## 14.2 Drop moves: a looser threshold gives back the speed fixes it does not need
+zuspec-synth `explore/refine.py` (opt-in; Track B entry points unchanged, `option_moves`/`refine_options`
+signatures unchanged): an `OptionMove` named `drop:<opt>` removes `opt` (skipped when off); history label `-opt`
+(`move_label`). Tests `test_option_moves_drop`, `test_refine_options_threshold_drops_option` (23 pass).
+refine_axi.py `drop_moves(speed)`: only with `--t70-max`, placed first in the table, fire once the best meets T*
+(feats `t70` <= T*). Droppable = speed-class options (fix:* path cuts, pre:/compl:), not rate:/shared:/src:/pin
+depth:*=1 nor area options (bypass, fix:10c, depth:*=0, norate). Order: reverse speed-table order (guess; garea
+cannot attribute a lowering fix to instances).
+Run T* 5.3 (r136 start, `--target 2.5 --auto --speed-first --t70-max 5.3`; ASK 4.55 for cyc 1.156;
+`runs14/loop142_t5.3.txt`, 14 points in points.jsonl):
+| it | move | period | T70 | area | kept |
+|---|---|---|---|---|---|
+| 0 | start g133a | 5.30 | 6.13 | 30928 | start |
+| 1 | +fix:13s | 4.85 | 5.61 | 31105 | T70 |
+| 2 | +pre:wr_eng.issue_aw | 4.53 | 5.24 | 30790 | meets T* |
+| 3 | -fix:13s | 4.54 | 5.25 | 30569 | area |
+| 5 | -fix:13c | 4.55 | 5.26 | 29860 | area |
+| 9 | -fix:10s | 4.54 | 5.25 | **29591** | area |
+| 4/7, 8 | -fix:13a, -fix:11a | 4.52-4.55 | ~5.2 | 30768/30159, 30085 | no gain |
+| 6/10, 11, 12 | -pre aw, -fix:13a, -fix:11a | 4.71-5.59 | 5.4-6.5 | 29661-30288 | misses T* |
+Best for T* 5.3: **29591 um2** (T70 5.25), options `bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:11a
+fix:13a fix:9a norate:wr_sts pre:wr_eng.issue_aw rate:all` (tag gr442cfc_4p55) vs 32017 in the dry run
+(add-only, 2.5 ns) and 30986 (g133a at 4.15): -4.5 % on g133a. fix:13s was needed only to get feasible, and
+pre:issue_aw then made it redundant. The loop stopped at max_iter 12 with -fix:9a untried. Not rerun: T* 4.8
+(the drop moves now also fire there; 14.4 reruns every T*).
+
+## 14.3 (b): 1-slot full-rate channel form
+
+Move `slot1:<mod>.<put>` (refine_axi.py PRUNE, area class; fires when `rate:all` is on and the module is not
+`norate:`): the pair's put port as ONE slot whose room is "not full or ready" (ready = the consumer's
+combinational pop, as with the depth-0 get), instead of the shared 2-entry buffer. Lowering: depth spec
+`<mod>.<put>=1p` (zuspec-synth passes/run_lower.py `port_pipes`; proc/from_core.py `task_design(pipes=)`,
+`_Task.pipes`, room term in `_nb_val`). Precondition, refused with FW-E-EMIT-DEPTH and a reason: a depth-1 put
+port used through room()/load(). No loan is needed: the item stays in the slot until the handshake (FIFO rule).
+Stable entry points for Track B: `port_depths` accepts `=1p`; `task_design(..., pipes=frozenset())` default off.
+Runs: runs14/r143.sh; FLOW rows runs14/r143_flow.txt (/tmp/b13/t1 rows 61-70). All gate 12/12 + held-out 64/64.
+
+| tag | base | 1-slot puts | ask ns | cyc_p70 | period_min | area um2 | T70 (target x cyc) |
+|---|---|---|---|---|---|---|---|
+| gr99bc50_4p55 | T* 5.3 loop best (+pre:rd_addr.issue_ar) | - | 4.55 | 1.160 | 4.55 | 29436 | 5.28 |
+| g143a_4p55 | gr99bc50 | rd_data.axis | 4.55 | 1.162 | 4.55 | 25925 | 5.287 |
+| g143c_4p55 | gr99bc50 | rd_data.axis, rd_addr.ar | 4.55 | 1.159 | 4.54 | **24781** | 5.273 |
+| g143b_4p55 | gr99bc50 | rd_data.axis, wr_eng.w | 4.55 | 1.203 | 4.54 | 22943 | 5.474 (misses) |
+| g143b_4p4 | same emit | rd_data.axis, wr_eng.w | 4.40 | 1.203 | 4.47 (open) | 22961 | 5.38 (misses) |
+| g133f_4p1 | T* 4.8 best (14.1b) | - | 4.10 | | | 30873 | 4.57 loop |
+| g143d_4p1 | g133f | rd_data.axis, rd_addr.ar | 4.10 | 1.160 | 4.04 | **26066** | 4.756 |
+
+Result: kept. T* 5.3 best 29591 -> 24781 um2 (-16.3 %); T* 4.8 best 30873 -> 26066 (-15.6 %), clocks unchanged.
+wr_eng.w as one slot costs clocks (cyc_p70 1.16 -> 1.20; the AXI W side stalls leave a bubble) and does not
+close at 4.40: only for a looser T*. Rough comparison (areas derived from batch-12 ratios, not rescored; **superseded by 14.4c**, which scores the hand
+designs at matched targets): A2gr
+~19.2k um2 at T70 4.80, fmax_sk ~23.9k at 5.34; g143c is within ~4 % of fmax_sk area at a better T70.
+Loop status: the T* 5.3 loop (max_iter now 20 with --t70-max) found +pre:rd_addr.issue_ar (29436) and was
+spending its last moves on drop: moves; slot1 points above were evaluated by hand, not yet reached by the loop
+(14.4 reruns every T*: the drop moves should not run before area moves, or max_iter must grow further).
+score.sh refuses after 60 FLOW rows per run dir: export T1_CAP=400 (env var, no AX edit).
+
+## 14.3 (b) cont.: AR/AW driven from state (no channel slot)
+
+Move `state:<mod>.<put>` (refine_axi.py PRUNE, area class, ahead of slot1; fires when `pre:<mod>.issue_*` is on,
+for rd_addr.ar / wr_eng.aw): the put's valid is the action's guard without room() and its data the loaded item,
+both from registers; no slot. Lowering: depth spec `<mod>.<put>=0s` (run_lower `port_states`; from_core
+`task_design(states=)`, `_put0_pins`). Loan (owner rule): zuspec-synth passes/loans.py `put_from_state` declares
+`Loan("<port> from state", value=[guard, item], users={action})`: the guard's and item's sources hold from request
+to acceptance; refused (FW-E-EMIT-DEPTH with the reason) if another action that may fire with the guard writes
+them, or the item/guard read a channel, or the load is conditional. `implied()` proves flag invariants
+(rd_addr: bv => left != 0 rules out finish). guarded_to_task stores the verdicts as `fw_from_state` on the run
+block. Stable entry points for Track B: `port_depths` accepts `=0s`; `task_design(..., states=frozenset())`
+default off. On the axi_dma only AR and AW pass (others read a channel or load under a condition).
+Unit tests: zuspec-synth tests/test_guarded_from_core.py `test_put_from_state*`; test_precompute.py `-k from_state`.
+
+| tag | base | slots | ask ns | cyc_p70 | period_min | area um2 | T70 |
+|---|---|---|---|---|---|---|---|
+| g143c_4p55 | gr99bc50 | rd_data.axis 1p, rd_addr.ar 1p | 4.55 | 1.159 | 4.54 | 24781 | 5.273 |
+| g143e_4p55 | gr99bc50 | rd_data.axis 1p, rd_addr.ar 0s, wr_eng.aw 0s | 4.55 | 1.175 | 4.54 | **23325** | 5.346 |
+| g143e_4p5 | same emit | same | 4.50 | 1.175 | 4.50 | **23325** | 5.288 |
+
+Gate 12/12, held-out 64/64. -1456 um2 (-5.9 %) vs g143c, -2600 (-10 %) vs g143a; cyc_p70 +1.4 % (guess, not
+traced: with no slot the engine cannot compute its next address while one waits for acceptance).
+T70 5.346 misses T* 5.3 by 0.9 % at the 4.55 ask; rescored at 4.5 (g143e_4p5, same emit): period_min 4.50,
+area 23325 (unchanged), T70 5.288: meets T* 5.3, new best at that threshold (was 24781). Kept as a move.
+
+## 14.3 (c): top area class and the pin-get slot move
+
+garea on g143e_4p5 (23325 um2; /tmp/b14/garea_143e.txt): **FIFO slots 10.2k (44 %)** (seq 8648 + comb 1513), then
+register state 12.1k spread over ~30 registers (largest wr.e in_left 1.1k). Slots, largest first: wr.e ent 2.05k,
+wr.s sts 1.73k, rd.a cmd 1.63k, wr.e desc 1.27k, wr.e w m0+m1 2.4k, rd.d axis 0.66k.
+
+- Lowering-controlled and small: **wr.e desc** (a pin get port; `depth:wr_eng.desc=0`, as rd_addr.desc=0 already
+  is). New loop move (refine_axi.py make_table, area class): `depth:<mod>.<get>=0` for every pin get port that
+  garea shows holding a slot. No precondition beyond that: a pin get at depth 0 is always legal (the engine reads
+  the pin until it pops); the threshold rejects it when the pin then lands on a worst path.
+- Not controlled by a lowering choice now (ideas): ent / cmd (put ports; consumer side already depth 0; put at
+  depth 0 is refused unless from state, and these load under a condition); wr.s sts (put pin, loads under a
+  condition); w (2-entry rate buffer; 1p costs cycles, 14.3b). Idea: a conditional from-state put (valid =
+  guard & cond) would remove ent/sts/cmd (~5.4k) if the loan holds; not tried.
+
+| tag | src | wr_eng.desc | ask ns | cyc_p70 | period_min | area um2 | T70 |
+|---|---|---|---|---|---|---|---|
+| g143e_4p5 | glib | slot | 4.50 | 1.175 | 4.50 | 23325 | 5.288 |
+| g143f_4p5 | glib | depth 0 | 4.50 | 1.174 | 5.71 (open) | 22009 | misses |
+| g143h_4p5 | glib12 | slot | 4.50 | 1.174 | 4.37 | 23575 | 5.283 |
+| g143g_4p5 | glib12 | depth 0 | 4.50 | 1.171 | 4.43 | **22188** | **5.269** |
+
+All gate 12/12, held-out 64/64 (FLOW rows 73-75 in /tmp/b13/t1; runs14/r143.sh). g143f: worst path
+s_axis_write_desc_len -> ent slot .len (the `d.len - left` subtract reads the pin; -1.66 ns slack). glib12 computes
+the status length as a counter (12.4), so the pin reaches no long path: -1387 um2 (-5.9 %) vs g143h, new best for
+T* 5.3 (was g143e 23325). Loop order: a desc=0 rejected on glib is offered again once src:glib12 is kept
+(refine.py option loop `tried` holds whole option sets, not move names).
+14.4 also moves drop: moves after the area moves (make_table; were first).
+
+## 14.4 Area/T70 front over T*
+Loops: `TS=<T*> bash explore/results/phase4/runs14/cyc141b.sh <n>` (r136 start, `--target 2.5 --auto --speed-first
+--t70-max <T*>`, max 20 its), tables runs14/loop144_t{4.8,4.4,4.0,3.94}.txt; every point gate 12/12 + held-out.
+| T* | best tag | ask ns | period | cyc_p70 | area um2 | T70 | how |
+|---|---|---|---|---|---|---|---|
+| 5.3 | g143g_4p5 | 4.50 | 4.43 | 1.171 | 22188 | 5.27 | hand (r143.sh): glib12 + wr_eng.desc=0 |
+| 4.8 | gr9ee96b_4p05 | 4.05 | 3.80 | 1.175 | 22956 | 4.46 | loop it 14 (loop best) |
+| 4.8 | **gre192fa_3p7** | 3.70 | 3.69 | 1.217 | **20143** | 4.49 | T* 4.4 loop it 16 (rejected there); gr9ee96b + slot1:wr_eng.w |
+| 4.4 | gr9ee96b_3p7 | 3.70 | 3.65 | 1.175 | 22967 | 4.29 | loop it 15 (same options as 4.8) |
+| 4.0 | gre07530_3p4 | 3.45 | 3.39 | 1.158 | 30726 | 3.93 | loop it 18 (g133f options - fix:13a) |
+| 3.94 | g133f_3p35 | 3.35 | 3.40 | 1.160 | 31056 | 3.944 | loop it 4; misses T* by 0.004 |
+| ref | A2gr | 4.00 | 4.00 | 1.199 | ~19.2k | 4.80 | hand RTL (14.3(b) estimate) |
+| ref | fmax_sk | 3.75 | 3.75 | ~1.42 | ~23.9k | 5.34 | hand RTL (14.3(b) estimate) |
+Options of gr9ee96b: g133f options + depth:wr_eng.desc=0, depth:wr_sts.b=0, state:rd_addr.ar, state:wr_eng.aw,
+slot1:rd_data.axis (all five area moves kept, in that order, at both T* 4.8 and 4.4; no drop move kept).
+- **Loop miss (fix next)**: slot1:wr_eng.w raises cyc_p70 1.175 -> 1.217. The T* 4.8 loop scored it at its fixed
+  ask 4.05 (period 4.05, T70 4.93: misses) and rejected it; the T* 4.4 loop scored the same options at ask 3.70 and
+  got T70 4.49, which meets 4.8 at 20143 um2 (-12 % on the 4.8 loop best). A candidate that misses T* only because
+  its own cyc_p70 rose should be rescored at ask T*/own cyc (4.8/1.217 = 3.94) before rejecting it.
+- **14.4b (fixed)**: refine_axi.py `keep_rederive` now retries a "misses T*" candidate whose cyc_p70 is > 2 % above
+  the best's and that closed at the ask, at its own ask floor_0.05(T*/cyc); kept there -> the loop's ask follows it.
+  Per-pair `rate:` moves no longer fire while rate:all is on (they were 9 identical 23613 evals), and `--max-iter`
+  (driver `MI=26`). Rerun T* 4.8 (runs14/loop144b_t4.8.txt, `MI=26 TS=4.8 cyc141b.sh`): it 13 slot1:wr_eng.w kept at
+  own ask 3.90 (23613), it 20 slot1:rd_data.axis -> best **gre192fa_3p9 20102 um2, period 3.89, T70 4.75** (meets
+  4.8; -12 % on the old 4.8 best 22956). Same options as gre192fa_3p7 (20143 @ 4.49): the looser ask buys only 0.2 %
+  area. Retries tried and rejected: pre:rd_data.beat (own ask 3.55 / 3.40), pre:wr_eng.beat (3.20, twice).
+- **Front**: 22188 @ 5.27 (hand) -> 20143 @ 4.49 -> 22967 @ 4.29 -> 30726 @ 3.93 (22188 is dominated by 20143). The 4.8 point (22956 @ 4.46) is dominated in
+  practice by the 4.4 point (+11 um2, -4 % T70): area is flat ~23k from T70 5.27 to 4.29, then jumps +34 % to
+  ~31k below ~4.0. At T* 4.0 every area move misses T* (best misses: slot1:wr_eng.w 27825 @ 4.08,
+  slot1:rd_data.axis 27362 @ 4.15, state:rd_addr.ar 29053 @ 4.19); only -fix:13a was kept (-1 %).
+- **T* 3.94**: the loop got stuck at T70 3.944 (ask drifted 3.40 -> 3.35, period stayed 3.40); drop moves only fire
+  once the best meets T*, so -fix:13a (which reached 3.93 in the 4.0 run) was never tried. The 4.0 result meets
+  3.94 and is the front point there. Loop does not search for a different ask once period stalls (idea, not done).
+- **vs hand designs** (**superseded by 14.4c**: A2gr and fmax_sk were quoted at their 4.0-target scores, not their own
+  fmax; the "faster than A2gr" claims below do not hold): at T* 4.8 (A2gr's T70) the automatic gre192fa_3p7 is 20143 vs A2gr 19123 (+5 % area, T70
+  4.49 vs 4.80: 6 % faster); vs fmax_sk (~23.9k @ 5.34) it is -16 % area and 16 % faster. At T70 4.29 the front is
+  22967 (+20 % on A2gr, 11 % faster than A2gr).
+- **T* 5.3 by the loop** (not rerun): `--auto` excludes `src:glib12` (refine_axi.py AUTO), so a 5.3 loop could not
+  reach g143g; 20143 @ 4.49 (automatic) already beats g143g for T* 5.3.
+- Areas are synth-only (no placement); A2gr/fmax_sk areas are batch-12 ratio estimates, not rescored (rescored in 14.4c).
+
+## 14.4c Hand designs at matched targets; the front
+The 14.3/14.4 comparisons used A2gr at its 4.0-target score (4.00 ns, T70 4.80) and fmax_sk at 5.34, which is
+fmax_sk's T70 **at the 4.0 target** (cyc_p70 1.334 = seed-1 p70 77985/58447 in AX logs/h4/fmax_sk/cycles.txt, the
+score.sh metric; the "5.34 / 3.75 = 1.424" of 12.0 is wrong). Neither was scored at its own fmax, while our points
+were. `runs14/r145_hand.sh` scores them at the asks our thresholds use (outputs /tmp/b14/hand; rows
+`runs14/hand_flow.txt`, points `runs14/hand.txt`). A2gr: full score.sh (gate 12/12). fmax_sk: its RTL is a 13-file
+dir that score.sh's flat mode cannot take (it copies 3 files), so STA only (arch/axi_dma/hand/sta.sh, the STA
+score.sh runs; its gate is the logs/h4 matrix, 12/12).
+
+| design | target | period_min | cyc_p70 | area um2 | T70 |
+|---|---|---|---|---|---|
+| A2gr | 4.40 / 4.00 | 4.00 | 1.199 | 19123 | 4.80 |
+| A2gr | 3.65 | 3.63 | 1.199 | 19148 | 4.35 |
+| A2gr | 3.30 | 3.29 | 1.199 | 19261 | 3.95 |
+| A2gr | 3.00 / 2.75 | 3.22 / 3.21 (open) | 1.199 | 19380 / 19596 | 3.86 (fmax) |
+| fmax_sk | 3.95 | 3.75 | 1.334 | 23978 | 5.00 |
+| fmax_sk | 3.60 | 3.46 | 1.334 | 23983 | 4.62 |
+| fmax_sk | 3.30 | 3.25 | 1.334 | 24012 | 4.34 |
+| fmax_sk | 3.00 | 2.99 | 1.334 | 24087 | 3.99 (logs/h4 sta_def) |
+
+**A2gr is flat at ~19.2k from T70 4.80 to 3.86**: its period has ~25 % headroom at 4.0 that costs no area.
+Front over T* (ours = least-area gate-passing point in points.jsonl with T70 <= T*; T70 = period_min x cyc_p70):
+| T* | ours | T70 | area | A2gr (least area meeting T*) | ours vs A2gr | fmax_sk | ours vs fmax_sk |
+|---|---|---|---|---|---|---|---|
+| 5.3 | gre192fa_4p05 | 4.93 | 20096 | 19123 @ 4.80 | +5.1 % | 23978 @ 5.00 | -16 % |
+| 4.8 | gr07eebe_3p9 | 4.73 | 20102 | 19123 @ 4.80 | +5.1 % | 23983 @ 4.62 | -16 % |
+| 4.4 | gr9ee96b_3p75 | 4.37 | 22958 | 19148 @ 4.35 | +20 % | 24012 @ 4.34 | -4 % |
+| 4.0 | gre07530_3p4 | 3.93 | 30726 | 19261 @ 3.95 | +60 % | 24087 @ 3.99 | +28 % |
+| 3.94 | gre07530_3p4 | 3.93 | 30726 | 19380 @ 3.86 | +59 % | (fmax 3.99: none) | - |
+Plot: `runs14/front.svg` (`python3 front.py`; no matplotlib in the env, so SVG not PNG): A2gr dominates every
+automatic point; fmax_sk is dominated by ours for T70 >= 4.34 and dominates ours below ~4.1.
+
+**Why the cliff below ~4.3** (T* 4.0 loop points at ask 3.4, from points.jsonl): every area move that removes a
+register at a channel costs period or cycles there (each added alone to g133f, period 3.40 at the 3.4 ask):
+slot1:rd_data.axis 3.57 ns, slot1:rd_addr.ar 3.50, state:rd_addr.ar 3.61, state:wr_eng.aw 3.63, wr_sts.b=0 3.71,
+wr_eng.desc=0 3.75; slot1:wr_eng.w keeps 3.40 but cycles 1.160 -> 1.200. The 2-slot buffers are what
+lets the 3.4 ns point close, at ~7.7k um2 (30726 vs 22967). A2gr gets 3.29 ns at 19.3k with ~1.2 cycles/item: its
+gap to us at the tight end is period per area, not cycles.
+Not done in 14.4: the T* 4.8 run from the plain (g11d) start; A2gx at matched targets; 14.5 placement.
+
+## 14.6 Batch 14 verdict
+**Questions.** (1) At A2gr's throughput (T70 <= 4.80) the automatic flow reaches **20102 um2 (T70 4.73), +5.1 %
+on A2gr** (19123), from 31737 at the start of the batch (-37 %); it is 16 % smaller than fmax_sk at a better T70.
+(2) The front (14.4c) is within 5 % of A2gr's area only at T* >= 4.8; it is +20 % at 4.4 and +60 % at 4.0, where
+fmax_sk also beats it (+28 %). A2gr dominates the whole automatic front; it reaches T70 3.86 at 19.4k, past our
+best T70 (3.93, batch 13).
+**Correction to batches 12-14.** "Faster than A2gr" (12.5: T70 4.56 vs 4.80; 13.6: 3.94; 14.3/14.4) compared our
+fmax against A2gr at a 4.0 target. At its own fmax A2gr is 3.86, faster than every point we have, at 61 % of our
+area at T70 ~3.9. Likewise fmax_sk is T70 3.99 at its fmax, not 5.34. Rule from here: a hand reference is scored
+over the same target sweep as the candidates (r145_hand.sh), never quoted at one target.
+**What paid at each threshold.**
+- Loose (T* >= 4.4): channel realization moves: state:ar/aw (-6 %), slot1:rd_data.axis (-16 % at 5.3), pin gets at
+  depth 0 (wr_eng.desc, wr_sts.b; with glib12 or the precompute), slot1:wr_eng.w at T* >= 4.8 only (+cycles). FIFO
+  slots were 44 % of area (14.3c); most of the 37 % came from not building them.
+- Speed fixes are kept at 4.8 too (no drop move won there); at 5.3 the loop dropped 13s/13c/10s (-4.5 %, 14.2).
+- Tight (T* <= 4.0): nothing; every realization move that removes a slot puts its neighbour's logic on the worst
+  path (14.4c). The slots are paying for period, which is what a register at the boundary does.
+**Mechanics learned.** Score at the ask the threshold needs, and let the ask follow each candidate's own cycles
+(14.4b: otherwise a -12 % point is rejected); drop moves after area moves; drops only fire once feasible, so a
+loop stuck 0.1 % over T* (3.94) never tries them; `--auto` excludes src:glib12. Loan-time analysis caught an
+unsound batch-13 test case and guards both from-state moves.
+**What limits area now.** (a) At the loose end ~1k um2 to A2gr: the ent/sts/cmd slots (~5.4k, 14.3c) need a
+conditional from-state put. (b) At the tight end, a realization move is chosen blind to timing at the port: it
+removes a register without knowing whether the neighbour's path can take the extra logic, and without moving a cut
+inside the neighbour to compensate. That is the case `docs/design/research/interface-realization.md` describes
+(port arrival/required times; wire plus an internal cut). (c) A2gr's period per area (3.29 ns at 19.3k): not
+attributed yet; garea works on our names, A2gr is hand RTL.
+**Caveats.** Synth-only areas (no placement; 14.5 not run). STA times ports with a fixed 20 % input/output delay,
+so pass-through ready paths at the pins (fmax_sk's skids-as-wires, our depth 0 on pins) are cheaper here than in an
+SoC. fmax_sk is STA-only at the new targets.
+**Next action** (batch 15, exploration.md §7): attribute A2gr's tight-end period/area against ours; realization
+moves that read port timing and may add a cut in the neighbour; conditional from-state put; the two-module
+experiment of interface-realization.md for generality.

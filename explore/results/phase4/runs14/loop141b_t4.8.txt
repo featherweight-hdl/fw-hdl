@@ -1,0 +1,23 @@
+ask target 4.15 ns (T* 4.8 / cyc_p70 1.156)
+it 1 +fix:13s: 4.85 31201.0 -> T70
+it 2 +pre:wr_eng.issue_aw: 4.51 30843.0 -> T70
+ask target 4.15 -> 4.10 ns (kept cyc_p70 1.160)
+it 3 +pre:rd_addr.issue_ar: 4.38 30414.0 -> T70
+it 4 +pre:rd_data.beat: 4.42 30558.0 -> no gain
+it 5 +compl:wr_eng.beat: 3.94 30873.0 -> meets T*
+it 6 +pre:rd_data.beat: 4.03 30937.0 -> misses T*
+it 7 +norate:rd_addr: 4.1 31668.0 -> no gain
+it 8 +norate:rd_data: 4.05 28291.0 -> misses T*
+it 9 +norate:wr_eng: 4.09 29413.0 -> misses T*
+| it | move | options | check | period | T70 | area | worst path (G-form) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 0 | start | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts rate:all | pass | 5.30 | 6.13 | 30986 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw} | yes (start) |
+| 1 | +fix:13s | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts rate:all | pass | 4.85 | 5.61 | 31201 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw} | yes (T70) |
+| 2 | +pre:wr_eng.issue_aw | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:wr_eng.issue_aw rate:all | pass | 4.51 | 5.21 | 30843 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | yes (T70) |
+| 3 | +pre:rd_addr.issue_ar | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 4.38 | 5.08 | 30414 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | yes (T70) |
+| 4 | +pre:rd_data.beat | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:rd_data.beat pre:wr_eng.issue_aw rate:all | pass | 4.42 | 5.96 | 30558 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | no (no gain) |
+| 5 | +compl:wr_eng.beat | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 3.94 | 4.57 | 30873 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | yes (meets T*) |
+| 6 | +pre:rd_data.beat | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:rd_data.beat pre:wr_eng.issue_aw rate:all | pass | 4.03 | 5.43 | 30937 | rd a(rd_addr).run state addr {start,issue_ar} -> rd a(rd_addr).run state issue_ar_q_ar_len | no (misses T*) |
+| 7 | +norate:rd_addr | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:rd_addr norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 4.10 | 4.75 | 31668 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_len | no (no gain) |
+| 8 | +norate:rd_data | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:rd_data norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 4.05 | 6.29 | 28291 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_len | no (misses T*) |
+| 9 | +norate:wr_eng | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_eng norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 4.09 | 6.89 | 29413 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (misses T*) |

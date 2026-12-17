@@ -1,0 +1,13 @@
+FLOW 61 2026-12-17T15:26:59Z gr785ede_4p55 gate pass same 12/12 cyc_p70 1.157 cyc_p100 1.005 target 4.550 period_min 6.580 closed 0 area 30932 E70 43.32 T70 nan
+FLOW 62 2026-12-17T15:30:16Z gr99bc50_4p55 gate pass same 12/12 cyc_p70 1.160 cyc_p100 1.005 target 4.550 period_min 4.550 closed 1 area 29436 E70 42.83 T70 5.278
+FLOW 63 2026-12-17T15:33:32Z greb8e98_4p55 gate pass same 12/12 cyc_p70 1.156 cyc_p100 1.003 target 4.550 period_min 5.480 closed 0 area 29652 E70 42.47 T70 nan
+FLOW 64 2026-12-17T15:36:41Z gre3f011_4p55 gate pass same 12/12 cyc_p70 1.158 cyc_p100 1.005 target 4.550 period_min 4.530 closed 1 area 29443 E70 42.84 T70 5.269
+FLOW 65 2026-12-17T15:39:47Z gr4b630e_4p55 gate pass same 12/12 cyc_p70 1.160 cyc_p100 1.005 target 4.550 period_min 4.550 closed 1 area 29436 E70 42.83 T70 5.278
+FLOW 66 2026-12-17T15:42:46Z g143a_4p55 gate pass same 12/12 cyc_p70 1.162 cyc_p100 1.005 target 4.550 period_min 4.550 closed 1 area 25925 E70 37.56 T70 5.287
+FLOW 67 2026-12-17T15:45:40Z g143b_4p55 gate pass same 12/12 cyc_p70 1.203 cyc_p100 1.005 target 4.550 period_min 4.540 closed 1 area 22943 E70 34.33 T70 5.474
+FLOW 68 2026-12-17T15:47:43Z g143b_4p4 gate pass same 12/12 cyc_p70 1.203 cyc_p100 1.005 target 4.400 period_min 4.470 closed 0 area 22961 E70 34.34 T70 nan
+FLOW 69 2026-12-17T15:49:22Z g143c_4p55 gate pass same 12/12 cyc_p70 1.159 cyc_p100 1.005 target 4.550 period_min 4.540 closed 1 area 24781 E70 36.08 T70 5.273
+FLOW 70 2026-12-17T15:52:42Z g143d_4p1 gate pass same 12/12 cyc_p70 1.160 cyc_p100 1.005 target 4.100 period_min 4.040 closed 1 area 26066 E70 38.37 T70 4.756
+FLOW 71 2026-12-17T16:05:51Z g143e_4p55 gate pass same 12/12 cyc_p70 1.175 cyc_p100 1.005 target 4.550 period_min 4.540 closed 1 area 23325 E70 33.88 T70 5.346
+HELDOUT g143e_4p55 pass matrix 12/12 pass 64/64
+FLOW 72 2026-12-17T16:09:01Z g143e_4p5 gate pass same 12/12 cyc_p70 1.175 cyc_p100 1.005 target 4.500 period_min 4.500 closed 1 area 23325 E70 33.88 T70 5.288

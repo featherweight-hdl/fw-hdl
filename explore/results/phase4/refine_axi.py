@@ -4,7 +4,9 @@
 # "NEED <tag> <flags>" and exits 2: run `nohup bash explore/results/phase4/refine_axi_eval.sh <tag> <flags>`
 # (~10 min, /tmp/b10/r/<tag>.done), then rerun this. Table -> /tmp/b10/r/refine_axi.md.
 import hashlib, os, re, subprocess, sys
-from zuspec.synth.explore.refine import OptionMove, keep_option, keep_option_t70, refine_options
+import json
+from zuspec.synth.explore.refine import (OptionMove, keep_option, keep_option_t70, make_keep_threshold,
+                                         refine_options, threshold_target)
 
 RD = "/tmp/b9/t1"; PH = os.path.dirname(os.path.abspath(__file__))
 # 13.0: `--target <ns>` scores at another target: run dir /tmp/b13/t1, tags <tag>_<ns with p> (g124a_3p0);
@@ -48,7 +50,7 @@ if DESIGN != "gform": REFUSED = {}  # 11.3: refusals are per design; ask the emi
 
 
 def flags(opts):
-    f, dep, sh, pre, cpl = list(DZ["base"]), [], [], [], []
+    f, dep, sh, pre, cpl, one = list(DZ["base"]), [], [], [], [], []
     for o in opts:
         k, v = o.split(":", 1)
         if k == "fix": f += ["--fix", v]
@@ -57,11 +59,14 @@ def flags(opts):
         elif k == "bypass": f += ["--bypass", v]
         elif k == "depth": dep.append(v)
         elif k == "shared": sh.append(v)
+        elif k == "slot1": one.append(v + "=1p")  # 14.3: 1-slot full-rate put (zuspec-synth run_lower port_pipes)
+        elif k == "state": one.append(v + "=0s")  # 14.3b: put driven from state, no slot (loans.put_from_state)
         elif k == "src": f += ["--src", "explore/results/phase4/" + v]   # 12.4: source-variant dir (a source fix)
         elif k == "rate" and v == "all":     # 12.2: every stream pair of rate_moves except norate:<mod>
             dep += [x for pr in PAIRS if "norate:" + pr.split(".")[0] not in opts for x in pair_depths(pr)]
         elif k == "rate":                    # 12.2: rate:<mod>.<get>><put> = get depth 0 + put depth 2 (full rate)
             dep += pair_depths(v)
+    dep += one                               # last: overrides the put's depth 2 from rate:
     if dep: f += ["--depth", ";".join(dep)]
     if sh: f += ["--shared", ",".join(sh)]
     if pre: f += ["--precompute", ",".join(pre)]
@@ -77,9 +82,25 @@ def pair_depths(v):
     return ["%s.%s=0" % (mo, g)] * bool(g) + ["%s.%s=2" % (mo, pu)] * bool(pu)
 
 
-def tag_of(opts):
+def sfx_of(target):
+    """14.1b: tag suffix / run dir of a scoring target ("4.0" = batches 9-12, no suffix, /tmp/b9/t1)."""
+    target = "%g" % float(target) if "." in "%g" % float(target) else "%g.0" % float(target)
+    return ("", "/tmp/b9/t1") if target == "4.0" else ("_" + target.replace(".", "p"), "/tmp/b13/t1")
+
+
+def tag_of(opts, target=None):
     t = KNOWN.get(opts) or DZ["pre"] + (hashlib.md5(" ".join(opts).encode()).hexdigest()[:6] if opts else "plain")
-    return os.path.basename(t) + SFX if SFX else t
+    sx = sfx_of(target)[0] if target is not None else SFX
+    return os.path.basename(t) + sx if sx else t
+
+
+def emit_of(base):
+    """14.1b: an existing emit (score run-dir copy <dir>/p.*-emit) of the option set tagged `base` at any target."""
+    import glob
+    for d in [os.path.join("/tmp/b9/t1", base)] + sorted(glob.glob("/tmp/b13/t1/%s_*" % base)):
+        if os.path.isdir(d + "/p.wr-emit") and re.fullmatch(re.escape(base) + r"(_\d+p\d+)?", os.path.basename(d)):
+            return d + "/p"
+    return None
 
 
 def run(script, *a):
@@ -109,28 +130,37 @@ def feats(d):
     return out
 
 
-def evaluate(opts):
+def evaluate(opts, target=None):
     for o in opts:
         if o in REFUSED: return {"period": None, "area": None, "check": REFUSED[o]}
-    d = os.path.join(RD, tag_of(opts)); rd, t = os.path.dirname(d), os.path.basename(d)
+    sx, rdt = sfx_of(target) if target is not None else (SFX, RD)
+    d = os.path.join(rdt, tag_of(opts, target)); rd, t = os.path.dirname(d), os.path.basename(d)
     row = [l for l in open(os.path.join(rd, "flow.txt")) if " %s gate " % t in l] if os.path.isdir(d) else []
     lg = "/tmp/b10/r/%s.log" % t           # 11.3: a failed emit (refine_axi_eval.sh) is a refusal, not a NEED
     if not row and os.path.exists("/tmp/b10/r/%s.done" % t) and "EMIT FAILED" in open(lg).read():
         err = [l.strip() for l in open(lg) if "Error" in l or "FW-E" in l][-1:] or ["?"]
         return {"period": None, "area": None, "check": "emit refused: " + err[0][:90]}
+    if not row and sx and not os.path.exists(lg):  # 14.1b: same SV at another target -> rescore only (~40 s)
+        e = emit_of(t[:-len(sx)])
+        if e:
+            print("RESCORE %s cd /packets/featherweight-ip/fw-verilog-axi && bash logs/t1/tool/score.sh %s %s %s %s"
+                  % (t, rd, t, e, (target if target is not None else TARGET)))
     if not row:
         print("NEED %s %s" % (t, " ".join("'%s'" % x for x in flags(opts)))); sys.exit(2)
     w = row[-1].split(); g = w[w.index("gate") + 1]
     p = float(w[w.index("period_min") + 1]); a = float(w[w.index("area") + 1])
     t70 = p * float(w[w.index("cyc_p70") + 1])  # 12.0: time per item (the flow's own T70 column is nan)
     hf = os.path.join(rd, "heldout.txt")   # 13.0: rescored emits (same SV) share the 4.0 run's held-out result
-    ho = [l.split()[1] for l in open(hf) if l.split()[0] in (t, t[:-len(SFX)] if SFX else t)] \
+    bt = t[:-len(sx)] if sx else t         # 14.1b: any target's held-out result for the same SV counts
+    ho = [l.split()[1] for l in open(hf) if l.split()[0] == bt or re.fullmatch(re.escape(bt) + r"_\d+p\d+",
+                                                                              l.split()[0])] \
         if os.path.exists(hf) else []
-    if SFX and not ho and os.path.exists("/tmp/b9/t1/heldout.txt"):
-        ho = [l.split()[1] for l in open("/tmp/b9/t1/heldout.txt") if l.split()[0] == t[:-len(SFX)]]
+    if sx and not ho and os.path.exists("/tmp/b9/t1/heldout.txt"):
+        ho = [l.split()[1] for l in open("/tmp/b9/t1/heldout.txt") if l.split()[0] == bt]
     chk = "pass" if g == "pass" and (not ho or ho[-1] == "pass") else "gate %s held-out %s" % (g, ho[-1:] or "-")
-    fe = feats(d); fe["cyc"] = float(w[w.index("cyc_p70") + 1]); fe["opts"] = opts    # 12.2: clock-bound trigger
-    return {"period": p, "t70": t70, "area": a, "check": chk, "feats": fe, "tag": t}
+    fe = feats(d); fe["cyc"] = float(w[w.index("cyc_p70") + 1]); fe["opts"] = opts; fe["t70"] = t70    # 12.2: clock-bound trigger
+    return {"period": p, "t70": t70, "area": a, "check": chk, "feats": fe, "tag": t,
+            "target": float(target if target is not None else TARGET)}
 
 
 def share(f, insts):
@@ -284,11 +314,30 @@ def make_table(d, speed_first=False):
                 m = [(len(q), mo, q) for mo, q in pins if re.search(r"%s_?(valid|ready)$" % re.escape(q), x)]
                 if m: hit.add(max(m)[1:])
         return hit
+    # 14.3c: a pin get port that holds a slot: depth 0 (the engine reads the pin until it pops; the loop's
+    # threshold rejects it when the pin's fields then reach a worst path, g143f vs g143g in phase4.md 14.3 (c))
+    for c in topo(d):
+        if len(c["ends"]) != 1 or not c["ends"][0][3]: continue
+        e = c["ends"][0]
+        area.append(OptionMove("depth:%s.%s=0" % (e[2], e[1]), lambda f, k=(e[0], e[1]): k in f["slots"],
+                               "pin get port %s.%s holds a slot" % (e[2], e[1])))
     for mo, q in pins:
         speed.append(OptionMove("depth:%s.%s=1" % (mo, q), lambda f, k=(mo, q): k in pin_port(f),
                                 "a worst path starts/ends at the pin of unbuffered port %s.%s" % (mo, q)))
     speed[3:3] = rate_moves(d, ch); area += PRUNE
-    return speed + area if speed_first else speed[:1] + area + speed[1:]
+    drops = drop_moves(speed) if T_STAR else []   # 14.4: after the area moves (they shrink at the same T70)
+    return speed + area + drops if speed_first else speed[:1] + area + drops + speed[1:]
+
+
+def drop_moves(speed):
+    """14.2: with --t70-max, once the best meets T* (feats t70 <= T*), try dropping each speed move's option
+    (drop:<opt>; zuspec-synth option_moves) so a looser threshold can give back the area a speed fix costs.
+    Only speed-class options: fix:* that cut paths, pre:/compl: retiming; not rate:* (the cyc_p70 structure),
+    src:*, pin depth:*=1, nor area options (bypass/fix:10c/depth:*=0/norate).  Order: reverse speed-table order
+    (the later, more specific fixes first; guess: garea cannot attribute a fix to instances)."""
+    ok = [m.name for m in speed if not m.name.startswith(("rate:", "shared:", "src:", "depth:"))]
+    return [OptionMove("drop:" + n, lambda f: f.get("t70") is not None and f["t70"] <= T_STAR,
+                       "best meets T* %g: try without %s" % (T_STAR, n)) for n in ok[::-1]]
 
 
 PRUNE = []        # 12.2: norate:<mod> area moves (appended to the area moves)
@@ -321,11 +370,25 @@ def rate_moves(d, ch):
     mv = [OptionMove("rate:all", cb, "cyc_p70 > %.1f: full-rate on every stream pair (%s)" % (CYC_BOUND, ", ".join(PAIRS)))]
     PRUNE[:] = [OptionMove("norate:" + mo, lambda f: "rate:all" in f.get("opts", ()),
                            "rate:all is on: drop the %s.%s>%s pair (area)" % (mo, g, p)) for _, mo, g, p in pair[::-1]]
-    mv += [OptionMove("rate:%s.%s>%s" % (mo, g, p), cb, "cyc_p70 > %.1f: full-rate stream %s.%s -> %s.%s "
+    # 14.3: the pair's put as one slot at full rate (room = not full or ready) instead of the 2-entry buffer
+    PRUNE[:0] = [OptionMove("slot1:%s.%s" % (mo, p), lambda f, mo=mo, p=p: "rate:all" in f.get("opts", ())
+                            and "norate:" + mo not in f.get("opts", ())
+                            and "state:%s.%s" % (mo, p) not in f.get("opts", ()),   # 14.4: no slot to shrink
+                            "rate:all is on: %s.%s as one full-rate slot, not 2 entries (area)" % (mo, p))
+                 for _, mo, g, p in pair]
+    # 14.3b: an address put whose precompute leaves it read from registers that hold until acceptance
+    # (zuspec-synth loans.put_from_state; from_core refuses with the reason if not): no slot at all
+    PRUNE[:0] = [OptionMove("state:" + mp, lambda f, pr=pr: pr in f.get("opts", ()),
+                            "%s is on: %s driven from state, no slot (area)" % (pr, mp))
+                 for pr, mp in zip(_PRE, ("rd_addr.ar", "wr_eng.aw"))]
+    # 14.4b: one pair's rate moves are no-ops while rate:all is on (T* 4.8: 9 identical 23613 evals after
+    # slot1:wr_eng.w raised cyc_p70 past 1.2), unless that pair was dropped (norate:<mo>)
+    cbp = lambda mo: (lambda f: cb(f) and ("rate:all" not in f.get("opts", ()) or "norate:" + mo in f.get("opts", ())))
+    mv += [OptionMove("rate:%s.%s>%s" % (mo, g, p), cbp(mo), "cyc_p70 > %.1f: full-rate stream %s.%s -> %s.%s "
                      "(get depth 0, put depth 2)" % (CYC_BOUND, mo, g, mo, p)) for _, mo, g, p in pair]
-    mv += [OptionMove("rate:%s.%s>" % (mo, g), cb, "cyc_p70 > %.1f: get %s.%s depth 0" % (CYC_BOUND, mo, g))
+    mv += [OptionMove("rate:%s.%s>" % (mo, g), cbp(mo), "cyc_p70 > %.1f: get %s.%s depth 0" % (CYC_BOUND, mo, g))
            for _, mo, g, p in pair]
-    mv += [OptionMove("rate:%s.>%s" % (mo, p), cb, "cyc_p70 > %.1f: put %s.%s depth 2" % (CYC_BOUND, mo, p))
+    mv += [OptionMove("rate:%s.>%s" % (mo, p), cbp(mo), "cyc_p70 > %.1f: put %s.%s depth 2" % (CYC_BOUND, mo, p))
            for _, mo, g, p in pair]
     for c in ch:
         cons = [e for e in c["ends"] if e[3]][0]
@@ -345,16 +408,86 @@ def keep_t70_ap(b, c, noise=0.01, area_noise=0.005, area_band=0.05):
     return keep_option_t70(b, c, noise, area_noise, max(area_band, g))
 
 
+# 14.1: `--t70-max <ns>` = threshold objective (least area with T70 <= T*; zuspec-synth keep_threshold); until met,
+# keep_t70_ap.  Every evaluation is appended to runs14/points.jsonl (tag, options, flags, area, T70, period,
+# cyc_p70, scored target, and the target T*/cyc_p70 the threshold asks for).  Scoring: 14.1b below.
+T_STAR = float(sys.argv[sys.argv.index("--t70-max") + 1]) if "--t70-max" in sys.argv else None
+POINTS = os.path.join(PH, "runs14", "points.jsonl")
+
+
+def record(opts, r):
+    cyc = (r.get("feats") or {}).get("cyc")
+    pt = {"tag": r.get("tag"), "design": DESIGN, "opts": list(opts), "flags": flags(opts), "area": r.get("area"),
+          "t70": r.get("t70"), "period": r.get("period"), "cyc_p70": cyc, "target": r.get("target"),
+          "check": r.get("check"), "t_star": T_STAR,
+          "target_ask": threshold_target(T_STAR, cyc) if T_STAR and cyc else None}
+    os.makedirs(os.path.dirname(POINTS), exist_ok=True)
+    with open(POINTS, "a") as f: f.write(json.dumps(pt) + "\n")
+
+
+# 14.1b: with --t70-max every point is scored at ASK = threshold_target(T*, cyc_p70) instead of --target: the
+# start point is scored once at --target for its cyc_p70 (cycles per item do not depend on the target), then at
+# ASK.  When a kept point's cyc_p70 is > 2 % off the cyc ASK came from, ASK is re-derived and the kept point is
+# rescored at it (keep_rederive; also when its own ask is tighter), so the next comparisons are all at one target.
+ASK = {"target": None, "cyc": None}
+
+
+def evaluate_rec(opts):
+    if T_STAR and ASK["target"] is None:
+        r0 = evaluate(opts); record(opts, r0)
+        cyc = (r0.get("feats") or {}).get("cyc")
+        if cyc:
+            ASK.update(target=threshold_target(T_STAR, cyc), cyc=cyc)
+            print("ask target %.2f ns (T* %g / cyc_p70 %.3f)" % (ASK["target"], T_STAR, cyc))
+    r = evaluate(opts, ASK["target"]) if T_STAR and ASK["target"] is not None else evaluate(opts)
+    record(opts, r); return r
+
+
+def keep_rederive(keep):
+    def k(b, c, *a):
+        ok, rule = keep(b, c, *a)
+        cyc = (c.get("feats") or {}).get("cyc")
+        nt = threshold_target(T_STAR, cyc) if cyc else None
+        # > 2 % drift (exploration.md), or any drift that needs a tighter target: g133f at 4.15 (cyc 1.156 ->
+        # 1.160) closed at 4.15 but T70 4.814 missed T* 4.8 by the rounding of the ask.
+        if ok and cyc and ASK["cyc"] and (abs(cyc / ASK["cyc"] - 1) > 0.02 or nt < ASK["target"]):
+            ASK["cyc"] = cyc
+            if nt != ASK["target"]:
+                print("ask target %.2f -> %.2f ns (kept cyc_p70 %.3f)" % (ASK["target"], nt, cyc))
+                ASK["target"] = nt
+                r = evaluate_rec(c["feats"]["opts"]); c.clear(); c.update(r)
+        # 14.4b: a move that adds cycles per item (cyc_p70 > best's by > 2 %) misses T* at the best's ask only by
+        # those cycles when it closed at that ask: retry it at its own ask T*/cyc_p70 and judge it there (T* 4.8:
+        # slot1:wr_eng.w cyc 1.175 -> 1.217 missed at 4.05, T70 4.49 at 3.7).  Kept -> ASK follows it.
+        bcyc = (b.get("feats") or {}).get("cyc")
+        if (not ok and rule == "misses T*" and cyc and bcyc and cyc > bcyc * 1.02 and nt < c.get("target", 0)
+                and c.get("period") and c["period"] <= c["target"] * 1.03):
+            print("retry at own ask %.2f ns (cyc_p70 %.3f > best %.3f)" % (nt, cyc, bcyc))
+            r = evaluate(c["feats"]["opts"], nt); record(c["feats"]["opts"], r)
+            ok2, rule2 = keep(b, r, *a)
+            if ok2:
+                print("ask target %.2f -> %.2f ns (kept at own ask, cyc_p70 %.3f)" % (ASK["target"], nt, cyc))
+                ASK.update(target=nt, cyc=cyc); c.clear(); c.update(r)
+                return ok2, rule2 + " at own ask"
+            return ok2, rule2 + " (also at own ask %.2f)" % nt
+        return ok, rule
+    k.__name__ = keep.__name__
+    return k
+
+
 if __name__ == "__main__":      # 11.3b: TABLE built here so refine_des.py can import topo/make_table
     TABLE = make_table(os.path.join(RD, KNOWN[()]), SPEED_FIRST)
     # 11.0 (seeds_axi.json): the score flow is deterministic (no placement); +-0.2 ns target jitter moves the
     # period <= 0.2 % and the area <= 0.6 %, so 1 % period noise (5x margin) replaces the 3 % default.
     for m in TABLE: print("move", m.name, "-", m.why)
-    res = refine_options(evaluate, tuple(a for i, a in enumerate(sys.argv[1:], 1)
+    res = refine_options(evaluate_rec, tuple(a for i, a in enumerate(sys.argv[1:], 1)
                                                  if not a.startswith("--") and sys.argv[i - 1] not in
-                                                 ("--design", "--target")), TABLE,
-                         noise=0.01, log=print, keep=keep_option if PERIOD_RULE else
+                                                 ("--design", "--target", "--t70-max", "--max-iter")), TABLE,
+                         noise=0.01, log=print, max_iter=int(sys.argv[sys.argv.index("--max-iter") + 1]) if "--max-iter" in sys.argv else
+                         20 if T_STAR else 12,   # 14.3: room for drop:/area moves; 14.4b: --max-iter
+                         keep=keep_rederive(make_keep_threshold(T_STAR, keep_t70_ap)) if T_STAR else
+                         keep_option if PERIOD_RULE else
                          keep_option_t70 if "--band5" in sys.argv else keep_t70_ap)
     txt = res.table()
     print(txt); open("/tmp/b10/r/refine_axi%s%s%s.md" % ("_" + DESIGN if DESIGN != "gform" else "", "_sf" if SPEED_FIRST else "",
-                                               "_period" if PERIOD_RULE else ""), "w").write(txt + "\n")
+                                               "_period" if PERIOD_RULE else "") + ("_t%g" % T_STAR if T_STAR else ""), "w").write(txt + "\n")
