@@ -1,0 +1,8 @@
+FLOW 1 2026-12-17T03:09:50Z g124a_3p0 gate pass same 12/12 cyc_p70 1.158 cyc_p100 1.005 target 3.000 period_min 3.780 closed 0 area 30245 E70 43.89 T70 nan
+FLOW 2 2026-12-17T03:10:28Z gr6c7c31_3p0 gate pass same 12/12 cyc_p70 1.157 cyc_p100 1.003 target 3.000 period_min 4.400 closed 0 area 31070 E70 42.97 T70 nan
+FLOW 3 2026-12-17T03:11:06Z g11d_3p0 gate pass same 12/12 cyc_p70 1.679 cyc_p100 1.877 target 3.000 period_min 4.470 closed 0 area 27784 E70 58.79 T70 nan
+FLOW 4 2026-12-17T03:11:44Z g124a_2p5 gate pass same 12/12 cyc_p70 1.158 cyc_p100 1.005 target 2.500 period_min 3.780 closed 0 area 30876 E70 44.21 T70 nan
+FLOW 5 2026-12-17T03:12:22Z gr6c7c31_2p5 gate pass same 12/12 cyc_p70 1.157 cyc_p100 1.003 target 2.500 period_min 4.400 closed 0 area 32397 E70 43.58 T70 nan
+FLOW 6 2026-12-17T03:13:02Z g11d_2p5 gate pass same 12/12 cyc_p70 1.679 cyc_p100 1.877 target 2.500 period_min 4.470 closed 0 area 28432 E70 59.26 T70 nan
+FLOW 7 2026-12-17T03:20:11Z g131a_2p5 gate pass same 12/12 cyc_p70 1.158 cyc_p100 1.005 target 2.500 period_min 3.440 closed 0 area 31264 E70 44.97 T70 nan
+FLOW 8 2026-12-17T03:23:16Z g131b_2p5 gate pass same 12/12 cyc_p70 1.157 cyc_p100 1.003 target 2.500 period_min 4.420 closed 0 area 32255 E70 44.13 T70 nan

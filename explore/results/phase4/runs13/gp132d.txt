@@ -1,0 +1,29 @@
+| # | slack ns | arrival ns | start (G-form) | end (G-form) |
+|---|---|---|---|---|
+| 1 | -1.028 | 3.405 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state lq[1] {size} |
+| 2 | -1.024 | 3.397 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state lq[3] {size} |
+| 3 | -1.024 | 3.397 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state lq[2] {size} |
+| 4 | -0.822 | 3.195 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state lq[0] {size} |
+| 5 | -0.633 | 2.972 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state bq[2] {size} |
+| 6 | -0.623 | 3.056 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state bq[3] {size} |
+| 7 | -0.575 | 2.914 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state bq[4] {size} |
+| 8 | -0.572 | 2.911 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state bq[0] {size} |
+| 9 | -0.569 | 2.908 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state bq[1] {size} |
+| 10 | -0.555 | 2.937 | rd a(rd_addr).run state addr[2] {start,issue_ar} | rd a(rd_addr).run state lq[3] {size} |
+| 11 | -0.476 | 2.847 | wr e(wr_eng).run state bq[1] {size} | wr e(wr_eng).run state done_b[17] {start,issue_aw} |
+| 12 | -0.474 | 2.910 | wr e(wr_eng).run state left[9] {start,issue_aw} | wr e(wr_eng).run state bq[5] {size} |
+
+no flop (merged / constant / unused): 13
+  axi_dma_rd_inst.u_eng.u.a.run__state
+  axi_dma_rd_inst.u_eng.u.c.run_i_wp
+  axi_dma_rd_inst.u_eng.u.c.run_i_rp
+  axi_dma_rd_inst.u_eng.u.c.run_o_rp
+  axi_dma_rd_inst.u_eng.u.c.run_i_m0
+  axi_dma_rd_inst.u_eng.u.c.run_o_m0
+  axi_dma_wr_inst.u_eng.u.e.run__state
+  axi_dma_wr_inst.u_eng.u.c.run_i_wp
+  axi_dma_wr_inst.u_eng.u.c.run_i_rp
+  axi_dma_wr_inst.u_eng.u.c.run_o_rp
+  axi_dma_wr_inst.u_eng.u.c.run_i_m0
+  axi_dma_wr_inst.u_eng.u.c.run_o_m0
+  axi_dma_wr_inst.u_eng.u.s.run__state

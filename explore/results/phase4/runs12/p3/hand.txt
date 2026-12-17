@@ -1,0 +1,26 @@
+## logs/c0/out/sky130hd/fmax_sk_4
+| slack | arrival | cells | max fo | start | end |
+|---|---|---|---|---|---|
+| 0.249 | 3.373 | 8 | 99 | axi_dma_rd_inst.u_eng.a.s2 | axi_dma_rd_inst.u_eng.a.addr_lo |
+| 0.249 | 3.373 | 8 | 99 | axi_dma_rd_inst.u_eng.a.s2 | axi_dma_rd_inst.u_eng.a.left |
+| 2.232 | 0.968 | 2 | 4 | m_axi_rvalid | m_axi_rready |
+| 2.234 | 0.966 | 2 | 4 | s_axis_write_data_tvalid | m_axi_wvalid |
+| 2.284 | 0.916 | 3 | 5 | m_axi_wready | s_axis_write_data_tready |
+| 2.296 | 0.904 | 2 | 2 | m_axi_rvalid | m_axis_read_data_tvalid |
+| 2.301 | 0.899 | 3 | 2 | s_axis_write_data_tkeep[1] | m_axi_wstrb[1] |
+| 2.301 | 0.899 | 3 | 2 | s_axis_write_data_tkeep[2] | m_axi_wstrb[2] |
+| 2.301 | 0.899 | 3 | 2 | s_axis_write_data_tkeep[3] | m_axi_wstrb[3] |
+| 2.301 | 0.899 | 2 | 2 | write_enable | s_axis_write_desc_ready |
+## logs/t1/A2gr_4_1/c02/sta
+| slack | arrival | cells | max fo | start | end |
+|---|---|---|---|---|---|
+| 0.002 | 3.852 | 19 | 46 | _0006_ | axi_dma_rd_inst.u_eng.out_left |
+| 0.142 | 3.595 | 16 | 12 | axi_dma_wr_inst.u_eng.left | axi_dma_wr_inst.u_eng.len_q |
+| 0.273 | 3.288 | 5 | 45 | read_enable | axi_dma_rd_inst.u_eng.cq.mem |
+| 1.990 | 1.210 | 5 | 2 | m_axi_wready | s_axis_write_data_tready |
+| 2.121 | 1.079 | 3 | 3 | m_axis_read_data_tready | m_axi_rready |
+| 2.228 | 0.972 | 4 | 4 | _0007_ | m_axi_bready |
+| 2.281 | 0.919 | 3 | 3 | read_enable | s_axis_read_desc_ready |
+| 2.297 | 0.903 | 2 | 2 | write_enable | s_axis_write_desc_ready |
+| 2.766 | 0.434 | 2 | 9 | axi_dma_rd_inst.u_eng.addr | m_axi_araddr[0] |
+| 2.768 | 0.432 | 2 | 10 | axi_dma_wr_inst.u_eng.addr | m_axi_awaddr[0] |

@@ -1,0 +1,66 @@
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/python/python/export.envrc
+| # | slack ns | arrival ns | start (G-form) | end (G-form) |
+|---|---|---|---|---|
+| 1 | -1.278 | 3.700 | rd d(rd_data).run state in_left[0] {start,bubble,beat} | rd d(rd_data).run state in_left[18] {start,bubble,beat} |
+| 2 | -1.129 | 3.508 | rd d(rd_data).run state in_left[0] {start,bubble,beat} | rd d(rd_data).run state in_act {start,bubble,beat} |
+| 3 | -1.055 | 3.476 | rd d(rd_data).run state in_left[0] {start,bubble,beat} | rd d(rd_data).run state in_left[17] {start,bubble,beat} |
+| 4 | -0.979 | 3.401 | rd a(rd_addr).run state left[11] {start,issue_ar} | rd a(rd_addr).run state lq[3] {size} |
+| 5 | -0.931 | 3.310 | wr e(wr_eng).run state left[14] {start,issue_aw} | wr e(wr_eng).run state lq[3] {size} |
+| 6 | -0.920 | 3.342 | rd d(rd_data).run state in_left[0] {start,bubble,beat} | rd d(rd_data).run state in_left[16] {start,bubble,beat} |
+| 7 | -0.876 | 3.302 | wr e(wr_eng).run state left[14] {start,issue_aw} | wr e(wr_eng).run state lq[2] {size} |
+| 8 | -0.855 | 3.288 | rd a(rd_addr).run state left[11] {start,issue_ar} | rd a(rd_addr).run state lq[2] {size} |
+| 9 | -0.750 | 3.175 | rd a(rd_addr).run state left[11] {start,issue_ar} | rd a(rd_addr).run state lq[1] {size} |
+| 10 | -0.658 | 3.084 | wr e(wr_eng).run state left[14] {start,issue_aw} | wr e(wr_eng).run state lq[1] {size} |
+| 11 | -0.650 | 3.072 | rd d(rd_data).run state in_left[0] {start,bubble,beat} | rd d(rd_data).run state in_left[15] {start,bubble,beat} |
+| 12 | -0.556 | 2.981 | rd a(rd_addr).run state left[11] {start,issue_ar} | rd a(rd_addr).run state lq[0] {size} |
+| 13 | -0.494 | 2.879 | rd a(rd_addr).run state addr[1] {start,issue_ar} | rd a(rd_addr).run state addr[14] {start,issue_ar} |
+| 14 | -0.485 | 2.870 | rd a(rd_addr).run state addr[1] {start,issue_ar} | rd a(rd_addr).run state addr[15] {start,issue_ar} |
+| 15 | -0.446 | 2.832 | rd a(rd_addr).run state addr[1] {start,issue_ar} | rd a(rd_addr).run state addr[13] {start,issue_ar} |
+| 16 | -0.445 | 2.875 | wr e(wr_eng).run state left[14] {start,issue_aw} | wr e(wr_eng).run state lq[0] {size} |
+| 17 | -0.431 | 2.817 | wr e(wr_eng).run state in_left[0] {start,beat} | wr e(wr_eng).run state in_left[15] {start,beat} |
+| 18 | -0.414 | 2.850 | wr e(wr_eng).run state in_left[0] {start,beat} | wr e(wr_eng).run state in_left[16] {start,beat} |
+| 19 | -0.409 | 2.849 | rd d(rd_data).run state in_left[0] {start,bubble,beat} | rd d(rd_data).run state in_left[14] {start,bubble,beat} |
+| 20 | -0.388 | 2.767 | wr e(wr_eng).run state in_left[0] {start,beat} | wr e(wr_eng).run state in_left[17] {start,beat} |
+| 21 | 0.002 | 1.998 | wr e(wr_eng).run state in_left[15] {start,beat} | s_axis_write_data_tready |
+| 22 | 0.059 | 1.941 | rd d(rd_data).run state out_left[0] {start,beat} | m_axi_rready |
+| 23 | 0.197 | 1.803 | rd a(rd_addr).run state left[11] {start,issue_ar} | s_axis_read_desc_ready |
+| 24 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[0] |
+| 25 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[12] |
+| 26 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[14] |
+| 27 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[1] |
+| 28 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[2] |
+| 29 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[3] |
+| 30 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[4] |
+| 31 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[5] |
+| 32 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[6] |
+| 33 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[0] |
+| 34 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[1] |
+| 35 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[3] |
+| 36 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[4] |
+| 37 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[5] |
+| 38 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[6] |
+| 39 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[7] |
+| 40 | 0.680 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tid[0] |
+
+no flop (merged / constant / unused): 13
+  axi_dma_rd_inst.u_eng.u.a.run__state
+  axi_dma_rd_inst.u_eng.u.c.run_i_wp
+  axi_dma_rd_inst.u_eng.u.c.run_i_rp
+  axi_dma_rd_inst.u_eng.u.c.run_o_rp
+  axi_dma_rd_inst.u_eng.u.c.run_i_m0
+  axi_dma_rd_inst.u_eng.u.c.run_o_m0
+  axi_dma_wr_inst.u_eng.u.e.run__state
+  axi_dma_wr_inst.u_eng.u.c.run_i_wp
+  axi_dma_wr_inst.u_eng.u.c.run_i_rp
+  axi_dma_wr_inst.u_eng.u.c.run_o_rp
+  axi_dma_wr_inst.u_eng.u.c.run_i_m0
+  axi_dma_wr_inst.u_eng.u.c.run_o_m0
+  axi_dma_wr_inst.u_eng.u.s.run__state

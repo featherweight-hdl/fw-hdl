@@ -4,9 +4,14 @@
 # "NEED <tag> <flags>" and exits 2: run `nohup bash explore/results/phase4/refine_axi_eval.sh <tag> <flags>`
 # (~10 min, /tmp/b10/r/<tag>.done), then rerun this. Table -> /tmp/b10/r/refine_axi.md.
 import hashlib, os, re, subprocess, sys
-from zuspec.synth.explore.refine import OptionMove, refine_options
+from zuspec.synth.explore.refine import OptionMove, keep_option, keep_option_t70, refine_options
 
 RD = "/tmp/b9/t1"; PH = os.path.dirname(os.path.abspath(__file__))
+# 13.0: `--target <ns>` scores at another target: run dir /tmp/b13/t1, tags <tag>_<ns with p> (g124a_3p0);
+# refine_axi_eval.sh reads the target from the tag suffix.  Default 4.0 = batches 9-12.
+TARGET = sys.argv[sys.argv.index("--target") + 1] if "--target" in sys.argv else "4.0"
+SFX = "" if TARGET == "4.0" else "_" + TARGET.replace(".", "p")
+if SFX: RD = "/tmp/b13/t1"
 # 11.3: `--design pform` runs the same loop on the batch-8 P-form axi_dma (AX mod/spec): base emit flags,
 # plain run, tag prefix and source dir (gpaths channel names) are the only per-design values.
 AXM = "/packets/featherweight-ip/fw-verilog-axi/arch/axi_dma/mod/"
@@ -21,25 +26,60 @@ KNOWN = {(): "/tmp/b8/t1/g_all",  # batch-8 run: same SV as plain gform_emit.py 
          ("bypass:c", "depth:wr_sts.ent=0", "fix:10c", "fix:10s", "fix:9a"): "g10s",
          ("bypass:c", "depth:wr_sts.ent=0", "fix:10c", "fix:10s", "fix:11a", "fix:9a"): "g11a",  # 11.1
          ("bypass:c", "depth:rd_data.cmd=0", "depth:wr_sts.ent=0", "fix:10c", "fix:10s", "fix:11a",
-          "fix:9a"): "g11d"}  # 11.4
+          "fix:9a"): "g11d",  # 11.4
+         ("bypass:c", "depth:rd_data.cmd=0", "depth:wr_sts.ent=0", "fix:10c", "fix:10s", "fix:11a", "fix:9a",
+          "norate:rd_addr", "norate:wr_sts", "rate:all"): "g12x",  # 12.1 (same --depth string)
+         ("bypass:c", "depth:rd_data.cmd=0", "depth:wr_sts.ent=0", "fix:10c", "fix:10s", "fix:11a", "fix:9a",
+          "norate:wr_sts", "rate:all"): "gr6c7c31",  # 12.2 best
+         ("bypass:c", "depth:rd_data.cmd=0", "depth:wr_sts.ent=0", "fix:10c", "fix:10s", "fix:11a", "fix:9a",
+          "norate:wr_sts", "rate:all", "src:glib12"): "g124a"}  # 12.4 source fix
+# 13.6: batch-13 runs at 2.5 with the current zuspec-synth code (runs13/r133{a,d,e,f}.sh); tag + "_2p5"
+_B13 = ("bypass:c", "depth:rd_data.cmd=0", "depth:wr_sts.ent=0", "fix:10c", "fix:10s", "fix:11a", "fix:13a",
+        "fix:13c", "fix:9a", "norate:wr_sts", "rate:all")
+_PRE = ("pre:rd_addr.issue_ar", "pre:wr_eng.issue_aw")
+if TARGET == "2.5":
+    KNOWN.update({_B13: "g133a", tuple(sorted(_B13 + _PRE)): "g133d",
+                  tuple(sorted(_B13 + _PRE + ("compl:wr_eng.beat",))): "g133e",
+                  tuple(sorted(_B13 + _PRE + ("compl:wr_eng.beat", "fix:13s"))): "g133f"})
+AUTO = "--auto" in sys.argv   # 13.6: no source-fix move (src:glib12): automatic lowering moves only
 if DESIGN != "gform": KNOWN = {(): DZ["plain"]}
 REFUSED = {}  # 11.4: depth:rd_data.cmd=0 (FW-E-NB-PORT until 11.4) now emits
 if DESIGN != "gform": REFUSED = {}  # 11.3: refusals are per design; ask the emit again
 
 
 def flags(opts):
-    f, dep = list(DZ["base"]), []
+    f, dep, sh, pre, cpl = list(DZ["base"]), [], [], [], []
     for o in opts:
         k, v = o.split(":", 1)
         if k == "fix": f += ["--fix", v]
+        elif k == "pre": pre.append(v)        # 13.6: precompute move (zuspec-synth passes/precompute.py)
+        elif k == "compl": cpl.append(v)      # 13.6: complement-counter move (same file, complement())
         elif k == "bypass": f += ["--bypass", v]
         elif k == "depth": dep.append(v)
+        elif k == "shared": sh.append(v)
+        elif k == "src": f += ["--src", "explore/results/phase4/" + v]   # 12.4: source-variant dir (a source fix)
+        elif k == "rate" and v == "all":     # 12.2: every stream pair of rate_moves except norate:<mod>
+            dep += [x for pr in PAIRS if "norate:" + pr.split(".")[0] not in opts for x in pair_depths(pr)]
+        elif k == "rate":                    # 12.2: rate:<mod>.<get>><put> = get depth 0 + put depth 2 (full rate)
+            dep += pair_depths(v)
     if dep: f += ["--depth", ";".join(dep)]
+    if sh: f += ["--shared", ",".join(sh)]
+    if pre: f += ["--precompute", ",".join(pre)]
+    if cpl: f += ["--compl", ",".join(cpl)]
     return f
 
 
+PAIRS = []   # 12.2: "<mod>.<get>><put>" stream pairs, set by rate_moves (widest first)
+
+
+def pair_depths(v):
+    mo, gp = v.split(".", 1); g, pu = gp.split(">")
+    return ["%s.%s=0" % (mo, g)] * bool(g) + ["%s.%s=2" % (mo, pu)] * bool(pu)
+
+
 def tag_of(opts):
-    return KNOWN.get(opts) or DZ["pre"] + (hashlib.md5(" ".join(opts).encode()).hexdigest()[:6] if opts else "plain")
+    t = KNOWN.get(opts) or DZ["pre"] + (hashlib.md5(" ".join(opts).encode()).hexdigest()[:6] if opts else "plain")
+    return os.path.basename(t) + SFX if SFX else t
 
 
 def run(script, *a):
@@ -82,9 +122,15 @@ def evaluate(opts):
         print("NEED %s %s" % (t, " ".join("'%s'" % x for x in flags(opts)))); sys.exit(2)
     w = row[-1].split(); g = w[w.index("gate") + 1]
     p = float(w[w.index("period_min") + 1]); a = float(w[w.index("area") + 1])
-    ho = [l.split()[1] for l in open(os.path.join(rd, "heldout.txt")) if l.split()[0] == t]
+    t70 = p * float(w[w.index("cyc_p70") + 1])  # 12.0: time per item (the flow's own T70 column is nan)
+    hf = os.path.join(rd, "heldout.txt")   # 13.0: rescored emits (same SV) share the 4.0 run's held-out result
+    ho = [l.split()[1] for l in open(hf) if l.split()[0] in (t, t[:-len(SFX)] if SFX else t)] \
+        if os.path.exists(hf) else []
+    if SFX and not ho and os.path.exists("/tmp/b9/t1/heldout.txt"):
+        ho = [l.split()[1] for l in open("/tmp/b9/t1/heldout.txt") if l.split()[0] == t[:-len(SFX)]]
     chk = "pass" if g == "pass" and (not ho or ho[-1] == "pass") else "gate %s held-out %s" % (g, ho[-1:] or "-")
-    return {"period": p, "area": a, "check": chk, "feats": feats(d), "tag": t}
+    fe = feats(d); fe["cyc"] = float(w[w.index("cyc_p70") + 1]); fe["opts"] = opts    # 12.2: clock-bound trigger
+    return {"period": p, "t70": t70, "area": a, "check": chk, "feats": fe, "tag": t}
 
 
 def share(f, insts):
@@ -138,6 +184,39 @@ def topo(d):
     return out
 
 
+def src_actions():
+    """13.6: (module, action) pairs of the G-form source: `module m` + `begin : a` labels (guess-level binding to
+    the glib SV style; the emit's fw_action names are these labels)."""
+    import glob
+    out = []
+    for fn in sorted(glob.glob(os.path.join(DZ["src"], "*.sv"))):
+        t = open(fn).read(); m = re.search(r"\bmodule\s+(\w+)", t)
+        if m: out += [(m.group(1), a) for a in re.findall(r"\bbegin\s*:\s*(\w+)", t)]
+    return out
+
+
+def pre_moves():
+    """13.6: retiming moves of 13.3 as loop moves.  pre:<m>.<a> (precompute a's state-only locals one action
+    earlier) when a worst path ends at a state register of m written in a (the last action of its {..} set, i.e.
+    not the start action that loads it); compl:<m>.<a> (complement counter for `item.f - s` in a) when a worst
+    path starts at m's held item field (port .. .f) and ends at a channel load in a."""
+    def ends_in(f, m, a, kind):
+        for s, e in f["worst"][:3]:
+            me = re.search(r"\((\w+)\)\.run (state|port) .*\{([\w,]+)\}$", e)
+            if not me or me.group(1) != m or me.group(3).split(",")[-1] != a: continue
+            if kind == "pre" and me.group(2) == "state": return True
+            if kind == "compl" and me.group(2) == "port" and re.search(r"\(%s\)\.run port \w+ .*\.\w+\[\d+\]$" % m, s):
+                return True
+        return False
+    mv = []
+    for m, a in src_actions():
+        mv.append(OptionMove("pre:%s.%s" % (m, a), lambda f, m=m, a=a: ends_in(f, m, a, "pre"),
+                             "a worst path ends at a state register of %s written in action %s" % (m, a)))
+        mv.append(OptionMove("compl:%s.%s" % (m, a), lambda f, m=m, a=a: ends_in(f, m, a, "compl"),
+                             "a worst path runs %s's held item field -> a channel load in action %s" % (m, a)))
+    return mv
+
+
 def make_table(d, speed_first=False):
     """Move table (order = try order) for the design whose plain run is d. Triggers read the best's
     worst paths (gpaths) and area attribution (garea); depth/bypass moves come from topo(d)."""
@@ -156,7 +235,33 @@ def make_table(d, speed_first=False):
                                             re.sub(r"\[\d+\].*", "", s) != re.sub(r"\[\d+\].*", "", e)
                                             for s, e in f["worst"][:3]),
                    "a worst path runs state y -> state x in one process (x <= x + sel(y..)): add over select"),
+        # 13.1: chunked down counters (zuspec-synth proc.chunkcnt): a carry chain low bit -> high bit of one state reg
+        OptionMove("fix:13c", lambda f: any(
+                       (lambda ms, me: ms and me and ms.group(1) == me.group(1) and int(ms.group(2)) < 4
+                        <= int(me.group(2)))(re.search(r" state (\w+)\[(\d+)\]", s), re.search(r" state (\w+)\[(\d+)\]", e))
+                       for s, e in f["worst"][:3]),
+                   "a worst path is a carry chain x[low] -> x[high] of one state register (a counter)"),
+        # 13.2: range-split adders + narrowing (zuspec-synth proc.rangesplit): state -> state arithmetic in one
+        # process (x <= x +- y, y bounded; or a bounded selection feeding y's next value)
+        OptionMove("fix:13a", lambda f: any(" state " in s and " state " in e and
+                                            s.split(" state ")[0] == e.split(" state ")[0]
+                                            for s, e in f["worst"][:3]),
+                   "a worst path runs state -> state in one process: split adds/compares with a bounded operand"),
+        # 13.6 (13.3c): chunked-counter split after the range split: a counter carry chain x[low] -> x[high] or
+        # x[low] -> x_cmp[high] is still worst with 13a and 13c on (the `x == 0` guard / x_cmp + q chain)
+        OptionMove("fix:13s", lambda f: {"fix:13a", "fix:13c"} <= set(f.get("opts", ())) and any(
+                       (lambda ms, me: ms and me and re.sub("_cmp$", "", me.group(1)) == ms.group(1)
+                        and int(ms.group(2)) < 8 <= int(me.group(2)))(re.search(r" state (\w+)\[(\d+)\]", s), re.search(r" state (\w+)\[(\d+)\]", e))
+                       for s, e in f["worst"][:3]),
+                   "a counter carry chain x[low] -> x(_cmp)[high] is worst with 13a/13c on: flag-register split"),
+    ] + pre_moves() + [
+        # 12.4: source fix, not a lowering move (glib12 = mod/glib/src with the burst size registered a cycle
+        # before AW/AR issue and the status length as a done_b counter; phase4.md "## 12.4"). gform only.
+        OptionMove("src:glib12", lambda f: DESIGN == "gform" and any(
+                       re.search(r"issue_a[rw]\}|port ent .*\.len", s + " " + e) for s, e in f["worst"][:3]),
+                   "a worst path is the burst-size chain at AW/AR issue or the status length d.len - left"),
     ]
+    if AUTO: speed = [m for m in speed if not m.name.startswith("src:")]
     area = [OptionMove("bypass:" + b, lambda f, t=thru[b]: share(f, t) > 0.05,
                        "pass-through instances %s hold > 5 %% of the area" % "/".join(thru[b])) for b in byp]
     area.append(OptionMove("fix:10c", lambda f: f["kind"]["FIFO slots"][1] > 0.5 * f["kind"]["FIFO slots"][0],
@@ -182,10 +287,63 @@ def make_table(d, speed_first=False):
     for mo, q in pins:
         speed.append(OptionMove("depth:%s.%s=1" % (mo, q), lambda f, k=(mo, q): k in pin_port(f),
                                 "a worst path starts/ends at the pin of unbuffered port %s.%s" % (mo, q)))
+    speed[3:3] = rate_moves(d, ch); area += PRUNE
     return speed + area if speed_first else speed[:1] + area + speed[1:]
 
 
+PRUNE = []        # 12.2: norate:<mod> area moves (appended to the area moves)
+CYC_BOUND = 1.2   # 12.2: cyc_p70 above this = clock-bound (g11d 1.68; g12x 1.16 = per-descriptor channels left)
+
+
+def rate_moves(d, ch):
+    """12.2: full-rate moves for a clock-bound design (cyc_p70 > CYC_BOUND).  Per module with a pin get and a
+    pin put: the widest of each is its item stream (guess-level binding: widths from the emit's structs;
+    axi_dma -> rd_data r>axis, wr_eng axis>w).  rate:<mod>.<get>><put> = get depth 0 + put depth 2 (the
+    shared 2-entry form of 12.1 across the module); then each side alone; then shared: on joined channels."""
+    from zuspec.synth.explore.gnames import load_emit
+    wid = {}
+    for e in EMITS:
+        mods, st = load_emit(os.path.join(d, e))
+        for m, md in mods.items():
+            for q, t in md.ports.items():
+                if q.endswith("_data") and t: wid[(m, q[:-5])] = sum(x for _, x in st.get(t, []))
+    pins = {(e[2], e[1], e[3]) for c in topo(d) if len(c["ends"]) == 1 for e in c["ends"]}
+    pair = []
+    for mo in sorted({p[0] for p in pins}):
+        g = max(((wid.get((mo, q), 0), q) for m, q, i in pins if m == mo and i), default=None)
+        p = max(((wid.get((mo, q), 0), q) for m, q, i in pins if m == mo and not i), default=None)
+        if g and p: pair.append((min(g[0], p[0]), mo, g[1], p[1]))
+    pair.sort(reverse=True)
+    PAIRS[:] = ["%s.%s>%s" % (mo, g, p) for _, mo, g, p in pair]
+    cb = lambda f: f.get("cyc", 0) > CYC_BOUND
+    # a stream pair alone may not move clocks while another stream still limits the rate (12.2: rd_data alone
+    # leaves cyc_p70 1.678): first all pairs at once, then area moves that drop one pair each.
+    mv = [OptionMove("rate:all", cb, "cyc_p70 > %.1f: full-rate on every stream pair (%s)" % (CYC_BOUND, ", ".join(PAIRS)))]
+    PRUNE[:] = [OptionMove("norate:" + mo, lambda f: "rate:all" in f.get("opts", ()),
+                           "rate:all is on: drop the %s.%s>%s pair (area)" % (mo, g, p)) for _, mo, g, p in pair[::-1]]
+    mv += [OptionMove("rate:%s.%s>%s" % (mo, g, p), cb, "cyc_p70 > %.1f: full-rate stream %s.%s -> %s.%s "
+                     "(get depth 0, put depth 2)" % (CYC_BOUND, mo, g, mo, p)) for _, mo, g, p in pair]
+    mv += [OptionMove("rate:%s.%s>" % (mo, g), cb, "cyc_p70 > %.1f: get %s.%s depth 0" % (CYC_BOUND, mo, g))
+           for _, mo, g, p in pair]
+    mv += [OptionMove("rate:%s.>%s" % (mo, p), cb, "cyc_p70 > %.1f: put %s.%s depth 2" % (CYC_BOUND, mo, p))
+           for _, mo, g, p in pair]
+    for c in ch:
+        cons = [e for e in c["ends"] if e[3]][0]
+        mv.append(OptionMove("shared:%s.%s" % (cons[2], cons[1]), cb,
+                             "cyc_p70 > %.1f: one shared 2-entry buffer on %s.%s" % (CYC_BOUND, cons[2], cons[1])))
+    return mv
+
+
 SPEED_FIRST = "--speed-first" in sys.argv
+# 12.0: objective is time per item (T70) then area (keep_option_t70); `--period` = the batch 9-11 period rule.
+PERIOD_RULE = "--period" in sys.argv
+
+def keep_t70_ap(b, c, noise=0.01, area_noise=0.005, area_band=0.05):
+    """12.2: keep_option_t70 with the area band widened to the T70 gain (area may grow by as much as time per
+    item shrinks: area x T70 does not get worse).  `--band5` = the fixed 5 % band of 12.0."""
+    g = 1 - c["t70"] / b["t70"] if c.get("t70") and b.get("t70") else 0
+    return keep_option_t70(b, c, noise, area_noise, max(area_band, g))
+
 
 if __name__ == "__main__":      # 11.3b: TABLE built here so refine_des.py can import topo/make_table
     TABLE = make_table(os.path.join(RD, KNOWN[()]), SPEED_FIRST)
@@ -193,7 +351,10 @@ if __name__ == "__main__":      # 11.3b: TABLE built here so refine_des.py can i
     # period <= 0.2 % and the area <= 0.6 %, so 1 % period noise (5x margin) replaces the 3 % default.
     for m in TABLE: print("move", m.name, "-", m.why)
     res = refine_options(evaluate, tuple(a for i, a in enumerate(sys.argv[1:], 1)
-                                                 if not a.startswith("--") and sys.argv[i - 1] != "--design"), TABLE,
-                         noise=0.01, log=print)
+                                                 if not a.startswith("--") and sys.argv[i - 1] not in
+                                                 ("--design", "--target")), TABLE,
+                         noise=0.01, log=print, keep=keep_option if PERIOD_RULE else
+                         keep_option_t70 if "--band5" in sys.argv else keep_t70_ap)
     txt = res.table()
-    print(txt); open("/tmp/b10/r/refine_axi%s%s.md" % ("_" + DESIGN if DESIGN != "gform" else "", "_sf" if SPEED_FIRST else ""), "w").write(txt + "\n")
+    print(txt); open("/tmp/b10/r/refine_axi%s%s%s.md" % ("_" + DESIGN if DESIGN != "gform" else "", "_sf" if SPEED_FIRST else "",
+                                               "_period" if PERIOD_RULE else ""), "w").write(txt + "\n")

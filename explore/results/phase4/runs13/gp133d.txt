@@ -1,0 +1,38 @@
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/python/python/export.envrc
+| # | slack ns | arrival ns | start (G-form) | end (G-form) |
+|---|---|---|---|---|
+| 1 | -1.899 | 4.141 | wr e(wr_eng).run port desc ch desc slot 0[8] .len[0] | wr e(wr_eng).run port ent ch ent_e slot 0[45] .len[19] {beat} |
+| 2 | -1.590 | 3.831 | wr e(wr_eng).run port desc ch desc slot 0[8] .len[0] | wr e(wr_eng).run port ent ch ent_e slot 0[44] .len[18] {beat} |
+| 3 | -1.476 | 3.718 | wr e(wr_eng).run port desc ch desc slot 0[8] .len[0] | wr e(wr_eng).run port ent ch ent_e slot 0[43] .len[17] {beat} |
+| 4 | -1.268 | 3.511 | wr e(wr_eng).run port desc ch desc slot 0[8] .len[0] | wr e(wr_eng).run port ent ch ent_e slot 0[42] .len[16] {beat} |
+| 5 | -1.201 | 3.571 | wr e(wr_eng).run state addr[7] {start,issue_aw} | wr e(wr_eng).run state issue_aw_q_len[3] |
+| 6 | -1.127 | 3.556 | wr e(wr_eng).run state addr[7] {start,issue_aw} | wr e(wr_eng).run state issue_aw_q_len[2] |
+| 7 | -1.122 | 3.500 | rd a(rd_addr).run state left[7] {start,issue_ar} | rd a(rd_addr).run state issue_ar_q_ar_len[3] |
+| 8 | -1.081 | 3.325 | wr e(wr_eng).run port desc ch desc slot 0[8] .len[0] | wr e(wr_eng).run port ent ch ent_e slot 0[41] .len[15] {beat} |
+| 9 | -1.063 | 3.488 | rd a(rd_addr).run state left[7] {start,issue_ar} | rd a(rd_addr).run state issue_ar_q_ar_len[2] |
+| 10 | -0.960 | 3.339 | rd a(rd_addr).run state left[7] {start,issue_ar} | rd a(rd_addr).run state issue_ar_q_ar_len[1] |
+| 11 | -0.910 | 3.339 | wr e(wr_eng).run state addr[7] {start,issue_aw} | wr e(wr_eng).run state issue_aw_q_len[1] |
+| 12 | -0.895 | 3.138 | wr e(wr_eng).run port desc ch desc slot 0[8] .len[0] | wr e(wr_eng).run port ent ch ent_e slot 0[40] .len[14] {beat} |
+
+no flop (merged / constant / unused): 13
+  axi_dma_rd_inst.u_eng.u.a.run__state
+  axi_dma_rd_inst.u_eng.u.c.run_i_wp
+  axi_dma_rd_inst.u_eng.u.c.run_i_rp
+  axi_dma_rd_inst.u_eng.u.c.run_o_rp
+  axi_dma_rd_inst.u_eng.u.c.run_i_m0
+  axi_dma_rd_inst.u_eng.u.c.run_o_m0
+  axi_dma_wr_inst.u_eng.u.e.run__state
+  axi_dma_wr_inst.u_eng.u.c.run_i_wp
+  axi_dma_wr_inst.u_eng.u.c.run_i_rp
+  axi_dma_wr_inst.u_eng.u.c.run_o_rp
+  axi_dma_wr_inst.u_eng.u.c.run_i_m0
+  axi_dma_wr_inst.u_eng.u.c.run_o_m0
+  axi_dma_wr_inst.u_eng.u.s.run__state

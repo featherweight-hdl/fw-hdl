@@ -1,0 +1,12 @@
+| slack | arrival | cells | max fo | start | end |
+|---|---|---|---|---|---|
+| -0.402 | 4.145 | 23 | 6 | axi_dma_wr_inst.u_eng.u.e.run_desc_m0 | axi_dma_wr_inst.u_eng.u.e.run_ent_m0 |
+| -0.271 | 4.167 | 21 | 8 | axi_dma_wr_inst.u_eng.u.e.run_addr | axi_dma_wr_inst.u_eng.u.e.run_left |
+| 0.013 | 3.901 | 24 | 8 | axi_dma_rd_inst.u_eng.u.a.run_addr | axi_dma_rd_inst.u_eng.u.a.run_addr |
+| 0.028 | 3.848 | 25 | 8 | axi_dma_wr_inst.u_eng.u.e.run_left | axi_dma_wr_inst.u_eng.u.e.run_addr |
+| 0.028 | 3.853 | 12 | 28 | axi_dma_wr_inst.u_eng.u.e.run_in_left | axi_dma_wr_inst.u_eng.u.e.run_in_left |
+| 0.038 | 3.560 | 8 | 37 | axi_dma_wr_inst.u_eng.u.e.run_in_left | axi_dma_wr_inst.u_eng.u.e.run_w_m0 |
+| 0.055 | 3.145 | 9 | 61 | axi_dma_wr_inst.u_eng.u.e.run_in_left | s_axis_write_data_tready |
+| 0.376 | 2.824 | 9 | 56 | axi_dma_rd_inst.u_eng.u.d.run_axis_rp | m_axi_rready |
+| 1.621 | 1.579 | 6 | 7 | axi_dma_rd_inst.u_eng.u.a.run_left | s_axis_read_desc_ready |
+| 1.677 | 1.523 | 3 | 40 | axi_dma_wr_inst.u_eng.u.e.run_w_rp | m_axi_wdata[0] |

@@ -1036,3 +1036,443 @@ Plain equals 9.3d `global` exactly (5470 ps / 113971 um2), so the flow is reprod
 **Next action**: plan the A2gr architecture batch (G4/G5 three-address split, buffered P-form get/put, phase 5),
 using the P-form burst chain and the G-form duplicated adders as its first cases; loop side: stall-controller move
 and pipeliner-accepted port depth for fw-des, then a fw-hdl-model example (E1 wb-dma) once it is ready.
+
+# Batch 12
+
+Time per item (T70 = period_min x cyc_p70) is the objective from here on; area is second.
+
+## 12.0 Time per item as the loop objective
+
+Code: zuspec-synth `refine.py` gains `keep_option_t70` (T70 move: T70 gain > noise and area <= +5 %; area move:
+area gain > 0.5 % and T70 within +noise) and `refine_options(..., keep=)`; `keep_option`'s default is unchanged
+(Track B shares it). `OptResult.table()` adds a T70 column when evaluate returns `t70`. Tests
+`test_keep_option_t70_rules`, `test_refine_options_t70_keep` (test_explore_refine.py, 18 pass).
+refine_axi.py: `evaluate` returns `t70 = period_min x cyc_p70` from the gate line (the flow's own `T70` field is
+`nan`); the loop uses `keep_option_t70` at noise 1 %; `--period` restores the batch 9-11 rule (table file `_period`).
+
+| design | period_min ns | cyc_p70 | cyc_p100 | T70 ns | area um2 | source |
+|---|---|---|---|---|---|---|
+| G-form plain (g_all) | 6.46 | 1.683 | 1.876 | 10.87 | 36539 | /tmp/b8/t1 flow.txt |
+| g10s | 4.74 | 1.685 | 1.877 | 7.99 | 28582 | /tmp/b9/t1 flow.txt |
+| g11a | 4.51 | 1.685 | 1.877 | 7.60 | 28660 | " |
+| **g11d** | **4.50** | **1.679** | 1.877 | **7.56** | **27329** | " |
+| P-form plain (pfplain) | 6.95 | 1.786 | 1.991 | 12.41 | 39508 | " |
+| P-form best (pf1f492d) | 6.28 | 1.791 | 1.991 | 11.25 | 39562 | " |
+| glib4 | 5.60 | 1.674 | 1.876 | 9.37 | 36544 | AX logs/t1 flow (check_g) |
+| fmax_sk | 3.75 | 1.424 (derived) | - | 5.34 | 23978 | AX logs/t1/README.md finish line (T70 5.34 at 4 ns) |
+| A2gr | 4.00 | 1.199 | - | 4.80 | 19123 | AX README A2gr_4_1 c02 |
+| A2gx | 1.65 | 1.146 | - | 1.89 | 67471 | AX README A2gx_2.5_1 c16 |
+
+fmax_sk's cyc_p70 is 5.34 / 3.75 (not rescored; logs/c0 rows.txt has 1.334, a different bench column, so not used).
+
+Batch 11 verdict on T70: g11d is +42 % vs fmax_sk (area +14 %), +57 % vs A2gr (area +43 %), and 19 % better than
+glib4. Against A2gr the gap splits into clocks x1.40 (1.679 / 1.199) and period x1.125. Every G-form lowering
+point since batch 8 has cyc_p70 1.68 +- 0.005: no batch 9-11 move touched clocks.
+
+Replay under the new rule (default order from plain, /tmp/b12/replay_def.log): +fix:9a kept (T70), then
++bypass:c (6.54 / 29731) is now refused ("T70 worse"); batch 10 kept it as "area, same worst path". The loop
+therefore needs new evaluations (first NEED: `--fix 10c --fix 9a`); the full rerun is 12.2's.
+
+## 12.1 Full-rate channels: one shared 2-entry buffer per channel
+
+fw-hdl-model's realization (rv_if.sv RV_SHARED=1 RV_BUF=2): one 2-entry buffer per channel, room = count < 2 and
+has = count > 0, both registered. In the per-module lowering this is already expressible with port depths:
+**depth 2 on the producer's put port + depth 0 on the consumer's get port** (room = the put FIFO not full,
+registered; has/item = its valid/data pins; ready = the consumer's pop). No zuspec-synth change was needed.
+
+New (fw-hdl-fe-sv modtop.py, stable additions): `join_ports(top_inst)` (`<inst>_<port>` -> `<module>.<port>`),
+`shared_depths(joins, ports, shared)` (port_depth entries), `emit_module_top(..., shared=[..])` (consumer ends
+`<module>.<port>` or `all`, after any bypass; an explicit `run_port_depth` entry for the same port wins).
+gform_emit.py `--shared all|<cons>.<port>,..`. Test: tests/e2e/test_modtop.py::test_shared_depths.
+`--shared all` on g11d flags emits RTL identical to the explicit depths of g12s.
+
+| run | flags beyond g11d | gate | cyc_p70 | cyc_p100 | period_min | T70 ns | area um2 | held-out |
+|---|---|---|---|---|---|---|---|---|
+| g11d | - | 12/12 | 1.679 | 1.877 | 4.50 | 7.56 | 27329 | 12/12, 64/64 |
+| g12s | `--shared all` (rd_addr.cmd=2, wr_eng.ent=2) | 12/12 | 1.679 | 1.876 | 4.83 | 8.11 | 31525 | 12/12, 64/64 |
+| **g12x** | `rd_data.r=0;rd_data.axis=2;wr_eng.axis=0;wr_eng.w=2` | 12/12 | **1.156** | 1.003 | 4.44 | **5.13** | 31065 | 12/12, 64/64 |
+
+- The internal channels (cmd, ent) carry one item per descriptor, not per beat: sharing them changes no clock
+  (g12s), and costs period and area. The clock gap of batches 8-11 was in the **external data ports** (r -> axis,
+  axis -> w), each buffered at depth 1 on the module side: one beat per 2 clocks.
+- g12x (shared-buffer form on the four data ports): clocks x0.69, T70 7.56 -> 5.13 ns, **better than fmax_sk
+  (5.34)**, 7 % behind A2gr (4.80); area +14 % vs g11d (31065 vs fmax_sk 23978, A2gr 19123).
+- Run dirs: explore/results/phase4/runs12/{g12s,g12x} (+ logs); also /tmp/b9/t1/g12{s,x}.
+
+## 12.2 The loop chooses full-rate streams (rate moves) under T70
+
+Code (refine_axi.py only; no zuspec-synth change): `rate_moves(d, ch)` builds, per module with a pin get and a pin
+put, the widest of each as its item stream (widths from the emit's structs; guess-level binding) ->
+`rate:<mod>.<get>><put>` = get depth 0 + put depth 2. axi_dma pairs (widest first): wr_eng axis>w, rd_data r>axis,
+rd_addr desc>ar, wr_sts b>sts. Trigger: `cyc_p70 > CYC_BOUND` (1.2; evaluate now puts `cyc` and `opts` in feats).
+Moves: `rate:all` (all pairs), each pair alone, each side alone, `shared:<cons>.<port>` on joined channels; area
+moves `norate:<mod>` (only while rate:all is on) drop one pair. Keep rule `keep_t70_ap`: keep_option_t70 with the
+area band widened to the T70 gain (area may grow by as much as T70 shrinks); `--band5` = 12.0's fixed 5 %.
+flags(): `rate:`/`shared:` -> gform_emit `--depth`/`--shared`. KNOWN maps rate:all+norate:rd_addr+norate:wr_sts to g12x.
+
+Why a joint move: one stream alone does not move clocks while the other still limits the rate (first try,
+fixed 5 % band, from g11d):
+
+| from g11d + | period | cyc_p70 | T70 | area | run |
+|---|---|---|---|---|---|
+| (g11d) | 4.50 | 1.679 | 7.56 | 27329 | g11d |
+| wr_eng axis>w | 4.65 | 1.555 | 7.23 | 28734 (+5.1 %: refused by 5 % band) | grd6df43 |
+| rd_data r>axis | 4.82 | 1.678 | 8.09 | 29955 | grd2d595 |
+| rd_addr desc>ar | 4.41 | 1.680 | 7.41 | **27063** | gr42ec6d |
+| g12x puts only (axis=2, w=2) | 4.59 | 1.453 | 6.67 | 33946 | g12p |
+| g12x gets only (r=0, axis=0) | 5.15 | 1.696 | 8.73 | 25057 | g12g |
+
+Puts alone give part of the clock gain (1.45) at the highest area; gets alone save area but cost period; only the
+pair form gives 1.156. rd_addr desc>ar alone is a small win on both (T70 -2 %, area -1 %): its put depth 2 / get
+depth 0 is cheaper than the default 1+1 there.
+
+Loop from g11d (default order; `--speed-first` takes the same path from this start, all cached):
+`refine_axi.py bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:9a` (driver runs12/d22.sh)
+
+| it | move | period | cyc_p70 | T70 | area | kept |
+|---|---|---|---|---|---|---|
+| 0 | start g11d | 4.50 | 1.679 | 7.56 | 27329 | start |
+| 1 | +rate:all | 4.40 | 1.156 | 5.09 | 32263 | yes (T70) |
+| 2 | +norate:wr_sts | 4.40 | 1.157 | **5.09** | **30556** | yes (area) |
+| 3 | +norate:rd_addr (= g12x) | 4.44 | 1.156 | 5.13 | 31065 | no (no gain) |
+| 4 | +norate:rd_data | 4.74 | 1.554 | 7.37 | 28056 | no (T70 worse) |
+| 5 | +norate:wr_eng | 5.13 | 1.680 | 8.62 | 29258 | no (T70 worse) |
+
+End point **gr6c7c31** = g11d + full rate on wr_eng, rd_data, rd_addr (`--depth 'rd_data.cmd=0;wr_sts.ent=0;
+wr_eng.axis=0;wr_eng.w=2;rd_data.r=0;rd_data.axis=2;rd_addr.desc=0;rd_addr.ar=2'`): 4.40 x 1.157 = **5.09 ns /
+30556 um2**, gate 12/12, held-out pass. vs fmax_sk 5.34 / 23978: T70 -5 %, area +27 %; vs A2gr 4.80 / 19123: T70
++6 %, area +60 %. The `shared:` moves never fired after rate:all (cyc 1.157 < 1.2; 12.1 g12s: no gain on cmd/ent).
+Worst path now wr_eng desc slot .len -> ent slot .len (12.3 input).
+
+Not done: a from-plain rerun under T70 (12.0: bypass:c is refused under T70 from fix:9a, so the path differs
+and needs ~10+ new evals). Run dirs: explore/results/phase4/runs12/ (all tags above + logs, replay_12_2.log,
+refine_axi_12_2.md).
+
+## 12.3 Critical paths: gr6c7c31 vs fmax_sk and A2gr
+
+Inputs: `gpaths.py /tmp/b9/t1/gr6c7c31 10`, `garea.py ... g`, and `runs12/p3/hp.py <sta dir> 10` (new: worst path per
+(start reg, end reg) of a hand run via its ff_map.txt, with cell count and max fanout) on AX
+`logs/c0/out/sky130hd/fmax_sk_4` and `logs/t1/A2gr_4_1/c02/sta`. Outputs in `runs12/p3/` (g.txt, hand.txt, gp_gr6.txt,
+ga_gr6.txt). All at the 4.0 ns target; STA is synthesis + repair without placement (no wire load from placement,
+ideal clock): optimistic for every design, and most for the high-fanout enables (fmax_sk's fo 99 net, G-form fo 61).
+
+| design | worst path (start -> end) | arrival ns | cells | what the logic is |
+|---|---|---|---|---|
+| G gr6c7c31 #1 | wr_eng desc slot .len -> ent slot .len {beat} | 4.145 | 23 | `ent.len = d.len - left`: one 20-bit ripple subtract (16 o21a carry cells at 0.187 ns each = 3.0 ns) |
+| G #2-7,9 | wr_eng addr -> left {issue_aw} | 4.167 | 21 | `b = burst_of(addr, left)` (4K/max-burst cap from addr low bits, `left < b` compare, 6 maj3) then `left - b` in the same cycle |
+| G #3 | rd_addr addr -> addr {issue_ar} | 3.901 | 24 | same burst_of chain then `addr + b` |
+| G | wr_eng left -> addr {issue_aw} | 3.848 | 25 | same |
+| G | wr_eng in_left -> in_left / w slot / s_axis tready | 3.853 / 3.560 / 3.145 | 12 / 8 / 9 | `need_in = in_left != 0` gating the beat (fanout 28-61) |
+| fmax_sk | rd a.s2 -> a.addr_lo / a.left | 3.373 | 8 | burst split over FSM states (s2): only an enable (fo 99 inverter) and a narrow update in the cycle |
+| A2gr #1 | rd state -> out_left | 3.852 | 19 | beat count from the head cmd (cmd used in place at FIFO head) |
+| A2gr #2 | wr left -> len_q | 3.595 | 16 | burst size in its own cycle: `b_q` from addr low bits + `left < cap` |
+
+How A2gr avoids the two G-form paths (its wr_eng_top.sv header and code): (a) the burst size is computed in its own
+cycle into `b_q`/`len_q`, AW is presented from `(addr, len_q)`; (b) `addr + b_q`, `left - b_q`, `done_b + b_q` are
+small-addend adders (add on the low MB+1 bits, +-1 on the high part); (c) `done_b` (bytes in bursts so far) is a
+counter, so the status length is a register, not `d.len - left`; (d) `left_nz`, `in_nz_q`, `out_last` are
+registered flags instead of `!= 0` compares. fmax_sk does (a) with more FSM states.
+
+Area (garea): FIFO slots 16.2k of 30.6k um2 (53 %; A2gr 21 % of 19.4k): rd.d axis m0+m1 3.4k (the rate:all put
+depth 2), wr.e w m0+m1 2.7k, rd.a ar m0+m1 2.0k, wr.e ent 2.2k, wr.s sts 1.7k, rd.a cmd 1.6k, wr.e desc 1.3k, wr.e aw
+0.9k. A2gr has no AR/AW slot (driven from addr/len_q) and one status slot.
+
+Ranked moves (estimates from the cell delays above; not run):
+
+| # | move | kind | period | area | cycles |
+|---|---|---|---|---|---|
+| 1 | Status length as a counter: `done_b += b` at issue_aw instead of `d.len - left` at beat (kills G #1) | source fix (`--fix 12a` in gform_emit run_q3 fixes; A2gr (c)) | alone none (#2 4.17 stays); with 2: -0.3 ns | +20 flops ~ +0.5k | same |
+| 2 | Burst size in its own cycle (register b/len between computing and issuing AW/AR) | lowering move "retime a long action-local expression into a state register one cycle earlier" if generic; else source fix (A2gr (a), fmax_sk) | 4.40 -> ~3.9 (next: in_left 3.85, rd addr+b ~3.3) | +~30 flops ~ +0.8k per engine | +1 cycle per burst (bursts are 16+ beats at the bench sizes: cyc_p70 + <1 %?) |
+| 3 | Small-addend / prefix adders for the 20-bit `addr + b`, `left - b` (b < 2^(MB+1)) | lowering option (adder style by operand width; KS was used for mulN in 9.1a, not wired into G-form emit) | -0.3 to -0.6 ns on #2/#3 by itself | ~0 (narrow) to +1k (KS) | same |
+| 4 | Registered nonzero flags for down-counters (`in_left != 0`, `left != 0`, `out_left == 0`) | lowering trigger (counter compared with 0 on a worst path) | ~-0.3 ns on the in_left paths once 1-3 are in | +3 flops | same |
+| 5 | AR/AW straight from state (no ar/aw slot) | architecture (AXI: valid must not depend on ready; depth 0 on a put pin makes it do so) | ~0 | -2.9k | same |
+| 6 | rd_data axis put depth 2 -> 1 (rate:all chose 2) | loop already tests it (norate) | ~0 | -1.6k | cyc up (12.2: no gain alone) |
+
+Estimate for 1+2: period ~3.9 x cyc ~1.16-1.17 = T70 ~4.5-4.6 ns (A2gr 4.80, fmax_sk 5.34) at ~32k um2.
+Recommendation for 12.4: 1 and 2 together as one source fix pair (they share `b` as a register), then 4 if a
+path is still `in_left`; 3 only if the burst_of compare remains worst after 2.
+
+## 12.4 Moves 1+2 of 12.3: burst size a cycle early, status length as a counter (source fix)
+
+**Kind: source fix, not a lowering move.** The `--fix` mechanism only applies from_core rewrites, so the two moves are
+a source-variant dir `explore/results/phase4/glib12/` = AX `mod/glib/src` with two files edited (AX stays read-only):
+
+- `wr_eng.sv`: new action `size` (`run && !bv && left != 0`) computes `b = burst_of(addr, left)` and the AW len into
+  registers `bq`/`lq` and sets `bv`; it may overlap the previous burst's W beats (needs no `!bon`). `issue_aw`
+  now fires on `bv` and loads `(addr, lq)`, updates `addr += bq`, `left -= bq`, `done_b += bq`, clears `bv`.
+  The entry length is `done_b` (bytes in bursts so far, 0 at `start`) instead of `d.len - left`.
+- `rd_addr.sv`: same `size` action and `bq`/`lq`/`bv`; `issue_ar` fires on `bv` (an AR at most every 2nd cycle;
+  bursts are 16 beats, so no rate cost).
+
+`gform_emit.py --src <dir with a />` now takes a source dir; refine_axi.py has the move `src:glib12` (speed move,
+trigger: a top-3 worst path in `issue_aw`/`issue_ar` or ending at the ent slot `.len`; gform only) and `KNOWN`
+entries for gr6c7c31 and g124a. Driver `runs12/d24.sh` (loop from gr6c7c31, default then `--speed-first`);
+replay `runs12/replay_12_4.log`, round log `runs12/d24.log`; run dirs `runs12/{g124a,gr0b6201,grd5673a,gre4f244}`.
+
+| run | options (on gr6c7c31) | period_min | cyc_p70 | T70 | area um2 | held-out |
+|---|---|---|---|---|---|---|
+| gr6c7c31 (12.2 best) | - | 4.40 | 1.157 | 5.09 | 30556 | pass |
+| **g124a** | + src:glib12 | **3.94** | 1.158 | **4.56** (4.63 at the 4.0 target) | **29693** | pass 12/12, 64/64 |
+| gr0b6201 | + src:glib12 norate:rd_addr | 3.97 | | 4.60 | 30556 | pass |
+| gre4f244 | + src:glib12 norate:wr_eng | 3.99 | | 6.72 | 28505 | pass |
+| grd5673a | + src:glib12 norate:rd_data | 3.97 | | 6.19 | 27149 | pass |
+
+The loop keeps src:glib12 in both orders and nothing after it: dropping a full-rate pair saves 1-2.5k um2 but costs
+cycles (T70 +36-47 %). Cycles did not move (the `size` cycle overlaps the beats). Area fell 0.9k: the 20-bit
+`d.len - left` subtract and the burst chain feeding three adders in one cycle are gone (+~50 flops).
+
+New worst paths (`runs12/g124a/gpaths.txt`, at 4.0): rd_data `in_left -> in_left {start,bubble,beat}` 3.865 ns (a
+19-bit down-counter, 12.3 move 4 territory) and wr_eng `in_left[17] -> w slot / strb {beat}` 3.519 ns (`need_in =
+in_left != 0` gating the beat). The burst-size and status-length paths are off the top 10.
+Area (`runs12/g124a/garea.txt`): FIFO slots 14.7k of 29.7k (rd.d axis m0+m1 3.2k, wr.e w m0+m1 2.4k, wr.s sts 1.7k).
+
+vs the hand designs: A2gr 4.80 / 19123 -> g124a T70 -5 % (-3.5 % at the 4.0 target, as A2gr's 4.80 is quoted), area
++55 %; fmax_sk 5.34 / 23978 -> T70 -15 %, area +24 %. Next period move: registered nonzero flags / counter for
+`in_left` (12.3 move 4, est. ~-0.3 ns); next area move: AR/AW from state without a slot (12.3 move 5).
+
+## 12.5 Batch 12 verdict
+
+| design | period ns | cyc_p70 | T70 ns | area um2 | source |
+|---|---|---|---|---|---|
+| g11d (batch 11 best) | 4.50 | 1.679 | 7.56 | 27329 | /tmp/b9/t1 |
+| gr6c7c31 (12.2) | 4.40 | 1.157 | 5.09 | 30556 | runs12/gr6c7c31 |
+| **g124a (12.4)** | **3.94** | **1.158** | **4.56** (4.63 at 4.0) | **29693** | runs12/g124a |
+| glib4 (hand SV of the G-form) | 5.60 | 1.674 | 9.37 | 36544 | AX logs/t1 |
+| fmax_sk | 3.75 | 1.424 | 5.34 | 23978 | AX logs/t1/README.md |
+| A2gr | 4.00 | 1.199 | 4.80 | 19123 | AX README A2gr_4_1 c02 |
+| A2gx | 1.65 | 1.146 | 1.89 | 67471 | AX README A2gx_2.5_1 c16 |
+
+- **T70**: the G-form axi_dma went 7.56 -> 4.56 ns (-40 %) this batch and now beats every hand design in its class:
+  A2gr -5 % (-3.5 % on A2gr's at-target rule), fmax_sk -15 %, glib4 -51 %. A2gx (2.4x faster, 3.5x area) is a
+  different architecture (wider datapath at 2.5 ns), not reachable by lowering moves.
+- **Where the gain came from**: clocks 1.679 -> 1.158 (x0.69; 12.1/12.2 full-rate shared buffers, a lowering choice
+  the loop makes) and period 4.40 -> 3.94 (x0.90; 12.4 source fix). Against A2gr the old gap (clocks x1.40,
+  period x1.125) is closed on both: cycles now 3 % fewer, period 1.5 % shorter.
+- **Area is the gap left**: +55 % vs A2gr, +24 % vs fmax_sk (-19 % vs glib4). Half of it is FIFO slots (14.7k of
+  29.7k; A2gr 21 % of 19.1k): the full-rate pairs hold two slots per stream (rd.d axis 3.2k, wr.e w 2.4k) and AR/AW
+  sit in a slot where A2gr drives them from state. Dropping a pair saves 1-2.5k but costs 36-47 % T70 (12.4 loop).
+- **Loop**: chose every kept option by itself from trigger + keep_t70_ap, in both orders (12.2, 12.4); only the
+  12.4 change is a source variant (`src:glib12`), the rest are lowering options.
+
+**Next** (in order): (1) area: AR/AW driven from state without a slot (12.3 move 5, -2.9k est.; AXI needs valid
+independent of ready: a lowering mode "registered put without a slot" for pin ports) and a 1-slot full-rate form
+(skid on ready only) for the item streams; (2) turn the 12.4 source fix into a lowering move (retime an
+action-local expression into a register computed by an earlier action, guarded by a valid bit), so P-form and
+other designs get it; (3) `in_left` registered nonzero flag (next worst path, 3.87 ns); (4) carry-overs: fw-des
+stall-controller move, E1 wb-dma from fw-hdl-model, A2gx-class architecture batch (G4/G5 split).
+
+# Batch 13: fmax (exploration.md §7 "Fmax steps")
+
+## 13.0 Score at the real fmax
+
+Same emits rescored at tighter targets (`runs13/r130.sh`: AX score.sh, run dir /tmp/b13/t1, tags `<d>_3p0`/`_2p5`;
+~40 s per score). `refine_axi.py --target <ns>` now evaluates at another target (run dir /tmp/b13/t1, tag suffix
+`_<N>p<M>`; `refine_axi_eval.sh` reads the target from the suffix; held-out is shared with the 4.0 run of the same SV).
+All gate 12/12. T70 = period_min x cyc_p70.
+
+| design | target | period_min | closed | cyc_p70 | T70 | area |
+|---|---|---:|---|---:|---:|---:|
+| g124a | 4.0 | 3.94 | 1 | 1.158 | 4.56 | 29693 |
+| g124a | 3.0 | 3.78 | 0 | 1.158 | 4.38 | 30245 |
+| g124a | 2.5 | 3.78 | 0 | 1.158 | 4.38 | 30876 |
+| gr6c7c31 | 4.0 | 4.40 | 1 | 1.157 | 5.09 | 30556 |
+| gr6c7c31 | 3.0 | 4.40 | 0 | 1.157 | 5.09 | 31070 |
+| gr6c7c31 | 2.5 | 4.40 | 0 | 1.157 | 5.09 | 32397 |
+| g11d | 3.0 | 4.47 | 0 | 1.679 | 7.51 | 27784 |
+| g11d | 2.5 | 4.47 | 0 | 1.679 | 7.51 | 28432 |
+
+g124a's fmax is 3.78 ns (4 % below its 4.0 score); gr6c7c31 and g11d were already at their fmax at 4.0. A tighter
+target costs 2-4 % area (abc/repair work harder) for no period gain: the designs are bound by a few long cones.
+
+Worst paths of g124a_2p5 (`runs13/gp200.txt`, gpaths; the STA report holds 40 paths), grouped by register class:
+
+| arrival ns | paths | start -> end | class |
+|---:|---:|---|---|
+| 3.70 | 5 | rd_data `in_left` -> `in_left` (bits 15-18) | carry chain: 19-bit down counter, step on beat |
+| 3.51 | 1 | rd_data `in_left` -> `in_act` | compare `in_left != 0` behind the counter |
+| 3.40 | 4 | rd_addr `left` -> `lq` (size action) | burst_of: compare/min of `left` against the page cap |
+| 3.31 | 4 | wr_eng `left` -> `lq` (size action) | same, write side |
+| 2.88 | 3 | rd_addr `addr` -> `addr` | adder: `addr + burst bytes` |
+| 2.82 | 3 | wr_eng `in_left` -> `in_left` | carry chain: down counter |
+| 2.00 / 1.94 / 1.80 | 3 | wr_eng `in_left` -> s_axis tready; rd_data `out_left` -> rready; rd_addr `left` -> desc ready | compare against 0 to a port |
+| 1.32 | 17 | rd_data axis FIFO rp -> m_axis data | FIFO head mux (fanout of rp) |
+
+No fanout net or enable-pin path is within 2 ns of the worst path: 13.4 and 13.5 are not called for at this point.
+The ranking says 13.1 (chunked counters: in_left x2, out_left, and the !=0 compares) first, then 13.2 (the burst_of
+compare/min and the `addr` add), which A2gx also needed (c02/c03: 4.23 -> 2.49).
+
+**Working target: 2.5 ns** (same target as A2gx; g124a is timing-limited there, 3.78 > 2.5, and 2.5 leaves room
+below 3.0 so a move's gain is not capped by the target; area cost vs 3.0 is 2 %). Base point for 13.1-13.3:
+g124a_2p5 (T70 4.38 / 30876) and gr6c7c31_2p5 (5.09 / 32397).
+
+## 13.1 Chunked down counters (zuspec-synth fix 13c)
+
+New lowering move `LowerOptions.chunk_counters` (zuspec-synth `proc/chunkcnt.py`, from_core fix `13c`, gform_emit
+`--fix 13c`, loop move `fix:13c` in refine_axi.py: fires when a top-3 worst path runs `x[<4] -> x[>=4]` of one state
+register). A register of >= 8 bits whose next value holds `r - 1` gets one flag register `r_cz<i>` = `r[4i+:4] == 0`
+per 4-bit chunk; the decrement becomes per-chunk `b_i ? c_i - 1 : c_i` with borrow `b_i` = AND of the lower flags,
+`r == 0` / `|r` anywhere read the flags, and each flag's next value is `next(r)[chunk] == 0` pushed onto the arms
+(arm `c_i - 1` -> `c_i == 1`). Proven sequentially equal by `seqequiv.prove` in tests/test_chunkcnt.py.
+In the axi_dma emits it applies to the `in_left` and `out_left` counters.
+
+| tag (2.5 ns) | flags | period_min | area | gate / held-out | T70 (pmin x cyc_p70) |
+|---|---|---|---|---|---|
+| g124a_2p5 (13.0) | 12.4 best | 3.780 | 30876 | 12/12 | 4.38 |
+| g131a_2p5 | g124a + 13c | **3.440** | 31264 (+1.3 %) | 12/12, 64/64 | **3.98** |
+| gr6c7c31_2p5 (13.0) | 12.2 | 4.400 | 32397 | 12/12 | 5.09 |
+| g131b_2p5 | gr6c7c31 + 13c | 4.420 | 32255 | 12/12, 64/64 | 5.11 |
+
+Without the 12.4 source fix (g131b) the burst-size chain is worst, so 13c does not move the period (13.3 must
+retire glib12). g131a's new worst paths (runs13/gp131a.txt): wr_eng/rd_addr `left[15..16] -> lq {size}` (3.32),
+rd_addr `bq {size} -> left[19]` (3.33), and the `addr[1] -> addr[15]` add (3.14): no counter in the top 12. Next
+class: the burst-size compare and the `left - b` / `addr + b` arithmetic (13.2).
+
+## 13.2 Range-split adders and the burst-size chain (zuspec-synth fix 13a)
+
+New lowering move `LowerOptions.range_split` (zuspec-synth `proc/rangesplit.py`, from_core fix `13a`, gform_emit
+`--fix 13a`, loop move `fix:13a`). One pass, in order:
+1. **Range analysis** (`Ranges`): upper bounds of every term; registers by fixpoint over their next values (init
+   included unless noreset), min patterns `ite(p<q, p, q)` (also per slice), `C - x <= C` when `x <= C`.
+   axi_dma: proves `bq <= MAXB` (and `b`, `min(MAXB, to4k)`); `left`, `addr` stay unbounded.
+2. **Min-chain reassociation** (`reassoc_min`): `min(min(l, K), z)` -> `min(l, min(K, z))` when K is small, then
+   everything computed from it is Shannon-expanded on the new compare `s = l < min(K, z)`: `lq = s ? f(l) : f(min(K,
+   z))` with `f = (b - 1) >> BS`. `l` (= `left`) reaches `bq`/`lq` through one compare and one mux.
+3. **Split** (`_Split`): `x +- y` with `y < 2^k` -> k-bit op + `x_hi +- 1` carry-select; `x < y` -> `x_hi == 0 &
+   x_lo < y_lo` only when `x`'s high bits are register bits (`_cheap_hi`); `C - v < K` -> `v > C - K`.
+4. **Zero-test sharing**: `x == 0` next to a split `x < y` -> `x_hi == 0 & x_lo == 0` (shares `x_hi == 0`).
+Each step is proven sequentially equal in tests/test_rangesplit.py (`seqequiv.prove`).
+
+| tag (2.5 ns) | 13a content | period_min | area | gate / held-out | T70 |
+|---|---|---|---|---|---|
+| g131a_2p5 (13.1) | none | 3.440 | 31264 | 12/12, pass | 3.98 |
+| g132a_2p5 | split add/sub/ult | 3.610 | 31046 | 12/12, pass | 4.18 |
+| g132b_2p5 | + narrow selections | 4.200 | 31027 | 12/12, pass | 4.86 |
+| g132c_2p5 | ult split only on register operands, narrow reads only | 4.030 | 31111 | 12/12, pass | 4.67 |
+| g132d_2p5 | + min reassociation, Shannon on `s`, `C - v < K` | 3.530 | 30965 | 12/12, pass | 4.09 |
+| g132e_2p5 | + zero-test sharing | **3.310** | 31060 (-0.7 %) | 12/12, pass | **3.84** |
+
+Splitting alone (a-c) removed the `addr + bq` / `left - bq` adder paths but made the burst-size chain worse (two
+dependent compares + muxes before `b - 1`). The reassociation (d) fixed rd_addr (its left path left the top 12);
+wr_eng then showed `left[9] -> lq` 3.40 through a serial OR chain: abc merged the `left != 0` guard (20-bit zero
+test) with the split's `left[19:7] == 0`; sharing the zero test (e) cut it to 3.18-3.22.
+Worst after g132e (runs13/gp132e.txt): wr_eng `left[10] -> lq` 3.22, rd_addr `addr[1] -> lq` 3.15 (to4k compare:
+the `C - v < K` rewrite did not fire there because the 13-bit sub is already split into `{carry, 12-bit}` slices),
+wr_eng `in_left[0] -> in_left[16..17]` 3.11 (chunked counter's flag chain).
+What range analysis could not prove: bounds of `left`/`addr` (loaded from the descriptor: unbounded), and the cap
+`MAXB - off` is bounded only through `C - x <= C`; the A2gx cap reformulation is not needed after reassociation.
+Drivers: runs13/r132.sh, r132b.sh, r132c.sh, r132d.sh, r132e.sh.
+
+## 13.3 Retime into an earlier action
+
+zuspec-synth full suite after 13a: 55 failed / 96 errors, the known baseline (no new failures).
+
+What the batch-12 source fix (glib12) still buys after 13a/13c: g133a_2p5 = g132e flags without `--src glib12`
+(`runs13/r133a.sh`): **5.30 ns** / 32083 µm², gate 12/12, cyc_p70 1.156 (g132e with glib12: 3.31 / 31060).
+Worst paths (`runs13/gp133a.txt`): wr_eng `addr -> addr {issue_aw}` 5.21 (`addr + burst_of(addr, left)`),
+rd_addr `left -> addr {issue_ar}` 4.44, wr_eng `desc.item.len -> ent.len {beat}` 4.24 (`d.len - left`).
+glib12 = a `size` action registering the burst size/len (bq/lq, valid bit bv) a cycle before issue, plus (wr) a
+`done_b` counter replacing `d.len - left`. Planned move ("precompute", fix 13r): state/notes/13.3.md of the packet.
+
+**13.3a precompute move** (zuspec-synth `passes/precompute.py: precompute(comp, blk, actions)`, applied by
+`guarded_to_task(comp, precompute=None)` before its rewrite; default spec = module global
+`zuspec.synth.passes.precompute.PRECOMPUTE`, e.g. `rd_addr.issue_ar,wr_eng.issue_aw`; gform_emit.py `--precompute
+<spec>`; Track B: `guarded_to_task(comp)` unchanged when the global is empty). For a selected action A: block locals
+assigned from state only (and load-struct fields reading them) are computed by a new first action `A_pre`
+(guard `!A_pv && <A's state-only guard conjuncts>`, locals as in A then `A_q_x <= x; A_pv <= 1`); A gets `&& A_pv`,
+uses the q registers; every action writing a state var those expressions read (A too) and reset clear `A_pv`.
+Test `tests/test_precompute.py`. First try (g133b_2p5) registered the load field from the *old* q_b: gate 0/12.
+Fixed (P recomputes the locals blocking): **g133c_2p5** (`runs13/r133b.sh`) **4.45 ns** / 31029 µm², gate 12/12,
+held-out 64/64, cyc_p70 1.188 (g133a 5.30 / 32083 / 1.156; g132e with glib12 3.31 / 31060).
+Worst paths (`runs13/gp133c.txt`): wr_eng `desc.item.len -> ent.len {beat}` 4.20 (`d.len - left`, next),
+wr_eng `addr -> issue_aw_q_len` 3.80 and rd_addr `addr -> issue_ar_q_ar_len` 3.70 (burst_of then len in A_pre).
+A_pre's guard narrowed to A's conjuncts that read only the precomputed inputs (`left != 0`; not `run`, `!bon`,
+`!fin`: a later write of those inputs clears A_pv anyway), so the next burst's size is computed during the current
+burst's beats: **g133d_2p5** (`runs13/r133d.sh`) **4.40 ns** / 30895 µm², gate 12/12, held-out 64/64, cyc_p70
+**1.160** (g133c 1.188). zuspec-synth full suite with precompute: 55 failed / 96 errors = baseline.
+Worst paths (`runs13/gp133d.txt`): wr_eng `desc.item.len -> ent.len {beat}` 4.14 (`d.len - left`); then
+`addr -> issue_aw_q_len` 3.57, rd `left -> issue_ar_q_ar_len` 3.50.
+
+**13.3b complement counter** (zuspec-synth `passes/precompute.py: complement(comp, blk, actions)`, applied by
+`guarded_to_task(comp, precompute=None, compl=None)` after precompute; default spec = module global
+`zuspec.synth.passes.precompute.COMPLEMENT`, e.g. `wr_eng.beat`; gform_emit.py `--compl <spec>`). In the selected
+actions, `c - s` (s state, c not reading s) becomes a new register `s_cmp` when every write of s is non-blocking
+`s <= c` (adds `s_cmp <= 0`) or `s <= s - k` (adds `s_cmp <= s_cmp + k`); reset sets it to 0. Valid when c holds
+while s counts (here c = `desc.item.len`, popped only in finish); the spec asserts that. Tests in
+`tests/test_precompute.py` (5 pass); full suite 55 failed / 96 errors = baseline.
+**g133e_2p5** (`runs13/r133e.sh` = r133d + `--compl wr_eng.beat`): **3.50 ns** / 31862 µm², gate 12/12, held-out
+64/64, cyc_p70 1.160 (g133d 4.40 / 30895; hand glib12 g132e 3.31 / 31060).
+Worst paths (`runs13/gp133e.txt`): wr_eng `left[7] -> left_cmp[17]` 3.42 and rd_addr `left[7] -> left[18]
+{issue_ar}` 3.38 (the `left - q_b` / `left_cmp + q_b` carry chains and their action enables), then rd
+`left -> issue_ar_q_ar_len` 3.31.
+Verdict: the batch-12 source fix is now two automatic moves; tool 3.50 vs hand 3.31 ns (+6%), area +2.6%.
+
+**13.3c zero flags after the range split** (zuspec-synth fix **13s**, `LowerOptions.chunk_split`, runs after 13a in
+`proc/lower.py`; `proc/chunkcnt.py: chunk_counters(nl, report, split=True)`). The 13.3b limiter was not the
+`left - q_b` adder: 13a already split it (7-bit low subtract + borrow into `left[19:7] - 1`). The path was
+`left[7..19] == 0` (the action guard `left != 0`, 20-bit compare) fanning into every `left` bit's select. 13c did not
+apply because `left`'s next has no whole-register `left - 1`. 13s: a register whose next value decrements only its
+high part `r[base:] - 1` gets flag registers `r[0 +: base] == 0` and per 4-bit high chunk `== 0`; `r == 0`,
+`r[..base] == 0` and `r[base:] == 0` read the flags; the high decrement is chunked as in 13c; the low flag's next
+uses `a - b == 0 <=> a == b`. Test `tests/test_chunkcnt.py::test_chunk_split_after_range_split` (seqequiv proof);
+chunkcnt/rangesplit/precompute tests 14 pass.
+**g133f_2p5** (`runs13/r133f.sh` = r133e + `--fix 13s`): **3.40 ns** / 31737 µm², gate 12/12, held-out 64/64,
+cyc_p70 1.160. Worst (`runs13/gp133f.txt`): wr_eng `addr[7] -> issue_aw_q_len[3]` 3.24 (burst-length compute
+in the precompute action) and `issue_aw_q_b[1] -> left_cmp[17]` 3.26 (the complement counter's `+ q_b` and its
+high-part increment).
+**13.3 verdict**: the batch-12 source fix is three automatic moves (precompute, complement counter, split-zero
+flags); tool 3.40 ns / 31737 vs hand g132e 3.31 / 31060: +2.7 % period, +2.2 % area, gate and held-out pass. Just
+outside the ~2 % bar; the remaining gap is the wr_eng `left_cmp + q_b` increment (13a split it, the chain
+ending is the 13-bit `+1` select) and the burst-length compute.
+
+## 13.6 Loop at the working target with the automatic moves; batch-13 verdict
+refine_axi.py gains the 13.3 moves as loop moves (flags: `pre:<m>.<a>` -> `--precompute`, `compl:<m>.<a>` ->
+`--compl`, `fix:13s`), `--auto` (drops the `src:glib12` source-fix move) and KNOWN tags for g133a/d/e/f at 2.5.
+Triggers (guess-level binding to gpaths names): `pre:<m>.<a>` = a top-3 path ends at a state register of m whose
+{action set} ends in a (one move per `begin : a` label in the source, `src_actions()`); `compl:<m>.<a>` = a top-3
+path starts at m's held item field (`port .. .f[i]`) and ends at a channel load in {a}; `fix:13s` = 13a and 13c
+are on and a top-3 path is a carry chain `x[<8] -> x(_cmp)[>=8]`. Start = g133a options (batch-12 loop result
+gr6c7c31 + 13c + 13a, no source fix; 5.30 ns). Script `runs13/r136.sh`; tables `runs13/loop136.txt`
+(--speed-first) and `runs13/loop136d.txt` (default order). Every run gate 12/12, held-out 64/64.
+
+| it | move (--speed-first) | period | cyc_p70 | T70 | area | kept |
+|---|---|---:|---:|---:|---:|---|
+| 0 | start (g133a) | 5.30 | 1.156 | 6.13 | 32083 | start |
+| 1 | +fix:13s | 4.84 | 1.156 | 5.60 | 32501 | yes |
+| 2 | +pre:wr_eng.issue_aw | 4.51 | 1.156 | 5.21 | 32017 | yes |
+| 3 | +compl:wr_eng.beat | 3.87 | 1.156 | 4.47 | 32564 | yes |
+| 4 | +pre:rd_addr.issue_ar (= g133f) | **3.40** | 1.160 | **3.94** | 31737 | yes |
+| 5-7 | +norate:rd_addr / rd_data / wr_eng | 3.53 / 3.76 / 3.38 | 1.16 / 1.55 / 1.68 | 4.09 / 5.84 / 5.69 | 32537 / 29140 / 30225 | no |
+
+The loop finds the g133f point by itself (same options as runs13/r133f.sh), in the order the worst paths ask for.
+Default order (area moves first, `loop136d.txt`): after each keep it re-tries the three `norate:` prunes (all
+rejected: no gain, or cyc_p70 1.16 -> 1.56/1.68), so it hits max_iter 12 at it 12 `+compl:wr_eng.beat` = 3.87 /
+32564, one move short. For an fmax objective use `--speed-first` (or raise max_iter). A from-plain run at 2.5 was
+not done (it would replay batches 9-12 at the new target, ~12 more evals).
+Keep rule: keep_t70_ap (T70 gain >= 1 %; area may grow by the T70 gain, >= 5 %). No kept move here grew area by
+more than 1.6 %; the rule was never close to admitting a 1.5-2x area growth, so it is not tested by this batch
+(A2gx-style 2-slot FIFOs everywhere would be such a case and would need an explicit area cap).
+
+13.5 (fast 2-slot channel): dropped. In g133f's 40 STA paths the slowest channel FIFO path (rd_data axis FIFO rp
+-> m_axi_rready) arrives at 1.64 ns vs 3.26 worst; FIFO head muxes 1.19 ns. No channel path to speed up.
+
+Verdict (period ns x cyc_p70 = T70; area µm²):
+
+| design | period | cyc_p70 | T70 | area | how |
+|---|---:|---:|---:|---:|---|
+| g124a @4.0 (batch-12 end) | 3.94 | 1.158 | 4.56 | 29693 | loop + glib12 source fix |
+| g124a @2.5 | 3.78 | 1.158 | 4.38 | 30876 | same emit, scored at 2.5 |
+| **loop 13.6 = g133f @2.5** | **3.40** | 1.160 | **3.94** | 31737 | loop, automatic moves only, no source edit |
+| g132e @2.5 (hand) | 3.31 | 1.160 | 3.84 | 31060 | 13a/13c + glib12 source fix |
+| A2gr (§7, @4.0) | 4.00 | 1.199 | 4.80 | - | hand RTL |
+| fmax_sk (§7) | 3.75 | ~1.42 | 5.34 | - | hand RTL |
+| A2gx | 1.65 | 1.146 | 1.89 | 67471 | hand RTL, 2-slot FIFOs everywhere |
+
+Automatic result vs batch 12: T70 4.56 -> 3.94 (-14 %), area +6.9 %; vs the hand source fix g132e +2.6 % T70,
++2.2 % area; beats A2gr (-18 %) and fmax_sk (-26 %). A2gx is still 2.1x faster at 2.1x the area.
+A2gx techniques now lowering moves: chunked counters with flag registers (13c, 13s), range-split arithmetic
+and zero-test sharing (13a), retime into an earlier action (precompute), complement counter. Not moves: the
+2-slot channel everywhere (A2gx's FIFOs; not on our critical paths at 3.4 ns, area 75 % of A2gx), and A2gx's
+architecture (wider per-beat datapath split across more stages). Remaining limiter: wr_eng burst-length compute
+in the precompute action (`addr -> issue_aw_q_len` 3.24) and `issue_aw_q_b -> left_cmp` (3.26).
+zuspec-synth full suite after 13s: 55 failed / 96 errors = baseline (same files). Track B entry points unchanged
+(refine_options, keep_option, OptionMove; guarded_to_task defaults).

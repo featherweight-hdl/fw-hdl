@@ -1,0 +1,8 @@
+| it | move | options | check | period | T70 | area | worst path (G-form) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 0 | start | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:9a | pass | 4.50 | 7.56 | 27329 | rd a(rd_addr).run state addr {start,issue_ar} -> rd a(rd_addr).run state addr {start,issue_ar} | yes (start) |
+| 1 | +rate:all | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:9a rate:all | pass | 4.40 | 5.09 | 32263 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | yes (T70) |
+| 2 | +norate:wr_sts | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:9a norate:wr_sts rate:all | pass | 4.40 | 5.09 | 30556 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | yes (area) |
+| 3 | +norate:rd_addr | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:9a norate:rd_addr norate:wr_sts rate:all | pass | 4.44 | 5.13 | 31065 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | no (no gain) |
+| 4 | +norate:rd_data | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:9a norate:rd_data norate:wr_sts rate:all | pass | 4.74 | 7.37 | 28056 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw} | no (T70 worse) |
+| 5 | +norate:wr_eng | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:9a norate:wr_eng norate:wr_sts rate:all | pass | 5.13 | 8.62 | 29258 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw} | no (T70 worse) |

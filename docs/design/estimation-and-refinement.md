@@ -204,6 +204,41 @@ the period moved (placement variance ~1 ns seen). On axi_dma it chose five
 options by itself, 6.46 ns/36.5k um2 -> 4.74/28.6k, past the hand SV of the
 same G-form, without changing the architecture. Results: phase4.md 10.0-10.5.
 
+Batch 12 (2026-12-17) changed the objective and added two kinds of move. The
+loop now minimizes **time per item** (T70 = period x cycles per item at the
+70th percentile), not the period: on axi_dma the period was already near the
+hand designs while cycles per item were 1.68 vs 1.20. (a) **Full-rate
+channels** are a lowering choice: a channel can be lowered as one shared
+2-entry buffer (put side depth 2, get side depth 0), which moves one item per
+clock; the loop picks it per stream (`rate:all`, then drops pairs for area),
+taking cycles 1.68 -> 1.16. (b) The remaining period gap was **20-bit
+arithmetic in one action** (burst size, then three adders on it; a status
+length computed as a subtract). The fix registers the burst size one cycle
+earlier in its own action (overlapping the previous burst, so no cycle cost)
+and keeps the status length as a counter: 4.40 -> 3.94 ns and less area. It is
+a *source* rewrite here (a variant of the G-form source the loop can choose),
+not yet a lowering move; as a lowering move it is "retime an action-local
+expression into a state register computed by an earlier action", legal in
+G-form because the action has no declared rate. Result: T70 4.56 ns vs 4.80
+(A2gr, best hand design at this period) and 5.34 (fmax_sk), at +55 % / +24 %
+area. Results: phase4.md 12.0-12.5.
+
+Batch 13 (2026-12-17) scored at the design's real fmax (target 2.5 ns) and
+turned the period techniques of the fastest hand design (A2gx) and the
+batch-12 source fix into **lowering moves** the loop picks from worst-path
+names: chunked down counters with zero-flag registers (13c; 13s for counters
+whose high part is decremented after a range split), range-split adders with
+zero-test sharing (13a), **precompute** (retime an action's state-only locals
+into registers filled by a new earlier action, which overlaps the previous
+burst), and a **complement counter** (`c - s` held as its own register while
+`c` is constant). An fmax objective needs the speed-first move order: the
+default order (area prunes retried after every keep) hit max_iter one move
+short. Result without any source edit: T70 4.56 -> 3.94 ns (period 3.40,
++6.9 % area), within 2.6 % of the hand source fix; A2gx stays 2.1x faster at
+2.1x the area through 2-slot channels everywhere and a different datapath
+architecture, neither of which is on our critical paths. Results: phase4.md
+13.0-13.6.
+
 ### 4.3 Order of work
 
 | When | What | Why then |
