@@ -1,0 +1,146 @@
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/python/python/export.envrc
+| instance | seq um2 | comb um2 | total |
+|---|---|---|---|
+| wr.e | 8628 | 5199 | 13827 |
+| rd.d | 5305 | 2842 | 8147 |
+| rd.a | 3704 | 2420 | 6123 |
+| wr.s | 1592 | 417 | 2008 |
+| out | 0 | 267 | 267 |
+
+| kind | seq | comb |
+|---|---|---|
+| FIFO slots | 13002 | 1709 |
+| state | 5685 | 8572 |
+| FIFO ptrs | 520 | 596 |
+| ? | 0 | 267 |
+| loop state | 20 | 0 |
+
+| instance | register | kind | seq | comb |
+|---|---|---|---|---|
+| wr.s | port sts m0 | FIFO slots | 1411 | 315 |
+| wr.e | port ent m0 | FIFO slots | 1381 | 309 |
+| rd.d | port axis m0 | FIFO slots | 1592 | 59 |
+| rd.d | port axis m1 | FIFO slots | 1592 | 56 |
+| rd.a | port cmd m0 | FIFO slots | 1381 | 254 |
+| wr.e | port w m0 | FIFO slots | 1111 | 216 |
+| wr.e | port w m1 | FIFO slots | 1111 | 216 |
+| wr.e | port desc m0 | FIFO slots | 1261 | 4 |
+| rd.a | state left | state | 400 | 746 |
+| rd.d | state rd | state | 641 | 482 |
+| wr.e | state left | state | 400 | 704 |
+| wr.e | state rd | state | 641 | 422 |
+| wr.e | state in_left | state | 360 | 560 |
+| rd.d | state out_left | state | 380 | 528 |
+| rd.a | state addr | state | 320 | 578 |
+| rd.d | state in_left | state | 380 | 506 |
+| wr.e | state left_cmp | state | 360 | 498 |
+| wr.e | state addr | state | 320 | 531 |
+| rd.a | port ar m1 | FIFO slots | 601 | 157 |
+| rd.a | port ar m0 | FIFO slots | 601 | 40 |
+| wr.e | port aw m0 | FIFO slots | 601 | 6 |
+| rd.d | port sts m0 | FIFO slots | 300 | 70 |
+| wr.e | state issue_aw_q_b | state | 140 | 207 |
+| rd.a | state issue_ar_q_b | state | 140 | 205 |
+| wr.e | state issue_aw_q_len | state | 80 | 217 |
+| rd.a | state issue_ar_q_ar_len | state | 80 | 212 |
+| wr.e | state e_dest | state | 160 | 126 |
+| wr.e | state e_id | state | 160 | 126 |
+| wr.e | state out_left | state | 80 | 131 |
+| wr.e | state in_left_cz2 | state | 20 | 96 |
+| wr.e | state in_left_cz3 | state | 20 | 96 |
+| wr.e | state in_left_cz1 | state | 20 | 94 |
+| rd.d | state rresp | state | 40 | 71 |
+| wr.e | state in_left_cz4 | state | 20 | 89 |
+| rd.d | port axis wp | FIFO ptrs | 40 | 68 |
+| rd.d | state in_left_cz4 | state | 20 | 82 |
+| rd.a | port ar rp | FIFO ptrs | 40 | 60 |
+| rd.a | port ar wp | FIFO ptrs | 40 | 60 |
+| rd.d | port axis rp | FIFO ptrs | 40 | 59 |
+| rd.d | state in_left_cz2 | state | 20 | 79 |
+| rd.d | state out_left_cz3 | state | 20 | 78 |
+| rd.d | state in_left_cz1 | state | 20 | 78 |
+| rd.d | state in_left_cz3 | state | 20 | 77 |
+| wr.e | state in_left_cz0 | state | 20 | 76 |
+| rd.d | state out_left_cz2 | state | 20 | 76 |
+| rd.d | state in_left_cz0 | state | 20 | 75 |
+| wr.e | port w rp | FIFO ptrs | 40 | 55 |
+| rd.d | state out_left_cz0 | state | 20 | 74 |
+| rd.d | state out_left_cz1 | state | 20 | 72 |
+| rd.d | state out_left_cz4 | state | 20 | 69 |
+| wr.e | port w wp | FIFO ptrs | 40 | 44 |
+| wr.s | state bresp | state | 40 | 44 |
+| wr.e | state out_left_cz0 | state | 20 | 61 |
+| rd.d | port sts wp | FIFO ptrs | 20 | 60 |
+| rd.d | state run | state | 20 | 59 |
+| rd.d | state in_act | state | 20 | 58 |
+| wr.s | port b m0 | FIFO slots | 60 | 8 |
+| wr.e | state ended | state | 20 | 45 |
+| rd.a | state issue_ar_pv | state | 20 | 45 |
+| wr.e | state bon | state | 20 | 36 |
+| wr.e | state fin | state | 20 | 34 |
+| wr.e | state e_user | state | 20 | 34 |
+| wr.e | port ent wp | FIFO ptrs | 20 | 32 |
+| wr.e | state fmask | state | 20 | 29 |
+| out | out:m_axi_rready | ? | 0 | 45 |
+| rd.a | state cmd_done | state | 20 | 21 |
+| rd.a | state run | state | 20 | 19 |
+| wr.s | port sts wp | FIFO ptrs | 20 | 17 |
+| out | out:s_axis_write_data_tready | ? | 0 | 37 |
+| wr.e | port desc rp | FIFO ptrs | 20 | 17 |
+| rd.a | port cmd wp | FIFO ptrs | 20 | 16 |
+| wr.e | port desc wp | FIFO ptrs | 20 | 16 |
+| wr.e | port aw wp | FIFO ptrs | 20 | 16 |
+| wr.e | port ent rp | FIFO ptrs | 20 | 15 |
+| wr.s | port b rp | FIFO ptrs | 20 | 15 |
+| wr.e | port aw rp | FIFO ptrs | 20 | 14 |
+| wr.e | state run | state | 20 | 13 |
+| wr.e | state issue_aw_pv | state | 20 | 13 |
+| wr.s | port b wp | FIFO ptrs | 20 | 11 |
+| out | out:m_axi_arvalid | ? | 0 | 29 |
+| out | out:m_axis_read_data_tvalid | ? | 0 | 28 |
+| rd.a | port cmd rp | FIFO ptrs | 20 | 6 |
+| wr.s | port sts rp | FIFO ptrs | 20 | 6 |
+| rd.d | port sts rp | FIFO ptrs | 20 | 6 |
+| out | out:m_axi_wvalid | ? | 0 | 23 |
+| rd.d | loop state | loop state | 20 | 0 |
+| out | out:m_axi_araddr | ? | 0 | 20 |
+| out | out:m_axi_wdata | ? | 0 | 14 |
+| out | out:m_axis_read_data_tdata | ? | 0 | 14 |
+| out | out:s_axis_read_desc_ready | ? | 0 | 13 |
+| out | out:s_axis_write_desc_ready | ? | 0 | 7 |
+| out | out:m_axi_arlen | ? | 0 | 5 |
+| out | out:m_axi_awvalid | ? | 0 | 5 |
+| out | (dangling) | ? | 0 | 4 |
+| out | out:m_axis_read_data_tdest | ? | 0 | 4 |
+| out | out:m_axis_read_data_tid | ? | 0 | 4 |
+| out | out:m_axi_wstrb | ? | 0 | 2 |
+| out | out:m_axis_read_data_tkeep | ? | 0 | 2 |
+| out | out:m_axis_write_desc_status_valid | ? | 0 | 1 |
+| out | out:m_axi_bready | ? | 0 | 1 |
+| out | out:m_axi_awcache | ? | 0 | 1 |
+| out | out:m_axi_awsize | ? | 0 | 1 |
+| out | out:m_axi_arburst | ? | 0 | 1 |
+| out | out:m_axi_arsize | ? | 0 | 1 |
+| out | out:m_axi_awprot | ? | 0 | 1 |
+| out | out:m_axi_arcache | ? | 0 | 1 |
+| out | out:m_axi_arprot | ? | 0 | 1 |
+| out | out:m_axi_awburst | ? | 0 | 1 |
+| out | out:m_axis_read_desc_status_valid | ? | 0 | 1 |
+| out | out:m_axis_read_data_tuser | ? | 0 | 0 |
+| out | out:m_axis_read_data_tlast | ? | 0 | 0 |
+| out | out:m_axi_wlast | ? | 0 | 0 |
+| out | out:m_axis_write_desc_status_error | ? | 0 | 0 |
+| out | out:m_axi_arlock | ? | 0 | 0 |
+| out | out:m_axi_awlen | ? | 0 | 0 |
+| out | out:m_axi_arid | ? | 0 | 0 |
+| out | out:m_axi_awid | ? | 0 | 0 |
+| out | out:m_axi_awlock | ? | 0 | 0 |
+| out | out:m_axis_read_desc_status_error | ? | 0 | 0 |

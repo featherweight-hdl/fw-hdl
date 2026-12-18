@@ -1,0 +1,60 @@
+{
+  "schema": "qor/v0",
+  "design": "pc2_base",
+  "status": "ok",
+  "clock_target_ps": 400,
+  "cell_area_um2": 264.0,
+  "cell_count": 2012,
+  "ff_count": 300,
+  "wns_ps": -486.0,
+  "tns_ps": -22073.6,
+  "min_period_ps": 886.0,
+  "achieved_period_ps": 886.0,
+  "liberty": [
+    "asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz",
+    "asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz",
+    "asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz",
+    "asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz",
+    "asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib"
+  ],
+  "platform": "asap7",
+  "tools": {
+    "openroad": "26Q4-3723-ge545fa7c8a",
+    "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/local/bin/c++ 14.2.1)",
+    "orfs_scripts": "/packets/featherweight-hdl/fw-hdl-gpform/packages/dv-flow-liborfs/packages/dv-flow-liborfs/src/dv_flow/liborfs/share/scripts"
+  },
+  "settings": {
+    "stage": "synth",
+    "parasitics": "none (ideal clocks)",
+    "abc_clock_period_ps": "400"
+  },
+  "run": {
+    "task": "orfs.SynthReport",
+    "stage": "synth",
+    "parasitics": "none (ideal clocks)",
+    "tools": {
+      "openroad": "26Q4-3723-ge545fa7c8a",
+      "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/local/bin/c++ 14.2.1)"
+    },
+    "script_sha256": "034d0cd4eafdb9058323a4b8eae6b07c674034483528e9ca89a3f2c78ebf6116",
+    "platform": "asap7",
+    "corner": "FF_nldm",
+    "liberty": [
+      "asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz",
+      "asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib"
+    ],
+    "liberty_sha256": "89339dbf987e1f6955ea6e96e9743fef1174dbe90d058d80e2a5df8028c2de2c",
+    "constraints": {
+      "clock_period_ps": 400,
+      "sdc": "constraint.sdc",
+      "sdc_sha256": "193ccd4ab3b0f575700124513daef9496c9d38bbe82fa793aa76e60dceb4f371"
+    },
+    "knobs": {
+      "abc_clock_period_ps": "400"
+    },
+    "fidelity": "F2"
+  }
+}

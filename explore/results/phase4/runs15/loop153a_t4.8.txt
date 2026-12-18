@@ -1,0 +1,319 @@
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/python/python/export.envrc
+move fix:9a - worst path starts/ends at the reset-prefix loop state (run__state mux on loop-carried reads)
+move fix:10s - worst path is a loop-carried state update x -> x (x <= x - sel(..))
+move fix:11a - a worst path runs state y -> state x in one process (x <= x + sel(y..)): add over select
+move rate:all - cyc_p70 > 1.2: full-rate on every stream pair (wr_eng.axis>w, rd_data.r>axis, rd_addr.desc>ar, wr_sts.b>sts)
+move rate:wr_eng.axis>w - cyc_p70 > 1.2: full-rate stream wr_eng.axis -> wr_eng.w (get depth 0, put depth 2)
+move rate:rd_data.r>axis - cyc_p70 > 1.2: full-rate stream rd_data.r -> rd_data.axis (get depth 0, put depth 2)
+move rate:rd_addr.desc>ar - cyc_p70 > 1.2: full-rate stream rd_addr.desc -> rd_addr.ar (get depth 0, put depth 2)
+move rate:wr_sts.b>sts - cyc_p70 > 1.2: full-rate stream wr_sts.b -> wr_sts.sts (get depth 0, put depth 2)
+move rate:wr_eng.axis> - cyc_p70 > 1.2: get wr_eng.axis depth 0
+move rate:rd_data.r> - cyc_p70 > 1.2: get rd_data.r depth 0
+move rate:rd_addr.desc> - cyc_p70 > 1.2: get rd_addr.desc depth 0
+move rate:wr_sts.b> - cyc_p70 > 1.2: get wr_sts.b depth 0
+move rate:wr_eng.>w - cyc_p70 > 1.2: put wr_eng.w depth 2
+move rate:rd_data.>axis - cyc_p70 > 1.2: put rd_data.axis depth 2
+move rate:rd_addr.>ar - cyc_p70 > 1.2: put rd_addr.ar depth 2
+move rate:wr_sts.>sts - cyc_p70 > 1.2: put wr_sts.sts depth 2
+move shared:rd_data.cmd - cyc_p70 > 1.2: one shared 2-entry buffer on rd_data.cmd
+move shared:wr_sts.ent - cyc_p70 > 1.2: one shared 2-entry buffer on wr_sts.ent
+move fix:13c - a worst path is a carry chain x[low] -> x[high] of one state register (a counter)
+move fix:13a - a worst path runs state -> state in one process: split adds/compares with a bounded operand
+move fix:13s - a counter carry chain x[low] -> x(_cmp)[high] is worst with 13a/13c on: flag-register split
+move pre:rd_addr.issue_cmd - a worst path ends at a state register of rd_addr written in action issue_cmd
+move compl:rd_addr.issue_cmd - a worst path runs rd_addr's held item field -> a channel load in action issue_cmd
+move pre:rd_addr.start - a worst path ends at a state register of rd_addr written in action start
+move compl:rd_addr.start - a worst path runs rd_addr's held item field -> a channel load in action start
+move pre:rd_addr.issue_ar - a worst path ends at a state register of rd_addr written in action issue_ar
+move compl:rd_addr.issue_ar - a worst path runs rd_addr's held item field -> a channel load in action issue_ar
+move pre:rd_addr.finish - a worst path ends at a state register of rd_addr written in action finish
+move compl:rd_addr.finish - a worst path runs rd_addr's held item field -> a channel load in action finish
+move pre:rd_cmd_chan.pass - a worst path ends at a state register of rd_cmd_chan written in action pass
+move compl:rd_cmd_chan.pass - a worst path runs rd_cmd_chan's held item field -> a channel load in action pass
+move pre:rd_data.start - a worst path ends at a state register of rd_data written in action start
+move compl:rd_data.start - a worst path runs rd_data's held item field -> a channel load in action start
+move pre:rd_data.bubble - a worst path ends at a state register of rd_data written in action bubble
+move compl:rd_data.bubble - a worst path runs rd_data's held item field -> a channel load in action bubble
+move pre:rd_data.beat - a worst path ends at a state register of rd_data written in action beat
+move compl:rd_data.beat - a worst path runs rd_data's held item field -> a channel load in action beat
+move pre:wr_eng.start - a worst path ends at a state register of wr_eng written in action start
+move compl:wr_eng.start - a worst path runs wr_eng's held item field -> a channel load in action start
+move pre:wr_eng.issue_aw - a worst path ends at a state register of wr_eng written in action issue_aw
+move compl:wr_eng.issue_aw - a worst path runs wr_eng's held item field -> a channel load in action issue_aw
+move pre:wr_eng.beat - a worst path ends at a state register of wr_eng written in action beat
+move compl:wr_eng.beat - a worst path runs wr_eng's held item field -> a channel load in action beat
+move pre:wr_eng.drop - a worst path ends at a state register of wr_eng written in action drop
+move compl:wr_eng.drop - a worst path runs wr_eng's held item field -> a channel load in action drop
+move pre:wr_eng.finish - a worst path ends at a state register of wr_eng written in action finish
+move compl:wr_eng.finish - a worst path runs wr_eng's held item field -> a channel load in action finish
+move pre:wr_sts.retire - a worst path ends at a state register of wr_sts written in action retire
+move compl:wr_sts.retire - a worst path runs wr_sts's held item field -> a channel load in action retire
+move pre:wr_sts_chan.pass - a worst path ends at a state register of wr_sts_chan written in action pass
+move compl:wr_sts_chan.pass - a worst path runs wr_sts_chan's held item field -> a channel load in action pass
+move depth:rd_addr.ar=1 - a worst path starts/ends at the pin of unbuffered port rd_addr.ar
+move depth:rd_addr.desc=1 - a worst path starts/ends at the pin of unbuffered port rd_addr.desc
+move depth:rd_data.axis=1 - a worst path starts/ends at the pin of unbuffered port rd_data.axis
+move depth:rd_data.r=1 - a worst path starts/ends at the pin of unbuffered port rd_data.r
+move depth:rd_data.sts=1 - a worst path starts/ends at the pin of unbuffered port rd_data.sts
+move depth:wr_eng.aw=1 - a worst path starts/ends at the pin of unbuffered port wr_eng.aw
+move depth:wr_eng.axis=1 - a worst path starts/ends at the pin of unbuffered port wr_eng.axis
+move depth:wr_eng.desc=1 - a worst path starts/ends at the pin of unbuffered port wr_eng.desc
+move depth:wr_eng.w=1 - a worst path starts/ends at the pin of unbuffered port wr_eng.w
+move depth:wr_sts.b=1 - a worst path starts/ends at the pin of unbuffered port wr_sts.b
+move depth:wr_sts.sts=1 - a worst path starts/ends at the pin of unbuffered port wr_sts.sts
+move bypass:c - pass-through instances rd.c/wr.c hold > 5 % of the area
+move fix:10c - FIFO slot comb (load mux) > half the slot flops: slots map no enable flops
+move depth:wr_sts.ent=0 - channel wr.e.ent/wr.s.ent holds a slot at both ends
+move depth:rd_data.cmd=0 - channel rd.a.cmd/rd.d.cmd holds a slot at both ends
+move depth:rd_addr.desc=0 - pin get port rd_addr.desc holds a slot
+move depth:rd_data.r=0 - pin get port rd_data.r holds a slot
+move depth:wr_eng.axis=0 - pin get port wr_eng.axis holds a slot
+move depth:wr_eng.desc=0 - pin get port wr_eng.desc holds a slot
+move depth:wr_sts.b=0 - pin get port wr_sts.b holds a slot
+move state:rd_addr.ar - pre:rd_addr.issue_ar is on: rd_addr.ar driven from state, no slot (area)
+move state:wr_eng.aw - pre:wr_eng.issue_aw is on: wr_eng.aw driven from state, no slot (area)
+move state:rd_data.axis - pre:rd_data.beat is on: rd_data.axis driven from state, no slot (area)
+move state:rd_addr.cmd - pre:rd_addr.issue_cmd is on: rd_addr.cmd driven from state, no slot (area)
+move state:wr_sts.sts - pre:wr_sts.retire is on: wr_sts.sts driven from state, no slot (area)
+move state:rd_data.sts - pre:rd_data.beat is on: rd_data.sts driven from state, no slot (area)
+move state:wr_eng.ent - pre:wr_eng.beat is on: wr_eng.ent driven from state, no slot (area)
+move state:wr_eng.w - pre:wr_eng.beat is on: wr_eng.w driven from state, no slot (area)
+move slot1:wr_eng.w - rate:all is on: wr_eng.w as one full-rate slot, not 2 entries (area)
+move slot1:rd_data.axis - rate:all is on: rd_data.axis as one full-rate slot, not 2 entries (area)
+move slot1:rd_addr.ar - rate:all is on: rd_addr.ar as one full-rate slot, not 2 entries (area)
+move slot1:wr_sts.sts - rate:all is on: wr_sts.sts as one full-rate slot, not 2 entries (area)
+move cstate:wr_sts.sts - wr_sts.sts driven from state under its action's guard, no slot (area)
+move cstate:rd_data.sts - rd_data.sts driven from state under its action's guard, no slot (area)
+move cstate:rd_addr.cmd - rd_addr.cmd driven from state under its action's guard, no slot (area)
+move cstate:rd_data.axis - rd_data.axis driven from state under its action's guard, no slot (area)
+move cstate:rd_addr.ar - rd_addr.ar driven from state under its action's guard, no slot (area)
+move cstate:wr_eng.aw - wr_eng.aw driven from state under its action's guard, no slot (area)
+move norate:wr_sts - rate:all is on: drop the wr_sts.b>sts pair (area)
+move norate:rd_addr - rate:all is on: drop the rd_addr.desc>ar pair (area)
+move norate:rd_data - rate:all is on: drop the rd_data.r>axis pair (area)
+move norate:wr_eng - rate:all is on: drop the wr_eng.axis>w pair (area)
+move drop:compl:wr_sts_chan.pass - best meets T* 4.8: try without compl:wr_sts_chan.pass
+move drop:pre:wr_sts_chan.pass - best meets T* 4.8: try without pre:wr_sts_chan.pass
+move drop:compl:wr_sts.retire - best meets T* 4.8: try without compl:wr_sts.retire
+move drop:pre:wr_sts.retire - best meets T* 4.8: try without pre:wr_sts.retire
+move drop:compl:wr_eng.finish - best meets T* 4.8: try without compl:wr_eng.finish
+move drop:pre:wr_eng.finish - best meets T* 4.8: try without pre:wr_eng.finish
+move drop:compl:wr_eng.drop - best meets T* 4.8: try without compl:wr_eng.drop
+move drop:pre:wr_eng.drop - best meets T* 4.8: try without pre:wr_eng.drop
+move drop:compl:wr_eng.beat - best meets T* 4.8: try without compl:wr_eng.beat
+move drop:pre:wr_eng.beat - best meets T* 4.8: try without pre:wr_eng.beat
+move drop:compl:wr_eng.issue_aw - best meets T* 4.8: try without compl:wr_eng.issue_aw
+move drop:pre:wr_eng.issue_aw - best meets T* 4.8: try without pre:wr_eng.issue_aw
+move drop:compl:wr_eng.start - best meets T* 4.8: try without compl:wr_eng.start
+move drop:pre:wr_eng.start - best meets T* 4.8: try without pre:wr_eng.start
+move drop:compl:rd_data.beat - best meets T* 4.8: try without compl:rd_data.beat
+move drop:pre:rd_data.beat - best meets T* 4.8: try without pre:rd_data.beat
+move drop:compl:rd_data.bubble - best meets T* 4.8: try without compl:rd_data.bubble
+move drop:pre:rd_data.bubble - best meets T* 4.8: try without pre:rd_data.bubble
+move drop:compl:rd_data.start - best meets T* 4.8: try without compl:rd_data.start
+move drop:pre:rd_data.start - best meets T* 4.8: try without pre:rd_data.start
+move drop:compl:rd_cmd_chan.pass - best meets T* 4.8: try without compl:rd_cmd_chan.pass
+move drop:pre:rd_cmd_chan.pass - best meets T* 4.8: try without pre:rd_cmd_chan.pass
+move drop:compl:rd_addr.finish - best meets T* 4.8: try without compl:rd_addr.finish
+move drop:pre:rd_addr.finish - best meets T* 4.8: try without pre:rd_addr.finish
+move drop:compl:rd_addr.issue_ar - best meets T* 4.8: try without compl:rd_addr.issue_ar
+move drop:pre:rd_addr.issue_ar - best meets T* 4.8: try without pre:rd_addr.issue_ar
+move drop:compl:rd_addr.start - best meets T* 4.8: try without compl:rd_addr.start
+move drop:pre:rd_addr.start - best meets T* 4.8: try without pre:rd_addr.start
+move drop:compl:rd_addr.issue_cmd - best meets T* 4.8: try without compl:rd_addr.issue_cmd
+move drop:pre:rd_addr.issue_cmd - best meets T* 4.8: try without pre:rd_addr.issue_cmd
+move drop:fix:13s - best meets T* 4.8: try without fix:13s
+move drop:fix:13a - best meets T* 4.8: try without fix:13a
+move drop:fix:13c - best meets T* 4.8: try without fix:13c
+move drop:fix:11a - best meets T* 4.8: try without fix:11a
+move drop:fix:10s - best meets T* 4.8: try without fix:10s
+move drop:fix:9a - best meets T* 4.8: try without fix:9a
+ask target 4.15 ns (T* 4.8 / cyc_p70 1.156)
+it 1 +fix:13s: 4.85 31201.0 -> T70
+it 2 +pre:wr_eng.issue_aw: 4.51 30843.0 -> T70
+ask target 4.15 -> 4.10 ns (kept cyc_p70 1.160)
+it 3 +pre:rd_addr.issue_ar: 4.38 30414.0 -> T70
+it 4 +pre:rd_data.beat: 4.42 30558.0 -> no gain
+it 5 +compl:wr_eng.beat: 3.94 30873.0 -> meets T*
+retry at own ask 3.55 ns (cyc_p70 1.348 > best 1.160)
+it 6 +pre:rd_data.beat: 4.03 30937.0 -> no gain (also at own ask 3.55)
+it 7 +depth:wr_eng.desc=0: 4.1 29372.0 -> area
+retry at own ask 3.20 ns (cyc_p70 1.494 > best 1.159)
+it 8 +pre:wr_eng.beat: 4.01 29525.0 -> misses T* (also at own ask 3.20)
+it 9 +depth:wr_sts.b=0: 4.05 29003.0 -> area
+it 10 +state:rd_addr.ar: 4.02 27235.0 -> area
+retry at own ask 3.20 ns (cyc_p70 1.495 > best 1.154)
+it 11 +pre:wr_eng.beat: 4.03 27296.0 -> misses T* (also at own ask 3.20)
+ask target 4.10 -> 4.05 ns (kept cyc_p70 1.171)
+it 12 +state:wr_eng.aw: 4.0 26537.0 -> area
+retry at own ask 3.90 ns (cyc_p70 1.216 > best 1.171)
+ask target 4.05 -> 3.90 ns (kept at own ask, cyc_p70 1.216)
+it 13 +slot1:wr_eng.w: 3.86 23613.0 -> area at own ask
+it 14 +rate:wr_sts.b>sts: 3.85 25720.0 -> no gain
+it 15 +rate:wr_sts.b>: 3.86 23613.0 -> no gain
+it 16 +rate:wr_sts.>sts: 3.85 25720.0 -> no gain
+it 17 +shared:rd_data.cmd: None None -> check
+it 18 +shared:wr_sts.ent: None None -> check
+retry at own ask 3.55 ns (cyc_p70 1.345 > best 1.216)
+it 19 +pre:rd_data.beat: 3.86 23725.0 -> no gain (also at own ask 3.55)
+it 20 +slot1:rd_data.axis: 3.89 20102.0 -> area
+it 21 +rate:wr_sts.b>sts: 3.73 22061.0 -> no gain
+it 22 +rate:wr_sts.b>: 3.89 20102.0 -> no gain
+it 23 +rate:wr_sts.>sts: 3.73 22061.0 -> no gain
+it 24 +shared:rd_data.cmd: None None -> check
+it 25 +shared:wr_sts.ent: None None -> check
+retry at own ask 3.40 ns (cyc_p70 1.395 > best 1.217)
+it 26 +pre:rd_data.beat: 3.87 20178.0 -> no gain (also at own ask 3.40)
+it 27 +cstate:wr_sts.sts: 3.63 18565.0 -> area
+it 28 +rate:wr_sts.b>sts: 3.63 18565.0 -> no gain
+it 29 +rate:wr_sts.b>: 3.63 18565.0 -> no gain
+it 30 +rate:wr_sts.>sts: 3.63 18565.0 -> no gain
+it 31 +shared:rd_data.cmd: None None -> check
+it 32 +shared:wr_sts.ent: None None -> check
+retry at own ask 3.40 ns (cyc_p70 1.395 > best 1.217)
+it 33 +pre:rd_data.beat: 3.88 18679.0 -> no gain (also at own ask 3.40)
+it 34 +cstate:rd_data.sts: None None -> check
+it 35 +cstate:rd_addr.cmd: 3.89 17263.0 -> area
+it 36 +rate:wr_sts.b>sts: 3.89 17263.0 -> no gain
+it 37 +rate:wr_sts.b>: 3.89 17263.0 -> no gain
+it 38 +rate:wr_sts.>sts: 3.89 17263.0 -> no gain
+it 39 +shared:rd_data.cmd: None None -> check
+it 40 +shared:wr_sts.ent: None None -> check
+it 41 +cstate:rd_data.sts: None None -> check
+it 42 +norate:rd_addr: 3.88 18909.0 -> check
+retry at own ask 3.40 ns (cyc_p70 1.399 > best 1.220)
+it 43 +norate:rd_data: 3.87 18180.0 -> no gain (also at own ask 3.40)
+retry at own ask 3.15 ns (cyc_p70 1.516 > best 1.220)
+it 44 +norate:wr_eng: 3.84 18887.0 -> misses T* (also at own ask 3.15)
+it 45 -compl:wr_eng.beat: 4.99 16834.0 -> misses T*
+it 46 -pre:wr_eng.issue_aw: 4.04 18485.0 -> misses T*
+it 47 -pre:rd_addr.issue_ar: 3.9 17382.0 -> no gain
+it 48 -fix:13s: 3.87 16776.0 -> area
+it 49 +rate:wr_sts.b>sts: 3.87 16776.0 -> no gain
+it 50 +rate:wr_sts.b>: 3.87 16776.0 -> no gain
+it 51 +rate:wr_sts.>sts: 3.87 16776.0 -> no gain
+it 52 +shared:rd_data.cmd: None None -> check
+it 53 +shared:wr_sts.ent: None None -> check
+retry at own ask 3.40 ns (cyc_p70 1.398 > best 1.220)
+it 54 +pre:rd_data.beat: 3.9 16949.0 -> misses T* (also at own ask 3.40)
+it 55 +depth:rd_data.r=1: 3.87 16776.0 -> no gain
+it 56 +cstate:rd_data.sts: None None -> check
+it 57 +norate:rd_addr: 3.95 18745.0 -> misses T*
+retry at own ask 3.40 ns (cyc_p70 1.399 > best 1.220)
+it 58 +norate:rd_data: 3.86 17806.0 -> no gain (also at own ask 3.40)
+retry at own ask 3.15 ns (cyc_p70 1.516 > best 1.220)
+it 59 +norate:wr_eng: 3.85 18475.0 -> misses T* (also at own ask 3.15)
+it 60 -compl:wr_eng.beat: 5.07 16493.0 -> misses T*
+it 61 -pre:wr_eng.issue_aw: 4.48 18248.0 -> misses T*
+it 62 -pre:rd_addr.issue_ar: 4.0 17298.0 -> misses T*
+it 63 -fix:13a: 3.89 17004.0 -> no gain
+it 64 -fix:13c: 3.82 16048.0 -> area
+it 65 +rate:wr_sts.b>sts: 3.82 16048.0 -> no gain
+it 66 +rate:wr_sts.b>: 3.82 16048.0 -> no gain
+it 67 +rate:wr_sts.>sts: 3.82 16048.0 -> no gain
+it 68 +shared:rd_data.cmd: None None -> check
+it 69 +shared:wr_sts.ent: None None -> check
+it 70 +cstate:rd_data.sts: None None -> check
+it 71 +norate:rd_addr: 3.87 17891.0 -> no gain
+retry at own ask 3.40 ns (cyc_p70 1.399 > best 1.220)
+it 72 +norate:rd_data: 3.92 17109.0 -> misses T* (also at own ask 3.40)
+retry at own ask 3.15 ns (cyc_p70 1.516 > best 1.220)
+it 73 +norate:wr_eng: 3.89 17706.0 -> misses T* (also at own ask 3.15)
+it 74 -compl:wr_eng.beat: 5.0 15700.0 -> misses T*
+it 75 -pre:wr_eng.issue_aw: 4.54 17434.0 -> misses T*
+it 76 -pre:rd_addr.issue_ar: 4.96 16288.0 -> misses T*
+it 77 -fix:13a: 3.97 16627.0 -> misses T*
+it 78 -fix:11a: 3.87 16113.0 -> no gain
+it 79 -fix:10s: 3.82 16048.0 -> no gain
+it 80 -fix:9a: 3.89 19334.0 -> no gain
+| it | move | options | check | period | T70 | area | worst path (G-form) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 0 | start | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts rate:all | pass | 5.30 | 6.13 | 30986 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw} | yes (start) |
+| 1 | +fix:13s | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts rate:all | pass | 4.85 | 5.61 | 31201 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw} | yes (T70) |
+| 2 | +pre:wr_eng.issue_aw | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:wr_eng.issue_aw rate:all | pass | 4.51 | 5.21 | 30843 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | yes (T70) |
+| 3 | +pre:rd_addr.issue_ar | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 4.38 | 5.08 | 30414 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | yes (T70) |
+| 4 | +pre:rd_data.beat | bypass:c depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:rd_data.beat pre:wr_eng.issue_aw rate:all | pass | 4.42 | 5.96 | 30558 | wr e(wr_eng).run port desc ch desc slot 0 .len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | no (no gain) |
+| 5 | +compl:wr_eng.beat | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 3.94 | 4.57 | 30873 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | yes (meets T*) |
+| 6 | +pre:rd_data.beat | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:rd_data.beat pre:wr_eng.issue_aw rate:all | pass | 4.03 | 5.43 | 30937 | rd a(rd_addr).run state addr {start,issue_ar} -> rd a(rd_addr).run state issue_ar_q_ar_len | no (no gain (also at own ask 3.55)) |
+| 7 | +depth:wr_eng.desc=0 | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 4.10 | 4.75 | 29372 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | yes (area) |
+| 8 | +pre:wr_eng.beat | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.beat pre:wr_eng.issue_aw rate:all | pass | 4.01 | 5.99 | 29525 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (misses T* (also at own ask 3.20)) |
+| 9 | +depth:wr_sts.b=0 | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all | pass | 4.05 | 4.67 | 29003 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_len | yes (area) |
+| 10 | +state:rd_addr.ar | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all state:rd_addr.ar | pass | 4.02 | 4.64 | 27235 | wr e(wr_eng).run port w FIFO rp -> wr e(wr_eng).run state in_left {start,beat} | yes (area) |
+| 11 | +pre:wr_eng.beat | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.beat pre:wr_eng.issue_aw rate:all state:rd_addr.ar | pass | 4.03 | 6.02 | 27296 | wr e(wr_eng).run state in_left_cz3 -> wr e(wr_eng).run state in_left {start,beat} | no (misses T* (also at own ask 3.20)) |
+| 12 | +state:wr_eng.aw | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all state:rd_addr.ar state:wr_eng.aw | pass | 4.00 | 4.68 | 26537 | wr e(wr_eng).run state in_left_cz2 -> wr e(wr_eng).run port w ch w slot 1 .last {beat} | yes (area) |
+| 13 | +slot1:wr_eng.w | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.86 | 4.69 | 23613 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_len | yes (area at own ask) |
+| 14 | +rate:wr_sts.b>sts | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b>sts slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.85 | 4.68 | 25720 | rd d(rd_data).run port axis FIFO rp -> rd d(rd_data).run state in_left {start,bubble,beat} | no (no gain) |
+| 15 | +rate:wr_sts.b> | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b> slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.86 | 4.69 | 23613 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_len | no (no gain) |
+| 16 | +rate:wr_sts.>sts | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.>sts slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.85 | 4.68 | 25720 | rd d(rd_data).run port axis FIFO rp -> rd d(rd_data).run state in_left {start,bubble,beat} | no (no gain) |
+| 17 | +shared:rd_data.cmd | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:rd_data.cmd slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['rd_data.cmd']: not the consumer end of a joined channel (have ['wr_st | - | - | - | - | no (check) |
+| 18 | +shared:wr_sts.ent | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:wr_sts.ent slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['wr_sts.ent']: not the consumer end of a joined channel (have ['rd_dat | - | - | - | - | no (check) |
+| 19 | +pre:rd_data.beat | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:rd_data.beat pre:wr_eng.issue_aw rate:all slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.86 | 5.19 | 23725 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain (also at own ask 3.55)) |
+| 20 | +slot1:rd_data.axis | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 4.73 | 20102 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | yes (area) |
+| 21 | +rate:wr_sts.b>sts | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.73 | 4.54 | 22061 | s_axis_read_desc_len -> rd a(rd_addr).run port cmd ch cmd_a slot 0 .out_cycles {issue_cmd} | no (no gain) |
+| 22 | +rate:wr_sts.b> | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b> slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 4.73 | 20102 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain) |
+| 23 | +rate:wr_sts.>sts | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.73 | 4.54 | 22061 | s_axis_read_desc_len -> rd a(rd_addr).run port cmd ch cmd_a slot 0 .out_cycles {issue_cmd} | no (no gain) |
+| 24 | +shared:rd_data.cmd | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:rd_data.cmd slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['rd_data.cmd']: not the consumer end of a joined channel (have ['wr_st | - | - | - | - | no (check) |
+| 25 | +shared:wr_sts.ent | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:wr_sts.ent slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['wr_sts.ent']: not the consumer end of a joined channel (have ['rd_dat | - | - | - | - | no (check) |
+| 26 | +pre:rd_data.beat | bypass:c compl:wr_eng.beat depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:rd_data.beat pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 5.40 | 20178 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain (also at own ask 3.40)) |
+| 27 | +cstate:wr_sts.sts | bypass:c compl:wr_eng.beat cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.63 | 4.42 | 18565 | rd d(rd_data).run loop state -> rd d(rd_data).run state in_left_cz4 | yes (area) |
+| 28 | +rate:wr_sts.b>sts | bypass:c compl:wr_eng.beat cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.63 | 4.42 | 18565 | rd d(rd_data).run loop state -> rd d(rd_data).run state in_left_cz4 | no (no gain) |
+| 29 | +rate:wr_sts.b> | bypass:c compl:wr_eng.beat cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b> slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.63 | 4.42 | 18565 | rd d(rd_data).run loop state -> rd d(rd_data).run state in_left_cz4 | no (no gain) |
+| 30 | +rate:wr_sts.>sts | bypass:c compl:wr_eng.beat cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.63 | 4.42 | 18565 | rd d(rd_data).run loop state -> rd d(rd_data).run state in_left_cz4 | no (no gain) |
+| 31 | +shared:rd_data.cmd | bypass:c compl:wr_eng.beat cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:rd_data.cmd slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['rd_data.cmd']: not the consumer end of a joined channel (have ['wr_st | - | - | - | - | no (check) |
+| 32 | +shared:wr_sts.ent | bypass:c compl:wr_eng.beat cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:wr_sts.ent slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['wr_sts.ent']: not the consumer end of a joined channel (have ['rd_dat | - | - | - | - | no (check) |
+| 33 | +pre:rd_data.beat | bypass:c compl:wr_eng.beat cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:rd_data.beat pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.88 | 5.41 | 18679 | wr e(wr_eng).run state in_left_cz1 -> wr e(wr_eng).run state in_left {start,beat} | no (no gain (also at own ask 3.40)) |
+| 34 | +cstate:rd_data.sts | bypass:c compl:wr_eng.beat cstate:rd_data.sts cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: zuspec.synth.proc.from_core.FromCoreError: FW-E-EMIT-DEPTH: rd_data.run(): put from state  | - | - | - | - | no (check) |
+| 35 | +cstate:rd_addr.cmd | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 4.75 | 17263 | rd a(rd_addr).run state addr {start,issue_ar} -> rd a(rd_addr).run state issue_ar_q_ar_len | yes (area) |
+| 36 | +rate:wr_sts.b>sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 4.75 | 17263 | rd a(rd_addr).run state addr {start,issue_ar} -> rd a(rd_addr).run state issue_ar_q_ar_len | no (no gain) |
+| 37 | +rate:wr_sts.b> | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b> slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 4.75 | 17263 | rd a(rd_addr).run state addr {start,issue_ar} -> rd a(rd_addr).run state issue_ar_q_ar_len | no (no gain) |
+| 38 | +rate:wr_sts.>sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 4.75 | 17263 | rd a(rd_addr).run state addr {start,issue_ar} -> rd a(rd_addr).run state issue_ar_q_ar_len | no (no gain) |
+| 39 | +shared:rd_data.cmd | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:rd_data.cmd slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['rd_data.cmd']: not the consumer end of a joined channel (have ['wr_st | - | - | - | - | no (check) |
+| 40 | +shared:wr_sts.ent | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:wr_sts.ent slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['wr_sts.ent']: not the consumer end of a joined channel (have ['rd_dat | - | - | - | - | no (check) |
+| 41 | +cstate:rd_data.sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:rd_data.sts cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: zuspec.synth.proc.from_core.FromCoreError: FW-E-EMIT-DEPTH: rd_data.run(): put from state  | - | - | - | - | no (check) |
+| 42 | +norate:rd_addr | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:rd_addr norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | gate pass held-out ['FAIL'] | 3.88 | 4.73 | 18909 | wr e(wr_eng).run state issue_aw_q_b -> wr e(wr_eng).run state left_cmp | no (check) |
+| 43 | +norate:rd_data | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:rd_data norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 5.41 | 18180 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain (also at own ask 3.40)) |
+| 44 | +norate:wr_eng | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_eng norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.84 | 5.82 | 18887 | s_axis_read_desc_len -> rd d(rd_data).run state in_left {start,bubble,beat} | no (misses T* (also at own ask 3.15)) |
+| 45 | -compl:wr_eng.beat | bypass:c cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 4.99 | 6.09 | 16834 | s_axis_write_desc_len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | no (misses T*) |
+| 46 | -pre:wr_eng.issue_aw | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:rd_addr.issue_ar rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 4.04 | 4.90 | 18485 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state addr {start,issue_aw} | no (misses T*) |
+| 47 | -pre:rd_addr.issue_ar | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:13s fix:9a norate:wr_sts pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.90 | 4.75 | 17382 | rd a(rd_addr).run state left {start,issue_ar} -> rd a(rd_addr).run state left {start,issue_ar} | no (no gain) |
+| 48 | -fix:13s | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 4.72 | 16776 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | yes (area) |
+| 49 | +rate:wr_sts.b>sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 4.72 | 16776 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain) |
+| 50 | +rate:wr_sts.b> | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b> slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 4.72 | 16776 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain) |
+| 51 | +rate:wr_sts.>sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 4.72 | 16776 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain) |
+| 52 | +shared:rd_data.cmd | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:rd_data.cmd slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['rd_data.cmd']: not the consumer end of a joined channel (have ['wr_st | - | - | - | - | no (check) |
+| 53 | +shared:wr_sts.ent | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:wr_sts.ent slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['wr_sts.ent']: not the consumer end of a joined channel (have ['rd_dat | - | - | - | - | no (check) |
+| 54 | +pre:rd_data.beat | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:rd_data.beat pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.90 | 5.45 | 16949 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (misses T* (also at own ask 3.40)) |
+| 55 | +depth:rd_data.r=1 | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:rd_data.r=1 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 4.72 | 16776 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain) |
+| 56 | +cstate:rd_data.sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:rd_data.sts cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: zuspec.synth.proc.from_core.FromCoreError: FW-E-EMIT-DEPTH: rd_data.run(): put from state  | - | - | - | - | no (check) |
+| 57 | +norate:rd_addr | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:rd_addr norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.95 | 4.82 | 18745 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (misses T*) |
+| 58 | +norate:rd_data | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:rd_data norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.86 | 5.40 | 17806 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (no gain (also at own ask 3.40)) |
+| 59 | +norate:wr_eng | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_eng norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.85 | 5.84 | 18475 | m_axi_wready -> wr e(wr_eng).run state in_left {start,beat} | no (misses T* (also at own ask 3.15)) |
+| 60 | -compl:wr_eng.beat | bypass:c cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 5.07 | 6.19 | 16493 | s_axis_write_desc_len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | no (misses T*) |
+| 61 | -pre:wr_eng.issue_aw | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 4.48 | 5.43 | 18248 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (misses T*) |
+| 62 | -pre:rd_addr.issue_ar | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:13c fix:9a norate:wr_sts pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 4.00 | 4.87 | 17298 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (misses T*) |
+| 63 | -fix:13a | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13c fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 4.75 | 17004 | rd a(rd_addr).run state issue_ar_q_b -> rd a(rd_addr).run state left {start,issue_ar} | no (no gain) |
+| 64 | -fix:13c | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.82 | 4.66 | 16048 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_b | yes (area) |
+| 65 | +rate:wr_sts.b>sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.82 | 4.66 | 16048 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_b | no (no gain) |
+| 66 | +rate:wr_sts.b> | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.b> slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.82 | 4.66 | 16048 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_b | no (no gain) |
+| 67 | +rate:wr_sts.>sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all rate:wr_sts.>sts slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.82 | 4.66 | 16048 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_b | no (no gain) |
+| 68 | +shared:rd_data.cmd | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:rd_data.cmd slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['rd_data.cmd']: not the consumer end of a joined channel (have ['wr_st | - | - | - | - | no (check) |
+| 69 | +shared:wr_sts.ent | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all shared:wr_sts.ent slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: ValueError: shared ['wr_sts.ent']: not the consumer end of a joined channel (have ['rd_dat | - | - | - | - | no (check) |
+| 70 | +cstate:rd_data.sts | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:rd_data.sts cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | emit refused: zuspec.synth.proc.from_core.FromCoreError: FW-E-EMIT-DEPTH: rd_data.run(): put from state  | - | - | - | - | no (check) |
+| 71 | +norate:rd_addr | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:rd_addr norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 4.72 | 17891 | wr e(wr_eng).run state in_left {start,beat} -> wr e(wr_eng).run state in_left {start,beat} | no (no gain) |
+| 72 | +norate:rd_data | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:rd_data norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.92 | 5.48 | 17109 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (misses T* (also at own ask 3.40)) |
+| 73 | +norate:wr_eng | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_eng norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 5.90 | 17706 | s_axis_read_desc_len -> rd d(rd_data).run state in_left {start,bubble,beat} | no (misses T* (also at own ask 3.15)) |
+| 74 | -compl:wr_eng.beat | bypass:c cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 5.00 | 6.10 | 15700 | s_axis_write_desc_len -> wr e(wr_eng).run port ent ch ent_e slot 0 .len {beat} | no (misses T*) |
+| 75 | -pre:wr_eng.issue_aw | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 4.54 | 5.51 | 17434 | wr e(wr_eng).run state addr {start,issue_aw} -> wr e(wr_eng).run state left_cmp | no (misses T*) |
+| 76 | -pre:rd_addr.issue_ar | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a fix:9a norate:wr_sts pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 4.96 | 6.04 | 16288 | rd a(rd_addr).run state addr {start,issue_ar} -> rd a(rd_addr).run state addr {start,issue_ar} | no (misses T*) |
+| 77 | -fix:13a | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.97 | 4.84 | 16627 | wr e(wr_eng).run state in_left {start,beat} -> wr e(wr_eng).run state in_left {start,beat} | no (misses T*) |
+| 78 | -fix:11a | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.87 | 4.72 | 16113 | rd a(rd_addr).run state left {start,issue_ar} -> rd a(rd_addr).run state issue_ar_q_ar_len | no (no gain) |
+| 79 | -fix:10s | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:11a fix:13a fix:9a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.82 | 4.66 | 16048 | wr e(wr_eng).run state left {start,issue_aw} -> wr e(wr_eng).run state issue_aw_q_b | no (no gain) |
+| 80 | -fix:9a | bypass:c compl:wr_eng.beat cstate:rd_addr.cmd cstate:wr_sts.sts depth:rd_data.cmd=0 depth:wr_eng.desc=0 depth:wr_sts.b=0 depth:wr_sts.ent=0 fix:10c fix:10s fix:11a fix:13a norate:wr_sts pre:rd_addr.issue_ar pre:wr_eng.issue_aw rate:all slot1:rd_data.axis slot1:wr_eng.w state:rd_addr.ar state:wr_eng.aw | pass | 3.89 | 4.75 | 19334 | s_axis_read_desc_len -> rd d(rd_data).run state out_left {start,beat} | no (no gain) |

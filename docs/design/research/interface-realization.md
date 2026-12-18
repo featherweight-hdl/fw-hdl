@@ -172,3 +172,35 @@ inside the consumer:
 
 On axi_dma, the next step after that is the external-pin ports never tried at
 depth 0, plus the `_pop0_ready` cone export that `rd_data.cmd` needs.
+
+## Measured (batch 15, 2026-12-18)
+
+Results in `explore/results/phase4.md` "# Batch 15" (verdict "## 15.6").
+
+- **Realization as one move class works and pays.** On the G-form axi_dma
+  the refine loop picks each channel end's realization (2-slot, 1-slot,
+  depth 0, from state, conditional from state `0c`) from one table built
+  from per-end contracts and the emitter's accept/refuse verdicts
+  (question 4: inside the loop, as one more move class). Area at a T70
+  threshold beats the hand design A2gr at every threshold both meet
+  (-16 % at T70 4.76, -3 % at 3.89-3.94). FIFO slots went from ~50 % of
+  area to ~25 %; what is left over A2gr is datapath, not realization.
+- **Port timing was not the limit; the prediction from it is optimistic.**
+  At the tight end, removing a boundary register did not lengthen the
+  port's own path; the worst path moved by synthesis variation elsewhere
+  in a flat netlist. A prediction from the last STA's port paths was
+  always optimistic by 0.08-0.27 ns (the report lists 40 paths), so the
+  loop still checks each realization with a full synthesis run (question
+  3). It is used only to tell a move's own cost from variation: a move
+  whose port is off the worst paths and that misses by a little is kept
+  and paired with the next move. Two such pairs were what closed T* 4.0.
+  Port timing was not made an IR attribute.
+- **Wire + internal cut** (the suggested first experiment, on a two-module
+  producer/consumer in asap7): the realizations emit unchanged; full rate
+  needs a 1p or 0s put with a wire get; depth 0 on a put is refused; the
+  pin I/O delay only matters for `0c`. The comparison against a registered
+  boundary at a threshold was made by hand, not by the loop: the loop
+  driver is still axi_dma-specific.
+- **`ready` depending on data** (question 5): `0c` is refused where the
+  item may change before acceptance (wr_eng.ent) or ready reads a
+  slot (rd_data.sts while axis is 1p): per-condition granularity is needed.

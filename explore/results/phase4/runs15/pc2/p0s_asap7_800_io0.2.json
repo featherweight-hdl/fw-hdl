@@ -1,0 +1,60 @@
+{
+  "schema": "qor/v0",
+  "design": "pc2_p0s",
+  "status": "ok",
+  "clock_target_ps": 800,
+  "cell_area_um2": 240.0,
+  "cell_count": 1831,
+  "ff_count": 265,
+  "wns_ps": -71.1,
+  "tns_ps": -256.1,
+  "min_period_ps": 871.1,
+  "achieved_period_ps": 871.1,
+  "liberty": [
+    "asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz",
+    "asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz",
+    "asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz",
+    "asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz",
+    "asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib"
+  ],
+  "platform": "asap7",
+  "tools": {
+    "openroad": "26Q4-3723-ge545fa7c8a",
+    "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/local/bin/c++ 14.2.1)",
+    "orfs_scripts": "/packets/featherweight-hdl/fw-hdl-gpform/packages/dv-flow-liborfs/packages/dv-flow-liborfs/src/dv_flow/liborfs/share/scripts"
+  },
+  "settings": {
+    "stage": "synth",
+    "parasitics": "none (ideal clocks)",
+    "abc_clock_period_ps": "800"
+  },
+  "run": {
+    "task": "orfs.SynthReport",
+    "stage": "synth",
+    "parasitics": "none (ideal clocks)",
+    "tools": {
+      "openroad": "26Q4-3723-ge545fa7c8a",
+      "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/local/bin/c++ 14.2.1)"
+    },
+    "script_sha256": "034d0cd4eafdb9058323a4b8eae6b07c674034483528e9ca89a3f2c78ebf6116",
+    "platform": "asap7",
+    "corner": "FF_nldm",
+    "liberty": [
+      "asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz",
+      "asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz",
+      "asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib"
+    ],
+    "liberty_sha256": "89339dbf987e1f6955ea6e96e9743fef1174dbe90d058d80e2a5df8028c2de2c",
+    "constraints": {
+      "clock_period_ps": 800,
+      "sdc": "constraint.sdc",
+      "sdc_sha256": "c9a2f9f972f394c21ad22b8e877c082524d0a3598c4e955a1f8d6b4d4f240a2b"
+    },
+    "knobs": {
+      "abc_clock_period_ps": "800"
+    },
+    "fidelity": "F2"
+  }
+}

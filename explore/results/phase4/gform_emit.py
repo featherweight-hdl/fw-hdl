@@ -32,6 +32,22 @@ if "--precompute" in args:                  # 13.3: precompute move (zuspec-synt
 if "--compl" in args:                       # 13.3b: complement-counter move, e.g. wr_eng.beat
     i = args.index("--compl")
     mv_kw["run_compl"] = args[i + 1]; del args[i:i + 2]
+ends_out = None
+if "--list-ends" in args:                   # 15.3b: list channel ends (put action, 0s/0c verdicts, contract) to a file
+    i = args.index("--list-ends"); ends_out = args[i + 1]; del args[i:i + 2]
+    import zuspec.synth.passes.guarded_to_task as _g2t
+    _orig_g2t, ENDS = _g2t.guarded_to_task, {}
+    def _g2t_rec(comp, *a, **k):
+        r = _orig_g2t(comp, *a, **k)
+        for b in comp.proc_blocks:
+            if getattr(b, "fw_put_action", None) is not None:
+                for p, act in b.fw_put_action.items():
+                    ENDS["%s.%s" % (comp.name, p)] = ("put", act, b.fw_from_state[p] or "ACCEPT",
+                                                     b.fw_from_state_c[p] or "ACCEPT")
+                for p, ct in b.fw_contract.items():
+                    ENDS["contract %s.%s" % (comp.name, p)] = ct
+        return r
+    _g2t.guarded_to_task = _g2t_rec
 SPEC = AX / f"mod/{src}/src"
 if not SPEC.is_dir(): SPEC = AX / f"mod/{src}"   # 11.3: batch-8 P-form sources sit in mod/spec
 if "/" in src: SPEC = Path(src).resolve()       # 12.4: a source-variant dir (e.g. explore/results/phase4/glib12)
@@ -46,6 +62,13 @@ for cfg in sel:
                         work_dir=w, bypass=bypass, run_q3_fix_on=fix_on,
                         shared=shared, run_port_depth=pdepth, **mv_kw)
     print(cfg, "->", d, "joins", [j[0] for j in r["joins"]], r["files"], flush=True)
+if ends_out is not None:                    # one line per end: END mp action 0s-verdict | 0c-verdict ; CONTRACT mp kind
+    with open(ends_out, "w") as fo:
+        for k, v in sorted(ENDS.items()):
+            if k.startswith("contract "): print("CONTRACT", k.split()[1], v, file=fo)
+            else: print("END", k, v[1], "0s:" + v[2].replace(" ", "_"), "0c:" + v[3].replace(" ", "_"), file=fo)
+    print("ends ->", ends_out)
+    sys.exit(0)
 for cfg in [c for c in CFGS if c not in sel]:
     d = Path(f"{P}.{cfg}-emit"); shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(f"{BASE}.{cfg}-emit", d)

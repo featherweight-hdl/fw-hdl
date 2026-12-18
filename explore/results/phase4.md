@@ -1774,3 +1774,298 @@ SoC. fmax_sk is STA-only at the new targets.
 **Next action** (batch 15, exploration.md §7): attribute A2gr's tight-end period/area against ours; realization
 moves that read port timing and may add a cut in the neighbour; conditional from-state put; the two-module
 experiment of interface-realization.md for generality.
+
+# Batch 15: channel realization as a timing-aware move class (exploration.md §7 "Realization steps")
+
+## 15.6 Batch 15 verdict
+**Result.** The automatic flow now beats the hand design A2gr in area at every threshold where both meet it,
+scored over the same target sweep (14.6 rule). Plot `runs15/front.svg` (`python3 runs15/front.py`):
+
+| T* | batch 14 | batch 15 (loop best) | T70 | A2gr least area meeting T* | ours vs A2gr | fmax_sk |
+|---|---|---|---|---|---|---|
+| 4.8 | 20102 | **16048** (gr9f5a10_3p9, 3.82 ns) | 4.758 | 19123 @ 4.80 | -16 % | 23983 |
+| 4.4 | 22958 | **18466** (3.61 ns) | 4.39 | 19148 @ 4.35 | -3.6 % | 24012 |
+| 4.0 | 30726 | **18704** (3.24 ns) | 3.94 | 19261 @ 3.95 | -2.9 % | 24087 |
+| 3.94 | 30726 (missed) | **18745** (grc420e3_3p2, 3.20 ns) | 3.894 | 19380 @ 3.86 | -3.3 % | none |
+| 3.86 | none | 23162 (gr9ee96b at fmax, 15.0) | 3.77 | 19380 @ 3.86 | +19.5 % | none |
+
+At T* 4.0 the batch cut area 39 % (30726 -> 18704). A2gr still reaches T70 3.86 at 19.4k; our only point
+below 3.89 is 23162 @ 3.77 (15.0, not a loop result). Our fastest point is faster than A2gr's (3.77 vs 3.86).
+
+**The gap after the moves** (garea `runs15/garea_grc420e3_3p2.txt` vs `garea_gre07530_3p4.txt`, synth um2):
+FIFO slots+ptrs 15.8k -> 4.7k, state 14.3k -> 13.7k. The 15.0 split (realization ~6.1k, datapath ~5.7k over
+A2gr) is now: realization ~ -5k under A2gr (no desc/aw/ar/b slots, 1 slot w/axis, sts from state; left:
+rd_addr.cmd 1.6k and wr_eng.ent 1.5k slots, which 0c refuses or does not close), datapath/state unchanged at
+~+5k over A2gr (32-bit beat hold regs rd 2.1k; left / in_left / left_cmp / out_left counters ~4.4k). State is 74 %
+of the area now: the next lever is A2gr's datapath (split small-addend subtract, burst size registered a cycle
+ahead, flags in place of counters).
+
+**What the move class bought.** (1) `0c` conditional from-state put (15.2): wr_sts.sts kept in every loop
+(-1.4k to -2k); rd_addr.cmd only at T* 4.8. (2) One table of realization moves read from per-end contracts and
+emitter verdicts (15.3): kinds of one end exclusive, no per-kind tables in refine_axi.py. (3) Near-miss pairing
+(15.1): moves whose port is off the worst paths and miss by < 0.25 ns are held and tried with the next move;
+this is what made T* <= 4.0 work (state:ar + state:aw only fit together; slot1:wr_eng.w + b=0 only as a pair at
+their own ask). 15.0 showed the tight-end "cliff" was flat-netlist synthesis variation, not port timing, so the
+port-timing prediction was used to tell a move's own cost from variation; it is always optimistic
+(+0.08..+0.27 ns, the STA report holds 40 paths) and was not made an IR attribute. (4) Loop fixes (15.5):
+refused ends not re-offered, ask -0.05 retry on a period stall, stale tag dirs cleared.
+
+**Generality (15.4, pc2 producer -> itm -> consumer, asap7).** The emitter's realizations work unchanged on a
+second design; full rate needs put 1p/0s with a wire get (220 vs 357 cycles); depth 0 on a put is refused there
+too; I/O delay only matters for `0c` on a pin. refine_axi itself was not run on pc2: its DESIGNS/EMITS, end
+lists, AX score/eval scripts and gpaths/garea are axi_dma-specific; `realize_moves` is generic.
+
+**Costs.** One T* loop is 36-60 iterations, ~3 iterations per 10-min chunk at tight T* (fresh evals ~3.5-7 min),
+so 12-15 steps per loop. Synth-only areas (no placement); STA with a fixed 20 % I/O delay.
+
+**Next** (batch 16): A2gr's datapath as lowering moves (split adder, registered burst precompute, counters ->
+flags, drop 32-bit hold regs), then rerun T* 3.86-4.0; a generic driver so the loop runs on pc2 and the rungs.
+
+## 15.0 The tight end, attributed
+Inputs: ours gre07530_3p4 (30726 @ 3.39, T* 4.0 loop best), gr9ee96b (T* 4.4 best) rescored at 3.4-3.1, the
+T* 4.0 loop's rejected candidates at ask 3.4; A2gr_3p30 (19261 @ 3.29). Script `runs15/r150.sh`; rows
+`runs15/r150_flow.txt`; paths `runs15/gpaths_<tag>.txt` (40 paths); flops `runs15/*_flops.txt`.
+
+**The cliff below T70 4.3 was not port timing.** Each realization move alone on g133f (closes 3.40 with
+0.001 ns slack) missed 3.4, but no moved port is in the candidate's top 40 paths; the worst path is engine
+arithmetic, often in another module:
+
+| move (alone on g133f) | period | worst path in the candidate | moved port in top 40? |
+|---|---|---|---|
+| slot1:rd_data.axis | 3.57 (also 3.57 at asks 3.35, 3.30) | rd_addr addr -> issue_ar_q_ar_len 3.42; wr_eng addr -> left_cmp 3.49 | no |
+| state:rd_addr.ar | 3.61 | wr_eng addr -> left_cmp 3.49 (3.24 in g133f; wr_eng is unchanged) | no |
+| state:wr_eng.aw | 3.63 | wr_eng addr -> left_cmp 3.56 | no |
+| depth:wr_sts.b=0 | 3.65 | wr_eng issue_aw_q_b -> left 3.53 | no |
+| depth:wr_eng.desc=0, slot1:rd_addr.ar | 3.75 / 3.50 | wr_eng addr -> left_cmp (loop table) | not checked |
+
+**All five moves together close at 3.30.** gr9ee96b = g133f + desc=0, b=0, slot1:rd_data.axis, state:ar,
+state:aw: 3.39 @ 3.4 (23010, T70 3.995), **3.30 @ 3.3 (23066, T70 3.877)**, 3.21 open at 3.2/3.1
+(23162, T70 3.77). So **T* 4.0 is met at 23010 (-25 % on 30726, +19 % on A2gr 19261) and T* 3.94, which the
+loop never met, at 23066 (+19 % on A2gr 19380 @ 3.86)**; at fmax ours is T70 3.77 vs A2gr 3.86. The cost
+the 14.4c loop saw was flat-netlist synthesis variation on an arithmetic path with no slack: deterministic for a
+netlist, but +0.1-0.25 ns on unchanged logic when another module changes. Greedy one-move acceptance at a
+fixed ask rejects every move; the T* 4.4 loop, run at a looser ask, kept them.
+
+**Worst paths at 3.3-3.4, both designs: address/length arithmetic.** Ours: wr_eng left -> left (20-bit
+decrement) 3.27, rd_addr/wr_eng addr carry 3.25, addr -> issue_*_q_len 3.24-3.29, desc.len pin -> cmd slot
+out_cycles 3.12. A2gr (eng_paths): wr addr -> len_q 3.15, rd cq.mem -> out_left 2.99. A2gr's structure on the
+same paths (rd_eng_top.v / wr_eng_top.v): `left - b_q` is split into a (MB+1)-bit subtract plus a conditional
+decrement of the high part (rd_eng_top.v:72-76, "small-addend"); the burst size b_q, len_q and b_last are
+computed one cycle ahead into registers (b_vld) and the AR/AW is presented from (addr, len_q) state;
+left_nz is a flag. So A2gr's period margin is datapath (split adder, registered burst precompute), the same
+paths ours sits on.
+
+**Area gap at the tight end (ours gre07530 30606 synth / A2gr 19243 = +11.4k; flops 744 vs 454).** By
+register (garea seq+comb, A2gr by flop name; approximate, comb is attributed by fanout cone):
+- Realization ~6.1k: 2nd axis slot 1648, 2nd w slot 1327, ar 2 slots + ptrs 1599 (A2gr: from state), aw slot
+  607 (from state), wr desc slot 1265 (A2gr: none), ent slot 1690 (A2gr: done_b, ~-0.6k); minus A2gr's
+  2-entry rd cmd queue (cq 90 flops vs our 46, ~-1.4k). sts: equal (47 flops each).
+- Datapath/state ~5.7k: 32-bit beat hold regs rd_data.rd + wr_eng.rd 2186; in_left/left_cmp counters and
+  their cz precompute ~3.5k (A2gr keeps out_left + flags).
+- Other ~0 (+-0.5k).
+At gr9ee96b (23010) the realization moves above are taken except w (slot1 is cycles), so the remaining +3.8k
+on A2gr is mostly the datapath/state part.
+
+**Decision for the batch.** The tight end is not limited by realization timing; port timing (15.1) would
+predict "no change" for every rejected move, which is right but does not by itself keep them. The levers are
+(a) the evaluator: a move whose port is off the worst path and that misses by < ~0.25 ns should be retried
+(combined with others, or at a tighter ask), not rejected; (b) A2gr's datapath (split adder, registered
+burst precompute, fewer counters/hold regs), batch 16. Per the plan, 15.1 moves behind 15.2-15.4 and is
+reframed: use port timing to tell a move's own cost from synthesis variation.
+
+## 15.2 Conditional from-state put (`=0c`)
+
+A put port at depth `=0c` has no slot: valid = the loading action's guard (without `room()`) and the `if` conditions
+around its `load`, data = the item, ready = room. It extends `=0s` (14.3b) in three ways, all checked as a loan in
+zuspec-synth `passes/loans.py` `put_from_state(blk, port, cond=True)`:
+- the load may sit under `if`s; their tests (locals with one blocking definition expanded, `_expand`) must read
+  only state, and the guard must wait for room exactly when it loads: `(D || port.room())` with D == !cond;
+- valid/item may read another channel's `has`/`item` (a get) or `room` (a put) when no other action that can fire
+  while valid holds pops/loads that channel;
+- emission (from_core `_put0_pins`) refuses valid/data that read another port's input ready (a depth-0 or `1p`
+  put's room may drop before the handshake): FW-E-EMIT-DEPTH.
+Entry points: run_lower `port_states(spec, comp)` now returns `{port: "0s"|"0c"}`; task_design `states=` takes that
+dict or a set (= `0s`); block attribute `fw_from_state_c` next to `fw_from_state`. Unit tests
+tests/test_guarded_from_core.py `test_put_from_state_cond*` (23 pass with test_precompute.py).
+
+Verdicts on the T* 4.8 point (runs15/verdicts152.txt):
+
+| port | verdict |
+|---|---|
+| wr_sts.sts | accepted: `sts_valid = e.last & b_valid & ent_valid`, no `sts_ready` in it |
+| rd_data.sts | loan accepted; emission refused while rd_data.axis is `1p` (valid reads axis_ready) |
+| wr_eng.ent | refused: `start may change valid or the item while beat waits for room` |
+| rd_addr.cmd (put side of rd_data.cmd) | accepted by the loan (not scored) |
+| rd_data.axis, chan `o` | accepted by the loan (not scored) |
+
+Scores (runs15/r152.sh; gr07eebe flags + the port; gate 12/12, held-out 64/64):
+
+| tag | change | ask | area | period_min | T70 |
+|---|---|---|---|---|---|
+| gr07eebe_3p9 (14.4) | - | 3.9 | 20102 | 3.89 | 4.734 |
+| gc152a_3p9 | + wr_sts.sts=0c | 3.9 | **18413** | 3.75 | **4.750** |
+| gc152a_4p05 | + wr_sts.sts=0c | 4.05 | 18400 | 3.95 | 4.933 |
+| gc152b_4p05 | + rd_data.sts=0c, axis 2-slot | 4.05 | 21640 | 3.75 | 4.925 |
+
+At T* 4.8 the automatic flow is now **18413 um2, -8.4 % on gr07eebe and -3.7 % on A2gr (19123)**. Removing
+rd_data.sts's slot is not worth giving up axis `1p` (+3.2k). Not yet in refine_axi.py as a move (15.3 builds all
+buffer choices from one contract).
+
+## 15.3a Channel realization as one move class in the loop
+
+refine_axi.py: every buffer choice of a channel end (depth `0`, pin `1`, `1p`, `0s`, and new `0c` =
+`cstate:<mod>.<port>`) is a row of `REAL` (option spelling, ends, class, trigger), generated by `realize_moves()`
+and bounded per end by `CONTRACT` ("elastic" default / "fixed" / tuple of kinds). Legacy option names are kept,
+so cached runs keep their tags: the T* 4.8 loop replays unchanged through it 20 (gr07eebe 20102). `0s` now applies
+to any put whose action has a `pre:` on (was: ar/aw only); `0c` moves come from the 15.2 accepts
+(`ACCEPT_0C`, refused wr_eng.ent / wr_eng.w not generated). Script runs15/r153a.sh, log runs15/loop153a_t4.8.txt.
+
+| it | move | tag | area | T70 |
+|---|---|---|---|---|
+| 20 | slot1:rd_data.axis (old end) | gr07eebe | 20102 | 4.75 |
+| 27 | cstate:wr_sts.sts | grc420e3_3p9 | 18565 | 4.746 |
+| 34 | cstate:rd_data.sts | - | refused at emission (axis 1p) | - |
+| 35 | cstate:rd_addr.cmd | grea46da_3p9 | **17263** | 4.758 |
+| 42 | cstate:rd_data.axis | - | no-op (slot1:rd_data.axis overrides: `--depth` last wins) | - |
+| 42' | (step 142: kinds of one end exclusive) | - | cstate:rd_data.axis no longer generated; replay to it 41 unchanged | - |
+| 48 | -fix:13s | grc89ff0_3p9 | 16776 | 4.758 |
+| 64 | -fix:13c | gr9f5a10_3p9 | **16048** | 4.758 |
+
+All gate 12/12, held-out 64/64. **The loop alone now gives 17263 um2 at T* 4.8: -14 % on gr07eebe, -9.7 % on
+A2gr (19123)**, past the hand-picked gc152a (18413). Step 142: loop at it 65 (MI raised to 80), **16048 @ T70 4.758 = -16 % on A2gr**; drops of
+fixes 13s/13c now pay (guess, unchecked: the cstate puts made them redundant).
+**Converged at it 80** (step 143, MI 110, loop rc 0; clean replay from runs15/points_pre153.jsonl, no NEED): its 65-80 give
+no gain. +rate:wr_sts.* no gain; +shared:rd_data.cmd / wr_sts.ent and +cstate:rd_data.sts refused at emission;
++norate:rd_addr/rd_data/wr_eng 17109-17891; drops -compl:wr_eng.beat (15700 but 5.00 ns, misses T*), -pre:issue_aw/ar
+(misses T*), -fix:13a (3.97, misses), -fix:11a 16113, -fix:10s 16048 (tie), -fix:9a 19334. **Final: gr9f5a10_3p9
+16048 um2 @ T70 4.758 (period 3.82), -16 % on A2gr (19123).** Per-pair rate/shared/norate moves are still separate code (cycle structure, not a buffer kind).
+
+## 15.3b Contracts and verdicts from the emitter
+
+The 15.3a cached tables are gone from `refine_axi.py` (`CONTRACT`, `PUT_ACTION`, `ACCEPT_0C`).  The loop now
+asks the emitter once per source + start fixes/bypass: `gform_emit.py ... --list-ends <file> eng wr` (~20 s,
+cached in /tmp/b15/ends/<md5>.txt by `refine_axi.end_list()`) prints one `END <mod>.<port> <action> 0s:<verdict>
+0c:<verdict>` line per put port and `CONTRACT <mod>.<port> <kind>` per annotated end.  Source: zuspec-synth
+`guarded_to_task` now records on the run task `fw_put_action` ({port: loading action}) beside
+`fw_from_state(_c)`, and `fw_contract` from an IR `Annotation(type_qname="fw_contract", values={"kind":
+"fixed"|"elastic"|"0,1p"})` on the port's api endpoint (no annotation = elastic).  Ends of a bypassed instance
+(rd_cmd_chan.o, wr_sts_chan.o) are dropped (not in the channel topology).  The emitter gives the same 8 puts /
+6 accepted 0c ends as the 15.2 probe (runs15/verdicts152.txt).
+
+Try order: the loop is first-improvement, so the order of moves within a class decides the trajectory.  With
+sorted ends the replay diverged at it 27 (cstate:rd_addr.cmd tried before cstate:wr_sts.sts).  The 15.3a order
+is kept as a policy tuple (`TRY_ORDER`, `PRE_ORDER`; ends not in it follow, sorted); it orders, it does not
+decide acceptance.  An order by payoff (slot bits saved) is the open fix.  Check: clean replay of r153a.sh
+(points.jsonl restored from runs15/points_pre153.jsonl) gives the same 80 `it` lines as
+runs15/loop153a_t4.8.txt, no NEED.  Not yet done: a source spelling for the contract (fe-sv does not map SV
+attributes onto api endpoints); tests: zuspec-synth test_guarded_to_task.py::test_put_action_and_contract.
+
+## 15.4 The move class on a small two-module design (pc2) and on pins
+
+Design `pc2` (runs15/pc2/src): `prod` (cmd pin -> n items base+i*step) -> one rv_if channel `itm` -> `cons`
+(rotate-xor accumulate, result pin `res`). Same G-form style and emitter entry (`emit_module_top`, `run_port_depth`)
+as axi_dma, no code change. Script runs15/pc2/r154.sh `[pdk ps io_pct "variants"]` (emit ~1 s, sv2v, rung F2 at
+asap7, ~2 s each); qor in runs15/pc2/<v>_asap7_800_io<pct>.json. Function: runs15/pc2/tb.v (iverilog, 40 cmds,
+random valid/ready stalls): every variant prints the same 40 results (md5 f2942d4d).
+`--list-ends`-style verdicts (emit.py 3rd arg): prod.o put action `emit`, 0s and 0c accepted; cons.res (pin put)
+0s refused ("load in take is under a condition"), 0c accepted. No contract annotation -> elastic.
+
+| variant | depth spelling | area um2 | FF | min period ps | cycles (tb) | cyc x period (ns) |
+|---|---|---|---|---|---|---|
+| base (1 slot each side) | (default) = `prod.o=1`, `cons.i=1`, `prod.cmd=1`, `cons.res=1` | 264 | 300 | 886 | 357 | 316 |
+| 2-slot put | `prod.o=2` | 291 | 335 | 880 | 357 | 314 |
+| full-rate 1-slot put | `prod.o=1p` | 264 | 300 | 901 | 357 | 322 |
+| get wire | `cons.i=0` | 241 | 265 | 884 | 357 | 316 |
+| put from state | `prod.o=0s` (= `0c` here) | 240 | 265 | 871 | 357 | 311 |
+| 1p put + get wire | `prod.o=1p;cons.i=0` | 241 | 265 | 891 | 220 | 196 |
+| from-state put + get wire (no slot, no cut) | `prod.o=0s;cons.i=0` | 217 | 230 | 937 | 220 | 206 |
+| cmd pin wire | `prod.cmd=0` | 221 | 226 | 896 | 357 | 320 |
+| res pin cond. from state | `cons.res=0c` | 265 | 258 | 973 | 364 | 354 |
+| refused | `prod.o=0`, `cons.res=0` | FW-E-EMIT-DEPTH "only a get std pin port has no buffer" | | | | |
+
+- The kinds behave as on axi_dma: a slot costs ~23 um2 / 35 FF; removing both ends of the channel (0s + get wire)
+  saves 47 um2 (18 %) and costs +66 ps (the itm path is now prod state -> cons adder, no register cut); 1p + get
+  wire keeps the cut and is the T70-best (196 ns). Default 1-slot channels run at half rate here (357 vs 220
+  cycles): only "put 1p/0s + get wire" reaches full rate, matching the axi pair finding (14.3).
+- Pins, I/O delay (clk_io_pct 0 / 0.2 / 0.4 of 800 ps): WNS base -86/-86/-86, cmd wire -96/-96/-96, res 0c
+  -173/-173/-294, get wire -84/-84/-84. Only `cons.res=0c` is I/O-sensitive (its output is built from state by
+  logic, so the output delay adds to it); cmd wire is not (c_ready = !busy, data straight into registers).
+  Note: rung F2 `min_period_ps` (report_clock_min_period) ignores I/O paths; use WNS for pin moves.
+- What in refine_axi.py is axi-specific (the loop itself was not run on pc2): DESIGNS/DZ (src dir, plain run,
+  tag prefix), EMITS (`p.eng-emit`/`p.wr-emit` run-dir layout, used by topo), end_list (calls gform_emit with
+  cfgs `eng wr`), evals via AX score.sh/heldout.sh/refine_axi_eval.sh, gpaths/garea on AX score dirs, PAIRS
+  (set from axi rate_moves). realize_moves / REAL rows / TRY_ORDER themselves are generic given topo + end_list.
+  To run on pc2: a DESIGNS entry with an emit command and a score command (rung F2) in place of gform_emit/score.sh.
+
+## 15.1 Near-miss pairing; T* 4.0 and 4.4 loops
+
+Mechanism (refine_axi.py `--near`; `keep_near`, `port_paths`, `on_paths`): a move that misses T* by a little
+and whose port is not on the worst paths of its own score is not dropped but held as "near"; it is tried again
+with the next accepted move (or paired with another near move: `pair a + b`), since another cut can bring the
+worst path below it. zuspec-synth refine_options honours `c["opts_kept"]`. Replay without `--near` is unchanged
+(T* 4.8 vs runs15/loop153a_t4.8.txt). Driver runs15/r151.sh (`TS=<T*>`), logs runs15/loop151_t4.0.txt,
+runs15/loop151_t4.4.txt.
+
+Near events (pred = period predicted from the port's paths, err = actual - pred):
+
+| T* | move | miss ns | pred | err | outcome |
+|---|---|---|---|---|---|
+| 4.0 | state:rd_addr.ar | 0.21 | 3.40 | +0.21 | paired with state:wr_eng.aw -> accepted 28459 |
+| 4.0 | state:wr_eng.aw | 0.23 | 3.40 | +0.23 | (same pair) |
+| 4.0 | slot1:wr_eng.w | 0.11 | 3.34 | +0.12 | held; later accepted at own ask 3.25 -> 18704 |
+| 4.4 | depth:wr_sts.b=0 | 0.16 | 3.75 | +0.16 | accepted later (it 10, 27252) |
+| 4.4 | cstate:rd_addr.cmd | 0.17 | 3.50 | +0.27 | never fit |
+| 4.4 | cstate:rd_addr.cmd | 0.09 | 3.61 | +0.08 | never fit (3.69 / 17139) |
+
+The path-based prediction is always optimistic (+0.08 .. +0.27 ns): removing a buffer moves logic onto paths that
+the old report did not list (STA report holds 40 paths). Port timing as an IR attribute was not done.
+
+| run | best | area | period | T70 | path |
+|---|---|---|---|---|---|
+| 15.0 front (gr9ee96b) | | 23010 | | 4.0 | |
+| A2gr_3p30 (hand) | | 19261 | 3.29 | | |
+| T* 4.0 (36 it) | it 17 slot1:wr_eng.w at own ask 3.25 | 18704 | 3.24 | 3.94 (cyc_p70 1.217) | pair state:ar+aw 28459 -> desc=0 27184 -> b=0 26603 -> slot1:rd_data.axis 23043 -> cstate:wr_sts.sts 21640 -> slot1:wr_eng.w 18704 |
+| T* 4.4 (60 it) | it 42 -fix:13a | 18466 | 3.61 | 4.39 | desc=0 29439 -> state:ar 27697 -> b=0 27252 -> state:aw 26548 -> slot1:wr_eng.w 23655 -> slot1:rd_data.axis 20172 -> cstate:wr_sts.sts 18575 -> -fix:13a 18466 |
+
+- At T* 4.0 the loop now beats the 15.0 front by 19 % (23010 -> 18704) and A2gr by 3 % in area at a slightly
+  faster period (3.24 vs 3.29). At T* 4.4 it reaches 18466 (A2gr -4 %). Pairing mattered at T* 4.0: the two
+  from-state address issues only fit together.
+- Rejected late: cstate:rd_addr.cmd (3.76/17466 at 4.0; 3.69/17139 at 4.4), drop fix:13c (port on worst paths).
+- 15.5 candidates: shared:rd_data.cmd, shared:wr_sts.ent and cstate:rd_data.sts come back "check" (no verdict)
+  every iteration and are re-listed each time; a timeout-killed fresh eval leaves a tag dir without a FLOW row
+  and the driver loops "tag exists" + HELDOUT forever (should detect it and rerun); at T* 4.4 a chunk of 10 min
+  fits ~1 fresh eval (NEED ~7 min), so the loop took ~10 steps.
+
+## 15.5 Loop fixes and the T* 3.94 loop
+
+Four fixes, all behind `refine_axi.py --f155` (`F155=1` in runs14/cyc141b.sh); without the flag the 15.1 loop
+replays byte-identical (notes state 15.5).
+- Refused end: a move the emitter refuses (only option new vs best) goes to REFUSED_MOVES and is never offered
+  again (shared:rd_data.cmd, shared:wr_sts.ent, cstate:rd_data.sts were re-tried after every new best).
+- Drop at same cost: labelled "no gain (droppable)" but not kept. Keeping it (1 % band, then 0.5 %) lost the
+  -fix:13s win or re-offered every move on the new set (~10 fresh evals) for no gain.
+- Period stall: a move that misses T* with period - ask in (0, 0.10] and less area than best is rescored at
+  ask - 0.05.
+- Stale tag: cyc141b.sh removes a tag dir with no FLOW row (timeout-killed eval) before a fresh eval.
+
+T* 4.8 check: 67 it instead of 80, same 15 kept moves, same best -fix:13c 16048 @ 3.82
+(runs15/loop155_t4.8_f155.txt).
+
+T* 3.94 (F155=1, near pairing, MI=60; runs15/r151.sh, log runs15/loop155_t3.94.txt): converged at it 44.
+
+| it | kept | period | T70 | area |
+|---|---|---|---|---|
+| 4 | +pre:rd_addr.issue_ar (meets T*) | 3.40 | 3.94 | 31056 |
+| 13 | +cstate:wr_sts.sts | 3.37 | 3.91 | 29177 |
+| 16 | near pair state:rd_addr.ar + depth:wr_eng.desc=0 | 3.35 | 3.86 | 26059 |
+| 18 | +state:wr_eng.aw | 3.34 | 3.91 | 25378 |
+| 21 | +slot1:rd_data.axis | 3.35 | 3.93 | 21777 |
+| 24 | near pair slot1:wr_eng.w + depth:wr_sts.b=0, own ask 3.20 | 3.20 | 3.89 | 18745 |
+
+- Best 18745 @ 3.20 (T70 3.89, cyc_p70 1.217): 2.7 % below A2gr_3p30 (19261 @ 3.29) at a faster period, and
+  level with the T* 4.0 result (18704 @ 3.24) at a tighter T*.
+- Stall retry fired once (it 23, depth:wr_sts.b=0 3.40/21640, retry at 3.30 still 3.40); the move then closed
+  at it 24 inside a near pair. Closest later miss cstate:rd_addr.cmd 3.76/17474 (too far for the retry).
+- it 25-44 found nothing: rate/norate, pre:wr_eng.beat (3.41/18897), drops of each fix (-fix:13c 3.36/18176
+  misses: port on worst paths; -fix:10s same 18745, droppable).
+- Cost: ~3 it per 10-min chunk at this T* (mostly fresh evals); 44 it took ~15 chunks.

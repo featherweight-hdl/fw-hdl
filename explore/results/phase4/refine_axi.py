@@ -60,7 +60,8 @@ def flags(opts):
         elif k == "depth": dep.append(v)
         elif k == "shared": sh.append(v)
         elif k == "slot1": one.append(v + "=1p")  # 14.3: 1-slot full-rate put (zuspec-synth run_lower port_pipes)
-        elif k == "state": one.append(v + "=0s")  # 14.3b: put driven from state, no slot (loans.put_from_state)
+        elif k == "state": one.append(v + "=0s")
+        elif k == "cstate": one.append(v + "=0c")  # 15.2: conditional from-state put (loans cond=True)  # 14.3b: put driven from state, no slot (loans.put_from_state)
         elif k == "src": f += ["--src", "explore/results/phase4/" + v]   # 12.4: source-variant dir (a source fix)
         elif k == "rate" and v == "all":     # 12.2: every stream pair of rate_moves except norate:<mod>
             dep += [x for pr in PAIRS if "norate:" + pr.split(".")[0] not in opts for x in pair_depths(pr)]
@@ -139,7 +140,7 @@ def evaluate(opts, target=None):
     lg = "/tmp/b10/r/%s.log" % t           # 11.3: a failed emit (refine_axi_eval.sh) is a refusal, not a NEED
     if not row and os.path.exists("/tmp/b10/r/%s.done" % t) and "EMIT FAILED" in open(lg).read():
         err = [l.strip() for l in open(lg) if "Error" in l or "FW-E" in l][-1:] or ["?"]
-        return {"period": None, "area": None, "check": "emit refused: " + err[0][:90]}
+        return {"period": None, "area": None, "check": "emit refused: " + err[0][:90], "opts": opts}
     if not row and sx and not os.path.exists(lg):  # 14.1b: same SV at another target -> rescore only (~40 s)
         e = emit_of(t[:-len(sx)])
         if e:
@@ -160,7 +161,7 @@ def evaluate(opts, target=None):
     chk = "pass" if g == "pass" and (not ho or ho[-1] == "pass") else "gate %s held-out %s" % (g, ho[-1:] or "-")
     fe = feats(d); fe["cyc"] = float(w[w.index("cyc_p70") + 1]); fe["opts"] = opts; fe["t70"] = t70    # 12.2: clock-bound trigger
     return {"period": p, "t70": t70, "area": a, "check": chk, "feats": fe, "tag": t,
-            "target": float(target if target is not None else TARGET)}
+            "target": float(target if target is not None else TARGET), "dir": d}
 
 
 def share(f, insts):
@@ -296,35 +297,9 @@ def make_table(d, speed_first=False):
                        "pass-through instances %s hold > 5 %% of the area" % "/".join(thru[b])) for b in byp]
     area.append(OptionMove("fix:10c", lambda f: f["kind"]["FIFO slots"][1] > 0.5 * f["kind"]["FIFO slots"][0],
                            "FIFO slot comb (load mux) > half the slot flops: slots map no enable flops"))
-    for c in sorted(ch, key=lambda c: [e[0] for e in c["ends"]], reverse=True):
-        cons = [e for e in c["ends"] if e[3]][0]
-        ends = frozenset((e[0], e[1]) for e in c["ends"])
-        area.append(OptionMove("depth:%s.%s=0" % (cons[2], cons[1]), lambda f, k=ends: k <= f["slots"],
-                               "channel %s holds a slot at both ends" % "/".join(sorted("%s.%s" % k for k in ends))))
-    # 11.3: a worst path that starts/ends at a top pin goes through an unbuffered engine port on a pin channel
-    # (one end): buffer that port.  Pin -> port by name: the longest port q with pin ending in q+valid/ready
-    # (guess-level binding to AXI-style pin names: m_axi_arready -> ar; 11.3b: also u_des_req_valid -> req).
-    pins = sorted({(e[2], e[1]) for c in topo(d) if len(c["ends"]) == 1 for e in c["ends"]})
-
-    def pin_port(f, n=3):
-        hit = set()
-        for s, e in f["worst"][:n]:
-            for x in (s, e):
-                if " " in x: continue                 # a named register, not a pin
-                m = [(len(q), mo, q) for mo, q in pins if re.search(r"%s_?(valid|ready)$" % re.escape(q), x)]
-                if m: hit.add(max(m)[1:])
-        return hit
-    # 14.3c: a pin get port that holds a slot: depth 0 (the engine reads the pin until it pops; the loop's
-    # threshold rejects it when the pin's fields then reach a worst path, g143f vs g143g in phase4.md 14.3 (c))
-    for c in topo(d):
-        if len(c["ends"]) != 1 or not c["ends"][0][3]: continue
-        e = c["ends"][0]
-        area.append(OptionMove("depth:%s.%s=0" % (e[2], e[1]), lambda f, k=(e[0], e[1]): k in f["slots"],
-                               "pin get port %s.%s holds a slot" % (e[2], e[1])))
-    for mo, q in pins:
-        speed.append(OptionMove("depth:%s.%s=1" % (mo, q), lambda f, k=(mo, q): k in pin_port(f),
-                                "a worst path starts/ends at the pin of unbuffered port %s.%s" % (mo, q)))
-    speed[3:3] = rate_moves(d, ch); area += PRUNE
+    # 15.3: every buffer choice (depth 0 / 1 / 1p / 0s / 0c of a channel end) is one realization move class
+    rm = realize_moves(d, ch)
+    speed += rm["pin"]; speed[3:3] = rm["rate"]; area += rm["area"] + rm["prune"] + PRUNE
     drops = drop_moves(speed) if T_STAR else []   # 14.4: after the area moves (they shrink at the same T70)
     return speed + area + drops if speed_first else speed[:1] + area + drops + speed[1:]
 
@@ -339,6 +314,107 @@ def drop_moves(speed):
     return [OptionMove("drop:" + n, lambda f: f.get("t70") is not None and f["t70"] <= T_STAR,
                        "best meets T* %g: try without %s" % (T_STAR, n)) for n in ok[::-1]]
 
+
+# 15.3: channel realization as one move class.  A channel end <mod>.<port> is realized as one of the kinds
+# below; each kind is a row of REAL (data, not code): its option spelling (the legacy names, so cached runs keep
+# their tags), the ends it applies to, the move class it joins and its trigger.  The contract of an end bounds
+# the kinds it may take: "elastic" (default: any), "fixed" (none: the loop never re-buffers it) or a list of
+# kinds "0,1p" (a range).  15.3b: contracts, put actions and the 0s/0c verdicts are the emitter's
+# (`gform_emit.py --list-ends`: zuspec-synth guarded_to_task fw_put_action / fw_from_state(_c) / fw_contract,
+# the last from a `fw_contract` pragma on the port field), read once per source + fixes (end_list).
+
+
+def end_list():
+    """15.3b: {"put": {mp: (action, verdict_0s, verdict_0c)}, "contract": {mp: kind}} of the design's source
+    and the start options' fixes/bypass (they decide the actions the verdicts check), cached in /tmp/b15/ends."""
+    st = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--")
+          and sys.argv[i - 1] not in ("--design", "--target", "--t70-max", "--max-iter")]
+    f = flags(tuple(sorted(o for o in st if o.split(":")[0] in ("fix", "bypass", "src"))))
+    fn = "/tmp/b15/ends/%s.txt" % hashlib.md5(" ".join(f).encode()).hexdigest()[:8]
+    if not os.path.exists(fn):
+        os.makedirs(os.path.dirname(fn), exist_ok=True)
+        r = subprocess.run([sys.executable, "-I", os.path.join(PH, "gform_emit.py"), "/tmp/b15/ends/e"] + f +
+                           ["--list-ends", fn, "eng", "wr"], capture_output=True, text=True)
+        if r.returncode or not os.path.exists(fn): sys.exit("end_list: gform_emit --list-ends failed\n" + r.stderr[-2000:])
+    out = {"put": {}, "contract": {}}
+    for ln in open(fn):
+        w = ln.split()
+        if w[0] == "END": out["put"][w[1]] = (w[2], w[3][3:], w[4][3:])
+        elif w[0] == "CONTRACT": out["contract"][w[1]] = w[2]
+    return out
+
+
+# 15.3b: try order within a class (first-improvement loop: order decides the trajectory).  Policy only, not a
+# verdict: ends listed first in this order, the rest sorted; an end the emitter refuses gets no move.  This is
+# the 15.3a order (it keeps the r153a.sh replay); an order by payoff (slot bits saved) is the open fix.
+TRY_ORDER = ("wr_sts.sts", "rd_data.sts", "rd_addr.cmd", "rd_data.axis", "rd_addr.ar", "wr_eng.aw",
+             "wr_eng.ent", "wr_eng.w")
+PRE_ORDER = ("rd_addr.ar", "wr_eng.aw", "rd_data.axis", "rd_addr.cmd", "wr_sts.sts", "rd_data.sts", "wr_eng.ent",
+             "wr_eng.w")
+def _ordered(mps, order):
+    return sorted(mps, key=lambda m: (order.index(m) if m in order else len(order), m))
+_o = lambda f: f.get("opts", ())
+REAL = [  # (kind, option, ends, class, trigger(f, end), why); order = try order within the class
+    ("0", "depth:%(mp)s=0", "chan-get", "area", lambda f, e: e["k"] <= f["slots"],
+     "channel %(chan)s holds a slot at both ends"),
+    # 14.3c: the engine reads the pin until it pops; the threshold rejects it when the pin's fields reach a worst path
+    ("0", "depth:%(mp)s=0", "pin-get", "area", lambda f, e: e["k"] <= f["slots"], "pin get port %(mp)s holds a slot"),
+    # 11.3: a worst path at a top pin goes through an unbuffered engine port on a pin channel: buffer that port
+    ("1", "depth:%(mp)s=1", "pin", "pin", lambda f, e: e["mq"] in e["pin_port"](f),
+     "a worst path starts/ends at the pin of unbuffered port %(mp)s"),
+    # 14.3b: a put whose action is precomputed (pre:) reads registers that hold until acceptance: no slot
+    ("0s", "state:%(mp)s", "pre-put", "prune", lambda f, e: e["pre"] in _o(f),
+     "%(pre)s is on: %(mp)s driven from state, no slot (area)"),
+    # 14.3: a full-rate pair's put as one slot (room = not full or ready) instead of 2 entries
+    ("1p", "slot1:%(mp)s", "pair-put", "prune", lambda f, e: "rate:all" in _o(f) and "norate:" + e["mo"] not in _o(f)
+     and "state:" + e["mp"] not in _o(f), "rate:all is on: %(mp)s as one full-rate slot, not 2 entries (area)"),
+    # 15.2: conditional from-state put (loans.put_from_state cond=True): the load under ifs, no slot
+    ("0c", "cstate:%(mp)s", "put-0c", "prune", lambda f, e: not any(x + e["mp"] in _o(f) for x in ("state:", "cstate:")),
+     "%(mp)s driven from state under its action's guard, no slot (area)"),
+]
+
+
+def realize_moves(d, ch):
+    """15.3: the realization moves of design d by class: {"rate", "pin", "area", "prune"} (rate = rate_moves)."""
+    out = {"rate": rate_moves(d, ch), "pin": [], "area": [], "prune": []}
+    pins = sorted({(e[2], e[1]) for c in topo(d) if len(c["ends"]) == 1 for e in c["ends"]})
+
+    def pin_port(f, n=3):
+        hit = set()
+        for s, e in f["worst"][:n]:
+            for x in (s, e):
+                if " " in x: continue                 # a named register, not a pin
+                m = [(len(q), mo, q) for mo, q in pins if re.search(r"%s_?(valid|ready)$" % re.escape(q), x)]
+                if m: hit.add(max(m)[1:])
+        return hit
+    ends = {"chan-get": [], "pin-get": [], "pin": [], "pre-put": [], "pair-put": [], "put-0c": []}
+    for c in sorted(ch, key=lambda c: [e[0] for e in c["ends"]], reverse=True):
+        cons = [e for e in c["ends"] if e[3]][0]
+        ends["chan-get"].append({"mp": "%s.%s" % (cons[2], cons[1]), "k": frozenset((e[0], e[1]) for e in c["ends"]),
+                                 "chan": "/".join(sorted("%s.%s" % (e[0], e[1]) for e in c["ends"]))})
+    for c in topo(d):
+        if len(c["ends"]) == 1 and c["ends"][0][3]:
+            e = c["ends"][0]; ends["pin-get"].append({"mp": "%s.%s" % (e[2], e[1]), "k": frozenset([(e[0], e[1])])})
+    ends["pin"] = [{"mp": "%s.%s" % mq, "mq": mq, "pin_port": pin_port} for mq in pins]
+    el = end_list(); mods = {e[2] for c in topo(d) for e in c["ends"]}
+    puts = {mp: v for mp, v in el["put"].items() if mp.split(".")[0] in mods and v[0] != "None"}  # bypassed: no end
+    ends["pre-put"] = [{"mp": mp, "pre": "pre:%s.%s" % (mp.split(".")[0], puts[mp][0])}
+                       for mp in _ordered(puts, PRE_ORDER)]
+    ends["pair-put"] = [{"mp": "%s.%s" % (mo, pr.split(">")[1]), "mo": mo} for pr in PAIRS for mo in [pr.split(".")[0]]]
+    ends["put-0c"] = [{"mp": mp} for mp in _ordered(puts, TRY_ORDER) if puts[mp][2] == "ACCEPT"]  # refused: none
+    # 15.3b: the kinds of one end are exclusive: a kind is not tried while another kind of the same end is on
+    # (cstate:rd_data.axis on top of slot1:rd_data.axis was a no-op: the emitter keeps the last one)
+    kinds = {}
+    for kind, opt, where, cls, trig, why in REAL:
+        for e in ends[where]: kinds.setdefault(e["mp"], set()).add(opt % e)
+    for kind, opt, where, cls, trig, why in REAL:
+        for e in ends[where]:
+            ct = el["contract"].get(e["mp"], "elastic")
+            if ct == "fixed" or (ct != "elastic" and kind not in ct.split(",")): continue
+            o = opt % e; other = tuple(kinds[e["mp"]] - {o})
+            out[cls].append(OptionMove(o, lambda f, e=e, t=trig, x=other: t(f, e) and not any(y in _o(f) for y in x),
+                                       why % e))
+    return out
 
 PRUNE = []        # 12.2: norate:<mod> area moves (appended to the area moves)
 CYC_BOUND = 1.2   # 12.2: cyc_p70 above this = clock-bound (g11d 1.68; g12x 1.16 = per-descriptor channels left)
@@ -370,17 +446,6 @@ def rate_moves(d, ch):
     mv = [OptionMove("rate:all", cb, "cyc_p70 > %.1f: full-rate on every stream pair (%s)" % (CYC_BOUND, ", ".join(PAIRS)))]
     PRUNE[:] = [OptionMove("norate:" + mo, lambda f: "rate:all" in f.get("opts", ()),
                            "rate:all is on: drop the %s.%s>%s pair (area)" % (mo, g, p)) for _, mo, g, p in pair[::-1]]
-    # 14.3: the pair's put as one slot at full rate (room = not full or ready) instead of the 2-entry buffer
-    PRUNE[:0] = [OptionMove("slot1:%s.%s" % (mo, p), lambda f, mo=mo, p=p: "rate:all" in f.get("opts", ())
-                            and "norate:" + mo not in f.get("opts", ())
-                            and "state:%s.%s" % (mo, p) not in f.get("opts", ()),   # 14.4: no slot to shrink
-                            "rate:all is on: %s.%s as one full-rate slot, not 2 entries (area)" % (mo, p))
-                 for _, mo, g, p in pair]
-    # 14.3b: an address put whose precompute leaves it read from registers that hold until acceptance
-    # (zuspec-synth loans.put_from_state; from_core refuses with the reason if not): no slot at all
-    PRUNE[:0] = [OptionMove("state:" + mp, lambda f, pr=pr: pr in f.get("opts", ()),
-                            "%s is on: %s driven from state, no slot (area)" % (pr, mp))
-                 for pr, mp in zip(_PRE, ("rd_addr.ar", "wr_eng.aw"))]
     # 14.4b: one pair's rate moves are no-ops while rate:all is on (T* 4.8: 9 identical 23613 evals after
     # slot1:wr_eng.w raised cyc_p70 past 1.2), unless that pair was dropped (norate:<mo>)
     cbp = lambda mo: (lambda f: cb(f) and ("rate:all" not in f.get("opts", ()) or "norate:" + mo in f.get("opts", ())))
@@ -475,8 +540,129 @@ def keep_rederive(keep):
     return k
 
 
+# 15.1: `--near` = a move rejected as "misses T*" only by synthesis noise is held and retried combined with the
+# next such move from the same best (15.0: rejected realization moves never had their port in the worst 40 STA
+# paths; their misses came from engine arithmetic paths that moved with the netlist; the union gr9ee96b closed).
+# Noise test: the candidate closed within NEAR_NS of its ask (period - target in (0, NEAR_NS]), has less area than
+# best, and the move's port (mod + port/action name) is on none of its run's worst paths (gpaths.py, 40 paths).
+# Prediction for such a move = best's period (it does not touch the worst path); its error is logged.
+NEAR = "--near" in sys.argv
+NEAR_NS = 0.25
+_HELD = {}                     # best opts -> [candidate opts held as near misses]
+
+
+def move_opts(b, c):
+    return sorted(set(c["feats"]["opts"]) - set(b["feats"]["opts"])) + \
+        ["-" + o for o in sorted(set(b["feats"]["opts"]) - set(c["feats"]["opts"]))]
+
+
+def port_paths(r, n=40):
+    """Worst-path lines of a scored run (gpaths.py, cached in <dir>/sta/gpaths.txt)."""
+    d = r.get("dir"); g = os.path.join(d or "", "sta", "gpaths.txt")
+    if d and not os.path.exists(g) and os.path.exists(os.path.join(d, "sta", "buf_sta.txt")):
+        src = [os.path.join(PH, "glib12")] if "src:glib12" in r["feats"]["opts"] else []
+        subprocess.run([sys.executable, "-I", os.path.join(PH, "gpaths.py"), d, str(n)] + src,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not os.path.exists(g): return None
+    return [l for l in open(g) if l.startswith("| ") and l[2].isdigit()][:n]
+
+
+def on_paths(mv, lines):
+    """Does a move's port appear in any path line?  mv like depth:rd_data.axis=0, state:rd_addr.ar, -pre:x.y."""
+    m = re.search(r":(\w+)\.(\w+)", mv)
+    if not m: return True       # rate:all etc.: no single port; never treated as noise
+    mod, port = m.groups()
+    if not re.match(r"-?(pre|compl):", mv):  # a port move: the {actions} that write a register are not its port
+        lines = [re.sub(r"\{[^}]*\}", "", l) for l in lines]
+    return any("(%s)" % mod in l and re.search(r"\b%s\b|_%s\b|_%s_" % (port, port, port), l) for l in lines)
+
+
+def keep_near(keep):
+    def k(b, c, *a):
+        ok, rule = keep(b, c, *a)
+        if ok or rule != "misses T*" or not (c.get("period") and c.get("target") and b.get("period")):
+            return ok, rule
+        miss = c["period"] - c["target"]
+        if not (0 < miss <= NEAR_NS) or c["area"] >= b["area"]:
+            return ok, rule
+        mv = move_opts(b, c); lines = port_paths(c)
+        if lines is None or any(on_paths(x, lines) for x in mv):
+            return ok, rule + " (port on worst paths)" if lines else rule
+        print("near %s: miss %.2f ns, port off worst paths; pred %.2f err %+.2f" %
+              (",".join(mv), miss, b["period"], c["period"] - b["period"]))
+        held = _HELD.setdefault(tuple(sorted(b["feats"]["opts"])), [])
+        if held:
+            u = tuple(sorted(set(c["feats"]["opts"]) | set(held[-1])))
+            print("near pair %s + %s" % (",".join(mv), ",".join(sorted(set(held[-1]) - set(b["feats"]["opts"])))))
+            r = evaluate_rec(u); ok2, rule2 = keep(b, r, *a)
+            cyc = (r.get("feats") or {}).get("cyc"); nt = threshold_target(T_STAR, cyc) if cyc else None
+            if (not ok2 and rule2.startswith("misses T*") and nt and r.get("period") and nt < r["target"]
+                    and r["period"] <= r["target"]):  # the pair closed; T70 missed by its cycles: its own ask
+                print("near pair retry at own ask %.2f ns (cyc_p70 %.3f)" % (nt, cyc))
+                r = evaluate(u, nt); record(u, r); ok2, rule2 = keep(b, r, *a)
+                if ok2: ASK.update(target=nt, cyc=cyc)
+            held.append(tuple(c["feats"]["opts"]))
+            if ok2:
+                c.clear(); c.update(r); c["opts_kept"] = u
+                return ok2, rule2 + " (near pair)"
+            return ok, rule + " (near pair also: %s)" % rule2
+        held.append(tuple(c["feats"]["opts"]))
+        return ok, rule + " (near, held)"
+    k.__name__ = keep.__name__
+    return k
+
+
+# 15.5: `--f155` = three loop fixes (off = the 15.1 loop, replays unchanged):
+#  (a) refused end: a move whose emit is refused ("check", e.g. shared:rd_data.cmd "not the consumer end of a
+#      joined channel", cstate:rd_data.sts FW-E-EMIT-DEPTH) is not offered again (15.1: re-listed every iteration);
+#  (b) drop at same cost: a drop move (fewer options) that still meets T* with area <= best x 1.005 (the keep rule's
+#      area noise; the 1 % first tried kept -pre:rd_addr.issue_ar at +0.7 % on T* 4.8 and lost the -fix:13s win)
+#      and period not worse than best by > 1 % is labelled "no gain (droppable)", not kept: keeping one (tried on
+#      T* 4.8: -fix:10s) re-offers every move on the new option set, ~10 fresh evals (~35 min) for no area gain;
+#  (c) period stall: a move with less area that misses T* because it did not close its ask by <= STALL_NS is
+#      rescored once at ask - 0.05 (synthesis works harder; 15.1 near events missed by +0.08..+0.27).
+F155 = "--f155" in sys.argv
+STALL_NS = 0.10
+REFUSED_MOVES = set()
+_AMIN = [None]
+
+
+def keep_f155(keep):
+    def k(b, c, *a):
+        ok, rule = keep(b, c, *a)
+        bo = set(b["feats"]["opts"])
+        if rule == "check" and c.get("period") is None and "emit refused" in (c.get("check") or ""):
+            mv = set(c.get("opts") or ()) - bo
+            if len(mv) == 1:
+                REFUSED_MOVES.update(mv); print("refused end %s: not offered again" % ",".join(mv))
+            return ok, rule
+        if c.get("period") is None:
+            return ok, rule
+        if _AMIN[0] is None or b["area"] < _AMIN[0]: _AMIN[0] = b["area"]
+        co = set(c["feats"]["opts"])
+        if (not ok and rule == "no gain" and co < bo and c["area"] <= min(_AMIN[0], b["area"]) * 1.005
+                and c["period"] <= b["period"] * 1.01):
+            return False, "no gain (droppable)"
+        miss = c["period"] - c.get("target", 0)
+        if (not ok and rule.startswith("misses T*")
+                and not rule.startswith("misses T* (also at own ask") and 0 < miss <= STALL_NS
+                and c["area"] < b["area"]):
+            nt = round(c["target"] - 0.05, 2)
+            print("stall retry at ask %.2f ns (missed %.2f by %.2f)" % (nt, c["target"], miss))
+            r = evaluate(c["feats"]["opts"], nt); record(c["feats"]["opts"], r)
+            ok2, rule2 = keep(b, r, *a)
+            if ok2:
+                c.clear(); c.update(r); return ok2, rule2 + " at ask -0.05"
+            return ok, rule + " (also at ask %.2f: %s)" % (nt, rule2)
+        return ok, rule
+    k.__name__ = keep.__name__
+    return k
+
+
 if __name__ == "__main__":      # 11.3b: TABLE built here so refine_des.py can import topo/make_table
     TABLE = make_table(os.path.join(RD, KNOWN[()]), SPEED_FIRST)
+    if F155:  # 15.5a: refused moves are skipped at the trigger
+        TABLE = [OptionMove(m.name, lambda f, m=m: m.name not in REFUSED_MOVES and m.fires(f), m.why) for m in TABLE]
     # 11.0 (seeds_axi.json): the score flow is deterministic (no placement); +-0.2 ns target jitter moves the
     # period <= 0.2 % and the area <= 0.6 %, so 1 % period noise (5x margin) replaces the 3 % default.
     for m in TABLE: print("move", m.name, "-", m.why)
@@ -485,7 +671,7 @@ if __name__ == "__main__":      # 11.3b: TABLE built here so refine_des.py can i
                                                  ("--design", "--target", "--t70-max", "--max-iter")), TABLE,
                          noise=0.01, log=print, max_iter=int(sys.argv[sys.argv.index("--max-iter") + 1]) if "--max-iter" in sys.argv else
                          20 if T_STAR else 12,   # 14.3: room for drop:/area moves; 14.4b: --max-iter
-                         keep=keep_rederive(make_keep_threshold(T_STAR, keep_t70_ap)) if T_STAR else
+                         keep=(keep_f155 if F155 else lambda f: f)((keep_near if NEAR else lambda f: f)(keep_rederive(make_keep_threshold(T_STAR, keep_t70_ap)))) if T_STAR else
                          keep_option if PERIOD_RULE else
                          keep_option_t70 if "--band5" in sys.argv else keep_t70_ap)
     txt = res.table()

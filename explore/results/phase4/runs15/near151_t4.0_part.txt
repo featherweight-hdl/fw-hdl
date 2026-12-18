@@ -1,0 +1,159 @@
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/packages/packages.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/yosys/yosys/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/nextpnr/nextpnr/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/openroad-bin/openroad-bin/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/verilator/verilator/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/iverilog/iverilog/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/xezim/xezim/export.envrc
+[mdirenv: loading /packets/featherweight-hdl/fw-hdl-gpform/packages/python/python/export.envrc
+move fix:9a - worst path starts/ends at the reset-prefix loop state (run__state mux on loop-carried reads)
+move fix:10s - worst path is a loop-carried state update x -> x (x <= x - sel(..))
+move fix:11a - a worst path runs state y -> state x in one process (x <= x + sel(y..)): add over select
+move rate:all - cyc_p70 > 1.2: full-rate on every stream pair (wr_eng.axis>w, rd_data.r>axis, rd_addr.desc>ar, wr_sts.b>sts)
+move rate:wr_eng.axis>w - cyc_p70 > 1.2: full-rate stream wr_eng.axis -> wr_eng.w (get depth 0, put depth 2)
+move rate:rd_data.r>axis - cyc_p70 > 1.2: full-rate stream rd_data.r -> rd_data.axis (get depth 0, put depth 2)
+move rate:rd_addr.desc>ar - cyc_p70 > 1.2: full-rate stream rd_addr.desc -> rd_addr.ar (get depth 0, put depth 2)
+move rate:wr_sts.b>sts - cyc_p70 > 1.2: full-rate stream wr_sts.b -> wr_sts.sts (get depth 0, put depth 2)
+move rate:wr_eng.axis> - cyc_p70 > 1.2: get wr_eng.axis depth 0
+move rate:rd_data.r> - cyc_p70 > 1.2: get rd_data.r depth 0
+move rate:rd_addr.desc> - cyc_p70 > 1.2: get rd_addr.desc depth 0
+move rate:wr_sts.b> - cyc_p70 > 1.2: get wr_sts.b depth 0
+move rate:wr_eng.>w - cyc_p70 > 1.2: put wr_eng.w depth 2
+move rate:rd_data.>axis - cyc_p70 > 1.2: put rd_data.axis depth 2
+move rate:rd_addr.>ar - cyc_p70 > 1.2: put rd_addr.ar depth 2
+move rate:wr_sts.>sts - cyc_p70 > 1.2: put wr_sts.sts depth 2
+move shared:rd_data.cmd - cyc_p70 > 1.2: one shared 2-entry buffer on rd_data.cmd
+move shared:wr_sts.ent - cyc_p70 > 1.2: one shared 2-entry buffer on wr_sts.ent
+move fix:13c - a worst path is a carry chain x[low] -> x[high] of one state register (a counter)
+move fix:13a - a worst path runs state -> state in one process: split adds/compares with a bounded operand
+move fix:13s - a counter carry chain x[low] -> x(_cmp)[high] is worst with 13a/13c on: flag-register split
+move pre:rd_addr.issue_cmd - a worst path ends at a state register of rd_addr written in action issue_cmd
+move compl:rd_addr.issue_cmd - a worst path runs rd_addr's held item field -> a channel load in action issue_cmd
+move pre:rd_addr.start - a worst path ends at a state register of rd_addr written in action start
+move compl:rd_addr.start - a worst path runs rd_addr's held item field -> a channel load in action start
+move pre:rd_addr.issue_ar - a worst path ends at a state register of rd_addr written in action issue_ar
+move compl:rd_addr.issue_ar - a worst path runs rd_addr's held item field -> a channel load in action issue_ar
+move pre:rd_addr.finish - a worst path ends at a state register of rd_addr written in action finish
+move compl:rd_addr.finish - a worst path runs rd_addr's held item field -> a channel load in action finish
+move pre:rd_cmd_chan.pass - a worst path ends at a state register of rd_cmd_chan written in action pass
+move compl:rd_cmd_chan.pass - a worst path runs rd_cmd_chan's held item field -> a channel load in action pass
+move pre:rd_data.start - a worst path ends at a state register of rd_data written in action start
+move compl:rd_data.start - a worst path runs rd_data's held item field -> a channel load in action start
+move pre:rd_data.bubble - a worst path ends at a state register of rd_data written in action bubble
+move compl:rd_data.bubble - a worst path runs rd_data's held item field -> a channel load in action bubble
+move pre:rd_data.beat - a worst path ends at a state register of rd_data written in action beat
+move compl:rd_data.beat - a worst path runs rd_data's held item field -> a channel load in action beat
+move pre:wr_eng.start - a worst path ends at a state register of wr_eng written in action start
+move compl:wr_eng.start - a worst path runs wr_eng's held item field -> a channel load in action start
+move pre:wr_eng.issue_aw - a worst path ends at a state register of wr_eng written in action issue_aw
+move compl:wr_eng.issue_aw - a worst path runs wr_eng's held item field -> a channel load in action issue_aw
+move pre:wr_eng.beat - a worst path ends at a state register of wr_eng written in action beat
+move compl:wr_eng.beat - a worst path runs wr_eng's held item field -> a channel load in action beat
+move pre:wr_eng.drop - a worst path ends at a state register of wr_eng written in action drop
+move compl:wr_eng.drop - a worst path runs wr_eng's held item field -> a channel load in action drop
+move pre:wr_eng.finish - a worst path ends at a state register of wr_eng written in action finish
+move compl:wr_eng.finish - a worst path runs wr_eng's held item field -> a channel load in action finish
+move pre:wr_sts.retire - a worst path ends at a state register of wr_sts written in action retire
+move compl:wr_sts.retire - a worst path runs wr_sts's held item field -> a channel load in action retire
+move pre:wr_sts_chan.pass - a worst path ends at a state register of wr_sts_chan written in action pass
+move compl:wr_sts_chan.pass - a worst path runs wr_sts_chan's held item field -> a channel load in action pass
+move depth:rd_addr.ar=1 - a worst path starts/ends at the pin of unbuffered port rd_addr.ar
+move depth:rd_addr.desc=1 - a worst path starts/ends at the pin of unbuffered port rd_addr.desc
+move depth:rd_data.axis=1 - a worst path starts/ends at the pin of unbuffered port rd_data.axis
+move depth:rd_data.r=1 - a worst path starts/ends at the pin of unbuffered port rd_data.r
+move depth:rd_data.sts=1 - a worst path starts/ends at the pin of unbuffered port rd_data.sts
+move depth:wr_eng.aw=1 - a worst path starts/ends at the pin of unbuffered port wr_eng.aw
+move depth:wr_eng.axis=1 - a worst path starts/ends at the pin of unbuffered port wr_eng.axis
+move depth:wr_eng.desc=1 - a worst path starts/ends at the pin of unbuffered port wr_eng.desc
+move depth:wr_eng.w=1 - a worst path starts/ends at the pin of unbuffered port wr_eng.w
+move depth:wr_sts.b=1 - a worst path starts/ends at the pin of unbuffered port wr_sts.b
+move depth:wr_sts.sts=1 - a worst path starts/ends at the pin of unbuffered port wr_sts.sts
+move bypass:c - pass-through instances rd.c/wr.c hold > 5 % of the area
+move fix:10c - FIFO slot comb (load mux) > half the slot flops: slots map no enable flops
+move depth:wr_sts.ent=0 - channel wr.e.ent/wr.s.ent holds a slot at both ends
+move depth:rd_data.cmd=0 - channel rd.a.cmd/rd.d.cmd holds a slot at both ends
+move depth:rd_addr.desc=0 - pin get port rd_addr.desc holds a slot
+move depth:rd_data.r=0 - pin get port rd_data.r holds a slot
+move depth:wr_eng.axis=0 - pin get port wr_eng.axis holds a slot
+move depth:wr_eng.desc=0 - pin get port wr_eng.desc holds a slot
+move depth:wr_sts.b=0 - pin get port wr_sts.b holds a slot
+move state:rd_addr.ar - pre:rd_addr.issue_ar is on: rd_addr.ar driven from state, no slot (area)
+move state:wr_eng.aw - pre:wr_eng.issue_aw is on: wr_eng.aw driven from state, no slot (area)
+move state:rd_data.axis - pre:rd_data.beat is on: rd_data.axis driven from state, no slot (area)
+move state:rd_addr.cmd - pre:rd_addr.issue_cmd is on: rd_addr.cmd driven from state, no slot (area)
+move state:wr_sts.sts - pre:wr_sts.retire is on: wr_sts.sts driven from state, no slot (area)
+move state:rd_data.sts - pre:rd_data.beat is on: rd_data.sts driven from state, no slot (area)
+move state:wr_eng.ent - pre:wr_eng.beat is on: wr_eng.ent driven from state, no slot (area)
+move state:wr_eng.w - pre:wr_eng.beat is on: wr_eng.w driven from state, no slot (area)
+move slot1:wr_eng.w - rate:all is on: wr_eng.w as one full-rate slot, not 2 entries (area)
+move slot1:rd_data.axis - rate:all is on: rd_data.axis as one full-rate slot, not 2 entries (area)
+move slot1:rd_addr.ar - rate:all is on: rd_addr.ar as one full-rate slot, not 2 entries (area)
+move slot1:wr_sts.sts - rate:all is on: wr_sts.sts as one full-rate slot, not 2 entries (area)
+move cstate:wr_sts.sts - wr_sts.sts driven from state under its action's guard, no slot (area)
+move cstate:rd_data.sts - rd_data.sts driven from state under its action's guard, no slot (area)
+move cstate:rd_addr.cmd - rd_addr.cmd driven from state under its action's guard, no slot (area)
+move cstate:rd_data.axis - rd_data.axis driven from state under its action's guard, no slot (area)
+move cstate:rd_addr.ar - rd_addr.ar driven from state under its action's guard, no slot (area)
+move cstate:wr_eng.aw - wr_eng.aw driven from state under its action's guard, no slot (area)
+move norate:wr_sts - rate:all is on: drop the wr_sts.b>sts pair (area)
+move norate:rd_addr - rate:all is on: drop the rd_addr.desc>ar pair (area)
+move norate:rd_data - rate:all is on: drop the rd_data.r>axis pair (area)
+move norate:wr_eng - rate:all is on: drop the wr_eng.axis>w pair (area)
+move drop:compl:wr_sts_chan.pass - best meets T* 4: try without compl:wr_sts_chan.pass
+move drop:pre:wr_sts_chan.pass - best meets T* 4: try without pre:wr_sts_chan.pass
+move drop:compl:wr_sts.retire - best meets T* 4: try without compl:wr_sts.retire
+move drop:pre:wr_sts.retire - best meets T* 4: try without pre:wr_sts.retire
+move drop:compl:wr_eng.finish - best meets T* 4: try without compl:wr_eng.finish
+move drop:pre:wr_eng.finish - best meets T* 4: try without pre:wr_eng.finish
+move drop:compl:wr_eng.drop - best meets T* 4: try without compl:wr_eng.drop
+move drop:pre:wr_eng.drop - best meets T* 4: try without pre:wr_eng.drop
+move drop:compl:wr_eng.beat - best meets T* 4: try without compl:wr_eng.beat
+move drop:pre:wr_eng.beat - best meets T* 4: try without pre:wr_eng.beat
+move drop:compl:wr_eng.issue_aw - best meets T* 4: try without compl:wr_eng.issue_aw
+move drop:pre:wr_eng.issue_aw - best meets T* 4: try without pre:wr_eng.issue_aw
+move drop:compl:wr_eng.start - best meets T* 4: try without compl:wr_eng.start
+move drop:pre:wr_eng.start - best meets T* 4: try without pre:wr_eng.start
+move drop:compl:rd_data.beat - best meets T* 4: try without compl:rd_data.beat
+move drop:pre:rd_data.beat - best meets T* 4: try without pre:rd_data.beat
+move drop:compl:rd_data.bubble - best meets T* 4: try without compl:rd_data.bubble
+move drop:pre:rd_data.bubble - best meets T* 4: try without pre:rd_data.bubble
+move drop:compl:rd_data.start - best meets T* 4: try without compl:rd_data.start
+move drop:pre:rd_data.start - best meets T* 4: try without pre:rd_data.start
+move drop:compl:rd_cmd_chan.pass - best meets T* 4: try without compl:rd_cmd_chan.pass
+move drop:pre:rd_cmd_chan.pass - best meets T* 4: try without pre:rd_cmd_chan.pass
+move drop:compl:rd_addr.finish - best meets T* 4: try without compl:rd_addr.finish
+move drop:pre:rd_addr.finish - best meets T* 4: try without pre:rd_addr.finish
+move drop:compl:rd_addr.issue_ar - best meets T* 4: try without compl:rd_addr.issue_ar
+move drop:pre:rd_addr.issue_ar - best meets T* 4: try without pre:rd_addr.issue_ar
+move drop:compl:rd_addr.start - best meets T* 4: try without compl:rd_addr.start
+move drop:pre:rd_addr.start - best meets T* 4: try without pre:rd_addr.start
+move drop:compl:rd_addr.issue_cmd - best meets T* 4: try without compl:rd_addr.issue_cmd
+move drop:pre:rd_addr.issue_cmd - best meets T* 4: try without pre:rd_addr.issue_cmd
+move drop:fix:13s - best meets T* 4: try without fix:13s
+move drop:fix:13a - best meets T* 4: try without fix:13a
+move drop:fix:13c - best meets T* 4: try without fix:13c
+move drop:fix:11a - best meets T* 4: try without fix:11a
+move drop:fix:10s - best meets T* 4: try without fix:10s
+move drop:fix:9a - best meets T* 4: try without fix:9a
+ask target 3.45 ns (T* 4 / cyc_p70 1.156)
+it 1 +fix:13s: 4.84 31513.0 -> T70
+it 2 +pre:wr_eng.issue_aw: 4.51 31150.0 -> T70
+it 3 +compl:wr_eng.beat: 3.88 31473.0 -> T70
+ask target 3.45 -> 3.40 ns (kept cyc_p70 1.160)
+it 4 +pre:rd_addr.issue_ar: 3.4 31029.0 -> meets T*
+it 5 +depth:wr_eng.desc=0: 3.75 29635.0 -> misses T*
+it 6 +depth:wr_sts.b=0: 3.71 30526.0 -> misses T*
+near state:rd_addr.ar: miss 0.21 ns, port off worst paths; pred 3.40 err +0.21
+it 7 +state:rd_addr.ar: 3.61 29053.0 -> misses T* (near, held)
+near state:wr_eng.aw: miss 0.23 ns, port off worst paths; pred 3.40 err +0.23
+near pair state:wr_eng.aw + state:rd_addr.ar
+ask target 3.40 -> 3.35 ns (kept cyc_p70 1.178)
+it 8 +state:wr_eng.aw: 3.35 28459.0 -> area (near pair)
+retry at own ask 2.95 ns (cyc_p70 1.346 > best 1.178)
+it 9 +pre:rd_data.beat: 3.42 28621.0 -> misses T* (also at own ask 2.95)
+it 10 +depth:wr_eng.desc=0: 3.33 27184.0 -> area
+it 11 +depth:wr_sts.b=0: 3.34 26603.0 -> area
+retry at own ask 2.60 ns (cyc_p70 1.512 > best 1.171)
+RESCORE grb4872b_2p6 cd /packets/featherweight-ip/fw-verilog-axi && bash logs/t1/tool/score.sh /tmp/b13/t1 grb4872b_2p6 /tmp/b13/t1/grb4872b_3p35/p 2.6
+NEED grb4872b_2p6 '--bypass' 'c' '--fix' '10c' '--fix' '10s' '--fix' '11a' '--fix' '13a' '--fix' '13c' '--fix' '13s' '--fix' '9a' '--depth' 'rd_data.cmd=0;wr_eng.desc=0;wr_sts.b=0;wr_sts.ent=0;wr_eng.axis=0;wr_eng.w=2;rd_data.r=0;rd_data.axis=2;rd_addr.desc=0;rd_addr.ar=2;rd_addr.ar=0s;wr_eng.aw=0s' '--precompute' 'rd_addr.issue_ar,wr_eng.beat,wr_eng.issue_aw' '--compl' 'wr_eng.beat'

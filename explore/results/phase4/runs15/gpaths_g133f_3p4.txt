@@ -1,0 +1,57 @@
+| # | slack ns | arrival ns | start (G-form) | end (G-form) |
+|---|---|---|---|---|
+| 1 | 0.001 | 3.242 | wr e(wr_eng).run state addr[7] {start,issue_aw} | wr e(wr_eng).run state issue_aw_q_len[3] |
+| 2 | 0.019 | 3.290 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[14] {start,issue_aw} |
+| 3 | 0.019 | 3.290 | rd a(rd_addr).run port ar FIFO rp | rd a(rd_addr).run state addr[14] {start,issue_ar} |
+| 4 | 0.022 | 3.254 | wr e(wr_eng).run state in_left_cz4 | wr e(wr_eng).run state in_left[6] {start,beat} |
+| 5 | 0.028 | 3.302 | wr e(wr_eng).run state in_left_cz4 | wr e(wr_eng).run state in_left[9] {start,beat} |
+| 6 | 0.034 | 3.241 | wr e(wr_eng).run state issue_aw_q_b[1] | wr e(wr_eng).run state left_cmp[17] |
+| 7 | 0.040 | 3.285 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[12] {start,issue_aw} |
+| 8 | 0.041 | 3.285 | rd a(rd_addr).run port ar FIFO rp | rd a(rd_addr).run state addr[10] {start,issue_ar} |
+| 9 | 0.041 | 3.285 | rd a(rd_addr).run port ar FIFO rp | rd a(rd_addr).run state addr[12] {start,issue_ar} |
+| 10 | 0.048 | 3.261 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[7] {start,issue_aw} |
+| 11 | 0.052 | 3.226 | wr e(wr_eng).run state in_left_cz4 | wr e(wr_eng).run state in_left_cz2 |
+| 12 | 0.054 | 3.261 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[15] {start,issue_aw} |
+| 13 | 0.054 | 3.261 | rd a(rd_addr).run port ar FIFO rp | rd a(rd_addr).run state addr[7] {start,issue_ar} |
+| 14 | 0.054 | 3.261 | rd a(rd_addr).run port ar FIFO rp | rd a(rd_addr).run state addr[11] {start,issue_ar} |
+| 15 | 0.060 | 3.263 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[8] {start,issue_aw} |
+| 16 | 0.060 | 3.263 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[9] {start,issue_aw} |
+| 17 | 0.066 | 3.263 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[10] {start,issue_aw} |
+| 18 | 0.066 | 3.263 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[11] {start,issue_aw} |
+| 19 | 0.066 | 3.263 | rd d(rd_data).run loop state | wr e(wr_eng).run state addr[13] {start,issue_aw} |
+| 20 | 0.066 | 3.263 | rd a(rd_addr).run port ar FIFO rp | rd a(rd_addr).run state addr[8] {start,issue_ar} |
+| 21 | 0.125 | 2.595 | wr e(wr_eng).run state in_left_cz4 | s_axis_write_data_tready |
+| 22 | 0.655 | 2.065 | rd d(rd_data).run loop state | m_axi_rready |
+| 23 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[0] |
+| 24 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[10] |
+| 25 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[14] |
+| 26 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[15] |
+| 27 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[19] |
+| 28 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[20] |
+| 29 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[24] |
+| 30 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[26] |
+| 31 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[27] |
+| 32 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[28] |
+| 33 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[29] |
+| 34 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[30] |
+| 35 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[31] |
+| 36 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[4] |
+| 37 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[5] |
+| 38 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdata[9] |
+| 39 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[0] |
+| 40 | 1.400 | 1.320 | rd d(rd_data).run port axis FIFO rp | m_axis_read_data_tdest[2] |
+
+no flop (merged / constant / unused): 13
+  axi_dma_rd_inst.u_eng.u.a.run__state
+  axi_dma_rd_inst.u_eng.u.c.run_i_wp
+  axi_dma_rd_inst.u_eng.u.c.run_i_rp
+  axi_dma_rd_inst.u_eng.u.c.run_o_rp
+  axi_dma_rd_inst.u_eng.u.c.run_i_m0
+  axi_dma_rd_inst.u_eng.u.c.run_o_m0
+  axi_dma_wr_inst.u_eng.u.e.run__state
+  axi_dma_wr_inst.u_eng.u.c.run_i_wp
+  axi_dma_wr_inst.u_eng.u.c.run_i_rp
+  axi_dma_wr_inst.u_eng.u.c.run_o_rp
+  axi_dma_wr_inst.u_eng.u.c.run_i_m0
+  axi_dma_wr_inst.u_eng.u.c.run_o_m0
+  axi_dma_wr_inst.u_eng.u.s.run__state

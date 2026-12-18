@@ -1,0 +1,9 @@
+FROMSTATE 0c ar issue_ar -> ACCEPT
+FROMSTATE 0c aw issue_aw -> ACCEPT
+FROMSTATE 0c axis beat -> ACCEPT
+FROMSTATE 0c cmd issue_cmd -> ACCEPT
+FROMSTATE 0c ent beat -> ent from state: start may change valid or the item while beat waits for room
+FROMSTATE 0c o pass -> ACCEPT
+FROMSTATE 0c sts beat -> ACCEPT
+FROMSTATE 0c sts retire -> ACCEPT
+FROMSTATE 0c w beat -> w from state: start may change valid or the item while beat waits for room
