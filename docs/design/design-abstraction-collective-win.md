@@ -1,3 +1,4 @@
+# Design abstraction as a collective win
 
 Many approaches to raising the abstraction level of hardware design have 
 focused on a single consituent: the designer. This is natural, given their

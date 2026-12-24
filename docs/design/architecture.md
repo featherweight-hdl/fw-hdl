@@ -1,3 +1,5 @@
+# Architecture
+
 fw-hdl is a design for capturing hardware designs, but it's
 more than just a SystemC-like class library: it's a specification
 architected to support multiple interpretations and implementations.

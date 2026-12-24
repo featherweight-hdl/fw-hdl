@@ -1,0 +1,4 @@
+# The documentation toolchain (docs/conf.py).
+sphinx
+myst-parser
+furo
